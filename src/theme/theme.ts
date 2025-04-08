@@ -139,36 +139,34 @@ export const shadows = {
 // Base gradients definition
 const baseGradients = {
   dark: {
-    solid: '#2d2d2d',
+    solid: '#1F1F1F',
     radial:
-      'radial-gradient(104.89% 141.42% at 0% 0%, #525252 0%, #383838 69%, #343434 100%)',
-    vignette: 'radial-gradient(transparent, #151515 99%)',
+      'radial-gradient(circle at center, #2A2A2A 0%, #242424 30%, #1F1F1F 70%, #1A1A1A 100%)',
+    vignette: 'radial-gradient(circle at center, transparent 0%, #1A1A1A 100%)',
     linear:
-      'linear-gradient(90deg, rgba(31, 31, 31, 1) 0%, rgba(47, 47, 47, 1) 89%, rgba(40, 40, 40, 1) 100%) no-repeat center',
+      'linear-gradient(90deg, #1F1F1F 0%, #242424 50%, #1F1F1F 100%) no-repeat center',
   },
   light: {
-    solid: '#fcfcfc',
+    solid: '#FFFFFF',
     radial:
-      'radial-gradient(104.89% 141.42% at 0% 0%, #d6d6d6 0%, #fff 36%, #d5d5d5 100%)',
-    vignette: 'radial-gradient(transparent, #fcfcfc 99%)',
+      'radial-gradient(circle at center, #FFFFFF 0%, #F8F8F8 30%, #F5F5F5 70%, #F0F0F0 100%)',
+    vignette: 'radial-gradient(circle at center, transparent 0%, #F0F0F0 100%)',
     linear:
-      'linear-gradient(90deg, rgba(240, 240, 240, 1) 0%, rgba(255, 255, 255, 1) 15%, rgba(225, 225, 225, 1) 70%, rgba(210, 210, 210, 1) 100%) no-repeat center',
+      'linear-gradient(90deg, #F8F8F8 0%, #FFFFFF 50%, #F8F8F8 100%) no-repeat center',
   },
   components: {
     card: {
-      dark: 'linear-gradient(135deg, rgba(31, 31, 31, 1) 0%, rgba(47, 47, 47, 1) 100%)',
-      light:
-        'linear-gradient(135deg, rgba(240, 240, 240, 1) 0%, rgba(255, 255, 255, 1) 100%)',
+      dark: 'linear-gradient(135deg, #242424 0%, #1F1F1F 100%)',
+      light: 'linear-gradient(135deg, #FFFFFF 0%, #F8F8F8 100%)',
     },
     button: {
-      dark: 'linear-gradient(90deg, rgba(31, 31, 31, 1) 0%, rgba(47, 47, 47, 1) 100%)',
-      light:
-        'linear-gradient(90deg, rgba(240, 240, 240, 1) 0%, rgba(255, 255, 255, 1) 100%)',
+      dark: 'linear-gradient(90deg, #242424 0%, #1F1F1F 100%)',
+      light: 'linear-gradient(90deg, #FFFFFF 0%, #F8F8F8 100%)',
     },
     modal: {
-      dark: 'radial-gradient(104.89% 141.42% at 0% 0%, #525252 0%, #383838 69%, #343434 100%)',
+      dark: 'radial-gradient(circle at center, #2A2A2A 0%, #242424 30%, #1F1F1F 100%)',
       light:
-        'radial-gradient(104.89% 141.42% at 0% 0%, #d6d6d6 0%, #fff 36%, #d5d5d5 100%)',
+        'radial-gradient(circle at center, #FFFFFF 0%, #F8F8F8 30%, #F5F5F5 100%)',
     },
   },
 };
@@ -462,7 +460,7 @@ export const animations = {
     },
 
     // custom component transitions
-    button: 'all 200ms cubic-bezier(0.4, 0, 0.2, 1)',
+    button: 'all 200ms ease-in-out',
     card: 'all 300ms cubic-bezier(0.4, 0, 0.2, 1)',
     modal: 'all 400ms cubic-bezier(0.4, 0, 0.2, 1)',
     toast: 'all 500ms cubic-bezier(0.4, 0, 0.2, 1)',
@@ -582,35 +580,35 @@ const baseExtendedProps = {
 export const lightTheme: IExtendedTheme = createExtendedTheme(
   createTheme({
     palette: {
-      themePrimary: '#445f7e',
-      themeSecondary: '#333',
-      themeTertiary: '#738ba4',
-      themeLight: '#3381a9',
-      themeDark: '#000',
-      themeDarker: '#444',
-      themeLighter: '#fff',
-      themeLighterAlt: '#aaa',
-      neutralPrimary: '#333',
-      neutralSecondary: '#445f7e',
-      neutralTertiary: '#ddd',
-      neutralTertiaryAlt: '#fff',
-      neutralQuaternary: '#f9a825',
-      neutralQuaternaryAlt: '#2e7d32',
-      neutralDark: '#3d6bb3',
-      neutralLight: '#f3f2f1',
+      themePrimary: '#445F7E', // Navy/steel blue from the image
+      themeSecondary: '#557799', // Slightly lighter steel blue
+      themeTertiary: '#6B89A8', // Even lighter steel blue for tertiary elements
+      themeLight: '#E5E9EE', // Very light blue-gray
+      themeDark: '#334B66', // Darker version of primary
+      themeDarker: '#263950', // Darkest blue
+      themeLighter: '#F0F3F6', // Light blue-gray
+      themeLighterAlt: '#F8FAFC', // Lightest blue-gray
+      neutralPrimary: '#323130', // Dark gray for text
+      neutralSecondary: '#605E5C', // Medium gray for secondary text
+      neutralTertiary: '#A19F9D', // Light gray for tertiary text
+      neutralTertiaryAlt: '#C8C6C4', // Alternate light gray
+      neutralQuaternary: '#F3F2F1', // Very light gray
+      neutralQuaternaryAlt: '#E1DFDD', // Alternate very light gray
+      neutralDark: '#201F1E', // Very dark gray
+      neutralLight: '#FFFFFF', // White
     },
     semanticColors: {
-      bodyText: '#333',
-      bodyBackground: '#fff',
-      errorText: 'rgba(211, 47, 47, 0.8)',
-      errorBackground: '#fff',
-      successText: '#2e7d32',
-      successBackground: '#fff',
-      messageText: '#f9a825',
-      warningText: '#f9a825',
-      warningBackground: '#fff',
-      link: '#3d6bb3',
-      linkHovered: '#3d6bb3',
+      bodyText: '#323130',
+      bodyBackground: '#FFFFFF',
+      errorText: '#A4262C', // Red for errors
+      errorBackground: '#FDE7E7',
+      successText: '#107C10', // Green for success
+      successBackground: '#DFF6DD',
+      messageText: '#C19C00', // Gold for warnings
+      warningText: '#C19C00',
+      warningBackground: '#FFF4CE',
+      link: '#445F7E', // Using primary color for links
+      linkHovered: '#334B66', // Using darker primary for hover
     },
     isInverted: false,
   }),
@@ -621,36 +619,36 @@ export const lightTheme: IExtendedTheme = createExtendedTheme(
 export const darkTheme: IExtendedTheme = createExtendedTheme(
   createTheme({
     palette: {
-      themePrimary: '#8ba4c7',
-      themeSecondary: '#e0e0e0',
-      themeTertiary: '#90a4ae',
-      themeLight: '#4fc3f7',
-      themeDark: '#000',
-      themeDarker: '#444',
-      themeLighter: '#fff',
-      themeLighterAlt: '#aaa',
-      neutralPrimary: '#e0e0e0',
-      neutralSecondary: '#b0bec5',
-      neutralTertiary: '#ddd',
-      neutralTertiaryAlt: '#fff',
-      neutralQuaternary: '#ffb74d',
-      neutralQuaternaryAlt: '#4caf50',
-      neutralDark: '#64b5f6',
-      neutralLight: '#ef5350',
+      themePrimary: '#A5C0E1', // Light steel blue from the image
+      themeSecondary: '#B8CCEB', // Slightly lighter blue
+      themeTertiary: '#CAD9F2', // Even lighter blue for tertiary
+      themeLight: '#E2EAF6', // Very light blue
+      themeDark: '#8AA6C7', // Slightly darker version of primary
+      themeDarker: '#7591B2', // Darker blue but still visible on dark bg
+      themeLighter: '#EDF2F9', // Very light blue-gray
+      themeLighterAlt: '#F5F8FC', // Lightest blue-gray
+      neutralPrimary: '#FFFFFF', // White for primary text
+      neutralSecondary: '#E1DFDD', // Light gray for secondary text
+      neutralTertiary: '#C8C6C4', // Gray for tertiary text
+      neutralTertiaryAlt: '#A19F9D', // Alt gray
+      neutralQuaternary: '#484644', // Dark gray
+      neutralQuaternaryAlt: '#605E5C', // Alt dark gray
+      neutralDark: '#201F1E', // Very dark gray
+      neutralLight: '#292827', // Slightly lighter than background
     },
     semanticColors: {
-      bodyText: '#e0e0e0',
-      bodyBackground: '#1a1a1a',
-      errorText: '#ef5350',
-      errorBackground: '#1a1a1a',
-      successText: '#4caf50',
-      successBackground: '#1a1a1a',
-      successIcon: '#4caf50',
-      messageText: '#ffb74d',
-      warningText: '#ffb74d',
-      warningBackground: '#1a1a1a',
-      link: '#64b5f6',
-      linkHovered: '#64b5f6',
+      bodyText: '#FFFFFF',
+      bodyBackground: '#1F1F1F', // Dark background
+      errorText: '#F1707B', // Lighter red for dark theme
+      errorBackground: '#442726',
+      successText: '#92C353', // Lighter green for dark theme
+      successBackground: '#393D1B',
+      successIcon: '#92C353',
+      messageText: '#FFD335', // Brighter yellow for dark theme
+      warningText: '#FFD335',
+      warningBackground: '#433519',
+      link: '#A5C0E1', // Using primary color for links
+      linkHovered: '#CAD9F2', // Using lighter color for hover
     },
     isInverted: true,
   }),

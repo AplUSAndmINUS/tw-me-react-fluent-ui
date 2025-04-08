@@ -4,10 +4,10 @@
 // =============================================
 $black: #000;
 $white: #fff;
-$light-black: #444;
-$darker-white: #aaa;
+$light-black: #292827; // Updated to match theme.ts
+$darker-white: #f5f8fc; // Updated to match theme.ts
 $contrast-primary: #fff;
-$contrast-secondary: #ddd;
+$contrast-secondary: #e1dfdd;
 
 // =============================================
 // Default Theme Colors (Normal Vision)
@@ -15,28 +15,34 @@ $contrast-secondary: #ddd;
 // =============================================
 
 // Light Mode Colors
-$blue-primary-light: #445f7e;
-$blue-secondary-light: #333;
-$success-light: #2e7d32;
-$error-light: rgba(211, 47, 47, 0.8); // muting the color a bit
-$warning-light: #f9a825;
-$info-light: #3d6bb3;
-$text-primary-light: #333;
-$text-primary-secondary: #445f7e;
-$calendar-primary-light: #738ba4;
-$content-primary-light: #3381a9;
+$blue-primary-light: #445f7e; // Navy/steel blue from the image
+$blue-secondary-light: #557799; // Slightly lighter steel blue
+$blue-tertiary-light: #6b89a8; // Even lighter steel blue
+$success-light: #107c10; // Green for success
+$error-light: #a4262c; // Red for errors
+$warning-light: #c19c00; // Gold for warnings
+$info-light: #445f7e; // Using primary color for info
+$text-primary-light: #323130; // Dark gray for text
+$text-secondary-light: #605e5c; // Medium gray for secondary text
+$background-light: #ffffff; // White background
+$surface-light: #f8f8f8; // Light gray surface
+$neutral-quaternary-light: #484644; // Dark gray
+$neutral-quaternary-alt-light: #605e5c; // Alt dark gray
 
 // Dark Mode Colors
-$blue-primary-dark: #8ba4c7;
-$blue-secondary-dark: #e0e0e0;
-$success-dark: #4caf50;
-$error-dark: #ef5350;
-$warning-dark: #ffb74d;
-$info-dark: #64b5f6;
-$text-primary-dark: #e0e0e0;
-$text-secondary-dark: #b0bec5;
-$calendar-primary-dark: #90a4ae;
-$content-primary-dark: #4fc3f7;
+$blue-primary-dark: #a5c0e1; // Light steel blue from the image
+$blue-secondary-dark: #b8cceb; // Slightly lighter blue
+$blue-tertiary-dark: #cad9f2; // Even lighter blue
+$success-dark: #92c353; // Lighter green for dark theme
+$error-dark: #f1707b; // Lighter red for dark theme
+$warning-dark: #ffd335; // Brighter yellow for dark theme
+$info-dark: #a5c0e1; // Using primary color for info
+$text-primary-dark: #ffffff; // White for primary text
+$text-secondary-dark: #e1dfdd; // Light gray for secondary text
+$background-dark: #1f1f1f; // Dark background
+$surface-dark: #242424; // Slightly lighter surface
+$neutral-quaternary-dark: #484644; // Dark gray
+$neutral-quaternary-alt-dark: #605e5c; // Alt dark gray
 
 // =============================================
 // Accessibility Themes
@@ -47,6 +53,8 @@ $content-primary-dark: #4fc3f7;
 $hc-primary: #0000ff;
 $hc-secondary: #ff0000;
 $hc-tertiary: #00ff00;
+$hc-background: #000000;
+$hc-text: #ffffff;
 $hc-light: #ffff00;
 $hc-dark: #000000;
 $hc-darker: #000000;
@@ -86,6 +94,12 @@ $protanopia-white: #ffffff;
 $protanopia-neutral-light: #00ffff;
 $protanopia-neutral-lighter: #00aa00;
 $protanopia-neutral-lighter-alt: #ffffff;
+$protanopia-primary: #0078d4; // Deep blue
+$protanopia-secondary: #2b88d8; // Medium blue
+$protanopia-tertiary: #71afe5; // Light blue
+$protanopia-error: #d83b01; // Orange for error states
+$protanopia-success: #2d8d00; // Modified green
+$protanopia-warning: #ffb900; // Yellow for warnings
 
 // Deuteranopia (Green-blind) Theme Colors
 $deuteranopia-primary: #ff0000;
@@ -108,6 +122,12 @@ $deuteranopia-white: #ffffff;
 $deuteranopia-neutral-light: #00ffff;
 $deuteranopia-neutral-lighter: #0000ff;
 $deuteranopia-neutral-lighter-alt: #ffffff;
+$deuteranopia-primary: #0063b1; // Deep blue
+$deuteranopia-secondary: #4894fe; // Medium blue
+$deuteranopia-tertiary: #ffb900; // Yellow/gold
+$deuteranopia-error: #e81123; // Red
+$deuteranopia-success: #4894fe; // Using blue for success
+$deuteranopia-warning: #ffb900; // Yellow for warnings
 
 // Tritanopia (Blue-blind) Theme Colors
 $tritanopia-primary: #ff0000;
@@ -130,6 +150,65 @@ $tritanopia-white: #ffffff;
 $tritanopia-neutral-light: #ffff00;
 $tritanopia-neutral-lighter: #ff0000;
 $tritanopia-neutral-lighter-alt: #ffffff;
+$tritanopia-primary: #d13438; // Vibrant red
+$tritanopia-secondary: #ff8c00; // Dark orange
+$tritanopia-tertiary: #107c10; // Green
+$tritanopia-error: #d13438; // Red
+$tritanopia-success: #107c10; // Green
+$tritanopia-warning: #ff8c00; // Orange for warnings
+
+// =============================================
+// Gradients
+// These match the theme.ts gradients
+// =============================================
+
+// Light Mode Gradients
+$gradient-light-radial: radial-gradient(
+  circle at center,
+  #ffffff 0%,
+  #f8f8f8 30%,
+  #f5f5f5 70%,
+  #f0f0f0 100%
+);
+$gradient-light-linear: linear-gradient(
+  90deg,
+  #f8f8f8 0%,
+  #ffffff 50%,
+  #f8f8f8 100%
+);
+
+// Dark Mode Gradients
+$gradient-dark-radial: radial-gradient(
+  circle at center,
+  #2a2a2a 0%,
+  #242424 30%,
+  #1f1f1f 70%,
+  #1a1a1a 100%
+);
+$gradient-dark-linear: linear-gradient(
+  90deg,
+  #1f1f1f 0%,
+  #242424 50%,
+  #1f1f1f 100%
+);
+
+// Component Gradients
+$gradient-card-light: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+$gradient-card-dark: linear-gradient(135deg, #242424 0%, #1f1f1f 100%);
+$gradient-button-light: linear-gradient(90deg, #ffffff 0%, #f8f8f8 100%);
+$gradient-button-dark: linear-gradient(90deg, #242424 0%, #1f1f1f 100%);
+$gradient-modal-light: radial-gradient(
+  circle at center,
+  #ffffff 0%,
+  #f8f8f8 30%,
+  #f5f5f5 100%
+);
+$gradient-modal-dark: radial-gradient(
+  circle at center,
+  #2a2a2a 0%,
+  #242424 30%,
+  #1f1f1f 100%
+);
 
 // =============================================
 // Color Transitions and Animations
@@ -211,17 +290,17 @@ $tritanopia-neutral-lighter-alt: #ffffff;
 }
 
 // Theme-specific semantic colors
-$light-error: rgba(211, 47, 47, 0.8);
-$light-success: #2e7d32;
-$light-warning: #f9a825;
-$light-link: #3d6bb3;
-$light-link-hover: #3d6bb3;
+$light-error: #a4262c; // Updated to match theme.ts
+$light-success: #107c10; // Updated to match theme.ts
+$light-warning: #c19c00; // Updated to match theme.ts
+$light-link: #445f7e; // Using primary color
+$light-link-hover: #557799; // Using secondary color
 
-$dark-error: #ef5350;
-$dark-success: #4caf50;
-$dark-warning: #ffb74d;
-$dark-link: #64b5f6;
-$dark-link-hover: #64b5f6;
+$dark-error: #f1707b; // Updated to match theme.ts
+$dark-success: #92c353; // Updated to match theme.ts
+$dark-warning: #ffd335; // Updated to match theme.ts
+$dark-link: #a5c0e1; // Using primary color
+$dark-link-hover: #cad9f2; // Using tertiary color
 
 $hc-error: #ff0000;
 $hc-success: #00ff00;
@@ -256,15 +335,15 @@ $tritanopia-link-hover: #ff0000;
 @mixin light-theme {
   --primary: #{$blue-primary-light};
   --secondary: #{$blue-secondary-light};
-  --tertiary: #{$calendar-primary-light};
-  --light: #{$content-primary-light};
+  --tertiary: #{$blue-tertiary-light};
+  --light: #{$background-light};
   --dark: #{$black};
   --darker: #{$light-black};
   --lighter: #{$white};
   --lighter-alt: #{$darker-white};
   --neutral-primary: #{$text-primary-light};
-  --neutral-secondary: #{$text-primary-secondary};
-  --neutral-tertiary: #{$contrast-secondary};
+  --neutral-secondary: #{$text-secondary-light};
+  --neutral-tertiary: #{$surface-light};
   --neutral-tertiary-alt: #{$white};
   --neutral-quaternary: #{$warning-light};
   --neutral-quaternary-alt: #{$success-light};
@@ -285,15 +364,15 @@ $tritanopia-link-hover: #ff0000;
 @mixin dark-theme {
   --primary: #{$blue-primary-dark};
   --secondary: #{$blue-secondary-dark};
-  --tertiary: #{$calendar-primary-dark};
-  --light: #{$content-primary-dark};
+  --tertiary: #{$blue-tertiary-dark};
+  --light: #{$background-dark};
   --dark: #{$black};
   --darker: #{$light-black};
   --lighter: #{$white};
   --lighter-alt: #{$darker-white};
   --neutral-primary: #{$text-primary-dark};
   --neutral-secondary: #{$text-secondary-dark};
-  --neutral-tertiary: #{$contrast-secondary};
+  --neutral-tertiary: #{$surface-dark};
   --neutral-tertiary-alt: #{$white};
   --neutral-quaternary: #{$warning-dark};
   --neutral-quaternary-alt: #{$success-dark};
@@ -315,23 +394,23 @@ $tritanopia-link-hover: #ff0000;
   --primary: #{$hc-primary};
   --secondary: #{$hc-secondary};
   --tertiary: #{$hc-tertiary};
-  --light: #{$hc-light};
-  --dark: #{$hc-dark};
-  --darker: #{$hc-darker};
-  --lighter: #{$hc-lighter};
-  --lighter-alt: #{$hc-lighter-alt};
-  --neutral-primary: #{$hc-neutral-primary};
-  --neutral-secondary: #{$hc-neutral-secondary};
-  --neutral-tertiary: #{$hc-neutral-tertiary};
-  --neutral-tertiary-alt: #{$hc-neutral-tertiary-alt};
-  --neutral-quaternary: #{$hc-neutral-quaternary};
-  --neutral-quaternary-alt: #{$hc-neutral-quaternary-alt};
-  --accent: #{$hc-accent};
-  --black: #{$hc-black};
-  --white: #{$hc-white};
-  --neutral-light: #{$hc-neutral-light};
-  --neutral-lighter: #{$hc-neutral-lighter};
-  --neutral-lighter-alt: #{$hc-neutral-lighter-alt};
+  --light: #{$hc-background};
+  --dark: #{$hc-text};
+  --darker: #{$hc-text};
+  --lighter: #{$hc-text};
+  --lighter-alt: #{$hc-text};
+  --neutral-primary: #{$hc-text};
+  --neutral-secondary: #{$hc-text};
+  --neutral-tertiary: #{$hc-text};
+  --neutral-tertiary-alt: #{$hc-text};
+  --neutral-quaternary: #{$hc-text};
+  --neutral-quaternary-alt: #{$hc-text};
+  --accent: #{$hc-text};
+  --black: #{$hc-text};
+  --white: #{$hc-text};
+  --neutral-light: #{$hc-text};
+  --neutral-lighter: #{$hc-text};
+  --neutral-lighter-alt: #{$hc-text};
   --error: #{$hc-error};
   --success: #{$hc-success};
   --warning: #{$hc-warning};

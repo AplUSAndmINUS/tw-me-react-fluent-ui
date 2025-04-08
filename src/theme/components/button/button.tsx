@@ -64,6 +64,14 @@ export const FluentButton: React.FC<ButtonProps> = ({
     }
   };
 
+  const getColorWithOpacity = (color: string, opacity: number) => {
+    // Convert hex to rgb
+    const r = parseInt(color.slice(1, 3), 16);
+    const g = parseInt(color.slice(3, 5), 16);
+    const b = parseInt(color.slice(5, 7), 16);
+    return `rgba(${r}, ${g}, ${b}, ${opacity})`;
+  };
+
   const sharedStyles = {
     backgroundColor: isOutlined ? 'transparent' : getColorFromVariant(variant),
     color: isOutlined
@@ -84,8 +92,8 @@ export const FluentButton: React.FC<ButtonProps> = ({
   const sharedSelectors = {
     '&:hover': {
       backgroundColor: isOutlined
-        ? `${getColorFromVariant(variant)}20`
-        : `${getColorFromVariant(variant)}CC`,
+        ? getColorWithOpacity(getColorFromVariant(variant), 0.1) // 10% opacity
+        : getColorWithOpacity(getColorFromVariant(variant), 0.9), // 90% opacity
       color: isOutlined
         ? getColorFromVariant(variant)
         : fluentTheme.palette.white,
@@ -96,13 +104,16 @@ export const FluentButton: React.FC<ButtonProps> = ({
     },
     '&:active': {
       backgroundColor: isOutlined
-        ? `${getColorFromVariant(variant)}40`
-        : `${getColorFromVariant(variant)}99`,
+        ? getColorWithOpacity(getColorFromVariant(variant), 0.2) // 20% opacity
+        : getColorWithOpacity(getColorFromVariant(variant), 0.8), // 80% opacity
+      transform:
+        rotate !== 0 ? `rotate(${rotate}deg) scale(0.98)` : 'scale(0.98)',
+      transition: fluentTheme.animations.transitions.button,
     },
     '&:disabled': {
       backgroundColor: isOutlined
         ? 'transparent'
-        : fluentTheme.palette.neutralLighter,
+        : fluentTheme.palette.neutralLight,
       color: fluentTheme.palette.neutralTertiary,
       border: isOutlined
         ? `1px solid ${fluentTheme.palette.neutralTertiary}`
@@ -112,14 +123,6 @@ export const FluentButton: React.FC<ButtonProps> = ({
     '&[data-is-focus-visible]': {
       outline: `2px solid ${getColorFromVariant(variant)}`,
       outlineOffset: '2px',
-    },
-    '&[data-is-pressed]': {
-      backgroundColor: isOutlined
-        ? `${getColorFromVariant(variant)}40`
-        : `${getColorFromVariant(variant)}99`,
-      transform:
-        rotate !== 0 ? `rotate(${rotate}deg) scale(0.98)` : 'scale(0.98)',
-      transition: fluentTheme.animations.transitions.button,
     },
   };
 

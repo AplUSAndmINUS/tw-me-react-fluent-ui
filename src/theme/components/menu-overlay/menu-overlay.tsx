@@ -1,5 +1,5 @@
 import React from 'react';
-import { Stack, IconButton, IStackStyles, mergeStyles } from '@fluentui/react';
+import { Stack, IStackStyles, mergeStyles } from '@fluentui/react';
 
 import { useStore } from '../../../store/store';
 import { useAppTheme } from '../../ThemeProvider';
@@ -28,8 +28,8 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
     left: 0,
     top: '50%',
     transform: 'translateY(-50%)',
-    width: '4px',
-    height: '100px',
+    width: '0.25rem',
+    height: '100%',
     backgroundColor: fluentTheme.palette.themePrimary,
     opacity: 0,
     transition: fluentTheme.animations.transitions.modal,
@@ -43,9 +43,6 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
         '.menuPreview': {
           opacity: 1,
           width: '8px',
-        },
-        '.menuButton': {
-          transform: 'translateX(8px)',
         },
       },
     },
