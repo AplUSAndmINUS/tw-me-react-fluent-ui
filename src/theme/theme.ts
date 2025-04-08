@@ -2,6 +2,7 @@ import { createTheme, ITheme, ISpacing } from '@fluentui/react';
 
 export interface IExtendedTheme extends ITheme {
   spacing: IExtendedSpacing;
+  animations: typeof animations;
   zIndices: typeof zIndices;
   shadows: typeof shadows;
   gradients: typeof gradients;
@@ -582,6 +583,7 @@ export const lightTheme = {
       errorBackground: '#fff',
       successText: '#2e7d32',
       successBackground: '#fff',
+      messageText: '#f9a825',
       warningText: '#f9a825',
       warningBackground: '#fff',
       link: '#3d6bb3',
@@ -630,6 +632,7 @@ export const darkTheme = {
       errorBackground: '#1a1a1a',
       successText: '#4caf50',
       successBackground: '#1a1a1a',
+      messageText: '#ffb74d',
       warningText: '#ffb74d',
       warningBackground: '#1a1a1a',
       link: '#64b5f6',
@@ -683,6 +686,7 @@ export const highContrastTheme = {
       errorBackground: '#000000',
       successText: '#00FF00',
       successBackground: '#000000',
+      messageText: '#FFFF00',
       warningText: '#FFFF00',
       warningBackground: '#000000',
       link: '#0000FF',
@@ -737,6 +741,7 @@ export const protanopiaTheme = {
       errorBackground: '#000000',
       successText: '#00FFFF', // Cyan for success
       successBackground: '#000000',
+      messageText: '#FFFF00', // Yellow for messages
       warningText: '#FFAA00', // Yellow for warnings
       warningBackground: '#000000',
       link: '#0044FF', // Blue for links
@@ -789,6 +794,7 @@ export const deuteranopiaTheme = {
       errorBackground: '#000000',
       successText: '#00FFFF', // Cyan for success
       successBackground: '#000000',
+      messageText: '#FF00FF', // Magenta for warnings
       warningText: '#FF00FF', // Magenta for warnings
       warningBackground: '#000000',
       link: '#0000FF', // Blue for links
@@ -811,7 +817,7 @@ export const deuteranopiaTheme = {
 // Tritanopia (Blue-blind) Theme
 export const tritanopiaTheme = {
   ...createTheme({
-    palette: {
+  palette: {
       themePrimary: '#FF0000', // Red for primary
       themeSecondary: '#00FF00', // Green for secondary
       themeTertiary: '#FF00FF', // Magenta for tertiary
@@ -841,6 +847,7 @@ export const tritanopiaTheme = {
       errorBackground: '#000000',
       successText: '#00FF00', // Green for success
       successBackground: '#000000',
+      messageText: '#FFFF00', // Yellow for messages
       warningText: '#FFFF00', // Yellow for warnings
       warningBackground: '#000000',
       link: '#FF00FF', // Magenta for links

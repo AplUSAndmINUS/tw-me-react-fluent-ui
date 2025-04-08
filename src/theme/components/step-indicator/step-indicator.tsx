@@ -6,6 +6,7 @@ import {
   IBreadcrumbStyles,
 } from '@fluentui/react/lib/Breadcrumb';
 import { mergeStyles } from '@fluentui/react/lib/Styling';
+
 import { useAppTheme } from '../../ThemeProvider';
 
 interface StepIndicatorProps {
