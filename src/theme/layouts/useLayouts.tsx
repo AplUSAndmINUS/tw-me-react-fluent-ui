@@ -63,11 +63,11 @@ export const useLayout = (options: UseLayoutOptions = {}) => {
         ...baseStyles,
         direction: readingDirection,
         gridTemplateColumns: getGridTemplate(currentLayout.columns),
-        '.image-container': {
+        imageContainer: {
           gridColumn:
             currentLayout.imagePosition === 'left' ? '10 / -1' : '1 / 4',
         },
-        '.content-container': {
+        contentContainer: {
           gridColumn:
             currentLayout.imagePosition === 'left' ? '1 / 10' : '4 / -1',
         },
@@ -78,11 +78,11 @@ export const useLayout = (options: UseLayoutOptions = {}) => {
     return {
       ...baseStyles,
       direction: readingDirection,
-      '.image-container': {
+      imageContainer: {
         gridColumn:
           currentLayout.imagePosition === 'left' ? '1 / 4' : '10 / -1',
       },
-      '.content-container': {
+      contentContainer: {
         gridColumn:
           currentLayout.imagePosition === 'left' ? '4 / -1' : '1 / 10',
       },
@@ -92,14 +92,14 @@ export const useLayout = (options: UseLayoutOptions = {}) => {
   // Get responsive styles for different breakpoints
   const getResponsiveStyles = () => {
     return {
-      [`@media (max-width: ${theme.breakpoints.md}px)`]: {
+      [`@media screen and (maxWidth: ${theme.breakpoints.md}px)`]: {
         gridTemplateColumns: '1fr',
         gridTemplateRows: 'auto 1fr',
-        '.image-container': {
+        imageContainer: {
           gridColumn: '1 / -1',
           gridRow: '1 / 2',
         },
-        '.content-container': {
+        contentContainer: {
           gridColumn: '1 / -1',
           gridRow: '2 / 3',
         },

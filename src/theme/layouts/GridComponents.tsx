@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import dayjs from 'dayjs';
 import weekday from 'dayjs/plugin/weekday';
 import weekOfYear from 'dayjs/plugin/weekOfYear';
@@ -257,18 +257,18 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   nested = false,
 }) => {
   const { layoutPreference, readingDirection } = useTheme();
-  const [isExiting, setIsExiting] = useState(false);
-  const [isEntering, setIsEntering] = useState(false);
+  const [isExiting, setIsExiting] = React.useState(false);
+  const [isEntering, setIsEntering] = React.useState(false);
 
   // Handle route changes
-  useEffect(() => {
+  React.useEffect(() => {
     setIsEntering(true);
     const timer = setTimeout(() => setIsEntering(false), 200); // Match transition duration
     return () => clearTimeout(timer);
   }, []);
 
   // Handle exit animations
-  useEffect(() => {
+  React.useEffect(() => {
     const handleBeforeRouteChange = () => {
       setIsExiting(true);
       // Reset after animation
@@ -291,15 +291,23 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
     respectLayoutPreference,
   });
 
-  // Determine the final layout based on preferences
+  // Determine if we should reverse the layout
   const shouldReverse = React.useMemo(() => {
-    if (!respectLayoutPreference) return reversed;
-
-    // Adjust layout based on reading direction and layout preference
-    if (layoutPreference === 'left-handed') {
-      return readingDirection === 'rtl' ? !reversed : reversed;
+    // If reversed prop is set, use that directly
+    if (reversed !== undefined) {
+      return reversed;
     }
-    return readingDirection === 'rtl' ? reversed : !reversed;
+
+    // If respecting layout preferences, check reading direction and preference
+    if (respectLayoutPreference) {
+      if (readingDirection === 'rtl') {
+        return layoutPreference === 'right-handed';
+      }
+      return layoutPreference === 'left-handed';
+    }
+
+    // Default: left content on left, right content on right
+    return false;
   }, [reversed, respectLayoutPreference, layoutPreference, readingDirection]);
 
   // Determine the position classes
@@ -322,35 +330,43 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
     const styles = getLayoutStyles();
     const responsiveStyles = getResponsiveStyles();
 
-    // Adjust column sizes based on props
-    if (!shouldReverse) {
-      styles.gridTemplateColumns = `${columns.left}fr ${columns.right}fr`;
-    } else {
-      styles.gridTemplateColumns = `${columns.right}fr ${columns.left}fr`;
-    }
+    // Set grid columns based on reversal
+    styles.gridTemplateColumns = `${columns.left}fr ${columns.right}fr`;
 
     return {
       ...styles,
       ...responsiveStyles,
     };
-  }, [columns, shouldReverse, getLayoutStyles, getResponsiveStyles]);
+  }, [columns, getLayoutStyles, getResponsiveStyles]);
 
   return (
     <div className={positionClasses} style={gridStyles}>
       {leftChildren && (
         <div
-          className={`viewport-left ${isEntering ? 'animate-in' : ''}`}
-          style={nested ? { padding: 0 } : undefined}
+          className='viewport-left'
+          style={{
+            ...(nested ? { padding: 0 } : {}),
+            ...(isEntering ? { animation: 'fadeIn 0.3s ease-in-out' } : {}),
+            gridColumn: shouldReverse ? '2 / 3' : '1 / 2',
+            direction: readingDirection,
+            textAlign: readingDirection === 'rtl' ? 'right' : 'left',
+          }}
         >
-          {shouldReverse ? rightChildren : leftChildren}
+          {leftChildren}
         </div>
       )}
       {rightChildren && (
         <div
-          className={`viewport-right ${isEntering ? 'animate-in' : ''}`}
-          style={nested ? { padding: 0 } : undefined}
+          className='viewport-right'
+          style={{
+            ...(nested ? { padding: 0 } : {}),
+            ...(isEntering ? { animation: 'fadeIn 0.3s ease-in-out' } : {}),
+            gridColumn: shouldReverse ? '1 / 2' : '2 / 3',
+            direction: readingDirection,
+            textAlign: readingDirection === 'rtl' ? 'right' : 'left',
+          }}
         >
-          {shouldReverse ? leftChildren : rightChildren}
+          {rightChildren}
         </div>
       )}
     </div>

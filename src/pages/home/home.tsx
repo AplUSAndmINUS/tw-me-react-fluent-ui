@@ -7,6 +7,12 @@ export const Home: React.FC = () => {
     <ViewportGrid
       leftChildren={<div>Left Content</div>}
       rightChildren={<div>This is my Home Page!</div>}
+      reversed={false}
+      columns={{
+        left: 3,
+        right: 9,
+      }}
+      respectLayoutPreference={true}
     />
   );
 };
