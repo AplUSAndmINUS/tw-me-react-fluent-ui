@@ -3,7 +3,6 @@ import dayjs from 'dayjs';
 import weekday from 'dayjs/plugin/weekday';
 import weekOfYear from 'dayjs/plugin/weekOfYear';
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
-import { useLocation } from 'react-router-dom';
 
 import { useTheme } from '../ThemeProvider';
 import { useLayout, GridColumns, GridLayout } from './useLayouts';
@@ -258,7 +257,6 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   nested = false,
 }) => {
   const { layoutPreference, readingDirection } = useTheme();
-  const location = useLocation();
   const [isExiting, setIsExiting] = useState(false);
   const [isEntering, setIsEntering] = useState(false);
 
@@ -267,7 +265,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
     setIsEntering(true);
     const timer = setTimeout(() => setIsEntering(false), 200); // Match transition duration
     return () => clearTimeout(timer);
-  }, [location.pathname]);
+  }, []);
 
   // Handle exit animations
   useEffect(() => {

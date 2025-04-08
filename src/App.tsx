@@ -1,15 +1,72 @@
-import React from 'react';
+import React, { Suspense, useEffect } from 'react';
+import { useStore } from './store/store';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-      </header>
-    </div>
-  );
-}
+// Lazy load components
+const Home = React.lazy(() => import('./pages/home/home'));
+const About = React.lazy(() => import('./pages/about/about'));
+const Blog = React.lazy(() => import('./pages/blog/blog'));
+const Books = React.lazy(() => import('./pages/books/books'));
+const ContactMe = React.lazy(() => import('./pages/contact-me/contact-me'));
+const ContentPost = React.lazy(
+  () => import('./pages/content-post/content-post')
+);
+const Events = React.lazy(() => import('./pages/events/events'));
+const GitHub = React.lazy(() => import('./pages/github/github'));
+const Music = React.lazy(() => import('./pages/music/music'));
+const Portfolio = React.lazy(() => import('./pages/portfolio/portfolio'));
+
+const App: React.FC = () => {
+  const { currentView, currentPostId, posts, fetchPost } = useStore();
+
+  // Fetch post data when viewing a post
+  useEffect(() => {
+    if (currentPostId && !posts[currentPostId]) {
+      fetchPost(currentPostId);
+    }
+  }, [currentPostId, posts, fetchPost]);
+
+  const renderView = () => {
+    switch (currentView) {
+      case 'home':
+        return <Home />;
+      case 'about':
+        return <About />;
+      case 'blog':
+        return currentPostId ? (
+          <ContentPost postId={currentPostId} />
+        ) : (
+          <Blog />
+        );
+      case 'books':
+        return <Books />;
+      case 'contact':
+        return <ContactMe />;
+      case 'events':
+        return <Events />;
+      case 'github':
+        return currentPostId ? (
+          <ContentPost postId={currentPostId} />
+        ) : (
+          <GitHub />
+        );
+      case 'music':
+        return currentPostId ? (
+          <ContentPost postId={currentPostId} />
+        ) : (
+          <Music />
+        );
+      case 'portfolio':
+        return currentPostId ? (
+          <ContentPost postId={currentPostId} />
+        ) : (
+          <Portfolio />
+        );
+      default:
+        return <Home />;
+    }
+  };
+
+  return <Suspense fallback={<div>Loading...</div>}>{renderView()}</Suspense>;
+};
 
 export default App;
