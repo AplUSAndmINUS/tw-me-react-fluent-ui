@@ -10,6 +10,7 @@ type View =
   | 'events'
   | 'github'
   | 'music'
+  | 'onboarding'
   | 'portfolio'
   | 'content';
 
@@ -42,9 +43,9 @@ interface StoreState {
 
 export const useStore = create<StoreState>((set, get) => ({
   // Initial State
-  currentView: 'home',
+  currentView: 'onboarding',
   currentPostId: null,
-  viewHistory: ['home'],
+  viewHistory: ['onboarding'],
   posts: {},
   isLoading: false,
   error: null,

@@ -4,6 +4,9 @@ interface UserPreferences {
   fontSize: 'small' | 'medium' | 'large';
   reducedMotion: boolean;
   highContrast: boolean;
+  isOnboarded: boolean;
+  layoutPreference: 'left-handed' | 'right-handed';
+  readingDirection: 'ltr' | 'rtl';
   // ... other preferences
 }
 
@@ -17,6 +20,9 @@ export const useUserPreferencesStore = create<UserPreferencesState>((set) => ({
     fontSize: 'medium',
     reducedMotion: false,
     highContrast: false,
+    isOnboarded: false,
+    layoutPreference: 'left-handed',
+    readingDirection: 'ltr',
   },
   setPreference: (key, value) =>
     set((state) => ({

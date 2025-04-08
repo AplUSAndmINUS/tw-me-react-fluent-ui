@@ -9,8 +9,8 @@ export const Home: React.FC = () => {
       rightChildren={<div>This is my Home Page!</div>}
       reversed={false}
       columns={{
-        left: 3,
-        right: 9,
+        left: 4,
+        right: 8,
       }}
       respectLayoutPreference={true}
     />
