@@ -1,5 +1,5 @@
 import React from 'react';
-import { Stack, IStackStyles, mergeStyles } from '@fluentui/react';
+import { Stack, IStackStyles, mergeStyles, IconButton } from '@fluentui/react';
 
 import { useStore } from '../../../store/store';
 import { useAppTheme } from '../../ThemeProvider';
@@ -15,35 +15,59 @@ interface MenuOverlayProps {
 const MENU_ITEMS = ['home', 'about', 'blog', 'portfolio', 'contact'] as const;
 type MenuItem = (typeof MENU_ITEMS)[number];
 
+const SOCIAL_ITEMS = [
+  { icon: 'FacebookLogo', link: '#' },
+  { icon: 'Twitter', link: '#' },
+  { icon: 'Instagram', link: '#' },
+] as const;
+
 export const MenuOverlay: React.FC<MenuOverlayProps> = ({
   isOpen,
   onClose,
 }) => {
   const { currentView, navigateTo } = useStore();
   const { fluentTheme } = useAppTheme();
-  const { isDesktop } = useDeviceType();
+  const { isDesktop, isMobile } = useDeviceType();
 
-  const menuPreviewClass = mergeStyles({
+  const headerContainerClass = mergeStyles({
     position: 'fixed',
+    top: 0,
     left: 0,
-    top: '50%',
-    transform: 'translateY(-50%)',
-    width: '0.25rem',
-    height: '100%',
-    backgroundColor: fluentTheme.palette.themePrimary,
-    opacity: 0,
-    transition: fluentTheme.animations.transitions.modal,
-    zIndex: fluentTheme.zIndices.menu - 1,
+    right: 0,
+    padding: `${fluentTheme.spacing.s} ${fluentTheme.spacing.m}`,
+    backgroundColor: fluentTheme.palette.white,
+    boxShadow: fluentTheme.shadows.s,
+    zIndex: fluentTheme.zIndices.menu,
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    height: '60px',
   });
 
-  const menuButtonContainerClass = mergeStyles({
-    position: 'relative',
+  const mobileNavClass = mergeStyles({
+    position: 'fixed',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    padding: fluentTheme.spacing.s,
+    backgroundColor: fluentTheme.palette.white,
+    boxShadow: '0 -2px 4px rgba(0,0,0,0.1)',
+    zIndex: fluentTheme.zIndices.menu,
+    display: isMobile ? 'flex' : 'none',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    height: '60px',
+  });
+
+  const socialIconClass = mergeStyles({
+    color: fluentTheme.palette.themePrimary,
+    backgroundColor: 'transparent',
+    fontSize: fluentTheme.typography.fonts.large.fontSize,
+    cursor: 'pointer',
+    transition: animations.transitions.button,
     selectors: {
-      '&:hover': {
-        '.menuPreview': {
-          opacity: 1,
-          width: '8px',
-        },
+      ':hover': {
+        color: fluentTheme.palette.themeDark,
       },
     },
   });
@@ -60,19 +84,6 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
       opacity: isOpen ? 1 : 0,
       visibility: isOpen ? 'visible' : 'hidden',
       transition: 'opacity 0.3s ease, visibility 0.3s ease',
-    },
-  };
-
-  const menuButtonStyles: IStackStyles = {
-    root: {
-      position: 'fixed',
-      left: '20px',
-      top: '50%',
-      transform: 'translateY(-50%)',
-      zIndex: fluentTheme.zIndices.menu,
-      padding: fluentTheme.spacing.m,
-      cursor: 'pointer',
-      transition: fluentTheme.animations.transitions.button,
     },
   };
 
@@ -114,20 +125,61 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
 
   return (
     <>
-      <div className={menuButtonContainerClass}>
-        <div className={`menuPreview ${menuPreviewClass}`} />
-        <Stack className='menuButton' styles={menuButtonStyles}>
+      {/* Desktop/Tablet Header */}
+      <div className={headerContainerClass}>
+        <Stack horizontal verticalAlign='center' tokens={{ childrenGap: 16 }}>
           <FluentButton
-            icon='globalNavButton'
+            icon='GlobalNavButton'
             onClick={onClose}
             iconPosition='start'
             variant='secondary'
-            text='Menu'
-            rotate={90}
+            text={isDesktop ? 'Menu' : undefined}
           />
         </Stack>
+
+        {isDesktop && (
+          <Stack horizontal tokens={{ childrenGap: 16 }}>
+            {SOCIAL_ITEMS.map((item) => (
+              <FluentButton
+                key={item.icon}
+                icon={item.icon}
+                className={socialIconClass}
+                href={item.link}
+                target='_blank'
+                rel='noopener noreferrer'
+              />
+            ))}
+            <FluentButton
+              variant='primary'
+              text='hire me!'
+              onClick={() => navigateTo('contact')}
+            />
+          </Stack>
+        )}
       </div>
 
+      {/* Mobile Bottom Navigation */}
+      {isMobile && (
+        <div className={mobileNavClass}>
+          {SOCIAL_ITEMS.map((item) => (
+            <FluentButton
+              key={item.icon}
+              icon={item.icon}
+              className={socialIconClass}
+              href={item.link}
+              target='_blank'
+              rel='noopener noreferrer'
+            />
+          ))}
+          <FluentButton
+            variant='primary'
+            text='hire me!'
+            onClick={() => navigateTo('contact')}
+          />
+        </div>
+      )}
+
+      {/* Menu Overlay */}
       {isOpen && (
         <>
           <Stack styles={overlayStyles} onClick={onClose} />
@@ -157,15 +209,6 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                   {item}
                 </Stack>
               ))}
-            </Stack>
-
-            <Stack
-              horizontal
-              horizontalAlign='center'
-              tokens={{ childrenGap: 16 }}
-              style={{ marginTop: 'auto', paddingBottom: '20px' }}
-            >
-              {/* Add your social icons here */}
             </Stack>
           </Stack>
         </>

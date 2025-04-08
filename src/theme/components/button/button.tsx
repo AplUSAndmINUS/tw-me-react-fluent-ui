@@ -23,6 +23,7 @@ interface ButtonProps extends Omit<IButtonProps, 'size'> {
   className?: string;
   icon?: string | IIconProps;
   iconPosition?: 'start' | 'end';
+  iconProps?: IIconProps;
   showIconOnly?: boolean;
   rotate?: number;
   text?: string;
