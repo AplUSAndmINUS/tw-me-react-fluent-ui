@@ -5,6 +5,7 @@ import {
   themeMap,
   getInitialThemeMode,
   applyThemeToDocument,
+  IExtendedTheme,
 } from './theme';
 
 // Reading direction types
@@ -12,7 +13,9 @@ export type ReadingDirection = 'ltr' | 'rtl';
 export type LayoutPreference = 'right-handed' | 'left-handed';
 
 // Create context with default values
-const ThemeContext = React.createContext<ThemeContextType>({
+const ThemeContext = React.createContext<
+  ThemeContextType & { fluentTheme: IExtendedTheme }
+>({
   theme: themeMap.light,
   themeMode: 'light',
   setThemeMode: () => {},
@@ -25,10 +28,11 @@ const ThemeContext = React.createContext<ThemeContextType>({
   setLayoutPreference: () => {},
   toggleReadingDirection: () => {},
   toggleLayoutPreference: () => {},
+  fluentTheme: themeMap.light,
 });
 
 // Custom hook for using the theme context
-export const useTheme = () => React.useContext(ThemeContext);
+export const useAppTheme = () => React.useContext(ThemeContext);
 
 // ThemeProvider component
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -123,6 +127,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     setLayoutPreference,
     toggleReadingDirection,
     toggleLayoutPreference,
+    fluentTheme: themeMap.light,
   };
 
   return (

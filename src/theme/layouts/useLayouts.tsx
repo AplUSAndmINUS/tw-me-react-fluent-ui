@@ -1,5 +1,5 @@
 import React from 'react';
-import { useTheme } from '../ThemeProvider';
+import { useAppTheme } from '../ThemeProvider';
 import { IExtendedTheme } from '../theme';
 
 export type GridColumns = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
@@ -20,7 +20,7 @@ interface UseLayoutOptions {
 }
 
 export const useLayout = (options: UseLayoutOptions = {}) => {
-  const { theme, layoutPreference, readingDirection } = useTheme();
+  const { theme, layoutPreference, readingDirection } = useAppTheme();
 
   const [currentLayout, setCurrentLayout] = React.useState<LayoutConfig>({
     columns: options.defaultColumns || 12,

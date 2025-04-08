@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { useStore } from '../../store/store';
 import { Stack, IconButton, IStackStyles } from '@fluentui/react';
-import { useTheme } from '../../theme/ThemeProvider';
-import { animations } from '../../theme/theme';
+
+import { useStore } from '../../../store/store';
+import { useAppTheme } from '../../ThemeProvider';
+import { animations } from '../../theme';
 
 interface MenuOverlayProps {
   isOpen: boolean;
@@ -17,7 +18,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
   onClose,
 }) => {
   const { currentView, navigateTo } = useStore();
-  const { theme } = useTheme();
+  const { fluentTheme } = useAppTheme();
   const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 1024);
 
   useEffect(() => {
@@ -50,8 +51,8 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
       left: '20px',
       top: '50%',
       transform: 'translateY(-50%)',
-      zIndex: theme.zIndices.menu,
-      padding: theme.spacing.m,
+      zIndex: fluentTheme.zIndices.menu,
+      padding: fluentTheme.spacing.m,
       cursor: 'pointer',
       transition: `transform ${animations.durations.normal} ${animations.easing.bounce}`,
       selectors: {
@@ -68,30 +69,30 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
       top: '50%',
       left: '50%',
       transform: 'translate(-50%, -50%)',
-      backgroundColor: theme.palette.white,
-      padding: theme.spacing.l,
+      backgroundColor: fluentTheme.palette.white,
+      padding: fluentTheme.spacing.l,
       borderRadius: '8px',
-      zIndex: theme.zIndices.modal,
+      zIndex: fluentTheme.zIndices.modal,
       width: isDesktop ? '60%' : '90%',
       maxHeight: '80vh',
       overflow: 'auto',
-      boxShadow: theme.shadows.l,
+      boxShadow: fluentTheme.shadows.l,
     },
   };
 
   const menuItemStyles = (isSelected: boolean) => ({
     root: {
-      padding: `${theme.spacing.s} 0`,
+      padding: `${fluentTheme.spacing.s} 0`,
       cursor: 'pointer',
       color: isSelected
-        ? theme.palette.themePrimary
-        : theme.palette.neutralPrimary,
-      fontSize: theme.typography.fonts.large.fontSize,
+        ? fluentTheme.palette.themePrimary
+        : fluentTheme.palette.neutralPrimary,
+      fontSize: fluentTheme.typography.fonts.large.fontSize,
       textTransform: 'capitalize',
       transition: animations.transitions.button,
       selectors: {
         ':hover': {
-          color: theme.palette.themePrimary,
+          color: fluentTheme.palette.themePrimary,
         },
       },
     },
@@ -105,7 +106,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
           onClick={() => !isOpen && onClose()}
           styles={{
             root: {
-              color: theme.palette.neutralPrimary,
+              color: fluentTheme.palette.neutralPrimary,
             },
           }}
         />
@@ -121,7 +122,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                 onClick={onClose}
                 styles={{
                   root: {
-                    color: theme.palette.neutralPrimary,
+                  color: fluentTheme.palette.neutralPrimary,
                   },
                 }}
               />

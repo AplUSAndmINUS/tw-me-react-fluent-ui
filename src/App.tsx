@@ -1,6 +1,6 @@
 import React, { Suspense, useState } from 'react';
 import { useStore } from './store/store';
-import { MenuOverlay } from './components/Navigation/MenuOverlay';
+import { MenuOverlay } from './theme/components/menu-overlay/menu-overlay';
 
 // Lazy load components
 const Home = React.lazy(() => import('./pages/home/home'));

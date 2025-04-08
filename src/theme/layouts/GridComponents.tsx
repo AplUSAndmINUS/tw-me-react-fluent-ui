@@ -4,8 +4,8 @@ import weekday from 'dayjs/plugin/weekday';
 import weekOfYear from 'dayjs/plugin/weekOfYear';
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
 
-import { useTheme } from '../ThemeProvider';
-import { useLayout, GridColumns, GridLayout } from './useLayouts';
+import { useAppTheme } from '../ThemeProvider';
+import { GridColumns, GridLayout } from './useLayouts';
 import { useIsMobile } from '../hooks/useMediaQuery';
 
 dayjs.extend(weekday);
@@ -301,7 +301,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   fullscreen = false,
   nested = false,
 }) => {
-  const { layoutPreference, readingDirection } = useTheme();
+  const { layoutPreference, readingDirection } = useAppTheme();
   const isMobile = useIsMobile();
   const [isEntering, setIsEntering] = React.useState(false);
 
