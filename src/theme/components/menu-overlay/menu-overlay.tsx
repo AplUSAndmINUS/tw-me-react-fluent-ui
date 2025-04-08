@@ -1,9 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { Stack, IconButton, IStackStyles } from '@fluentui/react';
+import React from 'react';
+import { Stack, IconButton, IStackStyles, mergeStyles } from '@fluentui/react';
 
 import { useStore } from '../../../store/store';
 import { useAppTheme } from '../../ThemeProvider';
 import { animations } from '../../theme';
+import { useDeviceType } from '../../hooks/useMediaQuery';
+import FluentButton from '../button/button';
 
 interface MenuOverlayProps {
   isOpen: boolean;
@@ -19,16 +21,35 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
 }) => {
   const { currentView, navigateTo } = useStore();
   const { fluentTheme } = useAppTheme();
-  const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 1024);
+  const { isDesktop } = useDeviceType();
 
-  useEffect(() => {
-    const handleResize = () => {
-      setIsDesktop(window.innerWidth >= 1024);
-    };
+  const menuPreviewClass = mergeStyles({
+    position: 'fixed',
+    left: 0,
+    top: '50%',
+    transform: 'translateY(-50%)',
+    width: '4px',
+    height: '100px',
+    backgroundColor: fluentTheme.palette.themePrimary,
+    opacity: 0,
+    transition: fluentTheme.animations.transitions.modal,
+    zIndex: fluentTheme.zIndices.menu - 1,
+  });
 
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  const menuButtonContainerClass = mergeStyles({
+    position: 'relative',
+    selectors: {
+      '&:hover': {
+        '.menuPreview': {
+          opacity: 1,
+          width: '8px',
+        },
+        '.menuButton': {
+          transform: 'translateX(8px)',
+        },
+      },
+    },
+  });
 
   const overlayStyles: IStackStyles = {
     root: {
@@ -37,7 +58,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
       left: 0,
       width: '100vw',
       height: '100vh',
-      backgroundColor: 'rgba(0, 0, 0, 0.75)',
+      backgroundColor: fluentTheme.palette.neutralQuaternary,
       zIndex: 1000,
       opacity: isOpen ? 1 : 0,
       visibility: isOpen ? 'visible' : 'hidden',
@@ -54,29 +75,25 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
       zIndex: fluentTheme.zIndices.menu,
       padding: fluentTheme.spacing.m,
       cursor: 'pointer',
-      transition: `transform ${animations.durations.normal} ${animations.easing.bounce}`,
-      selectors: {
-        ':hover': {
-          animation: `bounce ${animations.durations.normal} ${animations.easing.bounce} infinite`,
-        },
-      },
+      transition: fluentTheme.animations.transitions.button,
     },
   };
 
   const menuContentStyles: IStackStyles = {
     root: {
       position: 'fixed',
-      top: '50%',
-      left: '50%',
-      transform: 'translate(-50%, -50%)',
+      top: 0,
+      left: 0,
+      height: '100vh',
       backgroundColor: fluentTheme.palette.white,
       padding: fluentTheme.spacing.l,
-      borderRadius: '8px',
       zIndex: fluentTheme.zIndices.modal,
-      width: isDesktop ? '60%' : '90%',
-      maxHeight: '80vh',
-      overflow: 'auto',
-      boxShadow: fluentTheme.shadows.l,
+      width: isDesktop ? '400px' : '100%',
+      transform: isOpen ? 'translateX(0)' : 'translateX(-100%)',
+      transition: 'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+      boxShadow: isOpen ? fluentTheme.shadows.l : 'none',
+      display: 'flex',
+      flexDirection: 'column',
     },
   };
 
@@ -88,7 +105,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
         ? fluentTheme.palette.themePrimary
         : fluentTheme.palette.neutralPrimary,
       fontSize: fluentTheme.typography.fonts.large.fontSize,
-      textTransform: 'capitalize',
+      textTransform: 'lowercase',
       transition: animations.transitions.button,
       selectors: {
         ':hover': {
@@ -100,32 +117,34 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
 
   return (
     <>
-      <Stack styles={menuButtonStyles}>
-        <IconButton
-          iconProps={{ iconName: 'GlobalNavButton' }}
-          onClick={() => !isOpen && onClose()}
-          styles={{
-            root: {
-              color: fluentTheme.palette.neutralPrimary,
-            },
-          }}
-        />
-      </Stack>
+      <div className={menuButtonContainerClass}>
+        <div className={`menuPreview ${menuPreviewClass}`} />
+        <Stack className='menuButton' styles={menuButtonStyles}>
+          <FluentButton
+            icon='globalNavButton'
+            onClick={onClose}
+            iconPosition='start'
+            variant='secondary'
+            text='Menu'
+            rotate={90}
+          />
+        </Stack>
+      </div>
 
       {isOpen && (
         <>
           <Stack styles={overlayStyles} onClick={onClose} />
           <Stack styles={menuContentStyles}>
             <Stack horizontal horizontalAlign='end'>
-              <IconButton
-                iconProps={{ iconName: 'Cancel' }}
-                onClick={onClose}
-                styles={{
-                  root: {
-                  color: fluentTheme.palette.neutralPrimary,
-                  },
-                }}
-              />
+              <Stack verticalAlign='center' tokens={{ childrenGap: 8 }}>
+                <FluentButton
+                  icon='Cancel'
+                  onClick={onClose}
+                  iconPosition='end'
+                  variant='error'
+                  text='Close Menu'
+                />
+              </Stack>
             </Stack>
 
             <Stack tokens={{ childrenGap: 20 }}>
@@ -147,27 +166,13 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
               horizontal
               horizontalAlign='center'
               tokens={{ childrenGap: 16 }}
+              style={{ marginTop: 'auto', paddingBottom: '20px' }}
             >
               {/* Add your social icons here */}
             </Stack>
           </Stack>
         </>
       )}
-
-      <style>
-        {`
-          @keyframes bounce {
-            ${Object.entries(animations.keyframes.bounce)
-              .map(
-                ([key, value]) =>
-                  `${key} { ${Object.entries(value)
-                    .map(([prop, val]) => `${prop}: ${val}`)
-                    .join(';')} }`
-              )
-              .join('\n')}
-          }
-        `}
-      </style>
     </>
   );
 };

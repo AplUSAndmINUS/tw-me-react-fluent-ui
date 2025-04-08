@@ -1,4 +1,5 @@
 import React from 'react';
+import { initializeIcons } from '@fluentui/react';
 import {
   ThemeContextType,
   ThemeMode,
@@ -7,6 +8,9 @@ import {
   applyThemeToDocument,
   IExtendedTheme,
 } from './theme';
+
+// Initialize Fluent UI icons once at the application level
+initializeIcons();
 
 // Reading direction types
 export type ReadingDirection = 'ltr' | 'rtl';

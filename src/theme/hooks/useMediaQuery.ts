@@ -22,13 +22,31 @@ export const useMediaQuery = (query: string) => {
 };
 
 export const useIsMobile = () => {
-  return useMediaQuery(`(max-width: ${breakpoints.md}px)`);
+  return useMediaQuery(`(max-width: ${breakpoints.sm - 1}px)`);
 };
 
 export const useIsTablet = () => {
   return useMediaQuery(
-    `(min-width: ${breakpoints.md + 1}px) and (max-width: ${breakpoints.xl - 1}px)`
+    `(min-width: ${breakpoints.sm}px) and (max-width: ${breakpoints.lg - 1}px)`
   );
+};
+
+export const useIsDesktop = () => {
+  return useMediaQuery(`(min-width: ${breakpoints.lg}px)`);
+};
+
+// Additional helper for more precise detection
+export const useDeviceType = () => {
+  const isMobile = useIsMobile();
+  const isTablet = useIsTablet();
+  const isDesktop = useIsDesktop();
+
+  return {
+    isMobile,
+    isTablet,
+    isDesktop,
+    deviceType: isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop',
+  } as const;
 };
 
 export default useMediaQuery;
