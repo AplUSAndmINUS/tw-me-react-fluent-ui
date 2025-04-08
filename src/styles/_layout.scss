@@ -238,6 +238,104 @@ $component-sizes: (
   @extend .grid-container;
   width: 100%;
 
+  // Animation states
+  .viewport-left,
+  .viewport-right {
+    opacity: 0;
+    transition: all 0.2s ease-in-out;
+  }
+
+  // Desktop animations (default)
+  @include media-up('sm') {
+    .viewport-left {
+      transform: translateX(-20px);
+
+      &.animate-in {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .viewport-right {
+      transform: translateY(20px);
+
+      &.animate-in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    &.exiting {
+      .viewport-left {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+
+      .viewport-right {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+    }
+  }
+
+  // Mobile animations (stacked)
+  @include media-down('sm') {
+    &.stacked {
+      .viewport-left,
+      .viewport-right {
+        transform: translateY(20px);
+        transition-delay: 0s;
+
+        &.animate-in {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      // Add slight delay to second element
+      .viewport-right {
+        transition-delay: 0.1s;
+      }
+
+      &.exiting {
+        .viewport-left,
+        .viewport-right {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+
+        .viewport-right {
+          transition-delay: 0s;
+        }
+
+        .viewport-left {
+          transition-delay: 0.1s;
+        }
+      }
+
+      // Flipped state (when image is on bottom)
+      &.flipped {
+        .viewport-left {
+          transition-delay: 0.1s;
+        }
+
+        .viewport-right {
+          transition-delay: 0s;
+        }
+
+        &.exiting {
+          .viewport-left {
+            transition-delay: 0s;
+          }
+
+          .viewport-right {
+            transition-delay: 0.1s;
+          }
+        }
+      }
+    }
+  }
+
   &.fullscreen {
     min-height: 100vh;
     max-width: none;

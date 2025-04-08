@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
 import weekday from 'dayjs/plugin/weekday';
 import weekOfYear from 'dayjs/plugin/weekOfYear';
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
+import { useLocation } from 'react-router-dom';
 
 import { useTheme } from '../ThemeProvider';
 import { useLayout, GridColumns, GridLayout } from './useLayouts';
@@ -116,8 +117,8 @@ export const ContentGrid: React.FC<{
 
 // Viewport Grid
 interface ViewportGridProps {
-  leftChildren: React.ReactNode;
-  rightChildren: React.ReactNode;
+  leftChildren?: React.ReactNode;
+  rightChildren?: React.ReactNode;
   className?: string;
   reversed?: boolean;
   imagePosition?: 'left' | 'right' | 'top' | 'bottom';
@@ -248,12 +249,41 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   reversed = false,
   imagePosition = 'left',
   respectLayoutPreference = true,
-  columns = { left: 4 as GridColumns, right: 8 as GridColumns },
+  columns = {
+    left: leftChildren ? 3 : (0 as GridColumns),
+    right: rightChildren ? 9 : (12 as GridColumns),
+  },
   layout = 'standard',
   fullscreen = false,
   nested = false,
 }) => {
   const { layoutPreference, readingDirection } = useTheme();
+  const location = useLocation();
+  const [isExiting, setIsExiting] = useState(false);
+  const [isEntering, setIsEntering] = useState(false);
+
+  // Handle route changes
+  useEffect(() => {
+    setIsEntering(true);
+    const timer = setTimeout(() => setIsEntering(false), 200); // Match transition duration
+    return () => clearTimeout(timer);
+  }, [location.pathname]);
+
+  // Handle exit animations
+  useEffect(() => {
+    const handleBeforeRouteChange = () => {
+      setIsExiting(true);
+      // Reset after animation
+      setTimeout(() => setIsExiting(false), 200);
+    };
+
+    // Listen for route changes
+    window.addEventListener('beforeunload', handleBeforeRouteChange);
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeRouteChange);
+    };
+  }, []);
+
   const { getLayoutStyles, getResponsiveStyles } = useLayout({
     defaultColumns: Math.min(
       (columns.left || 3) + (columns.right || 9),
@@ -285,8 +315,9 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
       classes.push('flipped');
     if (fullscreen) classes.push('fullscreen');
     if (nested) classes.push('nested');
+    if (isExiting) classes.push('exiting');
     return classes.join(' ');
-  }, [className, shouldReverse, imagePosition, fullscreen, nested]);
+  }, [className, shouldReverse, imagePosition, fullscreen, nested, isExiting]);
 
   // Get grid styles
   const gridStyles = React.useMemo(() => {
@@ -308,18 +339,22 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
 
   return (
     <div className={positionClasses} style={gridStyles}>
-      <div
-        className='viewport-left'
-        style={nested ? { padding: 0 } : undefined}
-      >
-        {shouldReverse ? rightChildren : leftChildren}
-      </div>
-      <div
-        className='viewport-right'
-        style={nested ? { padding: 0 } : undefined}
-      >
-        {shouldReverse ? leftChildren : rightChildren}
-      </div>
+      {leftChildren && (
+        <div
+          className={`viewport-left ${isEntering ? 'animate-in' : ''}`}
+          style={nested ? { padding: 0 } : undefined}
+        >
+          {shouldReverse ? rightChildren : leftChildren}
+        </div>
+      )}
+      {rightChildren && (
+        <div
+          className={`viewport-right ${isEntering ? 'animate-in' : ''}`}
+          style={nested ? { padding: 0 } : undefined}
+        >
+          {shouldReverse ? leftChildren : rightChildren}
+        </div>
+      )}
     </div>
   );
 };

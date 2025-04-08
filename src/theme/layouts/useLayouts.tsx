@@ -2,7 +2,7 @@ import React from 'react';
 import { useTheme } from '../ThemeProvider';
 import { IExtendedTheme } from '../theme';
 
-export type GridColumns = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+export type GridColumns = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 export type GridLayout = 'standard' | 'reversed' | 'stacked' | 'centered';
 export type ViewportSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 
