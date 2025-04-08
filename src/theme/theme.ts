@@ -454,6 +454,7 @@ export const getTypographyStyle = (
   };
 };
 
+// Light Theme
 export const lightTheme = {
   ...createTheme({
     palette: {
@@ -501,6 +502,7 @@ export const lightTheme = {
   responsiveValue,
 } as IExtendedTheme;
 
+// Dark Theme
 export const darkTheme = {
   ...createTheme({
     palette: {
@@ -548,6 +550,314 @@ export const darkTheme = {
   responsiveValue,
 } as IExtendedTheme;
 
+// High Contrast Theme
+export const highContrastTheme = {
+  ...createTheme({
+    palette: {
+      themePrimary: '#0000FF', // Bright blue for primary actions
+      themeSecondary: '#FF0000', // Bright red for secondary actions
+      themeTertiary: '#00FF00', // Bright green for tertiary actions
+      themeLight: '#FFFF00', // Bright yellow for light elements
+      themeDark: '#000000', // Pure black for dark elements
+      themeDarker: '#000000',
+      themeLighter: '#FFFFFF', // Pure white for light elements
+      themeLighterAlt: '#FFFFFF',
+      neutralPrimary: '#FFFFFF', // White text on dark backgrounds
+      neutralSecondary: '#00FFFF', // Cyan for secondary text
+      neutralTertiary: '#FF00FF', // Magenta for tertiary text
+      neutralTertiaryAlt: '#FFFFFF',
+      neutralQuaternary: '#00FF00', // Bright green for quaternary elements
+      neutralQuaternaryAlt: '#FF00FF', // Magenta for alt quaternary
+      accent: '#FF0000', // Bright red for accents
+
+      black: '#000000',
+      white: '#FFFFFF',
+      neutralLight: '#00FFFF', // Cyan for light neutral
+      neutralLighter: '#FF00FF', // Magenta for lighter neutral
+      neutralLighterAlt: '#FFFFFF',
+    },
+    semanticColors: {
+      bodyText: '#FFFFFF',
+      bodyBackground: '#000000',
+      errorText: '#FF0000',
+      errorBackground: '#000000',
+      successText: '#00FF00',
+      successBackground: '#000000',
+      warningText: '#FFFF00',
+      warningBackground: '#000000',
+      link: '#0000FF',
+      linkHovered: '#00FFFF',
+    },
+    isInverted: true,
+  }),
+  // Custom properties
+  spacing,
+  zIndices,
+  shadows,
+  gradients,
+  breakpoints,
+  mediaQueries,
+  typography,
+  animations,
+  getTypographyStyle,
+  responsiveValue,
+} as IExtendedTheme;
+
+// Color blind optimized themes
+// Protanopia (Red-blind) Theme
+export const protanopiaTheme = {
+  ...createTheme({
+    palette: {
+      themePrimary: '#0044FF', // Blue shifted for red-blind
+      themeSecondary: '#00AA00', // Green for secondary
+      themeTertiary: '#FFAA00', // Yellow for tertiary
+      themeLight: '#00FFFF', // Cyan for light elements
+      themeDark: '#000000',
+      themeDarker: '#000000',
+      themeLighter: '#FFFFFF',
+      themeLighterAlt: '#FFFFFF',
+      neutralPrimary: '#FFFFFF',
+      neutralSecondary: '#00FFFF', // Cyan for secondary text
+      neutralTertiary: '#00AA00', // Green for tertiary text
+      neutralTertiaryAlt: '#FFFFFF',
+      neutralQuaternary: '#FFAA00', // Yellow for quaternary
+      neutralQuaternaryAlt: '#00AA00', // Green for alt quaternary
+      accent: '#0044FF', // Blue for accents
+
+      black: '#000000',
+      white: '#FFFFFF',
+      neutralLight: '#00FFFF', // Cyan for light neutral
+      neutralLighter: '#00AA00', // Green for lighter neutral
+      neutralLighterAlt: '#FFFFFF',
+    },
+    semanticColors: {
+      bodyText: '#FFFFFF',
+      bodyBackground: '#000000',
+      errorText: '#00AA00', // Green for errors
+      errorBackground: '#000000',
+      successText: '#00FFFF', // Cyan for success
+      successBackground: '#000000',
+      warningText: '#FFAA00', // Yellow for warnings
+      warningBackground: '#000000',
+      link: '#0044FF', // Blue for links
+      linkHovered: '#00FFFF', // Cyan for hover
+    },
+    isInverted: true,
+  }),
+  spacing,
+  zIndices,
+  shadows,
+  gradients,
+  breakpoints,
+  mediaQueries,
+  typography,
+  animations,
+  getTypographyStyle,
+  responsiveValue,
+} as IExtendedTheme;
+
+// Deuteranopia (Green-blind) Theme
+export const deuteranopiaTheme = {
+  ...createTheme({
+    palette: {
+      themePrimary: '#FF0000', // Red for primary
+      themeSecondary: '#0000FF', // Blue for secondary
+      themeTertiary: '#FF00FF', // Magenta for tertiary
+      themeLight: '#00FFFF', // Cyan for light elements
+      themeDark: '#000000',
+      themeDarker: '#000000',
+      themeLighter: '#FFFFFF',
+      themeLighterAlt: '#FFFFFF',
+      neutralPrimary: '#FFFFFF',
+      neutralSecondary: '#00FFFF', // Cyan for secondary text
+      neutralTertiary: '#0000FF', // Blue for tertiary text
+      neutralTertiaryAlt: '#FFFFFF',
+      neutralQuaternary: '#FF00FF', // Magenta for quaternary
+      neutralQuaternaryAlt: '#0000FF', // Blue for alt quaternary
+      accent: '#FF0000', // Red for accents
+
+      black: '#000000',
+      white: '#FFFFFF',
+      neutralLight: '#00FFFF', // Cyan for light neutral
+      neutralLighter: '#0000FF', // Blue for lighter neutral
+      neutralLighterAlt: '#FFFFFF',
+    },
+    semanticColors: {
+      bodyText: '#FFFFFF',
+      bodyBackground: '#000000',
+      errorText: '#FF0000', // Red for errors
+      errorBackground: '#000000',
+      successText: '#00FFFF', // Cyan for success
+      successBackground: '#000000',
+      warningText: '#FF00FF', // Magenta for warnings
+      warningBackground: '#000000',
+      link: '#0000FF', // Blue for links
+      linkHovered: '#00FFFF', // Cyan for hover
+    },
+    isInverted: true,
+  }),
+  spacing,
+  zIndices,
+  shadows,
+  gradients,
+  breakpoints,
+  mediaQueries,
+  typography,
+  animations,
+  getTypographyStyle,
+  responsiveValue,
+} as IExtendedTheme;
+
+// Tritanopia (Blue-blind) Theme
+export const tritanopiaTheme = {
+  ...createTheme({
+    palette: {
+      themePrimary: '#FF0000', // Red for primary
+      themeSecondary: '#00FF00', // Green for secondary
+      themeTertiary: '#FF00FF', // Magenta for tertiary
+      themeLight: '#FFFF00', // Yellow for light elements
+      themeDark: '#000000',
+      themeDarker: '#000000',
+      themeLighter: '#FFFFFF',
+      themeLighterAlt: '#FFFFFF',
+      neutralPrimary: '#FFFFFF',
+      neutralSecondary: '#00FF00', // Green for secondary text
+      neutralTertiary: '#FF0000', // Red for tertiary text
+      neutralTertiaryAlt: '#FFFFFF',
+      neutralQuaternary: '#FF00FF', // Magenta for quaternary
+      neutralQuaternaryAlt: '#FF0000', // Red for alt quaternary
+      accent: '#00FF00', // Green for accents
+
+      black: '#000000',
+      white: '#FFFFFF',
+      neutralLight: '#FFFF00', // Yellow for light neutral
+      neutralLighter: '#FF0000', // Red for lighter neutral
+      neutralLighterAlt: '#FFFFFF',
+    },
+    semanticColors: {
+      bodyText: '#FFFFFF',
+      bodyBackground: '#000000',
+      errorText: '#FF0000', // Red for errors
+      errorBackground: '#000000',
+      successText: '#00FF00', // Green for success
+      successBackground: '#000000',
+      warningText: '#FFFF00', // Yellow for warnings
+      warningBackground: '#000000',
+      link: '#FF00FF', // Magenta for links
+      linkHovered: '#FF0000', // Red for hover
+    },
+    isInverted: true,
+  }),
+  spacing,
+  zIndices,
+  shadows,
+  gradients,
+  breakpoints,
+  mediaQueries,
+  typography,
+  animations,
+  getTypographyStyle,
+  responsiveValue,
+} as IExtendedTheme;
+
+// Theme validation type
+export type ThemeValidation = {
+  isValid: boolean;
+  missingProperties: string[];
+  invalidProperties: string[];
+};
+
+// Theme validation function
+export const validateTheme = (theme: IExtendedTheme): ThemeValidation => {
+  const requiredProperties = [
+    'palette',
+    'semanticColors',
+    'spacing',
+    'typography',
+    'animations',
+    'shadows',
+    'gradients',
+    'breakpoints',
+    'mediaQueries',
+  ];
+
+  const missingProperties = requiredProperties.filter(
+    (prop) => !(prop in theme)
+  );
+
+  const invalidProperties = requiredProperties.filter(
+    (prop) => prop in theme && !theme[prop as keyof IExtendedTheme]
+  );
+
+  return {
+    isValid: missingProperties.length === 0 && invalidProperties.length === 0,
+    missingProperties,
+    invalidProperties,
+  };
+};
+
+// Theme switching utility
+export const switchTheme = (
+  currentTheme: IExtendedTheme,
+  newTheme: IExtendedTheme
+): IExtendedTheme => {
+  const validation = validateTheme(newTheme);
+  if (!validation.isValid) {
+    console.warn('Invalid theme:', validation);
+    return currentTheme;
+  }
+  return newTheme;
+};
+
+// Additional semantic color mappings for UI components
+export const componentColors = {
+  button: {
+    primary: {
+      background: 'var(--primary)',
+      text: 'var(--neutral-primary)',
+      hover: 'var(--neutral-light)',
+      active: 'var(--neutral-lighter)',
+    },
+    secondary: {
+      background: 'var(--secondary)',
+      text: 'var(--neutral-primary)',
+      hover: 'var(--neutral-light)',
+      active: 'var(--neutral-lighter)',
+    },
+  },
+  input: {
+    background: 'var(--neutral-light)',
+    text: 'var(--neutral-primary)',
+    border: 'var(--neutral-tertiary)',
+    focus: 'var(--primary)',
+    placeholder: 'var(--neutral-tertiary)',
+  },
+  card: {
+    background: 'var(--neutral-light)',
+    border: 'var(--neutral-tertiary)',
+    shadow: 'var(--shadow)',
+  },
+  modal: {
+    background: 'var(--neutral-light)',
+    overlay: 'var(--neutral-dark)',
+    border: 'var(--neutral-tertiary)',
+  },
+  toast: {
+    success: {
+      background: 'var(--success)',
+      text: 'var(--neutral-primary)',
+    },
+    error: {
+      background: 'var(--error)',
+      text: 'var(--neutral-primary)',
+    },
+    warning: {
+      background: 'var(--warning)',
+      text: 'var(--neutral-primary)',
+    },
+  },
+};
+
 // Example usage in styles
 // export const getResponsiveStyles = (theme: IExtendedTheme, styles: any) => {
 //   root: {
@@ -556,3 +866,80 @@ export const darkTheme = {
 //     }),
 //   },
 // };
+
+// Theme types
+export type ThemeMode =
+  | 'light'
+  | 'dark'
+  | 'high-contrast'
+  | 'protanopia'
+  | 'deuteranopia'
+  | 'tritanopia';
+
+export type ReadingDirection = 'ltr' | 'rtl';
+export type LayoutPreference = 'right-handed' | 'left-handed';
+
+export type ThemeContextType = {
+  theme: IExtendedTheme;
+  themeMode: ThemeMode;
+  setThemeMode: (mode: ThemeMode) => void;
+  toggleTheme: () => void;
+  setAccessibilityTheme: (mode: ThemeMode) => void;
+  // New reading direction and layout preferences
+  readingDirection: ReadingDirection;
+  layoutPreference: LayoutPreference;
+  setReadingDirection: (direction: ReadingDirection) => void;
+  setLayoutPreference: (preference: LayoutPreference) => void;
+  toggleReadingDirection: () => void;
+  toggleLayoutPreference: () => void;
+};
+
+// Theme mapping
+export const themeMap: Record<ThemeMode, IExtendedTheme> = {
+  light: lightTheme,
+  dark: darkTheme,
+  'high-contrast': highContrastTheme,
+  protanopia: protanopiaTheme,
+  deuteranopia: deuteranopiaTheme,
+  tritanopia: tritanopiaTheme,
+};
+
+// Theme persistence key
+export const THEME_STORAGE_KEY = 'app-theme-mode';
+
+// Theme utility functions
+export const getInitialThemeMode = (): ThemeMode => {
+  if (typeof window === 'undefined') return 'light';
+
+  // Check localStorage
+  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) as ThemeMode;
+  if (savedTheme && themeMap[savedTheme]) return savedTheme;
+
+  // Check system preference
+  if (
+    window.matchMedia &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches
+  ) {
+    return 'dark';
+  }
+
+  return 'light';
+};
+
+export const applyThemeToDocument = (themeMode: ThemeMode) => {
+  const root = document.documentElement;
+  const theme = themeMap[themeMode];
+
+  // Apply CSS variables
+  Object.entries(theme.palette).forEach(([key, value]) => {
+    root.style.setProperty(`--${key}`, value);
+  });
+
+  // Apply semantic colors
+  Object.entries(theme.semanticColors).forEach(([key, value]) => {
+    root.style.setProperty(`--${key}`, value);
+  });
+
+  // Store theme preference
+  localStorage.setItem(THEME_STORAGE_KEY, themeMode);
+};

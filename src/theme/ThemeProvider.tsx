@@ -1,0 +1,131 @@
+import React from 'react';
+import {
+  ThemeContextType,
+  ThemeMode,
+  themeMap,
+  getInitialThemeMode,
+  applyThemeToDocument,
+} from './theme';
+
+// Reading direction types
+export type ReadingDirection = 'ltr' | 'rtl';
+export type LayoutPreference = 'right-handed' | 'left-handed';
+
+// Create context with default values
+const ThemeContext = React.createContext<ThemeContextType>({
+  theme: themeMap.light,
+  themeMode: 'light',
+  setThemeMode: () => {},
+  toggleTheme: () => {},
+  setAccessibilityTheme: () => {},
+  // New reading direction and layout preferences
+  readingDirection: 'ltr',
+  layoutPreference: 'right-handed',
+  setReadingDirection: () => {},
+  setLayoutPreference: () => {},
+  toggleReadingDirection: () => {},
+  toggleLayoutPreference: () => {},
+});
+
+// Custom hook for using the theme context
+export const useTheme = () => React.useContext(ThemeContext);
+
+// ThemeProvider component
+export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
+  const [themeMode, setThemeMode] = React.useState<ThemeMode>(
+    getInitialThemeMode()
+  );
+  const [theme, setTheme] = React.useState(themeMap[themeMode]);
+
+  // New state for reading direction and layout preferences
+  const [readingDirection, setReadingDirection] =
+    React.useState<ReadingDirection>('ltr');
+  const [layoutPreference, setLayoutPreference] =
+    React.useState<LayoutPreference>('right-handed');
+
+  // Handle theme changes
+  React.useEffect(() => {
+    applyThemeToDocument(themeMode);
+    setTheme(themeMap[themeMode]);
+  }, [themeMode]);
+
+  // Handle system theme changes
+  React.useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const handleChange = (e: MediaQueryListEvent) => {
+      if (!localStorage.getItem('app-theme-mode')) {
+        setThemeMode(e.matches ? 'dark' : 'light');
+      }
+    };
+
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
+
+  // Handle reading direction changes
+  React.useEffect(() => {
+    document.documentElement.dir = readingDirection;
+    document.documentElement.lang = readingDirection === 'rtl' ? 'ar' : 'en';
+  }, [readingDirection]);
+
+  // Handle layout preference changes
+  React.useEffect(() => {
+    document.documentElement.classList.toggle(
+      'left-handed',
+      layoutPreference === 'left-handed'
+    );
+  }, [layoutPreference]);
+
+  // Set specific accessibility theme
+  const setAccessibilityTheme = (mode: ThemeMode) => {
+    if (
+      ['high-contrast', 'protanopia', 'deuteranopia', 'tritanopia'].includes(
+        mode
+      )
+    ) {
+      setThemeMode(mode);
+    }
+  };
+
+  // Toggle between light and dark themes only
+  const toggleTheme = () => {
+    setThemeMode((prevMode) => {
+      if (prevMode === 'light') return 'dark';
+      return 'light';
+    });
+  };
+
+  // Toggle reading direction
+  const toggleReadingDirection = () => {
+    setReadingDirection((prev) => (prev === 'ltr' ? 'rtl' : 'ltr'));
+  };
+
+  // Toggle layout preference
+  const toggleLayoutPreference = () => {
+    setLayoutPreference((prev) =>
+      prev === 'right-handed' ? 'left-handed' : 'right-handed'
+    );
+  };
+
+  const value = {
+    theme,
+    themeMode,
+    setThemeMode,
+    toggleTheme,
+    setAccessibilityTheme,
+    // New values and functions
+    readingDirection,
+    layoutPreference,
+    setReadingDirection,
+    setLayoutPreference,
+    toggleReadingDirection,
+    toggleLayoutPreference,
+  };
+
+  return (
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+  );
+};
