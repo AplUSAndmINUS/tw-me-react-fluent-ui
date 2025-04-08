@@ -249,8 +249,8 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   imagePosition = 'left',
   respectLayoutPreference = true,
   columns = {
-    left: leftChildren ? 3 : (0 as GridColumns),
-    right: rightChildren ? 9 : (12 as GridColumns),
+    left: leftChildren ? (rightChildren ? 4 : 12) : (0 as GridColumns),
+    right: rightChildren ? (leftChildren ? 8 : 12) : (0 as GridColumns),
   },
   layout = 'standard',
   fullscreen = false,
@@ -259,6 +259,9 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   const { layoutPreference, readingDirection } = useTheme();
   const [isExiting, setIsExiting] = React.useState(false);
   const [isEntering, setIsEntering] = React.useState(false);
+
+  // Single child mode - ignore layout preferences
+  const isSingleChild = Boolean(leftChildren) !== Boolean(rightChildren);
 
   // Handle route changes
   React.useEffect(() => {
@@ -284,7 +287,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
 
   const { getLayoutStyles, getResponsiveStyles } = useLayout({
     defaultColumns: Math.min(
-      (columns.left || 3) + (columns.right || 9),
+      (columns.left || 4) + (columns.right || 8),
       12
     ) as GridColumns,
     defaultLayout: layout,
@@ -293,6 +296,11 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
 
   // Determine if we should reverse the layout
   const shouldReverse = React.useMemo(() => {
+    // If it's single child mode, don't reverse
+    if (isSingleChild) {
+      return false;
+    }
+
     // If reversed prop is set, use that directly
     if (reversed !== undefined) {
       return reversed;
@@ -308,7 +316,13 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
 
     // Default: left content on left, right content on right
     return false;
-  }, [reversed, respectLayoutPreference, layoutPreference, readingDirection]);
+  }, [
+    isSingleChild,
+    reversed,
+    respectLayoutPreference,
+    layoutPreference,
+    readingDirection,
+  ]);
 
   // Determine the position classes
   const positionClasses = React.useMemo(() => {
@@ -330,14 +344,18 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
     const styles = getLayoutStyles();
     const responsiveStyles = getResponsiveStyles();
 
-    // Set grid columns based on reversal
-    styles.gridTemplateColumns = `${columns.left}fr ${columns.right}fr`;
+    // For single child, use full width
+    if (isSingleChild) {
+      styles.gridTemplateColumns = '1fr';
+    } else {
+      styles.gridTemplateColumns = `${columns.left}fr ${columns.right}fr`;
+    }
 
     return {
       ...styles,
       ...responsiveStyles,
     };
-  }, [columns, getLayoutStyles, getResponsiveStyles]);
+  }, [isSingleChild, columns, getLayoutStyles, getResponsiveStyles]);
 
   return (
     <div className={positionClasses} style={gridStyles}>
@@ -347,7 +365,11 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           style={{
             ...(nested ? { padding: 0 } : {}),
             ...(isEntering ? { animation: 'fadeIn 0.3s ease-in-out' } : {}),
-            gridColumn: shouldReverse ? '2 / 3' : '1 / 2',
+            gridColumn: isSingleChild
+              ? '1 / -1'
+              : shouldReverse
+                ? '2 / 3'
+                : '1 / 2',
             direction: readingDirection,
             textAlign: readingDirection === 'rtl' ? 'right' : 'left',
           }}
@@ -361,7 +383,11 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           style={{
             ...(nested ? { padding: 0 } : {}),
             ...(isEntering ? { animation: 'fadeIn 0.3s ease-in-out' } : {}),
-            gridColumn: shouldReverse ? '1 / 2' : '2 / 3',
+            gridColumn: isSingleChild
+              ? '1 / -1'
+              : shouldReverse
+                ? '1 / 2'
+                : '2 / 3',
             direction: readingDirection,
             textAlign: readingDirection === 'rtl' ? 'right' : 'left',
           }}

@@ -5,12 +5,11 @@ import { ViewportGrid } from '../../theme/layouts/GridComponents';
 export const Settings: React.FC = () => {
   return (
     <ViewportGrid
-      leftChildren={<div>Left Content</div>}
-      rightChildren={<div>This is my Settings Page!</div>}
+      leftChildren={<div>This is my Settings Page!</div>}
       reversed={false}
       columns={{
-        left: 4,
-        right: 8,
+        left: 12,
+        right: 0,
       }}
       respectLayoutPreference={true}
     />
