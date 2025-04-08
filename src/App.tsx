@@ -1,5 +1,6 @@
-import React, { Suspense, useEffect } from 'react';
+import React, { Suspense, useState } from 'react';
 import { useStore } from './store/store';
+import { MenuOverlay } from './components/Navigation/MenuOverlay';
 
 // Lazy load components
 const Home = React.lazy(() => import('./pages/home/home'));
@@ -16,14 +17,11 @@ const Music = React.lazy(() => import('./pages/music/music'));
 const Portfolio = React.lazy(() => import('./pages/portfolio/portfolio'));
 
 const App: React.FC = () => {
-  const { currentView, currentPostId, posts, fetchPost } = useStore();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { currentView, currentPostId } = useStore();
 
-  // Fetch post data when viewing a post
-  useEffect(() => {
-    if (currentPostId && !posts[currentPostId]) {
-      fetchPost(currentPostId);
-    }
-  }, [currentPostId, posts, fetchPost]);
+  const handleMenuClose = () => setIsMenuOpen(false);
+  const handleMenuOpen = () => setIsMenuOpen(true);
 
   const renderView = () => {
     switch (currentView) {
@@ -66,7 +64,12 @@ const App: React.FC = () => {
     }
   };
 
-  return <Suspense fallback={<div>Loading...</div>}>{renderView()}</Suspense>;
+  return (
+    <>
+      <MenuOverlay isOpen={isMenuOpen} onClose={handleMenuClose} />
+      <Suspense fallback={<div>Loading...</div>}>{renderView()}</Suspense>
+    </>
+  );
 };
 
 export default App;

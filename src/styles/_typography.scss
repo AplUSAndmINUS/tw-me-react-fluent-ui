@@ -1,6 +1,7 @@
 // Font Families
 $font-family:
   'Roboto Flex',
+  'Roboto',
   -apple-system,
   BlinkMacSystemFont,
   'Helvetica Neue',
@@ -9,12 +10,15 @@ $font-family:
   'Segoe UI Emoji',
   'Segoe UI Symbol',
   sans-serif;
-$font-family-h1: $font-family;
-$font-family-h2: $font-family;
-$font-family-h3: $font-family;
-$font-family-h4: $font-family;
-$font-family-h5: $font-family;
-$font-family-h6: $font-family;
+$font-family-heading: proxima-nova, sans-serif;
+$font-family-heading-h3: -apple-system, BlinkMacSystemFont, roboto, Helvetica, "Helvetica Neue", Arial, sans-serif;
+$font-family-heading-light: roboto, "Helvetica Neue Light", "Arial Light", sans-serif;
+$font-family-h1: $font-family-heading;
+$font-family-h2: $font-family-heading-light;
+$font-family-h3: $font-family-heading-h3;
+$font-family-h4: $font-family-heading-h3;
+$font-family-h5: $font-family-heading-h3;
+$font-family-h6: roboto, "Helvetica Neue", Arial, sans-serif;
 $font-family-p: $font-family;
 $font-family-mono: 'Roboto Mono', monospace;
 

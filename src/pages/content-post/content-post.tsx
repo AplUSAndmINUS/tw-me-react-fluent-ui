@@ -1,7 +1,4 @@
 import React from 'react';
-
-import { ViewportGrid } from '../../theme/layouts/GridComponents';
-
 interface ContentPostProps {
   postId: string;
 }

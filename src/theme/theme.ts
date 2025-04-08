@@ -180,6 +180,17 @@ export const typography = {
   fontFamilies: {
     base: 'Roboto Flex, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
     mono: 'Roboto Mono, monospace',
+    heading: 'proxima-nova, sans-serif',
+    headingH3:
+      '-apple-system, BlinkMacSystemFont, roboto, Helvetica, "Helvetica Neue", Arial, sans-serif',
+    headingLight: 'roboto, "Helvetica Neue Light", "Arial Light", sans-serif',
+    h1: 'proxima-nova, sans-serif',
+    h2: 'roboto, "Helvetica Neue Light", "Arial Light", sans-serif',
+    h3: '-apple-system, BlinkMacSystemFont, roboto, Helvetica, "Helvetica Neue", Arial, sans-serif',
+    h4: '-apple-system, BlinkMacSystemFont, roboto, Helvetica, "Helvetica Neue", Arial, sans-serif',
+    h5: '-apple-system, BlinkMacSystemFont, roboto, Helvetica, "Helvetica Neue", Arial, sans-serif',
+    h6: 'roboto, "Helvetica Neue", Arial, sans-serif',
+    p: 'Roboto Flex, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
   },
   fontSizes: {
     xs: '0.25rem',
@@ -242,6 +253,7 @@ export const typography = {
       fontSize: 'clamp(0.5rem, 1cqi, 0.5rem)',
       fontWeight: '400' as '400',
       fontVariationSettings: '"wght" 400, "wdth" 125, "slnt" 0',
+      letterSpacing: '0.1px',
     },
     small: {
       fontFamily:
@@ -249,6 +261,7 @@ export const typography = {
       fontSize: 'clamp(0.75rem, 1.5cqi, 0.75rem)',
       fontWeight: '400' as '400',
       fontVariationSettings: '"wght" 400, "wdth" 125, "slnt" 0',
+      letterSpacing: '0.1px',
     },
     medium: {
       fontFamily:
@@ -256,6 +269,7 @@ export const typography = {
       fontSize: 'clamp(1rem, 2cqi, 1rem)',
       fontWeight: '400' as '400',
       fontVariationSettings: '"wght" 400, "wdth" 125, "slnt" 0',
+      letterSpacing: '0.1px',
     },
     mediumPlus: {
       fontFamily:
@@ -263,6 +277,7 @@ export const typography = {
       fontSize: 'clamp(1.5rem, 3cqi, 1.5rem)',
       fontWeight: '500' as '500',
       fontVariationSettings: '"wght" 500, "wdth" 125, "slnt" 0',
+      letterSpacing: '0.1px',
     },
     large: {
       fontFamily:
@@ -270,6 +285,7 @@ export const typography = {
       fontSize: 'clamp(2rem, 4cqi, 2rem)',
       fontWeight: '600' as '600',
       fontVariationSettings: '"wght" 600, "wdth" 125, "slnt" 0',
+      letterSpacing: '0.1px',
     },
     xLarge: {
       fontFamily:
@@ -277,6 +293,7 @@ export const typography = {
       fontSize: 'clamp(3rem, 6cqi, 3rem)',
       fontWeight: '700' as '700',
       fontVariationSettings: '"wght" 700, "wdth" 125, "slnt" 0',
+      letterSpacing: '0.1px',
     },
     xxLarge: {
       fontFamily:
@@ -284,6 +301,64 @@ export const typography = {
       fontSize: 'clamp(4rem, 8cqi, 4rem)',
       fontWeight: '800' as '800',
       fontVariationSettings: '"wght" 800, "wdth" 125, "slnt" 0',
+      letterSpacing: '0.1px',
+    },
+    h1: {
+      fontFamily: 'proxima-nova, sans-serif',
+      fontSize: 'clamp(4rem, 8cqi, 4rem)',
+      fontWeight: '700' as '700',
+      fontVariationSettings: '"wght" 700, "wdth" 125, "slnt" 0',
+      letterSpacing: '0.1px',
+      textShadow: 'var(--text-shadow-h1)',
+      textTransform: 'uppercase',
+    },
+    h2: {
+      fontFamily: 'roboto, "Helvetica Neue Light", "Arial Light", sans-serif',
+      fontSize: 'clamp(2rem, 4cqi, 2rem)',
+      fontWeight: '600' as '600',
+      fontVariationSettings: '"wght" 600, "wdth" 125, "slnt" 0',
+      letterSpacing: '0.1px',
+      textShadow: 'var(--text-shadow-h2)',
+      textTransform: 'lowercase',
+    },
+    h3: {
+      fontFamily:
+        '-apple-system, BlinkMacSystemFont, roboto, Helvetica, "Helvetica Neue", Arial, sans-serif',
+      fontSize: 'clamp(1.5rem, 3cqi, 1.5rem)',
+      fontWeight: '500' as '500',
+      fontVariationSettings: '"wght" 500, "wdth" 125, "slnt" 0',
+      letterSpacing: '0.1px',
+      textShadow: 'var(--text-shadow-h3)',
+      textTransform: 'lowercase',
+    },
+    h4: {
+      fontFamily:
+        '-apple-system, BlinkMacSystemFont, roboto, Helvetica, "Helvetica Neue", Arial, sans-serif',
+      fontSize: 'clamp(1.25rem, 2.5cqi, 1.25rem)',
+      fontWeight: '500' as '500',
+      fontVariationSettings: '"wght" 500, "wdth" 125, "slnt" 0',
+      letterSpacing: '0.1px',
+      textShadow: 'var(--text-shadow-h4)',
+      textTransform: 'lowercase',
+    },
+    h5: {
+      fontFamily:
+        '-apple-system, BlinkMacSystemFont, roboto, Helvetica, "Helvetica Neue", Arial, sans-serif',
+      fontSize: 'clamp(1rem, 2cqi, 1rem)',
+      fontWeight: '500' as '500',
+      fontVariationSettings: '"wght" 500, "wdth" 125, "slnt" 0',
+      letterSpacing: '0.1px',
+      textShadow: 'var(--text-shadow-h5)',
+      textTransform: 'lowercase',
+    },
+    h6: {
+      fontFamily: 'roboto, "Helvetica Neue", Arial, sans-serif',
+      fontSize: 'clamp(1rem, 2cqi, 1rem)',
+      fontWeight: '500' as '500',
+      fontVariationSettings: '"wght" 500, "wdth" 125, "slnt" 0',
+      letterSpacing: '0.1px',
+      textShadow: 'var(--text-shadow-h6)',
+      textTransform: 'uppercase',
     },
   },
   lineHeights: {
@@ -297,6 +372,29 @@ export const typography = {
     wide: '0.025em',
     wider: '2px',
     widest: '0.375rem',
+  },
+  textShadows: {
+    h1: 'var(--text-shadow-h1)',
+    h2: '1px 2px 3px rgba(0, 0, 0, 0.5)',
+    h3: '1px 2px 2px rgba(0, 0, 0, 0.4)',
+    h4: '1px 1px 2px rgba(0, 0, 0, 0.3)',
+    h5: '1px 1px 1px rgba(0, 0, 0, 0.2)',
+    h6: '0px 1px 1px rgba(0, 0, 0, 0.1)',
+    light: '0px 3px 6px rgba(0, 0, 0, 0.5)',
+    dark: '0px 3px 6px rgba(243, 243, 243, 0.5)',
+    textLight: '1px 2px 3px rgba(0, 0, 0, 0.5)',
+    text: '1px 2px 3px rgba(0, 0, 0, 0.9)',
+    textBig: '2px 4px 4px rgba(0, 0, 0, 0.5)',
+    card: '0px 3px 3px 0px rgba(0, 0, 0, 0.5)',
+  },
+  getFontVariationSettings: (
+    weight: number = 400,
+    width: number = 125,
+    slant: number = 0
+  ) => {
+    return {
+      fontVariationSettings: `'wght' ${weight}, 'wdth' ${width}, 'slnt' ${slant}`,
+    };
   },
 };
 
@@ -434,6 +532,7 @@ export const getTypographyStyle = (
     features?: Array<keyof typeof typography.fontFeatures>;
     width?: keyof typeof typography.fontWidths;
     weight?: keyof typeof typography.fontWeights;
+    responsive?: ResponsiveTypographyProps;
   }
 ) => {
   const baseStyle = typography.fonts[scale];
@@ -451,6 +550,7 @@ export const getTypographyStyle = (
       fontWeight: typography.fontWeights[options.weight],
     }),
     ...(selectedFeatures && { fontFeatureSettings: selectedFeatures }),
+    ...(options?.responsive && getResponsiveTypography(options.responsive)),
   };
 };
 
@@ -942,4 +1042,105 @@ export const applyThemeToDocument = (themeMode: ThemeMode) => {
 
   // Store theme preference
   localStorage.setItem(THEME_STORAGE_KEY, themeMode);
+};
+
+export type ResponsiveTypographyProps = {
+  xs?:
+    | 'clamp'
+    | 'clamp2'
+    | 'clamp3'
+    | 'clamp4'
+    | 'clamp5'
+    | 'clamp6'
+    | 'clamp7'
+    | 'clamp8';
+  sm?:
+    | 'clamp'
+    | 'clamp2'
+    | 'clamp3'
+    | 'clamp4'
+    | 'clamp5'
+    | 'clamp6'
+    | 'clamp7'
+    | 'clamp8';
+  md?:
+    | 'clamp'
+    | 'clamp2'
+    | 'clamp3'
+    | 'clamp4'
+    | 'clamp5'
+    | 'clamp6'
+    | 'clamp7'
+    | 'clamp8';
+  lg?:
+    | 'clamp'
+    | 'clamp2'
+    | 'clamp3'
+    | 'clamp4'
+    | 'clamp5'
+    | 'clamp6'
+    | 'clamp7'
+    | 'clamp8';
+  xl?:
+    | 'clamp'
+    | 'clamp2'
+    | 'clamp3'
+    | 'clamp4'
+    | 'clamp5'
+    | 'clamp6'
+    | 'clamp7'
+    | 'clamp8';
+  xxl?:
+    | 'clamp'
+    | 'clamp2'
+    | 'clamp3'
+    | 'clamp4'
+    | 'clamp5'
+    | 'clamp6'
+    | 'clamp7'
+    | 'clamp8';
+};
+
+export const getResponsiveTypography = ({
+  xs,
+  sm,
+  md,
+  lg,
+  xl,
+  xxl,
+}: ResponsiveTypographyProps) => {
+  const styles: { [key: string]: any } = {};
+
+  if (xs) {
+    styles['@media (min-width: 0)'] = {
+      fontSize: typography.fontSizes[xs],
+    };
+  }
+  if (sm) {
+    styles['@media (min-width: 576px)'] = {
+      fontSize: typography.fontSizes[sm],
+    };
+  }
+  if (md) {
+    styles['@media (min-width: 768px)'] = {
+      fontSize: typography.fontSizes[md],
+    };
+  }
+  if (lg) {
+    styles['@media (min-width: 1024px)'] = {
+      fontSize: typography.fontSizes[lg],
+    };
+  }
+  if (xl) {
+    styles['@media (min-width: 1366px)'] = {
+      fontSize: typography.fontSizes[xl],
+    };
+  }
+  if (xxl) {
+    styles['@media (min-width: 1920px)'] = {
+      fontSize: typography.fontSizes[xxl],
+    };
+  }
+
+  return styles;
 };
