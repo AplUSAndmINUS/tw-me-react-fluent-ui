@@ -6,10 +6,56 @@ import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
 
 import { useTheme } from '../ThemeProvider';
 import { useLayout, GridColumns, GridLayout } from './useLayouts';
+import { useIsMobile } from '../hooks/useMediaQuery';
 
 dayjs.extend(weekday);
 dayjs.extend(weekOfYear);
 dayjs.extend(isSameOrBefore);
+
+// Generic Grid Container
+interface GridContainerProps {
+  children: React.ReactNode;
+  className?: string;
+  columns?: number | string;
+  gap?: string;
+  fullWidth?: boolean;
+  templateColumns?: string;
+  direction?: 'ltr' | 'rtl';
+}
+
+export const GridContainer: React.FC<GridContainerProps> = ({
+  children,
+  className = '',
+  columns = 12,
+  gap = '1rem',
+  fullWidth = false,
+  templateColumns,
+  direction,
+}) => {
+  const containerStyle: React.CSSProperties = {
+    display: 'grid',
+    gap,
+    width: fullWidth ? '100%' : 'auto',
+    direction,
+  };
+
+  // If templateColumns is provided, use it directly
+  if (templateColumns) {
+    containerStyle.gridTemplateColumns = templateColumns;
+  } else if (typeof columns === 'number') {
+    // For numeric columns, create a repeat grid
+    containerStyle.gridTemplateColumns = `repeat(${columns}, 1fr)`;
+  } else {
+    // For string columns (like "4fr 8fr"), use as is
+    containerStyle.gridTemplateColumns = columns;
+  }
+
+  return (
+    <div className={`grid-container ${className}`} style={containerStyle}>
+      {children}
+    </div>
+  );
+};
 
 // Blog Post Grid
 interface BlogPost {
@@ -113,24 +159,6 @@ export const ContentGrid: React.FC<{
 }> = ({ children, type }) => {
   return <div className={`content-grid grid-${type}`}>{children}</div>;
 };
-
-// Viewport Grid
-interface ViewportGridProps {
-  leftChildren?: React.ReactNode;
-  rightChildren?: React.ReactNode;
-  className?: string;
-  reversed?: boolean;
-  imagePosition?: 'left' | 'right' | 'top' | 'bottom';
-  respectLayoutPreference?: boolean;
-  columns?: {
-    left?: GridColumns;
-    right?: GridColumns;
-  };
-  layout?: GridLayout;
-  fullscreen?: boolean;
-  nested?: boolean;
-}
-
 // Calendar Grid
 interface CalendarEvent {
   date: Date;
@@ -241,6 +269,23 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
   );
 };
 
+// Viewport Grid
+interface ViewportGridProps {
+  leftChildren?: React.ReactNode;
+  rightChildren?: React.ReactNode;
+  className?: string;
+  reversed?: boolean;
+  imagePosition?: 'left' | 'right' | 'top' | 'bottom';
+  respectLayoutPreference?: boolean;
+  columns?: {
+    left?: GridColumns;
+    right?: GridColumns;
+  };
+  layout?: GridLayout;
+  fullscreen?: boolean;
+  nested?: boolean;
+}
+
 export const ViewportGrid: React.FC<ViewportGridProps> = ({
   leftChildren,
   rightChildren,
@@ -249,74 +294,39 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   imagePosition = 'left',
   respectLayoutPreference = true,
   columns = {
-    left: leftChildren ? (rightChildren ? 4 : 12) : (0 as GridColumns),
-    right: rightChildren ? (leftChildren ? 8 : 12) : (0 as GridColumns),
+    left: leftChildren ? 4 : (0 as GridColumns),
+    right: rightChildren ? 8 : (12 as GridColumns),
   },
   layout = 'standard',
   fullscreen = false,
   nested = false,
 }) => {
   const { layoutPreference, readingDirection } = useTheme();
-  const [isExiting, setIsExiting] = React.useState(false);
+  const isMobile = useIsMobile();
   const [isEntering, setIsEntering] = React.useState(false);
-
-  // Single child mode - ignore layout preferences
-  const isSingleChild = Boolean(leftChildren) !== Boolean(rightChildren);
 
   // Handle route changes
   React.useEffect(() => {
     setIsEntering(true);
-    const timer = setTimeout(() => setIsEntering(false), 200); // Match transition duration
+    const timer = setTimeout(() => setIsEntering(false), 200);
     return () => clearTimeout(timer);
   }, []);
 
-  // Handle exit animations
-  React.useEffect(() => {
-    const handleBeforeRouteChange = () => {
-      setIsExiting(true);
-      // Reset after animation
-      setTimeout(() => setIsExiting(false), 200);
-    };
-
-    // Listen for route changes
-    window.addEventListener('beforeunload', handleBeforeRouteChange);
-    return () => {
-      window.removeEventListener('beforeunload', handleBeforeRouteChange);
-    };
-  }, []);
-
-  const { getLayoutStyles, getResponsiveStyles } = useLayout({
-    defaultColumns: Math.min(
-      (columns.left || 4) + (columns.right || 8),
-      12
-    ) as GridColumns,
-    defaultLayout: layout,
-    respectLayoutPreference,
-  });
+  // Single child mode - ignore layout preferences
+  const isSingleChild = Boolean(leftChildren) !== Boolean(rightChildren);
 
   // Determine if we should reverse the layout
   const shouldReverse = React.useMemo(() => {
-    // If it's single child mode, don't reverse
-    if (isSingleChild) {
-      return false;
-    }
-
-    // If reversed prop is set, use that directly
-    if (reversed !== undefined) {
-      return reversed;
-    }
-
-    // If respecting layout preferences, check reading direction and preference
+    if (isMobile || isSingleChild) return false;
+    if (reversed !== undefined) return reversed;
     if (respectLayoutPreference) {
-      if (readingDirection === 'rtl') {
-        return layoutPreference === 'right-handed';
-      }
-      return layoutPreference === 'left-handed';
+      return readingDirection === 'rtl'
+        ? layoutPreference === 'right-handed'
+        : layoutPreference === 'left-handed';
     }
-
-    // Default: left content on left, right content on right
     return false;
   }, [
+    isMobile,
     isSingleChild,
     reversed,
     respectLayoutPreference,
@@ -324,53 +334,47 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
     readingDirection,
   ]);
 
-  // Determine the position classes
-  const positionClasses = React.useMemo(() => {
-    const classes = ['viewport-grid'];
-    if (className) classes.push(className);
-    if (shouldReverse) classes.push('reversed');
+  // Get grid template columns based on device and content
+  const gridTemplateColumns = React.useMemo(() => {
+    if (isMobile) return '1fr';
+    if (isSingleChild) return '1fr';
+    return `${columns.left}fr ${columns.right}fr`;
+  }, [isMobile, isSingleChild, columns]);
+
+  // Build class names
+  const classes = React.useMemo(() => {
+    const baseClasses = ['viewport-grid'];
+    if (className) baseClasses.push(className);
+    if (shouldReverse) baseClasses.push('reversed');
     if (imagePosition === 'top' || imagePosition === 'bottom')
-      classes.push('stacked');
+      baseClasses.push('stacked');
     if (imagePosition === 'bottom' || imagePosition === 'right')
-      classes.push('flipped');
-    if (fullscreen) classes.push('fullscreen');
-    if (nested) classes.push('nested');
-    if (isExiting) classes.push('exiting');
-    return classes.join(' ');
-  }, [className, shouldReverse, imagePosition, fullscreen, nested, isExiting]);
-
-  // Get grid styles
-  const gridStyles = React.useMemo(() => {
-    const styles = getLayoutStyles();
-    const responsiveStyles = getResponsiveStyles();
-
-    // For single child, use full width
-    if (isSingleChild) {
-      styles.gridTemplateColumns = '1fr';
-    } else {
-      styles.gridTemplateColumns = `${columns.left}fr ${columns.right}fr`;
-    }
-
-    return {
-      ...styles,
-      ...responsiveStyles,
-    };
-  }, [isSingleChild, columns, getLayoutStyles, getResponsiveStyles]);
+      baseClasses.push('flipped');
+    if (fullscreen) baseClasses.push('fullscreen');
+    if (nested) baseClasses.push('nested');
+    return baseClasses.join(' ');
+  }, [className, shouldReverse, imagePosition, fullscreen, nested]);
 
   return (
-    <div className={positionClasses} style={gridStyles}>
+    <GridContainer
+      className={classes}
+      templateColumns={gridTemplateColumns}
+      fullWidth={fullscreen}
+      direction={readingDirection}
+    >
       {leftChildren && (
         <div
           className='viewport-left'
           style={{
             ...(nested ? { padding: 0 } : {}),
             ...(isEntering ? { animation: 'fadeIn 0.3s ease-in-out' } : {}),
-            gridColumn: isSingleChild
+            gridColumn: isMobile
               ? '1 / -1'
-              : shouldReverse
-                ? '2 / 3'
-                : '1 / 2',
-            direction: readingDirection,
+              : isSingleChild
+                ? '1 / -1'
+                : shouldReverse
+                  ? '2 / 3'
+                  : '1 / 2',
             textAlign: readingDirection === 'rtl' ? 'right' : 'left',
           }}
         >
@@ -383,19 +387,20 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           style={{
             ...(nested ? { padding: 0 } : {}),
             ...(isEntering ? { animation: 'fadeIn 0.3s ease-in-out' } : {}),
-            gridColumn: isSingleChild
+            gridColumn: isMobile
               ? '1 / -1'
-              : shouldReverse
-                ? '1 / 2'
-                : '2 / 3',
-            direction: readingDirection,
+              : isSingleChild
+                ? '1 / -1'
+                : shouldReverse
+                  ? '1 / 2'
+                  : '2 / 3',
             textAlign: readingDirection === 'rtl' ? 'right' : 'left',
           }}
         >
           {rightChildren}
         </div>
       )}
-    </div>
+    </GridContainer>
   );
 };
 
