@@ -1,0 +1,146 @@
+// Base colors
+$black: #000;
+$white: #fff;
+$light-black: #444;
+$darker-white: #aaa;
+$contrast-primary: #fff;
+$contrast-secondary: #ddd;
+
+// Light mode colors
+$blue-primary-light: #445f7e;
+$blue-secondary-light: #333;
+$success-light: #2e7d32;
+$error-light: rgba(211, 47, 47, 0.8); // muting the color a bit
+$warning-light: #f9a825;
+$info-light: #3d6bb3;
+$text-primary-light: #333;
+$text-primary-secondary: #445f7e;
+$calendar-primary-light: #738ba4;
+$content-primary-light: #3381a9;
+
+// Dark mode colors
+$blue-primary-dark: #8ba4c7;
+$blue-secondary-dark: #e0e0e0;
+$success-dark: #4caf50;
+$error-dark: #ef5350;
+$warning-dark: #ffb74d;
+$info-dark: #64b5f6;
+$text-primary-dark: #e0e0e0;
+$text-secondary-dark: #b0bec5;
+$calendar-primary-dark: #90a4ae;
+$content-primary-dark: #4fc3f7;
+
+// Responsive Color Mixins
+@mixin responsive-colors(
+  $xs: null,
+  $sm: null,
+  $md: null,
+  $lg: null,
+  $xl: null,
+  $xxl: null
+) {
+  @if $xs {
+    @media (min-width: 0) {
+      color: $xs;
+    }
+  }
+  @if $sm {
+    @media (min-width: 576px) {
+      color: $sm;
+    }
+  }
+  @if $md {
+    @media (min-width: 768px) {
+      color: $md;
+    }
+  }
+  @if $lg {
+    @media (min-width: 1024px) {
+      color: $lg;
+    }
+  }
+  @if $xl {
+    @media (min-width: 1366px) {
+      color: $xl;
+    }
+  }
+  @if $xxl {
+    @media (min-width: 1920px) {
+      color: $xxl;
+    }
+  }
+}
+
+// Color Transitions
+@mixin color-transition(
+  $property: color,
+  $duration: 300ms,
+  $timing: ease-in-out
+) {
+  transition: $property $duration $timing;
+}
+
+// Component-specific color transitions
+@mixin button-color-transition {
+  @include color-transition(color, 200ms, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+@mixin card-color-transition {
+  @include color-transition(color, 300ms, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+@mixin modal-color-transition {
+  @include color-transition(color, 400ms, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+@mixin toast-color-transition {
+  @include color-transition(color, 500ms, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+@mixin tooltip-color-transition {
+  @include color-transition(color, 200ms, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+// Color Animation Keyframes
+@keyframes colorPulse {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes colorFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes colorFadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+// Color Animation Mixins
+@mixin color-pulse($duration: 2s, $timing: ease-in-out) {
+  animation: colorPulse $duration $timing infinite;
+}
+
+@mixin color-fade-in($duration: 300ms, $timing: ease-in-out) {
+  animation: colorFadeIn $duration $timing forwards;
+}
+
+@mixin color-fade-out($duration: 300ms, $timing: ease-in-out) {
+  animation: colorFadeOut $duration $timing forwards;
+}
