@@ -81,6 +81,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
     border: isOutlined ? `1px solid ${getColorFromVariant(variant)}` : 'none',
     transition: fluentTheme.animations.transitions.button,
     fontFamily: fluentTheme.typography.fonts.medium.fontFamily,
+    fontSize: size === 'large' ? fluentTheme.typography.fontSizes.lg : fluentTheme.typography.fonts.medium.fontSize,
     transform: rotate !== 0 ? `rotate(${rotate}deg)` : 'none',
     padding:
       size === 'small'

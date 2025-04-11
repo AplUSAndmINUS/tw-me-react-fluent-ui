@@ -189,14 +189,14 @@ export const typography = {
     p: 'Roboto Flex, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
   },
   fontSizes: {
-    xs: '0.25rem',
-    sm: '0.5rem',
-    md: '0.75rem',
-    base: '1rem',
-    lg: '1.25rem',
-    xl: '1.5rem',
-    xxl: '2rem',
-    xxxl: '4rem',
+    xs: 'clamp(0.25rem, 0.5cqi, 0.25rem)',
+    sm: 'clamp(0.5rem, 1cqi, 0.5rem)',
+    md: 'clamp(0.75rem, 1.5cqi, 0.75rem)',
+    base: 'clamp(1rem, 2cqi, 1rem)',
+    lg: 'clamp(1.5rem, 3cqi, 1.5rem)',
+    xl: 'clamp(2rem, 4cqi, 2rem)',
+    xxl: 'clamp(3rem, 6cqi, 3rem)',
+    xxxl: 'clamp(4rem, 8cqi, 4rem)',
     clamp: 'clamp(0.25rem, 0.5cqi, 0.25rem)',
     clamp2: 'clamp(0.5rem, 1cqi, 0.5rem)',
     clamp3: 'clamp(0.75rem, 1.5cqi, 0.75rem)',
@@ -864,6 +864,11 @@ export const switchTheme = (
   }
   return newTheme;
 };
+
+export const containerStyles = {
+  containerType: 'inline-size',
+  containerName: 'font-container'
+} as const;
 
 // Additional semantic color mappings for UI components
 export const componentColors = {

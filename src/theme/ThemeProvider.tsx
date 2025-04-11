@@ -38,7 +38,7 @@ const ThemeContext = React.createContext<
 // Custom hook for using the theme context
 export const useAppTheme = () => React.useContext(ThemeContext);
 
-// ThemeProvider component
+// ThemeProvider componentu
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {

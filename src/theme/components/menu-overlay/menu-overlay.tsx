@@ -3,7 +3,7 @@ import { Stack, IStackStyles, mergeStyles, IconButton } from '@fluentui/react';
 
 import { useStore } from '../../../store/store';
 import { useAppTheme } from '../../ThemeProvider';
-import { animations } from '../../theme';
+import { animations, containerStyles } from '../../theme';
 import { useDeviceType } from '../../hooks/useMediaQuery';
 import FluentButton from '../button/button';
 
@@ -19,6 +19,11 @@ const SOCIAL_ITEMS = [
   { icon: 'FacebookLogo', link: '#' },
   { icon: 'Twitter', link: '#' },
   { icon: 'Instagram', link: '#' },
+  { icon: 'LinkedInLogo', link: '#' },
+  { icon: 'GithubLogo', link: '#' },
+  { icon: 'YoutubeLogo', link: '#' },
+  { icon: 'TikTokLogo', link: '#' },
+  { icon: 'XboxLogo', link: '#' },
 ] as const;
 
 export const MenuOverlay: React.FC<MenuOverlayProps> = ({
@@ -30,6 +35,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
   const { isDesktop, isMobile } = useDeviceType();
 
   const headerContainerClass = mergeStyles({
+    ...containerStyles,
     position: 'fixed',
     top: 0,
     left: 0,
@@ -64,7 +70,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
     backgroundColor: 'transparent',
     fontSize: fluentTheme.typography.fonts.large.fontSize,
     cursor: 'pointer',
-    transition: animations.transitions.button,
+    transition: fluentTheme.animations.transitions.button,
     selectors: {
       ':hover': {
         color: fluentTheme.palette.themeDark,
@@ -89,6 +95,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
 
   const menuContentStyles: IStackStyles = {
     root: {
+      ...containerStyles,
       position: 'fixed',
       top: 0,
       left: 0,
@@ -133,6 +140,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
             onClick={onClose}
             iconPosition='start'
             variant='secondary'
+            size='large'
             text={isDesktop ? 'Menu' : undefined}
           />
         </Stack>
