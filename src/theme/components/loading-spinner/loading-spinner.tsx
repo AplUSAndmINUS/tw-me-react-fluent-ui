@@ -1,17 +1,14 @@
-import { Box } from '@mui/material';
-
-import { StyledLineSpinner } from './styled';
+import { Spinner, Stack } from '@fluentui/react';
 
 export const LineSpinner = () => {
   return (
-    <Box
-      display='flex'
-      justifyContent='center'
-      alignItems='center'
-      width='100%'
+    <Stack
+      horizontalAlign='center'
+      verticalAlign='center'
+      styles={{ root: { width: '100%' } }}
     >
-      <StyledLineSpinner />
-    </Box>
+      <Spinner />
+    </Stack>
   );
 };
 

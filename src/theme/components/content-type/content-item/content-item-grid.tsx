@@ -1,4 +1,7 @@
+import React from 'react';
 
+import { useAppTheme } from '../../../ThemeProvider';
+import { useIsMobile } from '../../../hooks/useMediaQuery';
 
 interface ContentItem {
   image: string;

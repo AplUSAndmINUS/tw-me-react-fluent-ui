@@ -1,28 +1,26 @@
 import React from 'react';
-import { CardMedia, Typography } from '@mui/material';
-
-import { useChangeTheme } from '../../../utils/hooks/useChangeTheme';
-import { useIsMobileOrTablet } from '../../../utils/hooks/useIsMobileOrTablet';
-import { useMobileScroll } from '../../../utils/hooks/useMobileScroll';
+import { Text, mergeStyles } from '@fluentui/react';
+import { useAppTheme } from '../../../ThemeProvider';
+import { useIsMobile } from '../../../hooks/useMediaQuery';
+// import { useMobileScroll } from '../../../utils/hooks/useMobileScroll';
 import LineSpinner from '../../loading-spinner/loading-spinner';
-import CardImage from './styled';
 
-interface MuiImageCardProps {
+interface ImageCardProps {
   altText?: string;
   image?: string;
   imageText?: string;
 }
 
-export const MuiImageCard = ({
+export const ImageCard: React.FC<ImageCardProps> = ({
   altText,
   image,
   imageText,
-}: MuiImageCardProps) => {
+}) => {
   const [isLoading, setIsLoading] = React.useState(true);
-  const [isLight, setisColorLight] = React.useState(false);
-  const { isDarkMode } = useChangeTheme();
-  const isMobile = useIsMobileOrTablet();
-  const isScrolledPast = useMobileScroll();
+  const [isLight, setIsColorLight] = React.useState(false);
+  const { fluentTheme } = useAppTheme();
+  const isMobile = useIsMobile();
+  // const isScrolledPast = useMobileScroll();
 
   const isColorLight = (r: number, g: number, b: number) => {
     const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
@@ -39,7 +37,6 @@ export const MuiImageCard = ({
 
   React.useEffect(() => {
     if (!image) return;
-    // // console.log('Image:', image);
 
     const img = new Image();
     img.crossOrigin = 'anonymous';
@@ -55,8 +52,6 @@ export const MuiImageCard = ({
       ctx.drawImage(img, 0, 0, img.width, img.height);
 
       const imageData = ctx.getImageData(0, 0, img.width, img.height);
-      // console.log('Image data:', imageData);
-
       const { data } = imageData;
       let r = 0,
         g = 0,
@@ -73,11 +68,8 @@ export const MuiImageCard = ({
       g = Math.round(g / pixelCount);
       b = Math.round(b / pixelCount);
 
-      // console.log(`Average color: rgb(${r}, ${g}, ${b})`);
-
-      setisColorLight(isColorLight(r, g, b));
+      setIsColorLight(isColorLight(r, g, b));
       setIsLoading(false);
-      // console.log('isLight:', isLight);
     };
 
     img.onerror = (error) => {
@@ -85,45 +77,57 @@ export const MuiImageCard = ({
     };
   }, [image, isLight]);
 
+  const cardClass = mergeStyles({
+    position: 'relative',
+    overflow: 'hidden',
+    minHeight: '33vh',
+    backgroundColor: fluentTheme.palette.neutralLighter,
+    borderRadius: fluentTheme.effects.roundedCorner2,
+    boxShadow: fluentTheme.effects.elevation4,
+  });
+
+  const imageClass = mergeStyles({
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover',
+    minHeight: '33vh',
+  });
+
+  const textClass = mergeStyles({
+    // position: isScrolledPast ? 'fixed' : 'absolute',
+    // padding: isScrolledPast ? '16px' : isMobile ? '8px' : '12px',
+    zIndex: 100,
+    // top: isScrolledPast ? 0 : 'auto',
+    // left: isScrolledPast ? 0 : 'auto',
+    // bottom: !isScrolledPast ? 0 : 'auto',
+    // right: !isScrolledPast ? 0 : 'auto',
+    color: '#fff',
+      // isLight || (isScrolledPast && !fluentTheme.isInverted) ? '#333' : '#fff',
+    fontSize: fluentTheme.fonts.xLarge.fontSize,
+    fontWeight: fluentTheme.fonts.xLarge.fontWeight,
+    textTransform: 'lowercase',
+  });
+
   return isLoading ? (
-    <>
-      <CardImage id='imageCard' isDarkMode={isDarkMode}>
-        <LineSpinner />
-      </CardImage>
-    </>
+    <div className={cardClass}>
+      <LineSpinner />
+    </div>
   ) : (
-    <CardImage isDarkMode={isDarkMode} id='imageCard'>
-      <Typography
-        padding={isScrolledPast ? 4 : isMobile ? 2 : 3}
-        position={isScrolledPast ? 'fixed' : 'absolute'}
-        textTransform='lowercase'
-        zIndex={100}
-        top={isScrolledPast ? 0 : 'auto'}
-        left={isScrolledPast ? 0 : 'auto'}
-        bottom={!isScrolledPast ? 0 : 'auto'}
-        right={!isScrolledPast ? 0 : 'auto'}
-        color={isLight || (isScrolledPast && !isDarkMode) ? '#333' : '#fff'}
-        variant='h2'
-      >
-        {imageText || 'terence'}
-      </Typography>
-      <CardMedia
-        component='img'
-        image={
+    <div className={cardClass}>
+      <Text className={textClass}>{imageText || 'terence'}</Text>
+      <img
+        src={
           image ||
           'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
         }
         alt={altText || imageText}
-        sx={{
-          objectFit: 'cover',
-          minHeight: '33vh',
-        }}
+        className={imageClass}
       />
-    </CardImage>
+    </div>
   );
 };
 
-export default MuiImageCard;
+export default ImageCard;
 
 // <Card
 //   id="imageCard"

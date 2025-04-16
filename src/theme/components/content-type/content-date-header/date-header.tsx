@@ -1,6 +1,4 @@
-import { Typography } from '@mui/material';
-
-import { DateHeader } from './styled';
+// import { Typography } from '@mui/material';
 
 interface ContentDateHeaderProps {
   date: number | string;
@@ -8,15 +6,13 @@ interface ContentDateHeaderProps {
 
 export const ContentDateHeader = ({ date }: ContentDateHeaderProps) => {
   return (
-    <>
-      <DateHeader
-        sx={{
-          borderRadius: 0,
-        }}
-      >
-        <Typography variant='h4'>{date || 2024}</Typography>
-      </DateHeader>
-    </>
+    <div
+      style={{
+        borderRadius: 0,
+      }}
+    >
+      <h4>{date || 2024}</h4>
+    </div>
   );
 };
 

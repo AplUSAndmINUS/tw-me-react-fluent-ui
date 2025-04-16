@@ -1,41 +1,62 @@
-import { Grid } from '@mui/material';
-
-import { useHomeBackgroundImage } from '../../utils/hooks/useHomeBackgroundImage';
-import { DownArrow, ScrollText } from './styled';
-import { useWindowWidthHeight } from '../../utils/hooks/useWindowWidthHeight';
-import useScrollPosition from '../../utils/hooks/useScrollPosition';
+import React from 'react';
+import { Stack, Text, mergeStyles, Icon } from '@fluentui/react';
+  
+import { useAppTheme } from '../../ThemeProvider';
 
 export interface ScrollerProps {
   text: string;
+  isHomePage?: boolean;
 }
 
-export const Scroller = ({ text }: ScrollerProps) => {
-  const { isHomePage } = useHomeBackgroundImage();
-  const isPageBottom = useScrollPosition();
-  const windowHeight = useWindowWidthHeight().windowHeight;
+export const Scroller: React.FC<ScrollerProps> = ({
+  text,
+  isHomePage = false,
+}) => {
+  const { fluentTheme } = useAppTheme();
 
-  return isPageBottom ? (
-    <Grid
-      container
-      alignItems="baseline"
-      flexDirection="row"
-      justifyContent="center"
-      marginTop={2}
-      marginBottom={2}
-      position="fixed"
-      bottom={windowHeight && windowHeight < 600 ? 0 : '2rem'}
-      right={0}
-      left={0}
-      spacing={1}
+  const containerClass = mergeStyles({
+    position: 'fixed',
+    bottom: 0,
+    right: 0,
+    left: 0,
+    marginTop: fluentTheme.spacing.m,
+    marginBottom: fluentTheme.spacing.m,
+  });
+
+  const textClass = mergeStyles({
+    fontFamily: fluentTheme.fonts.medium.fontFamily,
+    fontSize: '1.25rem',
+    fontWeight: isHomePage
+      ? fluentTheme.fonts.medium.fontWeight
+      : fluentTheme.fonts.large.fontWeight,
+    letterSpacing: '0.2rem',
+    marginRight: fluentTheme.spacing.s1,
+    textTransform: 'lowercase',
+    color: isHomePage
+      ? fluentTheme.palette.white
+      : fluentTheme.palette.neutralPrimary,
+  });
+
+  const arrowClass = mergeStyles({
+    transform: 'rotate(90deg)',
+    fontSize: '1rem',
+    color: isHomePage
+      ? fluentTheme.palette.white
+      : fluentTheme.palette.neutralPrimary,
+  });
+
+  return (
+    <Stack
+      horizontal
+      horizontalAlign='center'
+      verticalAlign='center'
+      tokens={{ childrenGap: 8 }}
+      className={containerClass}
     >
-      <Grid item>
-        <ScrollText isHomePage={isHomePage}>{text}</ScrollText>
-      </Grid>
-      <Grid item>
-        <DownArrow isHomePage={isHomePage} />
-      </Grid>
-    </Grid>
-  ) : null;
+      <Text className={textClass}>{text}</Text>
+      <Icon iconName='ChevronDown' className={arrowClass} />
+    </Stack>
+  );
 };
 
 export default Scroller;

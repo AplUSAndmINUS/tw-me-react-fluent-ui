@@ -1,8 +1,8 @@
 import React from 'react';
-import { Typography } from '@mui/material';
+import { Text, mergeStyles } from '@fluentui/react';
+import { useAppTheme } from '../../../../ThemeProvider';
 
-import { useChangeTheme } from '../../../../utils/hooks/useChangeTheme';
-import { CalendarButtonCard } from './styled';
+// import { useChangeTheme } from '../../../../utils/hooks/useChangeTheme';
 
 interface CalendarButtonProps {
   month?: string;
@@ -15,7 +15,7 @@ interface CalendarButtonProps {
 }
 
 // used for months and years selection
-export const CalendarButton = ({
+export const CalendarButton: React.FC<CalendarButtonProps> = ({
   isSelectRow = false,
   handleCalendarView = () => {},
   handleSetMonth = () => {},
@@ -23,45 +23,52 @@ export const CalendarButton = ({
   month = '',
   type,
   year = 2024,
-}: CalendarButtonProps) => {
-  const { isDarkMode } = useChangeTheme();
+}) => {
+  const { fluentTheme } = useAppTheme();
+
+  const buttonClass = mergeStyles({
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: fluentTheme.spacing.l2,
+    margin: `0 ${fluentTheme.spacing.s1}`,
+    cursor: 'pointer',
+    backgroundColor: fluentTheme.palette.neutralLighter,
+    borderRadius: fluentTheme.effects.roundedCorner2,
+    transition: 'background-color 0.2s ease',
+    selectors: {
+      '&:hover': {
+        backgroundColor: fluentTheme.palette.neutralLight,
+      },
+    },
+  });
+
+  const textClass = mergeStyles({
+    fontSize: fluentTheme.fonts.xLarge.fontSize,
+    fontWeight: fluentTheme.fonts.xLarge.fontWeight,
+    color: fluentTheme.palette.neutralPrimary,
+    textTransform: 'lowercase',
+    margin: 0,
+  });
 
   return (
     <>
       {type === 'month' ? (
-        <CalendarButtonCard
-          isSelectRow={isSelectRow}
+        <div
+          className={buttonClass}
           onClick={
             isSelectRow ? handleCalendarView : () => handleSetMonth(month)
           }
         >
-          <Typography
-            variant='h3'
-            color={isDarkMode ? 'white' : 'black'}
-            textTransform='lowercase'
-            padding={3}
-            marginLeft={1}
-            marginRight={1}
-            style={{ cursor: 'pointer !important' }}
-          >
-            {month}
-          </Typography>
-        </CalendarButtonCard>
+          <Text className={textClass}>{month}</Text>
+        </div>
       ) : (
-        <CalendarButtonCard
-          isSelectRow={isSelectRow}
+        <div
+          className={buttonClass}
           onClick={isSelectRow ? handleCalendarView : () => handleSetYear(year)}
         >
-          <Typography
-            variant='h3'
-            color={isDarkMode ? 'white' : 'black'}
-            padding={3}
-            textTransform='lowercase'
-            style={{ cursor: 'pointer !important' }}
-          >
-            {year}
-          </Typography>
-        </CalendarButtonCard>
+          <Text className={textClass}>{year}</Text>
+        </div>
       )}
     </>
   );

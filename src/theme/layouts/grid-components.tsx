@@ -21,6 +21,20 @@ interface GridContainerProps {
   fullWidth?: boolean;
   templateColumns?: string;
   direction?: 'ltr' | 'rtl';
+  display?: 'grid' | 'flex';
+  flexDirection?: 'row' | 'column' | 'row-reverse' | 'column-reverse';
+  alignItems?: 'flex-start' | 'flex-end' | 'center' | 'stretch' | 'baseline';
+  justifyContent?:
+    | 'flex-start'
+    | 'flex-end'
+    | 'center'
+    | 'space-between'
+    | 'space-around'
+    | 'space-evenly';
+  flexWrap?: 'nowrap' | 'wrap' | 'wrap-reverse';
+  flexGrow?: number;
+  flexShrink?: number;
+  flexBasis?: string;
 }
 
 export const GridContainer: React.FC<GridContainerProps> = ({
@@ -31,23 +45,40 @@ export const GridContainer: React.FC<GridContainerProps> = ({
   fullWidth = false,
   templateColumns,
   direction,
+  display = 'grid',
+  flexDirection = 'row',
+  alignItems = 'stretch',
+  justifyContent = 'flex-start',
+  flexWrap = 'nowrap',
+  flexGrow,
+  flexShrink,
+  flexBasis,
 }) => {
   const containerStyle: React.CSSProperties = {
-    display: 'grid',
+    display,
     gap,
     width: fullWidth ? '100%' : 'auto',
     direction,
   };
 
-  // If templateColumns is provided, use it directly
-  if (templateColumns) {
-    containerStyle.gridTemplateColumns = templateColumns;
-  } else if (typeof columns === 'number') {
-    // For numeric columns, create a repeat grid
-    containerStyle.gridTemplateColumns = `repeat(${columns}, 1fr)`;
+  if (display === 'grid') {
+    // Grid-specific styles
+    if (templateColumns) {
+      containerStyle.gridTemplateColumns = templateColumns;
+    } else if (typeof columns === 'number') {
+      containerStyle.gridTemplateColumns = `repeat(${columns}, 1fr)`;
+    } else {
+      containerStyle.gridTemplateColumns = columns;
+    }
   } else {
-    // For string columns (like "4fr 8fr"), use as is
-    containerStyle.gridTemplateColumns = columns;
+    // Flex-specific styles
+    containerStyle.flexDirection = flexDirection;
+    containerStyle.alignItems = alignItems;
+    containerStyle.justifyContent = justifyContent;
+    containerStyle.flexWrap = flexWrap;
+    if (flexGrow !== undefined) containerStyle.flexGrow = flexGrow;
+    if (flexShrink !== undefined) containerStyle.flexShrink = flexShrink;
+    if (flexBasis !== undefined) containerStyle.flexBasis = flexBasis;
   }
 
   return (

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { ViewportGrid } from '../../theme/layouts/GridComponents';
+import { ViewportGrid } from '../../theme/layouts/grid-components';
 
 export const Settings: React.FC = () => {
   return (
