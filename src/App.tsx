@@ -1,7 +1,6 @@
-import React, { Suspense, useState } from 'react';
+import React, { Suspense } from 'react';
 import { useStore } from './store/store';
-import { MenuOverlay } from './theme/components/menu-overlay/menu-overlay';
-
+import { ThemeProvider } from './theme/ThemeProvider';
 // Lazy load components
 const Home = React.lazy(() => import('./pages/home/home'));
 const About = React.lazy(() => import('./pages/about/about'));
@@ -17,11 +16,7 @@ const Music = React.lazy(() => import('./pages/music/music'));
 const Portfolio = React.lazy(() => import('./pages/portfolio/portfolio'));
 
 const App: React.FC = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { currentView, currentPostId } = useStore();
-
-  const handleMenuClose = () => setIsMenuOpen(false);
-  const handleMenuOpen = () => setIsMenuOpen(true);
 
   const renderView = () => {
     switch (currentView) {
@@ -66,8 +61,9 @@ const App: React.FC = () => {
 
   return (
     <>
-      <MenuOverlay isOpen={isMenuOpen} onClose={handleMenuClose} />
-      <Suspense fallback={<div>Loading...</div>}>{renderView()}</Suspense>
+      <ThemeProvider>
+        <Suspense fallback={<div>Loading...</div>}>{renderView()}</Suspense>
+      </ThemeProvider>
     </>
   );
 };

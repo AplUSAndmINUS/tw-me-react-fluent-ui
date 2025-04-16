@@ -57,31 +57,6 @@ export const GridContainer: React.FC<GridContainerProps> = ({
   );
 };
 
-// Blog Post Grid
-interface BlogPost {
-  image: string;
-  title: string;
-  date: string;
-}
-
-export const BlogGrid: React.FC<{
-  posts: BlogPost[];
-}> = ({ posts }) => {
-  return (
-    <div className='blog-grid blog-cards'>
-      {posts.map((post, index) => (
-        <div key={index} className='blog-card'>
-          <img src={post.image} alt={post.title} />
-          <div className='blog-content'>
-            <h3>{post.title}</h3>
-            <div className='date'>{post.date}</div>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-};
-
 // Skills Grid
 interface Skill {
   value: number;
@@ -91,12 +66,46 @@ interface Skill {
 export const SkillsGrid: React.FC<{
   skills: Skill[];
 }> = ({ skills }) => {
+  const { fluentTheme } = useAppTheme();
+  const isMobile = useIsMobile();
+
+  const gridContainerStyles: React.CSSProperties = {
+    display: 'grid',
+    gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
+    gap: fluentTheme.spacing.m,
+  };
+
+  const gridItemStyles: React.CSSProperties = {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    flexDirection: 'row',
+    maxWidth: !isMobile ? '200px' : 'none',
+    marginBottom: fluentTheme.spacing.m,
+    paddingRight: fluentTheme.spacing.s1,
+  };
+
+  const filledCircleStyles: React.CSSProperties = {
+    borderRadius: '50px',
+    width: '3rem',
+    height: '3rem',
+    flexShrink: 0,
+    backgroundColor: fluentTheme.palette.themePrimary,
+    marginRight: fluentTheme.spacing.s2,
+  };
+
+  const textStyles: React.CSSProperties = {
+    marginLeft: fluentTheme.spacing.s1,
+    color: fluentTheme.palette.neutralPrimary,
+    fontSize: fluentTheme.fonts.medium.fontSize,
+  };
+
   return (
-    <div className='skills-grid'>
+    <div style={gridContainerStyles}>
       {skills.map((skill, index) => (
-        <div key={index} className='skill-item'>
-          <div className='skill-circle'>{skill.value}</div>
-          <div className='skill-name'>{skill.name}</div>
+        <div key={index} style={gridItemStyles}>
+          <div style={filledCircleStyles} />
+          <span style={textStyles}>{skill.name}</span>
         </div>
       ))}
     </div>

@@ -27,6 +27,19 @@ interface ButtonProps extends Omit<IButtonProps, 'size'> {
   showIconOnly?: boolean;
   rotate?: number;
   text?: string;
+  color?:
+    | 'disabled'
+    | 'action'
+    | 'inherit'
+    | 'primary'
+    | 'secondary'
+    | 'error'
+    | 'info'
+    | 'success'
+    | 'warning';
+  fontSize?: 'small' | 'medium' | 'inherit' | 'large';
+  IconName?: React.ComponentType<{ className?: string }>;
+  linkTo?: string;
 }
 
 export const FluentButton: React.FC<ButtonProps> = ({
@@ -40,6 +53,10 @@ export const FluentButton: React.FC<ButtonProps> = ({
   showIconOnly = false,
   rotate = 0,
   text,
+  color,
+  fontSize,
+  IconName,
+  linkTo,
   ...props
 }) => {
   const { fluentTheme } = useAppTheme();
@@ -81,7 +98,10 @@ export const FluentButton: React.FC<ButtonProps> = ({
     border: isOutlined ? `1px solid ${getColorFromVariant(variant)}` : 'none',
     transition: fluentTheme.animations.transitions.button,
     fontFamily: fluentTheme.typography.fonts.medium.fontFamily,
-    fontSize: size === 'large' ? fluentTheme.typography.fontSizes.lg : fluentTheme.typography.fonts.medium.fontSize,
+    fontSize:
+      size === 'large'
+        ? fluentTheme.typography.fontSizes.lg
+        : fluentTheme.typography.fonts.medium.fontSize,
     transform: rotate !== 0 ? `rotate(${rotate}deg)` : 'none',
     padding:
       size === 'small'
@@ -139,54 +159,54 @@ export const FluentButton: React.FC<ButtonProps> = ({
     },
   };
 
-  const iconProps = typeof icon === 'string' ? { iconName: icon } : icon;
+  const renderIcon = () => {
+    if (IconName) {
+      return <IconName className='icon' />;
+    }
+
+    if (icon) {
+      const iconProps = typeof icon === 'string' ? { iconName: icon } : icon;
+      return (
+        <IconButton
+          iconProps={iconProps}
+          styles={{
+            root: {
+              margin: 0,
+              padding: 0,
+              height: 'auto',
+              color: 'inherit',
+            },
+          }}
+        />
+      );
+    }
+
+    return null;
+  };
 
   // If it's an icon-only button, render IconButton
-  if (showIconOnly && icon) {
+  if (showIconOnly && (icon || IconName)) {
     return (
       <IconButton
         {...props}
-        iconProps={iconProps}
         styles={{
           root: {
             ...sharedStyles,
             selectors: sharedSelectors,
           },
         }}
-      />
+      >
+        {renderIcon()}
+      </IconButton>
     );
   }
 
   // If it has both icon and text, or just text
   return (
     <Button {...props} styles={buttonStyles} className={className}>
-      {icon && iconPosition === 'start' && (
-        <IconButton
-          iconProps={iconProps}
-          styles={{
-            root: {
-              margin: 0,
-              padding: 0,
-              height: 'auto',
-              color: 'inherit',
-            },
-          }}
-        />
-      )}
+      {iconPosition === 'start' && renderIcon()}
       {children || text}
-      {icon && iconPosition === 'end' && (
-        <IconButton
-          iconProps={iconProps}
-          styles={{
-            root: {
-              margin: 0,
-              padding: 0,
-              height: 'auto',
-              color: 'inherit',
-            },
-          }}
-        />
-      )}
+      {iconPosition === 'end' && renderIcon()}
     </Button>
   );
 };
