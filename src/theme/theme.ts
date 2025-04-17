@@ -29,12 +29,12 @@ export const BASE_FONT_SIZE = 16;
 
 // Breakpoints in pixels
 export const breakpoints = {
-  xs: 0,
-  sm: 576,
-  md: 768,
-  lg: 1024,
-  xl: 1366,
-  xxl: 1920,
+  xs: 0, // mobile
+  sm: 576, // small tablet
+  md: 768, // tablet
+  lg: 1024, // small desktop / iPad Pro
+  xl: 1366, // large desktop
+  xxl: 1920, // high-resolutiondesktop
 };
 
 // Media queries
@@ -52,7 +52,7 @@ export const spacing: IExtendedSpacing = {
   // Required ISpacing properties
   s2: '0.125rem',
   s1: '0.25rem',
-  m: '0.5rem',
+  m: '1rem',
   l1: '1.25rem',
   l2: '2rem',
 

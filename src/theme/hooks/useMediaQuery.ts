@@ -1,22 +1,68 @@
 import React from 'react';
-
 import { breakpoints } from '../theme';
 
-// Add useMediaQuery hook at the top with other hooks
-export const useMediaQuery = (query: string) => {
-  const [matches, setMatches] = React.useState(false);
+type MediaQueryComparison =
+  | 'less-than'
+  | 'greater-than'
+  | 'greater-than-or-equal'
+  | 'less-than-or-equal'
+  | 'equal';
+type ScreenSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
+
+const getMediaQuery = (
+  screen: ScreenSize,
+  comparison: MediaQueryComparison
+): string => {
+  const breakpoint = breakpoints[screen];
+
+  switch (comparison) {
+    case 'less-than':
+      return `(max-width: ${breakpoint - 1}px)`;
+    case 'greater-than':
+      return `(min-width: ${breakpoint + 1}px)`;
+    case 'greater-than-or-equal':
+      return `(min-width: ${breakpoint}px)`;
+    case 'less-than-or-equal':
+      return `(max-width: ${breakpoint}px)`;
+    case 'equal':
+      if (screen === 'xs') {
+        return `(max-width: ${breakpoints.sm - 1}px)`;
+      }
+      const nextBreakpoint = Object.entries(breakpoints).find(
+        ([key]) => key === screen
+      )?.[1];
+      return `(min-width: ${breakpoint}px) and (max-width: ${nextBreakpoint ?? breakpoint - 1}px)`;
+    default:
+      return `(min-width: ${breakpoint}px)`;
+  }
+};
+
+export const useMediaQuery = (
+  query: ScreenSize | string,
+  comparison: MediaQueryComparison = 'greater-than-or-equal'
+): boolean => {
+  const [matches, setMatches] = React.useState<boolean>(false);
 
   React.useEffect(() => {
-    const mediaQuery = window.matchMedia(query);
-    setMatches(mediaQuery.matches);
+    const mediaQueryString =
+      typeof query === 'string' ? query : getMediaQuery(query, comparison);
+    const mediaQuery = window.matchMedia(mediaQueryString);
 
-    const handler = (event: MediaQueryListEvent) => {
-      setMatches(event.matches);
+    const updateMatches = (e: MediaQueryListEvent | MediaQueryList) => {
+      setMatches(e.matches);
     };
 
-    mediaQuery.addEventListener('change', handler);
-    return () => mediaQuery.removeEventListener('change', handler);
-  }, [query]);
+    // Set initial value
+    updateMatches(mediaQuery);
+
+    // Add listener
+    mediaQuery.addEventListener('change', updateMatches);
+
+    // Cleanup
+    return () => {
+      mediaQuery.removeEventListener('change', updateMatches);
+    };
+  }, [query, comparison]);
 
   return matches;
 };

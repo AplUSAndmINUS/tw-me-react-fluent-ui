@@ -1,5 +1,6 @@
 import React from 'react';
-import { initializeIcons } from '@fluentui/react';
+import { initializeIcons } from '@fluentui/font-icons-mdl2';
+
 import {
   ThemeContextType,
   ThemeMode,
