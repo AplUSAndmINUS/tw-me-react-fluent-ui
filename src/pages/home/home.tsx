@@ -5,8 +5,8 @@ import { ViewportGrid } from '../../theme/layouts/grid-components';
 export const Home: React.FC = () => {
   return (
     <ViewportGrid
-      leftChildren={<div>Left Content</div>}
-      rightChildren={<div>This is my Home Page!</div>}
+      leftChildren={<p>Left Content</p>}
+      rightChildren={<p>This is my Home Page!</p>}
       reversed={false}
       columns={{
         left: 4,
