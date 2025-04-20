@@ -66,10 +66,20 @@ export const Navigation: React.FC = () => {
       boxShadow: theme.shadows.menu,
     },
     menuButton: {
-      position: 'fixed' as const,
-      top: theme.spacing.s,
-      [isLeftHanded ? 'left' : 'right']: theme.spacing.s,
-      zIndex: theme.zIndices.menu + 1,
+      backgroundColor: 'transparent',
+      border: 'none',
+      borderRadius: '50%',
+      width: '40px',
+      height: '40px',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      cursor: 'pointer',
+      padding: theme.spacing.s,
+      color: theme.palette.neutralPrimary,
+      margin: '0 4px',
+    },
+    menuButtonWithText: {
       backgroundColor: 'transparent',
       border: 'none',
       borderRadius: '50%',
@@ -81,8 +91,9 @@ export const Navigation: React.FC = () => {
       justifyContent: 'center',
       gap: theme.spacing.xxs,
       cursor: 'pointer',
-      padding: theme.spacing.m,
+      padding: theme.spacing.s,
       color: theme.palette.neutralPrimary,
+      margin: '0 4px',
     },
     menuIcon: {
       fontSize: theme.typography.fontSizes.clamp6,
@@ -146,20 +157,43 @@ export const Navigation: React.FC = () => {
       {/* Mobile Navigation */}
       {!isDesktop && (
         <>
-          <button
-            type='button'
-            onClick={toggleMenu}
-            style={menuStyles.menuButton}
-            title='Toggle Menu'
+          <GridContainer
+            display='flex'
+            flexDirection='row'
+            justifyContent='flex-end'
+            alignItems='center'
+            position='fixed'
+            top={0}
+            right={0}
+            padding={theme.spacing.m}
+            style={{
+              zIndex: theme.zIndices.menu + 1,
+              backgroundColor: 'transparent',
+            }}
           >
-            <FluentIcon
-              iconName={isMobileMenuOpen ? 'ChromeClose' : 'GlobalNavButton'}
-              size='large'
-              color={theme.palette.themePrimary}
-              style={menuStyles.menuIcon}
-            />
-            {!isMobileMenuOpen && <span style={menuStyles.menuText}>Menu</span>}
-          </button>
+            <button type='button' style={menuStyles.menuButton}>
+              Toggle Theme
+            </button>
+            <button type='button' style={menuStyles.menuButton}>
+              Settings
+            </button>
+            <button
+              type='button'
+              onClick={toggleMenu}
+              style={menuStyles.menuButtonWithText}
+              title='Toggle Menu'
+            >
+              <FluentIcon
+                iconName={isMobileMenuOpen ? 'ChromeClose' : 'GlobalNavButton'}
+                size='large'
+                color={theme.palette.themePrimary}
+                style={menuStyles.menuIcon}
+              />
+              {!isMobileMenuOpen && (
+                <span style={menuStyles.menuText}>Menu</span>
+              )}
+            </button>
+          </GridContainer>
 
           <GridContainer
             display='flex'
@@ -265,6 +299,17 @@ export const Navigation: React.FC = () => {
                 </div>
               </div>
             ))}
+            {/* {isMobile && {
+              <div
+                key={item.path}
+                style={{
+                  position: 'relative',
+                  width: '100%',
+                }}
+              >
+                <FluentIcon iconName='LinktreeLogo' size='large' />
+              </div>
+            }} */}
           </GridContainer>
         </GridContainer>
       )}
