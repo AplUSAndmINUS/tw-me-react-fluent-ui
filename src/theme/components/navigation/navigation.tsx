@@ -47,7 +47,7 @@ const navItems: NavItem[] = [
 
 export const Navigation: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
-  const { layoutPreference } = useAppTheme();
+  const { layoutPreference, theme } = useAppTheme();
   const isDesktop = useMediaQuery('(min-width: 1366px)');
   const isLeftHanded = layoutPreference === 'left-handed';
 
@@ -61,27 +61,83 @@ export const Navigation: React.FC = () => {
         ? 'translateX(0)'
         : `translateX(${isLeftHanded ? '-100%' : '100%'})`,
       transition: 'transform 0.3s ease-in-out',
+      background: theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
+      zIndex: theme.zIndices.menu,
+      boxShadow: theme.shadows.menu,
     },
-    button: {
-      position: 'absolute' as const,
-      top: '1rem',
-      right: isLeftHanded ? '-3rem' : 'auto',
-      left: isLeftHanded ? 'auto' : '-3rem',
+    menuButton: {
+      position: 'fixed' as const,
+      top: theme.spacing.s,
+      [isLeftHanded ? 'left' : 'right']: theme.spacing.s,
+      zIndex: theme.zIndices.menu + 1,
+      backgroundColor: 'transparent',
+      border: 'none',
+      borderRadius: '50%',
+      width: '40px',
+      height: '60px',
+      display: 'flex',
+      flexDirection: 'column' as const,
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.spacing.xxs,
+      cursor: 'pointer',
+      padding: theme.spacing.m,
+      color: theme.palette.neutralPrimary,
     },
-    h3: {
-      textAlign: isLeftHanded ? 'right' : ('left' as 'right' | 'left'),
+    menuIcon: {
+      fontSize: theme.typography.fontSizes.clamp6,
+      transition: theme.animations.transitions.button,
+      transform: isMobileMenuOpen ? 'rotate(180deg)' : 'rotate(0)',
+    },
+    menuText: {
+      fontSize: theme.typography.fontSizes.clamp4,
+      letterSpacing: theme.typography.letterSpacing.tight,
+      fontWeight: theme.typography.fontWeights.semiBold,
+      margin: '-1rem 0 0',
+      color: theme.palette.themePrimary,
+      textTransform: 'lowercase' as const,
+    },
+    h2: {
+      textAlign: (isLeftHanded
+        ? 'left'
+        : 'right') as React.CSSProperties['textAlign'],
+      color: theme.palette.themePrimary,
+      fontFamily: theme.typography.fonts.h2.fontFamily,
+      fontSize: theme.typography.fonts.h2.fontSize,
+      fontWeight: theme.typography.fonts.h3.fontWeight,
+      letterSpacing: theme.typography.fonts.h2.letterSpacing,
+      // '&:hover': {
+      //   color: theme.semanticColors.linkHovered,
+      // },
     },
     navItem: {
       textDecoration: 'none',
-      color: 'var(--text-primary)',
-      fontSize: '1.5rem',
+      textAlign: (isLeftHanded
+        ? 'left'
+        : 'right') as React.CSSProperties['textAlign'],
+      color: theme.palette.themePrimary,
+      fontFamily: theme.typography.fonts.medium.fontFamily,
+      fontSize: theme.typography.fonts.medium.fontSize,
+      fontWeight: theme.typography.fonts.medium.fontWeight,
+      letterSpacing: theme.typography.fonts.medium.letterSpacing,
+      width: '75vw',
+      borderBottom: `1px solid ${theme.palette.themeSecondary}`,
+      paddingBottom: theme.spacing.s,
+      // '&:hover': {
+      //   color: theme.palette.themePrimary,
+      //   borderBottom: `3px solid ${theme.semanticColors.linkHovered}`,
+      // },
     },
     navTooltip: {
       position: 'absolute',
       top: '50%',
       [isLeftHanded ? 'left' : 'right']: '100%',
       transform: 'translateY(-50%)',
-      padding: '0.5rem 1rem',
+      padding: `${theme.spacing.xs} ${theme.spacing.s}`,
+      backgroundColor: theme.palette.neutralLight,
+      color: theme.palette.neutralPrimary,
+      borderRadius: '4px',
+      boxShadow: theme.shadows.tooltip,
     },
   };
 
@@ -89,54 +145,60 @@ export const Navigation: React.FC = () => {
     <>
       {/* Mobile Navigation */}
       {!isDesktop && (
-        <GridContainer
-          display='flex'
-          flexDirection='column'
-          position='fixed'
-          top={0}
-          right={isLeftHanded ? 'auto' : 0}
-          left={isLeftHanded ? 0 : 'auto'}
-          height='100vh'
-          width='250px'
-          style={menuStyles.root}
-        >
-          <GridContainer
-            display='flex'
-            flexDirection='column'
-            gap='0.25rem'
-            alignItems='center'
-            justifyContent='center'
+        <>
+          <button
+            type='button'
+            onClick={toggleMenu}
+            style={menuStyles.menuButton}
+            title='Toggle Menu'
           >
-            <button
-              type='button'
-              onClick={toggleMenu}
-              style={menuStyles.button}
-              title='Toggle Menu'
-            >
-              <FluentIcon iconName='Menu' size={getIconSize()} />
-            </button>
-            <h3 style={menuStyles.h3}>Menu</h3>
-          </GridContainer>
+            <FluentIcon
+              iconName={isMobileMenuOpen ? 'ChromeClose' : 'GlobalNavButton'}
+              size='large'
+              color={theme.palette.themePrimary}
+              style={menuStyles.menuIcon}
+            />
+            {!isMobileMenuOpen && <span style={menuStyles.menuText}>Menu</span>}
+          </button>
 
           <GridContainer
             display='flex'
             flexDirection='column'
-            alignItems={isLeftHanded ? 'flex-start' : 'flex-end'}
-            justifyContent='center'
-            gap='1rem'
-            padding='2rem'
+            position='fixed'
+            top={0}
+            right={isLeftHanded ? 'auto' : 0}
+            left={isLeftHanded ? 0 : 'auto'}
+            height='100vh'
+            width='100vw'
+            style={menuStyles.root}
           >
-            {navItems.map((item) => (
-              <a
-                key={item.path}
-                href={item.path}
-                style={menuStyles.navItem}
-              >
-                <h3 style={menuStyles.h3}>{item.label}</h3>
-              </a>
-            ))}
+            <GridContainer
+              display='flex'
+              flexDirection='column'
+              gap='0.25rem'
+              alignItems='center'
+              justifyContent='center'
+              padding='2rem 0'
+            >
+              <h2 style={menuStyles.h2}>&nbsp;</h2>
+            </GridContainer>
+
+            <GridContainer
+              display='flex'
+              flexDirection='column'
+              alignItems={isLeftHanded ? 'flex-start' : 'flex-end'}
+              justifyContent='center'
+              gap='1rem'
+              padding='2rem'
+            >
+              {navItems.map((item) => (
+                <a key={item.path} href={item.path} style={menuStyles.navItem}>
+                  <h2 style={menuStyles.h2}>{item.label}</h2>
+                </a>
+              ))}
+            </GridContainer>
           </GridContainer>
-        </GridContainer>
+        </>
       )}
 
       {/* Desktop Navigation */}
