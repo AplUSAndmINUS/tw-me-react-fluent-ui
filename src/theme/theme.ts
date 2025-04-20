@@ -134,12 +134,16 @@ export const shadows = {
   hero: '0 16px 48px rgba(0, 0, 0, 0.32)',
   modal: '0 32px 96px rgba(0, 0, 0, 0.4)',
   toast: '0 16px 48px rgba(0, 0, 0, 0.32)',
+  menu: '0 0 20px rgba(0, 0, 0, 0.15)',
 };
 
 // Base gradients definition
 const baseGradients = {
   dark: {
     solid: '#1F1F1F',
+    background:
+      'radial-gradient(circle at center, #262626 0%, #212121 30%, #1C1C1C 70%, #171717 100%)',
+    menu: 'radial-gradient(circle at center, #2A2A2A 0%, #242424 30%, #1F1F1F 70%, #1A1A1A 100%)',
     radial:
       'radial-gradient(circle at center, #2A2A2A 0%, #242424 30%, #1F1F1F 70%, #1A1A1A 100%)',
     vignette: 'radial-gradient(circle at center, transparent 0%, #1A1A1A 100%)',
@@ -148,8 +152,11 @@ const baseGradients = {
   },
   light: {
     solid: '#FFFFFF',
+    background:
+      'radial-gradient(circle at center, #FEFEFE 0%, #F8F8F8 30%, #F2F2F2 70%, #ECECEC 100%)',
+    menu: 'radial-gradient(circle at center, #FFFFFF 0%, #F0F0F0 30%, #E8E8E8 70%, #E0E0E0 100%)',
     radial:
-      'radial-gradient(circle at center, #FFFFFF 0%, #F8F8F8 30%, #F5F5F5 70%, #F0F0F0 100%)',
+      'radial-gradient(circle at center, #FFFFFF 0%, #F0F0F0 30%, #E8E8E8 70%, #E0E0E0 100%)',
     vignette: 'radial-gradient(circle at center, transparent 0%, #F0F0F0 100%)',
     linear:
       'linear-gradient(90deg, #F8F8F8 0%, #FFFFFF 50%, #F8F8F8 100%) no-repeat center',
@@ -174,7 +181,7 @@ const baseGradients = {
 // Typography configuration
 export const typography = {
   fontFamilies: {
-    base: 'Roboto Flex, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
+    base: 'Roboto Flex, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", system-ui, sans-serif',
     mono: 'Roboto Mono, monospace',
     heading: 'proxima-nova, sans-serif',
     headingH3:
@@ -186,7 +193,7 @@ export const typography = {
     h4: '-apple-system, BlinkMacSystemFont, roboto, Helvetica, "Helvetica Neue", Arial, sans-serif',
     h5: '-apple-system, BlinkMacSystemFont, roboto, Helvetica, "Helvetica Neue", Arial, sans-serif',
     h6: 'roboto, "Helvetica Neue", Arial, sans-serif',
-    p: 'Roboto Flex, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
+    p: 'Roboto Flex, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", system-ui, sans-serif',
   },
   fontSizes: {
     xs: 'clamp(0.25rem, 0.5cqi, 0.25rem)',
@@ -588,7 +595,7 @@ export const lightTheme: IExtendedTheme = createExtendedTheme(
       themeDarker: '#263950', // Darkest blue
       themeLighter: '#F0F3F6', // Light blue-gray
       themeLighterAlt: '#F8FAFC', // Lightest blue-gray
-      neutralPrimary: '#323130', // Dark gray for text
+      neutralPrimary: '#333333', // Dark gray for text
       neutralSecondary: '#605E5C', // Medium gray for secondary text
       neutralTertiary: '#A19F9D', // Light gray for tertiary text
       neutralTertiaryAlt: '#C8C6C4', // Alternate light gray
@@ -596,6 +603,7 @@ export const lightTheme: IExtendedTheme = createExtendedTheme(
       neutralQuaternaryAlt: '#E1DFDD', // Alternate very light gray
       neutralDark: '#201F1E', // Very dark gray
       neutralLight: '#FFFFFF', // White
+      accent: '#6B89A8',
     },
     semanticColors: {
       bodyText: '#323130',
@@ -635,6 +643,7 @@ export const darkTheme: IExtendedTheme = createExtendedTheme(
       neutralQuaternaryAlt: '#605E5C', // Alt dark gray
       neutralDark: '#201F1E', // Very dark gray
       neutralLight: '#292827', // Slightly lighter than background
+      accent: '#CAD9F2',
     },
     semanticColors: {
       bodyText: '#FFFFFF',
@@ -719,6 +728,7 @@ export const protanopiaTheme: IExtendedTheme = createExtendedTheme(
       neutralQuaternaryAlt: '#2D8D00',
       neutralDark: '#004578',
       neutralLight: '#f3f2f1',
+      accent: '#A5C0E1',
     },
     semanticColors: {
       bodyText: '#333333',
@@ -758,6 +768,7 @@ export const deuteranopiaTheme: IExtendedTheme = createExtendedTheme(
       neutralQuaternaryAlt: '#4894FE',
       neutralDark: '#004578',
       neutralLight: '#f3f2f1',
+      accent: '#4894FE',
     },
     semanticColors: {
       bodyText: '#333333',
@@ -797,6 +808,7 @@ export const tritanopiaTheme: IExtendedTheme = createExtendedTheme(
       neutralQuaternaryAlt: '#107C10',
       neutralDark: '#A4262C',
       neutralLight: '#f3f2f1',
+      accent: '#107C10',
     },
     semanticColors: {
       bodyText: '#333333',
@@ -867,7 +879,7 @@ export const switchTheme = (
 
 export const containerStyles = {
   containerType: 'inline-size',
-  containerName: 'font-container'
+  containerName: 'font-container',
 } as const;
 
 // Additional semantic color mappings for UI components
@@ -970,21 +982,23 @@ export const THEME_STORAGE_KEY = 'app-theme-mode';
 
 // Theme utility functions
 export const getInitialThemeMode = (): ThemeMode => {
-  if (typeof window === 'undefined') return 'light';
-
-  // Check localStorage
-  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) as ThemeMode;
-  if (savedTheme && themeMap[savedTheme]) return savedTheme;
-
-  // Check system preference
-  if (
-    window.matchMedia &&
-    window.matchMedia('(prefers-color-scheme: dark)').matches
-  ) {
-    return 'dark';
-  }
-
   return 'light';
+  // 4/17: commenting out for now so I can style the app in light mode
+  // if (typeof window === 'undefined') return 'light';
+
+  // // Check localStorage
+  // const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) as ThemeMode;
+  // if (savedTheme && themeMap[savedTheme]) return savedTheme;
+
+  // // Check system preference
+  // // if (
+  // //   window.matchMedia &&
+  // //   window.matchMedia('(prefers-color-scheme: dark)').matches
+  // // ) {
+  // //   return 'dark';
+  // // }
+
+  // return 'light';
 };
 
 export const applyThemeToDocument = (themeMode: ThemeMode) => {
