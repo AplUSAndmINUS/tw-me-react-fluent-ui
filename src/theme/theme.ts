@@ -22,6 +22,7 @@ export interface IExtendedSpacing extends ISpacing {
   xxl: string;
   xxxl: string;
   xxxxl: string;
+  menuButton: string;
 }
 
 // Base font size for rem calculations (16px)
@@ -66,6 +67,7 @@ export const spacing: IExtendedSpacing = {
   xxl: '2.5rem',
   xxxl: '3rem',
   xxxxl: '4rem',
+  menuButton: '0.5rem 1rem 0 0',
 };
 
 // Z-index system
