@@ -47,13 +47,25 @@ const navItems: NavItem[] = [
 
 export const Navigation: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
-  const { layoutPreference, theme } = useAppTheme();
+  const [isMenuHovered, setIsMenuHovered] = React.useState(false);
+  const [isSettingsHovered, setIsSettingsHovered] = React.useState(false);
+  const [isThemeFading, setIsThemeFading] = React.useState(false);
+  const [isThemeHovered, setIsThemeHovered] = React.useState(false);
+  const { layoutPreference, theme, themeMode, toggleTheme } = useAppTheme();
   const isDesktop = useMediaQuery('(min-width: 1366px)');
   const isLeftHanded = layoutPreference === 'left-handed';
 
   const getIconSize = () => (isDesktop ? 'large' : 'medium');
 
   const toggleMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
+
+  const handleThemeClick = () => {
+    setIsThemeFading(true);
+    setTimeout(() => {
+      toggleTheme();
+      setIsThemeFading(false);
+    }, 150); // Half of transition duration for smooth crossfade
+  };
 
   const menuStyles = {
     root: {
@@ -104,7 +116,7 @@ export const Navigation: React.FC = () => {
       fontSize: theme.typography.fontSizes.clamp4,
       letterSpacing: theme.typography.letterSpacing.tight,
       fontWeight: theme.typography.fontWeights.semiBold,
-      margin: '-1rem 0 0',
+      margin: '-0.5rem 0 0',
       color: theme.palette.themePrimary,
       textTransform: 'lowercase' as const,
     },
@@ -160,28 +172,64 @@ export const Navigation: React.FC = () => {
           <GridContainer
             display='flex'
             flexDirection='row'
-            justifyContent='flex-end'
+            justifyContent={isLeftHanded ? 'flex-start' : 'flex-end'}
             alignItems='center'
             position='fixed'
             top={0}
-            right={0}
+            right={isLeftHanded ? 'auto' : 0}
+            left={isLeftHanded ? 0 : 'auto'}
             padding={theme.spacing.m}
             style={{
               zIndex: theme.zIndices.menu + 1,
               backgroundColor: 'transparent',
             }}
           >
-            <button type='button' style={menuStyles.menuButton}>
-              Toggle Theme
+            <button
+              type='button'
+              style={menuStyles.menuButton}
+              title='Toggle Theme'
+              onClick={handleThemeClick}
+              onMouseEnter={() => setIsThemeHovered(true)}
+              onMouseLeave={() => setIsThemeHovered(false)}
+            >
+              <FluentIcon
+                iconName={themeMode === 'dark' ? 'Contrast' : 'Light'}
+                size='large'
+                isDarkMode={theme.isInverted}
+                variant='primary'
+                style={{
+                  opacity: isThemeFading ? 0 : 1,
+                  transition:
+                    'opacity 0.3s ease-in-out, transform 0.3s ease-in-out',
+                  transform: `${themeMode === 'light' ? 'scale(1.15)' : 'scale(1)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
+                }}
+              />
             </button>
-            <button type='button' style={menuStyles.menuButton}>
-              Settings
+            <button
+              type='button'
+              style={menuStyles.menuButton}
+              title='Settings'
+              onMouseEnter={() => setIsSettingsHovered(true)}
+              onMouseLeave={() => setIsSettingsHovered(false)}
+            >
+              <FluentIcon
+                iconName={'Settings'}
+                size='large'
+                isDarkMode={theme.isInverted}
+                variant='primary'
+                style={{
+                  transform: isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)',
+                  transition: 'transform 0.3s ease-in-out',
+                }}
+              />
             </button>
             <button
               type='button'
               onClick={toggleMenu}
               style={menuStyles.menuButtonWithText}
               title='Toggle Menu'
+              onMouseEnter={() => setIsMenuHovered(true)}
+              onMouseLeave={() => setIsMenuHovered(false)}
             >
               <FluentIcon
                 iconName={isMobileMenuOpen ? 'ChromeClose' : 'GlobalNavButton'}
@@ -189,8 +237,17 @@ export const Navigation: React.FC = () => {
                 color={theme.palette.themePrimary}
                 style={menuStyles.menuIcon}
               />
-              {!isMobileMenuOpen && (
-                <span style={menuStyles.menuText}>Menu</span>
+              {(isMenuHovered || !isMobileMenuOpen) && (
+                <span
+                  style={{
+                    ...menuStyles.menuText,
+                    display:
+                      isMenuHovered && !isMobileMenuOpen ? 'block' : 'none',
+                    transition: 'opacity 0.2s ease-in-out',
+                  }}
+                >
+                  Menu
+                </span>
               )}
             </button>
           </GridContainer>
