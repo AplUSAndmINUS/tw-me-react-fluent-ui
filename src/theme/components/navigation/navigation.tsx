@@ -77,24 +77,11 @@ export const Navigation: React.FC = () => {
       zIndex: theme.zIndices.menu,
       boxShadow: theme.shadows.menu,
     },
-    menuButton: {
-      backgroundColor: 'transparent',
-      border: 'none',
-      borderRadius: '50%',
-      width: '40px',
-      height: '40px',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      cursor: 'pointer',
-      padding: theme.spacing.s,
-      color: theme.palette.neutralPrimary,
-      margin: '0 4px',
-    },
     menuButtonWithText: {
       backgroundColor: 'transparent',
       border: 'none',
       borderRadius: '50%',
+      position: 'relative' as const,
       width: '40px',
       height: '60px',
       display: 'flex',
@@ -129,6 +116,7 @@ export const Navigation: React.FC = () => {
       fontSize: theme.typography.fonts.h2.fontSize,
       fontWeight: theme.typography.fonts.h3.fontWeight,
       letterSpacing: theme.typography.fonts.h2.letterSpacing,
+      lineHeight: theme.typography.lineHeights.tight,
       // '&:hover': {
       //   color: theme.semanticColors.linkHovered,
       // },
@@ -175,10 +163,11 @@ export const Navigation: React.FC = () => {
             justifyContent={isLeftHanded ? 'flex-start' : 'flex-end'}
             alignItems='center'
             position='fixed'
+            gap='1.5rem'
             top={0}
             right={isLeftHanded ? 'auto' : 0}
             left={isLeftHanded ? 0 : 'auto'}
-            padding={theme.spacing.m}
+            padding={theme.spacing.l}
             style={{
               zIndex: theme.zIndices.menu + 1,
               backgroundColor: 'transparent',
@@ -186,7 +175,7 @@ export const Navigation: React.FC = () => {
           >
             <button
               type='button'
-              style={menuStyles.menuButton}
+              style={menuStyles.menuButtonWithText}
               title='Toggle Theme'
               onClick={handleThemeClick}
               onMouseEnter={() => setIsThemeHovered(true)}
@@ -195,19 +184,39 @@ export const Navigation: React.FC = () => {
               <FluentIcon
                 iconName={themeMode === 'dark' ? 'Contrast' : 'Light'}
                 size='large'
-                isDarkMode={theme.isInverted}
-                variant='primary'
+                color={theme.palette.themePrimary}
                 style={{
+                  ...menuStyles.menuIcon,
                   opacity: isThemeFading ? 0 : 1,
                   transition:
                     'opacity 0.3s ease-in-out, transform 0.3s ease-in-out',
                   transform: `${themeMode === 'light' ? 'scale(1.15)' : 'scale(1)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
                 }}
               />
+              {(isThemeHovered || !isMobileMenuOpen) && (
+                <span
+                  style={{
+                    ...menuStyles.menuText,
+                    position: 'absolute',
+                    top: '100%',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    opacity: isThemeHovered && !isMobileMenuOpen ? 1 : 0,
+                    visibility:
+                      isThemeHovered && !isMobileMenuOpen
+                        ? 'visible'
+                        : 'hidden',
+                    transition:
+                      'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+                  }}
+                >
+                  Toggle Theme
+                </span>
+              )}
             </button>
             <button
               type='button'
-              style={menuStyles.menuButton}
+              style={menuStyles.menuButtonWithText}
               title='Settings'
               onMouseEnter={() => setIsSettingsHovered(true)}
               onMouseLeave={() => setIsSettingsHovered(false)}
@@ -215,13 +224,33 @@ export const Navigation: React.FC = () => {
               <FluentIcon
                 iconName={'Settings'}
                 size='large'
-                isDarkMode={theme.isInverted}
-                variant='primary'
+                color={theme.palette.themePrimary}
                 style={{
+                  ...menuStyles.menuIcon,
                   transform: isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)',
                   transition: 'transform 0.3s ease-in-out',
                 }}
               />
+              {(isSettingsHovered || !isMobileMenuOpen) && (
+                <span
+                  style={{
+                    ...menuStyles.menuText,
+                    position: 'absolute',
+                    top: '100%',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    opacity: isSettingsHovered && !isMobileMenuOpen ? 1 : 0,
+                    visibility:
+                      isSettingsHovered && !isMobileMenuOpen
+                        ? 'visible'
+                        : 'hidden',
+                    transition:
+                      'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+                  }}
+                >
+                  Settings
+                </span>
+              )}
             </button>
             <button
               type='button'
@@ -241,9 +270,15 @@ export const Navigation: React.FC = () => {
                 <span
                   style={{
                     ...menuStyles.menuText,
-                    display:
-                      isMenuHovered && !isMobileMenuOpen ? 'block' : 'none',
-                    transition: 'opacity 0.2s ease-in-out',
+                    position: 'absolute',
+                    top: '100%',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    opacity: isMenuHovered && !isMobileMenuOpen ? 1 : 0,
+                    visibility:
+                      isMenuHovered && !isMobileMenuOpen ? 'visible' : 'hidden',
+                    transition:
+                      'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
                   }}
                 >
                   Menu
