@@ -264,7 +264,11 @@ export const Navigation: React.FC = () => {
                 iconName={isMobileMenuOpen ? 'ChromeClose' : 'GlobalNavButton'}
                 size='large'
                 color={theme.palette.themePrimary}
-                style={menuStyles.menuIcon}
+                style={{
+                  ...menuStyles.menuIcon,
+                  transform: `${isMenuHovered ? 'scale(1.15)' : 'scale(1)'} ${isMobileMenuOpen ? 'rotate(180deg)' : 'rotate(0)'}`,
+                  transition: 'transform 0.3s ease-in-out',
+                }}
               />
               {(isMenuHovered || !isMobileMenuOpen) && (
                 <span
