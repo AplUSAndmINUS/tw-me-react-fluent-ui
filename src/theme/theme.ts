@@ -144,8 +144,8 @@ const baseGradients = {
   dark: {
     solid: '#1F1F1F',
     background:
-      'radial-gradient(circle at center, #262626 0%, #212121 30%, #1C1C1C 70%, #171717 100%)',
-    menu: 'radial-gradient(circle at center, #2A2A2A 0%, #242424 30%, #1F1F1F 70%, #1A1A1A 100%)',
+      'radial-gradient(circle at 20% 50%, #262626 0%, #212121 30%, #1C1C1C 70%, #171717 100%)',
+    menu: 'radial-gradient(circle at 80% 50%, #2A2A2A 0%, #4D4D4D 30%, #242424 70%, #1A1A1A 100%)',
     radial:
       'radial-gradient(circle at center, #2A2A2A 0%, #242424 30%, #1F1F1F 70%, #1A1A1A 100%)',
     vignette: 'radial-gradient(circle at center, transparent 0%, #1A1A1A 100%)',
@@ -155,7 +155,7 @@ const baseGradients = {
   light: {
     solid: '#FFFFFF',
     background:
-      'radial-gradient(circle at center, #FEFEFE 0%, #F8F8F8 30%, #F2F2F2 70%, #ECECEC 100%)',
+      'radial-gradient(circle at 20% 50%, #FEFEFE 0%, #F8F8F8 30%, #F2F2F2 70%, #ECECEC 100%)',
     menu: 'radial-gradient(circle at center, #FFFFFF 0%, #F0F0F0 30%, #E8E8E8 70%, #E0E0E0 100%)',
     radial:
       'radial-gradient(circle at center, #FFFFFF 0%, #F0F0F0 30%, #E8E8E8 70%, #E0E0E0 100%)',
