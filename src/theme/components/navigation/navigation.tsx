@@ -5,6 +5,7 @@ import { useAppTheme } from '../../ThemeProvider';
 import { GridContainer } from '../../layouts/grid-components';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { FluentIconProps } from '../fluent-icon/fluent-icon';
+import LinktreeLogo from '../../../assets/svgs/LinktreeLogo';
 
 interface NavItem {
   label: string;
@@ -134,10 +135,13 @@ export const Navigation: React.FC = () => {
       width: '75vw',
       borderBottom: `1px solid ${theme.palette.themeSecondary}`,
       paddingBottom: theme.spacing.s,
-      // '&:hover': {
-      //   color: theme.palette.themePrimary,
-      //   borderBottom: `3px solid ${theme.semanticColors.linkHovered}`,
-      // },
+      display: 'flex',
+      justifyContent: isLeftHanded ? 'flex-start' : 'flex-end',
+      '& > svg': {
+        alignSelf: isLeftHanded ? 'flex-start' : 'flex-end',
+        width: '120px',
+        height: '25px',
+      },
     },
     navTooltip: {
       position: 'absolute',
@@ -326,6 +330,22 @@ export const Navigation: React.FC = () => {
                   <h2 style={menuStyles.h2}>{item.label}</h2>
                 </a>
               ))}
+              <a
+                key={'Linktree'}
+                href={'https://linktr.ee/aplusandminus'}
+                target='_blank'
+                rel='noreferrer'
+                style={{
+                  ...menuStyles.navItem,
+                  borderBottom: 'none',
+                  paddingTop: '0.5rem'
+                }}
+              >
+                <LinktreeLogo
+                  isDarkMode={themeMode === 'dark'}
+                  className='linktree-logo'
+                />
+              </a>
             </GridContainer>
           </GridContainer>
         </>
