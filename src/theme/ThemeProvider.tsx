@@ -1,11 +1,12 @@
 import React from 'react';
 import { initializeIcons } from '@fluentui/font-icons-mdl2';
 
+import { useUserPreferencesStore } from '../store/store-specs/userPreferencesStore';
+
 import {
   ThemeContextType,
   ThemeMode,
   themeMap,
-  getInitialThemeMode,
   applyThemeToDocument,
   IExtendedTheme,
 } from './theme';
@@ -39,13 +40,12 @@ const ThemeContext = React.createContext<
 // Custom hook for using the theme context
 export const useAppTheme = () => React.useContext(ThemeContext);
 
-// ThemeProvider componentu
+// ThemeProvider component
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [themeMode, setThemeMode] = React.useState<ThemeMode>(
-    getInitialThemeMode()
-  );
+  const { preferences, setPreference, toggleTheme } = useUserPreferencesStore();
+  const themeMode = preferences.themeMode;
   const [theme, setTheme] = React.useState(themeMap[themeMode]);
 
   // New state for reading direction and layout preferences
@@ -65,14 +65,15 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     const handleChange = (e: MediaQueryListEvent) => {
-      if (!localStorage.getItem('app-theme-mode')) {
-        setThemeMode(e.matches ? 'dark' : 'light');
+      // Only update if user hasn't explicitly set a theme
+      if (!preferences.themeMode) {
+        setPreference('themeMode', e.matches ? 'dark' : 'light');
       }
     };
 
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
+  }, [preferences.themeMode, setPreference]);
 
   // Handle reading direction changes
   React.useEffect(() => {
@@ -95,16 +96,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
         mode
       )
     ) {
-      setThemeMode(mode);
+      setPreference('themeMode', mode);
     }
-  };
-
-  // Toggle between light and dark themes only
-  const toggleTheme = () => {
-    setThemeMode((prevMode) => {
-      if (prevMode === 'light') return 'dark';
-      return 'light';
-    });
   };
 
   // Toggle reading direction
@@ -122,7 +115,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   const value = {
     theme,
     themeMode,
-    setThemeMode,
+    setThemeMode: (mode: ThemeMode) => setPreference('themeMode', mode),
     toggleTheme,
     setAccessibilityTheme,
     // New values and functions

@@ -1,7 +1,7 @@
 import React, { Suspense } from 'react';
 
 import { useStore } from './store/store';
-import { ThemeProvider } from './theme/ThemeProvider';
+import { ThemeProvider, useAppTheme } from './theme/ThemeProvider';
 import { Navigation } from './theme/components/navigation/navigation';
 import './styles/_app.scss';
 // Lazy load components
@@ -18,8 +18,18 @@ const GitHub = React.lazy(() => import('./pages/github/github'));
 const Music = React.lazy(() => import('./pages/music/music'));
 const Portfolio = React.lazy(() => import('./pages/portfolio/portfolio'));
 
-const App: React.FC = () => {
+const AppContent: React.FC = () => {
   const { currentView, currentPostId } = useStore();
+  const { theme, themeMode } = useAppTheme();
+
+  React.useEffect(() => {
+    // Apply background to body
+    document.body.style.background =
+      theme.gradients[themeMode === 'dark' ? 'dark' : 'light'].background;
+    document.body.style.margin = '0';
+    document.body.style.padding = '0';
+    document.body.style.minHeight = '100vh';
+  }, [theme, themeMode]);
 
   const renderView = () => {
     switch (currentView) {
@@ -64,11 +74,17 @@ const App: React.FC = () => {
 
   return (
     <>
-      <ThemeProvider>
-        <Navigation />
-        <Suspense fallback={<div>Loading...</div>}>{renderView()}</Suspense>
-      </ThemeProvider>
+      <Navigation />
+      <Suspense fallback={<div>Loading...</div>}>{renderView()}</Suspense>
     </>
+  );
+};
+
+const App: React.FC = () => {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 };
 
