@@ -1,5 +1,6 @@
 import React from 'react';
 import { mergeStyles } from '@fluentui/react';
+import { useAppTheme } from '../../theme/ThemeProvider';
 
 interface FacebookIconProps {
   isDarkMode?: boolean;
@@ -8,10 +9,10 @@ interface FacebookIconProps {
 }
 
 export const FacebookIcon: React.FC<FacebookIconProps> = ({
-  isDarkMode = false,
   className,
   style,
 }) => {
+  const { theme } = useAppTheme();
   const rootClass = mergeStyles(
     {
       width: '24px',
@@ -24,15 +25,15 @@ export const FacebookIcon: React.FC<FacebookIconProps> = ({
     <svg
       className={rootClass}
       style={style}
-      aria-label='Facebook'
-      viewBox='0 0 24 24'
       xmlns='http://www.w3.org/2000/svg'
+      viewBox='0 0 24 24'
+      fill='none'
     >
       <path
-        d='M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z'
-        fill={isDarkMode ? 'var(--darker-white)' : 'var(--light-black)'}
+        d='M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z'
+        fill={theme.palette.themePrimary}
       />
-      </svg>
+    </svg>
   );
 };
 
