@@ -6,6 +6,7 @@ import { GridContainer } from '../../layouts/grid-components';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { FluentIconProps } from '../fluent-icon/fluent-icon';
 import LinktreeLogo from '../../../assets/svgs/LinktreeLogo';
+import { getSocialIcons } from '../../../services/constants/social-icons';
 
 interface NavItem {
   label: string;
@@ -81,10 +82,9 @@ export const Navigation: React.FC = () => {
     menuButtonWithText: {
       backgroundColor: 'transparent',
       border: 'none',
-      borderRadius: '50%',
       position: 'relative' as const,
       width: '40px',
-      height: '60px',
+      height: '40px',
       display: 'flex',
       flexDirection: 'column' as const,
       alignItems: 'center',
@@ -94,6 +94,9 @@ export const Navigation: React.FC = () => {
       padding: theme.spacing.s,
       color: theme.palette.neutralPrimary,
       margin: '0 4px',
+      '&:focus': {
+        outline: 'none',
+      },
     },
     menuIcon: {
       fontSize: theme.typography.fontSizes.clamp6,
@@ -104,7 +107,7 @@ export const Navigation: React.FC = () => {
       fontSize: theme.typography.fontSizes.clamp4,
       letterSpacing: theme.typography.letterSpacing.tight,
       fontWeight: theme.typography.fontWeights.semiBold,
-      margin: '-0.5rem 0 0',
+      margin: '0',
       color: theme.palette.themePrimary,
       textTransform: 'lowercase' as const,
     },
@@ -118,9 +121,6 @@ export const Navigation: React.FC = () => {
       fontWeight: theme.typography.fonts.h3.fontWeight,
       letterSpacing: theme.typography.fonts.h2.letterSpacing,
       lineHeight: theme.typography.lineHeights.tight,
-      // '&:hover': {
-      //   color: theme.semanticColors.linkHovered,
-      // },
     },
     navItem: {
       textDecoration: 'none',
@@ -182,6 +182,8 @@ export const Navigation: React.FC = () => {
               style={menuStyles.menuButtonWithText}
               title='Toggle Theme'
               onClick={handleThemeClick}
+              onFocus={() => setIsThemeHovered(true)}
+              onBlur={() => setIsThemeHovered(false)}
               onMouseEnter={() => setIsThemeHovered(true)}
               onMouseLeave={() => setIsThemeHovered(false)}
             >
@@ -197,31 +199,28 @@ export const Navigation: React.FC = () => {
                   transform: `${themeMode === 'light' ? 'scale(1.15)' : 'scale(1)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
                 }}
               />
-              {(isThemeHovered || !isMobileMenuOpen) && (
-                <span
-                  style={{
-                    ...menuStyles.menuText,
-                    position: 'absolute',
-                    top: '100%',
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    opacity: isThemeHovered && !isMobileMenuOpen ? 1 : 0,
-                    visibility:
-                      isThemeHovered && !isMobileMenuOpen
-                        ? 'visible'
-                        : 'hidden',
-                    transition:
-                      'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-                  }}
-                >
-                  Toggle Theme
-                </span>
-              )}
+              <span
+                style={{
+                  ...menuStyles.menuText,
+                  position: 'absolute',
+                  top: '100%',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  opacity: isThemeHovered ? 1 : 0,
+                  visibility: isThemeHovered ? 'visible' : 'hidden',
+                  transition:
+                    'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+                }}
+              >
+                Toggle Theme
+              </span>
             </button>
             <button
               type='button'
               style={menuStyles.menuButtonWithText}
               title='Settings'
+              onFocus={() => setIsSettingsHovered(true)}
+              onBlur={() => setIsSettingsHovered(false)}
               onMouseEnter={() => setIsSettingsHovered(true)}
               onMouseLeave={() => setIsSettingsHovered(false)}
             >
@@ -235,32 +234,29 @@ export const Navigation: React.FC = () => {
                   transition: 'transform 0.3s ease-in-out',
                 }}
               />
-              {(isSettingsHovered || !isMobileMenuOpen) && (
-                <span
-                  style={{
-                    ...menuStyles.menuText,
-                    position: 'absolute',
-                    top: '100%',
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    opacity: isSettingsHovered && !isMobileMenuOpen ? 1 : 0,
-                    visibility:
-                      isSettingsHovered && !isMobileMenuOpen
-                        ? 'visible'
-                        : 'hidden',
-                    transition:
-                      'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-                  }}
-                >
-                  Settings
-                </span>
-              )}
+              <span
+                style={{
+                  ...menuStyles.menuText,
+                  position: 'absolute',
+                  top: '100%',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  opacity: isSettingsHovered ? 1 : 0,
+                  visibility: isSettingsHovered ? 'visible' : 'hidden',
+                  transition:
+                    'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+                }}
+              >
+                Settings
+              </span>
             </button>
             <button
               type='button'
               onClick={toggleMenu}
               style={menuStyles.menuButtonWithText}
               title='Toggle Menu'
+              onFocus={() => setIsMenuHovered(true)}
+              onBlur={() => setIsMenuHovered(false)}
               onMouseEnter={() => setIsMenuHovered(true)}
               onMouseLeave={() => setIsMenuHovered(false)}
             >
@@ -274,24 +270,38 @@ export const Navigation: React.FC = () => {
                   transition: 'transform 0.3s ease-in-out',
                 }}
               />
-              {(isMenuHovered || !isMobileMenuOpen) && (
-                <span
-                  style={{
-                    ...menuStyles.menuText,
-                    position: 'absolute',
-                    top: '100%',
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    opacity: isMenuHovered && !isMobileMenuOpen ? 1 : 0,
-                    visibility:
-                      isMenuHovered && !isMobileMenuOpen ? 'visible' : 'hidden',
-                    transition:
-                      'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-                  }}
-                >
-                  Menu
-                </span>
-              )}
+              <span
+                style={{
+                  ...menuStyles.menuText,
+                  position: 'absolute',
+                  top: '100%',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  opacity: isMenuHovered && !isMobileMenuOpen ? 1 : 0,
+                  visibility:
+                    isMenuHovered && !isMobileMenuOpen ? 'visible' : 'hidden',
+                  transition:
+                    'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+                }}
+              >
+                Menu
+              </span>
+              <span
+                style={{
+                  ...menuStyles.menuText,
+                  position: 'absolute',
+                  top: '100%',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  opacity: isMenuHovered && isMobileMenuOpen ? 1 : 0,
+                  visibility:
+                    isMenuHovered && isMobileMenuOpen ? 'visible' : 'hidden',
+                  transition:
+                    'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+                }}
+              >
+                Close
+              </span>
             </button>
           </GridContainer>
 
@@ -338,7 +348,7 @@ export const Navigation: React.FC = () => {
                 style={{
                   ...menuStyles.navItem,
                   borderBottom: 'none',
-                  paddingTop: '0.5rem'
+                  paddingTop: '0.5rem',
                 }}
               >
                 <LinktreeLogo
@@ -346,6 +356,50 @@ export const Navigation: React.FC = () => {
                   className='linktree-logo'
                 />
               </a>
+            </GridContainer>
+            <GridContainer
+              display='flex'
+              flexDirection='row'
+              alignItems='center'
+              justifyContent='space-between'
+              gap='1rem'
+              position='absolute'
+              left={0}
+              right={0}
+              bottom={0}
+              padding='2rem'
+              style={{
+                backgroundColor:
+                  theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
+                borderTop: `1px solid ${theme.palette.themeSecondary}`,
+                width: '100%',
+              }}
+            >
+              {getSocialIcons().map((item) => (
+                <a
+                  key={item.url}
+                  href={item.url}
+                  target='_blank'
+                  rel='noreferrer'
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    width: '24px',
+                    height: '24px',
+                  }}
+                >
+                  {typeof item.iconName === 'string' ? (
+                    <FluentIcon
+                      iconName={item.iconName}
+                      size='medium'
+                      color={theme.palette.themePrimary}
+                    />
+                  ) : (
+                    item.iconName
+                  )}
+                </a>
+              ))}
             </GridContainer>
           </GridContainer>
         </>
@@ -415,17 +469,6 @@ export const Navigation: React.FC = () => {
                 </div>
               </div>
             ))}
-            {/* {isMobile && {
-              <div
-                key={item.path}
-                style={{
-                  position: 'relative',
-                  width: '100%',
-                }}
-              >
-                <FluentIcon iconName='LinktreeLogo' size='large' />
-              </div>
-            }} */}
           </GridContainer>
         </GridContainer>
       )}
