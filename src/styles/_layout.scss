@@ -23,21 +23,23 @@ $component-sizes: (
 );
 
 // Media query mixins
+@use 'sass:map';
+
 @mixin media-up($breakpoint) {
-  @media (min-width: map-get($breakpoints, $breakpoint)) {
+  @media (min-width: map.get($breakpoints, $breakpoint)) {
     @content;
   }
 }
 
 @mixin media-down($breakpoint) {
-  @media (max-width: map-get($breakpoints, $breakpoint)) {
+  @media (max-width: map.get($breakpoints, $breakpoint)) {
     @content;
   }
 }
 
 // Container query mixin
 @mixin container-query($size) {
-  @container (min-width: map-get($component-sizes, $size)) {
+  @container (min-width: map.get($component-sizes, $size)) {
     @content;
   }
 }
@@ -128,22 +130,22 @@ $component-sizes: (
   );
 
   &.xs {
-    --min-component-width: #{map-get($component-sizes, 'xs')};
+    --min-component-width: #{map.get($component-sizes, 'xs')};
   }
   &.sm {
-    --min-component-width: #{map-get($component-sizes, 'sm')};
+    --min-component-width: #{map.get($component-sizes, 'sm')};
   }
   &.md {
-    --min-component-width: #{map-get($component-sizes, 'md')};
+    --min-component-width: #{map.get($component-sizes, 'md')};
   }
   &.lg {
-    --min-component-width: #{map-get($component-sizes, 'lg')};
+    --min-component-width: #{map.get($component-sizes, 'lg')};
   }
   &.xl {
-    --min-component-width: #{map-get($component-sizes, 'xl')};
+    --min-component-width: #{map.get($component-sizes, 'xl')};
   }
   &.xxl {
-    --min-component-width: #{map-get($component-sizes, 'xxl')};
+    --min-component-width: #{map.get($component-sizes, 'xxl')};
   }
 }
 
@@ -413,7 +415,7 @@ $component-sizes: (
   // Desktop (1x2 with max-width)
   @include media-up('lg') {
     gap: 2rem;
-    max-width: map-get($breakpoints, 'xl');
+    max-width: map.get($breakpoints, 'xl');
     margin: 0 auto;
     padding: 2rem;
 
