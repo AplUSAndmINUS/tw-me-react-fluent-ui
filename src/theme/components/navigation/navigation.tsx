@@ -1,6 +1,10 @@
 import React from 'react';
 
-import { useMediaQuery } from '../../hooks/useMediaQuery';
+import {
+  useIsTablet,
+  useIsDesktop,
+  useIsLargeDesktop,
+} from '../../hooks/useMediaQuery';
 import { useAppTheme } from '../../ThemeProvider';
 import { GridContainer } from '../../layouts/grid-components';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
@@ -49,7 +53,7 @@ const navItems: NavItem[] = [
 ];
 
 export const Navigation: React.FC = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
+  const [isMenuOpen, setisMenuOpen] = React.useState(false);
   const [isThemeFading, setIsThemeFading] = React.useState(false);
   const [isThemeHovered, themeHoverProps] = useHoverState();
   const [isSettingsHovered, settingsHoverProps] = useHoverState();
@@ -58,32 +62,66 @@ export const Navigation: React.FC = () => {
     useMultiHoverState();
   const { isHovered: isNavHovered, getHoverProps: getNavHoverProps } =
     useMultiHoverState();
+  const menuRef = React.useRef<HTMLDivElement>(null);
 
   const { layoutPreference, theme, themeMode, toggleTheme } = useAppTheme();
-  const isDesktop = useMediaQuery('(min-width: 1366px)');
+  const isTablet = useIsTablet();
+  const isDesktop = useIsDesktop();
+  const isLargeDesktop = useIsLargeDesktop();
   const isLeftHanded = layoutPreference === 'left-handed';
 
-  const getIconSize = () => (isDesktop ? 'large' : 'medium');
+  const handleMenuButtonClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setisMenuOpen((prev) => !prev);
+  };
 
-  const toggleMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
+  const handleBackdropClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setisMenuOpen(false);
+  };
 
   const handleThemeClick = () => {
     setIsThemeFading(true);
     setTimeout(() => {
       toggleTheme();
       setIsThemeFading(false);
-    }, 150); // Half of transition duration for smooth crossfade
+    }, 150);
   };
 
   const menuStyles = {
     root: {
-      transform: isMobileMenuOpen
+      transform: isMenuOpen
         ? 'translateX(0)'
         : `translateX(${isLeftHanded ? '-100%' : '100%'})`,
       transition: 'transform 0.3s ease-in-out',
       background: theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
       zIndex: theme.zIndices.menu,
       boxShadow: theme.shadows.menu,
+      width: isLargeDesktop
+        ? '33vw'
+        : isDesktop
+          ? '40vw'
+          : isTablet
+            ? '50vw'
+            : '100vw',
+    },
+    backdrop: {
+      position: 'fixed' as const,
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      opacity: themeMode === 'dark' ? 0.2 : 0.7,
+      backgroundColor:
+        themeMode === 'dark'
+          ? theme.palette.themeDark
+          : theme.palette.themePrimary,
+      zIndex: theme.zIndices.menu - 1,
+      display: isMenuOpen ? 'block' : 'none',
+      cursor: 'pointer',
+      transition: 'display 0.2s ease-in-out',
     },
     menuButtonWithText: {
       backgroundColor: 'transparent',
@@ -107,7 +145,7 @@ export const Navigation: React.FC = () => {
     menuIcon: {
       fontSize: theme.typography.fontSizes.clamp6,
       transition: theme.animations.transitions.button,
-      transform: isMobileMenuOpen ? 'rotate(180deg)' : 'rotate(0)',
+      transform: isMenuOpen ? 'rotate(180deg)' : 'rotate(0)',
     },
     menuText: {
       fontSize: theme.typography.fontSizes.clamp4,
@@ -117,7 +155,7 @@ export const Navigation: React.FC = () => {
       color: theme.palette.themePrimary,
       textTransform: 'lowercase' as const,
     },
-    h2: {
+    navTooltip: {
       textAlign: (isLeftHanded
         ? 'left'
         : 'right') as React.CSSProperties['textAlign'],
@@ -138,247 +176,254 @@ export const Navigation: React.FC = () => {
       fontSize: theme.typography.fonts.medium.fontSize,
       fontWeight: theme.typography.fonts.medium.fontWeight,
       letterSpacing: theme.typography.fonts.medium.letterSpacing,
-      width: '75vw',
+      width: isLargeDesktop
+        ? '25vw'
+        : isDesktop
+          ? '33vw'
+          : isTablet
+            ? '40vw'
+            : '75vw',
+      maxWidth: isLargeDesktop ? '350px' : 'none',
       borderBottom: `1px solid ${theme.palette.themeSecondary}`,
       paddingBottom: theme.spacing.s,
       display: 'flex',
       justifyContent: isLeftHanded ? 'flex-start' : 'flex-end',
+      transition: 'border-width 0.1s ease-in-out',
       '& > svg': {
         alignSelf: isLeftHanded ? 'flex-start' : 'flex-end',
         width: '120px',
         height: '25px',
       },
     },
-    navTooltip: {
-      position: 'absolute',
-      top: '50%',
-      [isLeftHanded ? 'left' : 'right']: '100%',
-      transform: 'translateY(-50%)',
-      padding: `${theme.spacing.xs} ${theme.spacing.s}`,
-      backgroundColor: theme.palette.neutralLight,
-      color: theme.palette.neutralPrimary,
-      borderRadius: '4px',
-      boxShadow: theme.shadows.tooltip,
-    },
   };
 
   return (
     <>
-      {/* Mobile Navigation */}
-      {!isDesktop && (
-        <>
-          <GridContainer
-            display='flex'
-            flexDirection='row'
-            justifyContent={isLeftHanded ? 'flex-start' : 'flex-end'}
-            alignItems='center'
-            position='fixed'
-            gap='1.5rem'
-            top={0}
-            right={isLeftHanded ? 'auto' : 0}
-            left={isLeftHanded ? 0 : 'auto'}
-            padding={theme.spacing.l}
+      <GridContainer
+        display='flex'
+        flexDirection='row'
+        justifyContent={isLeftHanded ? 'flex-start' : 'flex-end'}
+        alignItems='center'
+        position='fixed'
+        gap='1.5rem'
+        top={0}
+        right={isLeftHanded ? 'auto' : 0}
+        left={isLeftHanded ? 0 : 'auto'}
+        padding={theme.spacing.l}
+        style={{
+          zIndex: theme.zIndices.menu + 1,
+          backgroundColor: 'transparent',
+        }}
+      >
+        <button
+          type='button'
+          style={menuStyles.menuButtonWithText}
+          onClick={handleThemeClick}
+          {...themeHoverProps}
+        >
+          <FluentIcon
+            iconName={themeMode === 'dark' ? 'Contrast' : 'Light'}
+            size='large'
+            color={theme.palette.themePrimary}
             style={{
-              zIndex: theme.zIndices.menu + 1,
-              backgroundColor: 'transparent',
+              ...menuStyles.menuIcon,
+              opacity: isThemeFading ? 0 : 1,
+              transition:
+                'opacity 0.3s ease-in-out, transform 0.3s ease-in-out',
+              transform: `${themeMode === 'light' ? 'scale(1.15)' : 'scale(1)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
+            }}
+          />
+          <span
+            style={{
+              ...menuStyles.menuText,
+              position: 'absolute',
+              top: '100%',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              opacity: isThemeHovered ? 1 : 0,
+              visibility: isThemeHovered ? 'visible' : 'hidden',
+              transition:
+                'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
             }}
           >
-            <button
-              type='button'
-              style={menuStyles.menuButtonWithText}
-              onClick={handleThemeClick}
-              {...themeHoverProps}
-            >
-              <FluentIcon
-                iconName={themeMode === 'dark' ? 'Contrast' : 'Light'}
-                size='large'
-                color={theme.palette.themePrimary}
-                style={{
-                  ...menuStyles.menuIcon,
-                  opacity: isThemeFading ? 0 : 1,
-                  transition:
-                    'opacity 0.3s ease-in-out, transform 0.3s ease-in-out',
-                  transform: `${themeMode === 'light' ? 'scale(1.15)' : 'scale(1)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
-                }}
-              />
-              <span
-                style={{
-                  ...menuStyles.menuText,
-                  position: 'absolute',
-                  top: '100%',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  opacity: isThemeHovered ? 1 : 0,
-                  visibility: isThemeHovered ? 'visible' : 'hidden',
-                  transition:
-                    'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-                }}
-              >
-                Toggle Theme
-              </span>
-            </button>
-            <button
-              type='button'
-              style={menuStyles.menuButtonWithText}
-              {...settingsHoverProps}
-            >
-              <FluentIcon
-                iconName={'Settings'}
-                size='large'
-                color={theme.palette.themePrimary}
-                style={{
-                  ...menuStyles.menuIcon,
-                  transform: isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)',
-                  transition: 'transform 0.3s ease-in-out',
-                }}
-              />
-              <span
-                style={{
-                  ...menuStyles.menuText,
-                  position: 'absolute',
-                  top: '100%',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  opacity: isSettingsHovered ? 1 : 0,
-                  visibility: isSettingsHovered ? 'visible' : 'hidden',
-                  transition:
-                    'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-                }}
-              >
-                Settings
-              </span>
-            </button>
-            <button
-              type='button'
-              onClick={toggleMenu}
-              style={menuStyles.menuButtonWithText}
-              {...menuHoverProps}
-            >
-              <FluentIcon
-                iconName={isMobileMenuOpen ? 'ChromeClose' : 'GlobalNavButton'}
-                size='large'
-                color={theme.palette.themePrimary}
-                style={{
-                  ...menuStyles.menuIcon,
-                  transform: `${isMenuHovered ? 'scale(1.15)' : 'scale(1)'} ${isMobileMenuOpen ? 'rotate(180deg)' : 'rotate(0)'}`,
-                  transition: 'transform 0.3s ease-in-out',
-                }}
-              />
-              <span
-                style={{
-                  ...menuStyles.menuText,
-                  position: 'absolute',
-                  top: '100%',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  opacity: isMenuHovered && !isMobileMenuOpen ? 1 : 0,
-                  visibility:
-                    isMenuHovered && !isMobileMenuOpen ? 'visible' : 'hidden',
-                  transition:
-                    'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-                }}
-              >
-                Menu
-              </span>
-              <span
-                style={{
-                  ...menuStyles.menuText,
-                  position: 'absolute',
-                  top: '100%',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  opacity: isMenuHovered && isMobileMenuOpen ? 1 : 0,
-                  visibility:
-                    isMenuHovered && isMobileMenuOpen ? 'visible' : 'hidden',
-                  transition:
-                    'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-                }}
-              >
-                Close
-              </span>
-            </button>
+            Toggle Theme
+          </span>
+        </button>
+        <button
+          type='button'
+          style={menuStyles.menuButtonWithText}
+          {...settingsHoverProps}
+        >
+          <FluentIcon
+            iconName={'Settings'}
+            size='large'
+            color={theme.palette.themePrimary}
+            style={{
+              ...menuStyles.menuIcon,
+              transform: isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)',
+              transition: 'transform 0.3s ease-in-out',
+            }}
+          />
+          <span
+            style={{
+              ...menuStyles.menuText,
+              position: 'absolute',
+              top: '100%',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              opacity: isSettingsHovered ? 1 : 0,
+              visibility: isSettingsHovered ? 'visible' : 'hidden',
+              transition:
+                'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+            }}
+          >
+            Settings
+          </span>
+        </button>
+        <button
+          type='button'
+          onClick={handleMenuButtonClick}
+          style={menuStyles.menuButtonWithText}
+          {...menuHoverProps}
+        >
+          <FluentIcon
+            iconName={isMenuOpen ? 'ChromeClose' : 'GlobalNavButton'}
+            size='large'
+            color={theme.palette.themePrimary}
+            style={{
+              ...menuStyles.menuIcon,
+              transform: `${isMenuHovered ? 'scale(1.15)' : 'scale(1)'} ${isMenuOpen ? 'rotate(180deg)' : 'rotate(0)'}`,
+              transition: 'transform 0.3s ease-in-out',
+            }}
+          />
+          <span
+            style={{
+              ...menuStyles.menuText,
+              position: 'absolute',
+              top: '100%',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              opacity: isMenuHovered && !isMenuOpen ? 1 : 0,
+              visibility: isMenuHovered && !isMenuOpen ? 'visible' : 'hidden',
+              transition:
+                'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+            }}
+          >
+            Menu
+          </span>
+          <span
+            style={{
+              ...menuStyles.menuText,
+              position: 'absolute',
+              top: '100%',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              opacity: isMenuHovered && isMenuOpen ? 1 : 0,
+              visibility: isMenuHovered && isMenuOpen ? 'visible' : 'hidden',
+              transition:
+                'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+            }}
+          >
+            Close
+          </span>
+        </button>
+      </GridContainer>
+
+      {/* Backdrop */}
+      <div style={menuStyles.backdrop} onClick={handleBackdropClick} />
+
+      {/* Menu */}
+      <div ref={menuRef}>
+        <GridContainer
+          display='flex'
+          flexDirection='column'
+          position='fixed'
+          top={0}
+          right={isLeftHanded ? 'auto' : 0}
+          left={isLeftHanded ? 0 : 'auto'}
+          height='100vh'
+          style={menuStyles.root}
+        >
+          <GridContainer
+            display='flex'
+            flexDirection='column'
+            gap='0.25rem'
+            alignItems='center'
+            justifyContent='center'
+            padding='2rem 0'
+          >
+            <h2 style={menuStyles.navTooltip}>&nbsp;</h2>
           </GridContainer>
 
           <GridContainer
             display='flex'
             flexDirection='column'
-            position='fixed'
-            top={0}
-            right={isLeftHanded ? 'auto' : 0}
-            left={isLeftHanded ? 0 : 'auto'}
-            height='100vh'
-            width='100vw'
-            style={menuStyles.root}
+            alignItems={isLeftHanded ? 'flex-start' : 'flex-end'}
+            justifyContent='center'
+            gap='1rem'
+            padding='2rem'
           >
-            <GridContainer
-              display='flex'
-              flexDirection='column'
-              gap='0.25rem'
-              alignItems='center'
-              justifyContent='center'
-              padding='2rem 0'
-            >
-              <h2 style={menuStyles.h2}>&nbsp;</h2>
-            </GridContainer>
-
-            <GridContainer
-              display='flex'
-              flexDirection='column'
-              alignItems={isLeftHanded ? 'flex-start' : 'flex-end'}
-              justifyContent='center'
-              gap='1rem'
-              padding='2rem'
-            >
-              {navItems.map((item) => (
-                <a
-                  key={item.path}
-                  href={item.path}
-                  {...getNavHoverProps(item.path)}
+            {navItems.map((item) => (
+              <a
+                key={item.path}
+                href={item.path}
+                {...getNavHoverProps(item.path)}
+                style={{
+                  ...menuStyles.navItem,
+                  borderWidth: isNavHovered(item.path) ? '2px' : '1px',
+                }}
+              >
+                <h2
                   style={{
-                    ...menuStyles.navItem,
-                    transform: `scale(${isNavHovered(item.path) ? 1.15 : 1})`,
+                    ...menuStyles.navTooltip,
+                    transform: `translateX(${isNavHovered(item.path) ? (isLeftHanded ? '6px' : '-6px') : '0'})`,
                     transition: 'transform 0.3s ease-in-out',
                   }}
                 >
-                  <h2 style={menuStyles.h2}>{item.label}</h2>
-                </a>
-              ))}
-              <a
-                key={'Linktree'}
-                href={'https://linktr.ee/aplusandminus'}
-                target='_blank'
-                rel='noreferrer'
-                style={{
-                  ...menuStyles.navItem,
-                  borderBottom: 'none',
-                  paddingTop: '0.5rem',
-                }}
-              >
-                <LinktreeLogo
-                  isDarkMode={themeMode === 'dark'}
-                  className='linktree-logo'
-                />
+                  {item.label}
+                </h2>
               </a>
-            </GridContainer>
-            <GridContainer
-              display='flex'
-              flexDirection='row'
-              alignItems='center'
-              justifyContent='space-between'
-              gap='1rem'
-              position='absolute'
-              left={0}
-              right={0}
-              bottom={0}
-              padding='2rem'
+            ))}
+            <a
+              key={'Linktree'}
+              href={'https://linktr.ee/aplusandminus'}
+              target='_blank'
+              rel='noreferrer'
+              {...getNavHoverProps('https://linktr.ee/aplusandminus')}
               style={{
-                backgroundColor:
-                  theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
-                borderTop: `1px solid ${theme.palette.themeSecondary}`,
-                width: '100%',
+                ...menuStyles.navItem,
+                borderBottom: 'none',
+                paddingTop: '0.5rem',
+                transform: `scale(${isNavHovered('https://linktr.ee/aplusandminus') ? 1.1 : 1})`,
+                transition: 'transform 0.3s ease-in-out',
               }}
             >
-              {getSocialIcons().map((item) => (
+              <LinktreeLogo
+                isDarkMode={themeMode === 'dark'}
+                className='linktree-logo'
+              />
+            </a>
+          </GridContainer>
+          <GridContainer
+            display='flex'
+            flexDirection='row'
+            alignItems='center'
+            justifyContent='space-between'
+            gap='1rem'
+            position='absolute'
+            left={0}
+            right={0}
+            bottom={0}
+            padding='2rem'
+            style={{
+              backgroundColor:
+                theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
+              borderTop: `1px solid ${theme.palette.themeSecondary}`,
+              width: '100%',
+            }}
+          >
+            {getSocialIcons().map((item) => (
+              <div style={{ position: 'relative' }}>
                 <a
                   key={item.url}
                   href={item.url}
@@ -415,80 +460,29 @@ export const Navigation: React.FC = () => {
                       }
                     )
                   )}
+                  <span
+                    style={{
+                      ...menuStyles.menuText,
+                      position: 'absolute',
+                      top: '100%',
+                      left: '50%',
+                      transform: 'translateX(-50%)',
+                      opacity: isSocialHovered(item.url) ? 1 : 0,
+                      visibility: isSocialHovered(item.url)
+                        ? 'visible'
+                        : 'hidden',
+                      transition:
+                        'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+                    }}
+                  >
+                    {item.tooltip}
+                  </span>
                 </a>
-              ))}
-            </GridContainer>
-          </GridContainer>
-        </>
-      )}
-
-      {/* Desktop Navigation */}
-      {isDesktop && (
-        <GridContainer
-          display='flex'
-          flexDirection='column'
-          position='fixed'
-          top={0}
-          right={isLeftHanded ? 'auto' : 0}
-          left={isLeftHanded ? 0 : 'auto'}
-          height='100vh'
-          width='60px'
-          style={{
-            backgroundColor: 'var(--background)',
-            zIndex: 1000,
-          }}
-        >
-          <GridContainer
-            display='flex'
-            flexDirection='column'
-            gap='1rem'
-            alignItems='center'
-            padding='1rem'
-          >
-            {navItems.map((item) => (
-              <div
-                key={item.path}
-                style={{
-                  position: 'relative',
-                  width: '100%',
-                }}
-              >
-                <a
-                  href={item.path}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: '40px',
-                    height: '40px',
-                    borderRadius: '50%',
-                    backgroundColor: 'var(--background-light)',
-                  }}
-                >
-                  {React.cloneElement(item.icon, { size: getIconSize() })}
-                </a>
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '50%',
-                    [isLeftHanded ? 'left' : 'right']: '100%',
-                    transform: 'translateY(-50%)',
-                    padding: '0.5rem 1rem',
-                    backgroundColor: 'var(--background)',
-                    borderRadius: '4px',
-                    transition: 'all 0.2s ease-in-out',
-                    opacity: 0,
-                    visibility: 'hidden',
-                  }}
-                  className='nav-tooltip'
-                >
-                  {item.label}
-                </div>
               </div>
             ))}
           </GridContainer>
         </GridContainer>
-      )}
+      </div>
     </>
   );
 };
