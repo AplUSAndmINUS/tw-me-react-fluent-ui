@@ -1,5 +1,6 @@
 import React from 'react';
 import { mergeStyles } from '@fluentui/react';
+import { useWindowSize } from '../../theme/hooks/useMediaQuery';
 
 interface LinktreeLogoProps {
   isDarkMode?: boolean;
@@ -12,10 +13,11 @@ export const LinktreeLogo: React.FC<LinktreeLogoProps> = ({
   className,
   style,
 }) => {
+  const { windowHeight } = useWindowSize();
   const rootClass = mergeStyles(
     {
-      width: '160px',
-      height: '40px',
+      width: windowHeight < 700 ? '120px' : '160px', 
+      height: windowHeight < 700 ? '32px' : '40px',
       display: 'block',
       overflow: 'hidden',
     },
