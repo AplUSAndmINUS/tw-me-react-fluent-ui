@@ -58,6 +58,7 @@ export const Navigation: React.FC = () => {
   const [isThemeFading, setIsThemeFading] = React.useState(false);
   const [isThemeHovered, themeHoverProps] = useHoverState();
   const [isSettingsHovered, settingsHoverProps] = useHoverState();
+  const [isSettingsOpen, setIsSettingsOpen] = React.useState(false);
   const [isMenuHovered, menuHoverProps] = useHoverState();
   const { isHovered: isSocialHovered, getHoverProps: getSocialHoverProps } =
     useMultiHoverState();
@@ -118,15 +119,16 @@ export const Navigation: React.FC = () => {
       left: 0,
       right: 0,
       bottom: 0,
-      opacity: themeMode === 'dark' ? 0.2 : 0.7,
+      opacity: isMenuOpen ? (themeMode === 'dark' ? 0.3 : 0.8) : 0,
       backgroundColor:
         themeMode === 'dark'
           ? theme.palette.themeDark
           : theme.palette.themePrimary,
       zIndex: theme.zIndices.menu - 1,
-      display: isMenuOpen ? 'block' : 'none',
+      display: 'block',
       cursor: 'pointer',
-      transition: 'display 0.2s ease-in-out',
+      transition: 'opacity 0.4s ease-in-out',
+      pointerEvents: isMenuOpen ? ('auto' as const) : ('none' as const),
     },
     menuButtonWithText: {
       backgroundColor: 'transparent',
@@ -267,14 +269,15 @@ export const Navigation: React.FC = () => {
           type='button'
           style={menuStyles.menuButtonWithText}
           {...settingsHoverProps}
+          onClick={() => setIsSettingsOpen(!isSettingsOpen)}
         >
           <FluentIcon
-            iconName={'Settings'}
+            iconName={isSettingsOpen ? 'ChromeClose' : 'Settings'}
             size='large'
             color={theme.palette.themePrimary}
             style={{
               ...menuStyles.menuIcon,
-              transform: isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)',
+              transform: `${isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)'} ${isSettingsOpen ? 'rotate(180deg)' : 'rotate(0)'}`,
               transition: 'transform 0.3s ease-in-out',
             }}
           />
@@ -500,6 +503,31 @@ export const Navigation: React.FC = () => {
           </GridContainer>
         </GridContainer>
       </div>
+
+      {/* Settings Panel */}
+      {isSettingsOpen && (
+        <GridContainer
+          display='flex'
+          flexDirection='column'
+          position='fixed'
+          top={0}
+          right={isLeftHanded ? 'auto' : 0}
+          left={isLeftHanded ? 0 : 'auto'}
+          height='100vh'
+          style={menuStyles.root}
+        >
+          {/* Add your settings content here */}
+          <h2
+            style={{
+              ...menuStyles.navTooltip,
+              marginBottom: theme.spacing.m,
+            }}
+          >
+            Settings
+          </h2>
+          {/* Add settings options here */}
+        </GridContainer>
+      )}
     </>
   );
 };
