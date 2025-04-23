@@ -108,6 +108,9 @@ export const Navigation: React.FC = () => {
           : isTablet
             ? '50vw'
             : '100vw',
+      height: '100vh',
+      display: 'flex',
+      flexDirection: 'column' as const,
     },
     backdrop: {
       position: 'fixed' as const,
@@ -129,8 +132,8 @@ export const Navigation: React.FC = () => {
       backgroundColor: 'transparent',
       border: 'none',
       position: 'relative' as const,
-      width: '40px',
-      height: '40px',
+      width: windowHeight < 700 ? '32px' : '40px',
+      height: windowHeight < 700 ? '32px' : '40px',
       display: 'flex',
       flexDirection: 'column' as const,
       alignItems: 'center',
@@ -145,12 +148,18 @@ export const Navigation: React.FC = () => {
       },
     },
     menuIcon: {
-      fontSize: theme.typography.fontSizes.clamp6,
+      fontSize:
+        windowHeight < 700
+          ? theme.typography.fontSizes.clamp5
+          : theme.typography.fontSizes.clamp6,
       transition: theme.animations.transitions.button,
       transform: isMenuOpen ? 'rotate(180deg)' : 'rotate(0)',
     },
     menuText: {
-      fontSize: theme.typography.fontSizes.clamp4,
+      fontSize:
+        windowHeight < 700
+          ? theme.typography.fontSizes.clamp3
+          : theme.typography.fontSizes.clamp4,
       letterSpacing: theme.typography.letterSpacing.tight,
       fontWeight: theme.typography.fontWeights.semiBold,
       margin: '0',
@@ -163,7 +172,10 @@ export const Navigation: React.FC = () => {
         : 'right') as React.CSSProperties['textAlign'],
       color: theme.palette.themePrimary,
       fontFamily: theme.typography.fonts.h2.fontFamily,
-      fontSize: theme.typography.fonts.h2.fontSize,
+      fontSize:
+        windowHeight < 700
+          ? theme.typography.fonts.h3.fontSize
+          : theme.typography.fonts.h2.fontSize,
       fontWeight: theme.typography.fonts.h3.fontWeight,
       letterSpacing: theme.typography.fonts.h2.letterSpacing,
       lineHeight: theme.typography.lineHeights.tight,
@@ -346,6 +358,7 @@ export const Navigation: React.FC = () => {
           height='100vh'
           style={menuStyles.root}
         >
+          {/* Header with empty space */}
           <GridContainer
             display='flex'
             flexDirection='column'
@@ -353,75 +366,77 @@ export const Navigation: React.FC = () => {
             alignItems='center'
             justifyContent='center'
             padding='2rem 0'
+            style={{ flexShrink: 0 }}
           >
-            {windowHeight >= 700 && <h2 style={menuStyles.navTooltip}>&nbsp;</h2>}
+            {windowHeight >= 700 && (
+              <h2 style={menuStyles.navTooltip}>&nbsp;</h2>
+            )}
           </GridContainer>
 
-          <GridContainer
-            display='flex'
-            flexDirection='column'
-            alignItems={isLeftHanded ? 'flex-start' : 'flex-end'}
-            justifyContent='center'
-            gap='1rem'
-            padding='2rem'
-          >
-            {navItems.map((item) => (
-              <a
-                key={item.path}
-                href={item.path}
-                {...getNavHoverProps(item.path)}
-                style={{
-                  ...menuStyles.navItem,
-                  borderWidth: isNavHovered(item.path) ? '2px' : '1px',
-                }}
-              >
-                <h2
+          {/* Scrollable content */}
+          <div style={{ flex: 1, overflowY: 'auto', padding: '0 2rem' }}>
+            <GridContainer
+              display='flex'
+              flexDirection='column'
+              alignItems={isLeftHanded ? 'flex-start' : 'flex-end'}
+              justifyContent='center'
+              gap='1rem'
+              margin={windowHeight < 700 ? '0.75rem 0 0' : '0'}
+            >
+              {navItems.map((item) => (
+                <a
+                  key={item.path}
+                  href={item.path}
+                  {...getNavHoverProps(item.path)}
                   style={{
-                    ...menuStyles.navTooltip,
-                    transform: `translateX(${isNavHovered(item.path) ? (isLeftHanded ? '6px' : '-6px') : '0'})`,
-                    transition: 'transform 0.3s ease-in-out',
+                    ...menuStyles.navItem,
+                    borderWidth: isNavHovered(item.path) ? '2px' : '1px',
                   }}
                 >
-                  {item.label}
-                </h2>
+                  <h2
+                    style={{
+                      ...menuStyles.navTooltip,
+                      transform: `translateX(${isNavHovered(item.path) ? (isLeftHanded ? '6px' : '-6px') : '0'})`,
+                      transition: 'transform 0.3s ease-in-out',
+                    }}
+                  >
+                    {item.label}
+                  </h2>
+                </a>
+              ))}
+              <a
+                key={'Linktree'}
+                href={'https://linktr.ee/aplusandminus'}
+                target='_blank'
+                rel='noreferrer'
+                {...getNavHoverProps('https://linktr.ee/aplusandminus')}
+                style={{
+                  ...menuStyles.navItem,
+                  borderBottom: 'none',
+                  paddingTop: '0.5rem',
+                  transform: `scale(${isNavHovered('https://linktr.ee/aplusandminus') ? 1.1 : 1})`,
+                  transition: 'transform 0.3s ease-in-out',
+                }}
+              >
+                <LinktreeLogo isDarkMode={themeMode === 'dark'} />
               </a>
-            ))}
-            <a
-              key={'Linktree'}
-              href={'https://linktr.ee/aplusandminus'}
-              target='_blank'
-              rel='noreferrer'
-              {...getNavHoverProps('https://linktr.ee/aplusandminus')}
-              style={{
-                ...menuStyles.navItem,
-                borderBottom: 'none',
-                paddingTop: '0.5rem',
-                transform: `scale(${isNavHovered('https://linktr.ee/aplusandminus') ? 1.1 : 1})`,
-                transition: 'transform 0.3s ease-in-out',
-              }}
-            >
-              <LinktreeLogo
-                isDarkMode={themeMode === 'dark'}
-                className='linktree-logo'
-              />
-            </a>
-          </GridContainer>
+            </GridContainer>
+          </div>
+
+          {/* Fixed footer with social icons */}
           <GridContainer
             display='flex'
             flexDirection='row'
             alignItems='center'
             justifyContent='space-between'
             gap='1rem'
-            position='absolute'
-            left={0}
-            right={0}
-            bottom={0}
-            padding='2rem'
+            padding={windowHeight < 700 ? '1rem 2rem' : '2rem'}
             style={{
               backgroundColor:
                 theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
               borderTop: `1px solid ${theme.palette.themeSecondary}`,
               width: '100%',
+              flexShrink: 0,
             }}
           >
             {getSocialIcons().map((item) => (

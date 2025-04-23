@@ -103,6 +103,16 @@ export const useIsLargeDesktop = () => {
   return useMediaQuery(`(min-width: ${breakpoints.xl}px)`);
 };
 
+export const useIsLandscape = () => {
+  const { windowHeight, windowWidth } = useWindowSize();
+  return windowWidth > windowHeight;
+};
+
+export const useIsPortrait = () => {
+  const { windowHeight, windowWidth } = useWindowSize();
+  return windowWidth < windowHeight;
+};
+
 // Additional helper for more precise detection
 export const useDeviceType = () => {
   const isMobile = useIsMobile();
@@ -110,6 +120,8 @@ export const useDeviceType = () => {
   const isDesktop = useIsDesktop();
   const isLargeDesktop = useIsLargeDesktop();
   const { windowHeight, windowWidth } = useWindowSize();
+  const isLandscape = useIsLandscape();
+  const isPortrait = useIsPortrait();
 
   return {
     isMobile,
@@ -125,6 +137,8 @@ export const useDeviceType = () => {
           : 'large-desktop',
     windowHeight,
     windowWidth,
+    isLandscape,
+    isPortrait,
   } as const;
 };
 
