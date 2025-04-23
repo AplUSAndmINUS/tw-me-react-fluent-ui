@@ -7,6 +7,7 @@ import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { FluentIconProps } from '../fluent-icon/fluent-icon';
 import LinktreeLogo from '../../../assets/svgs/LinktreeLogo';
 import { getSocialIcons } from '../../../services/constants/social-icons';
+import { useHoverState, useMultiHoverState } from '../../hooks/useHoverState';
 
 interface NavItem {
   label: string;
@@ -49,10 +50,15 @@ const navItems: NavItem[] = [
 
 export const Navigation: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
-  const [isMenuHovered, setIsMenuHovered] = React.useState(false);
-  const [isSettingsHovered, setIsSettingsHovered] = React.useState(false);
   const [isThemeFading, setIsThemeFading] = React.useState(false);
-  const [isThemeHovered, setIsThemeHovered] = React.useState(false);
+  const [isThemeHovered, themeHoverProps] = useHoverState();
+  const [isSettingsHovered, settingsHoverProps] = useHoverState();
+  const [isMenuHovered, menuHoverProps] = useHoverState();
+  const { isHovered: isSocialHovered, getHoverProps: getSocialHoverProps } =
+    useMultiHoverState();
+  const { isHovered: isNavHovered, getHoverProps: getNavHoverProps } =
+    useMultiHoverState();
+
   const { layoutPreference, theme, themeMode, toggleTheme } = useAppTheme();
   const isDesktop = useMediaQuery('(min-width: 1366px)');
   const isLeftHanded = layoutPreference === 'left-handed';
@@ -181,10 +187,7 @@ export const Navigation: React.FC = () => {
               type='button'
               style={menuStyles.menuButtonWithText}
               onClick={handleThemeClick}
-              onFocus={() => setIsThemeHovered(true)}
-              onBlur={() => setIsThemeHovered(false)}
-              onMouseEnter={() => setIsThemeHovered(true)}
-              onMouseLeave={() => setIsThemeHovered(false)}
+              {...themeHoverProps}
             >
               <FluentIcon
                 iconName={themeMode === 'dark' ? 'Contrast' : 'Light'}
@@ -217,10 +220,7 @@ export const Navigation: React.FC = () => {
             <button
               type='button'
               style={menuStyles.menuButtonWithText}
-              onFocus={() => setIsSettingsHovered(true)}
-              onBlur={() => setIsSettingsHovered(false)}
-              onMouseEnter={() => setIsSettingsHovered(true)}
-              onMouseLeave={() => setIsSettingsHovered(false)}
+              {...settingsHoverProps}
             >
               <FluentIcon
                 iconName={'Settings'}
@@ -252,10 +252,7 @@ export const Navigation: React.FC = () => {
               type='button'
               onClick={toggleMenu}
               style={menuStyles.menuButtonWithText}
-              onFocus={() => setIsMenuHovered(true)}
-              onBlur={() => setIsMenuHovered(false)}
-              onMouseEnter={() => setIsMenuHovered(true)}
-              onMouseLeave={() => setIsMenuHovered(false)}
+              {...menuHoverProps}
             >
               <FluentIcon
                 iconName={isMobileMenuOpen ? 'ChromeClose' : 'GlobalNavButton'}
@@ -333,7 +330,16 @@ export const Navigation: React.FC = () => {
               padding='2rem'
             >
               {navItems.map((item) => (
-                <a key={item.path} href={item.path} style={menuStyles.navItem}>
+                <a
+                  key={item.path}
+                  href={item.path}
+                  {...getNavHoverProps(item.path)}
+                  style={{
+                    ...menuStyles.navItem,
+                    transform: `scale(${isNavHovered(item.path) ? 1.15 : 1})`,
+                    transition: 'transform 0.3s ease-in-out',
+                  }}
+                >
                   <h2 style={menuStyles.h2}>{item.label}</h2>
                 </a>
               ))}
@@ -378,6 +384,7 @@ export const Navigation: React.FC = () => {
                   href={item.url}
                   target='_blank'
                   rel='noreferrer'
+                  {...getSocialHoverProps(item.url)}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -391,9 +398,22 @@ export const Navigation: React.FC = () => {
                       iconName={item.iconName}
                       size='medium'
                       color={theme.palette.themePrimary}
+                      style={{
+                        transform: `scale(${isSocialHovered(item.url) ? 1.15 : 1})`,
+                        transition: 'transform 0.3s ease-in-out',
+                      }}
                     />
                   ) : (
-                    item.iconName
+                    React.isValidElement(item.iconName) &&
+                    React.cloneElement(
+                      item.iconName as React.ReactElement<any>,
+                      {
+                        style: {
+                          transform: `scale(${isSocialHovered(item.url) ? 1.15 : 1})`,
+                          transition: 'transform 0.3s ease-in-out',
+                        } as React.CSSProperties,
+                      }
+                    )
                   )}
                 </a>
               ))}
