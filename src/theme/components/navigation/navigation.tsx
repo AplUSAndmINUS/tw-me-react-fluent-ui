@@ -180,7 +180,6 @@ export const Navigation: React.FC = () => {
             <button
               type='button'
               style={menuStyles.menuButtonWithText}
-              title='Toggle Theme'
               onClick={handleThemeClick}
               onFocus={() => setIsThemeHovered(true)}
               onBlur={() => setIsThemeHovered(false)}
@@ -218,7 +217,6 @@ export const Navigation: React.FC = () => {
             <button
               type='button'
               style={menuStyles.menuButtonWithText}
-              title='Settings'
               onFocus={() => setIsSettingsHovered(true)}
               onBlur={() => setIsSettingsHovered(false)}
               onMouseEnter={() => setIsSettingsHovered(true)}
@@ -254,7 +252,6 @@ export const Navigation: React.FC = () => {
               type='button'
               onClick={toggleMenu}
               style={menuStyles.menuButtonWithText}
-              title='Toggle Menu'
               onFocus={() => setIsMenuHovered(true)}
               onBlur={() => setIsMenuHovered(false)}
               onMouseEnter={() => setIsMenuHovered(true)}
