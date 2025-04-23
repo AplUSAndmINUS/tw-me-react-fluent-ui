@@ -53,49 +53,23 @@ const navItems: NavItem[] = [
   },
 ];
 
-export const Navigation: React.FC = () => {
-  const [isMenuOpen, setisMenuOpen] = React.useState(false);
-  const [isThemeFading, setIsThemeFading] = React.useState(false);
-  const [isThemeHovered, themeHoverProps] = useHoverState();
-  const [isSettingsHovered, settingsHoverProps] = useHoverState();
-  const [isSettingsOpen, setIsSettingsOpen] = React.useState(false);
-  const [isMenuHovered, menuHoverProps] = useHoverState();
-  const { isHovered: isSocialHovered, getHoverProps: getSocialHoverProps } =
-    useMultiHoverState();
-  const { isHovered: isNavHovered, getHoverProps: getNavHoverProps } =
-    useMultiHoverState();
-  const menuRef = React.useRef<HTMLDivElement>(null);
+interface ModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  children: React.ReactNode;
+  title?: string;
+}
 
-  const { layoutPreference, theme, themeMode, toggleTheme } = useAppTheme();
+const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, title }) => {
+  const { theme, themeMode, layoutPreference } = useAppTheme();
   const isTablet = useIsTablet();
   const isDesktop = useIsDesktop();
   const isLargeDesktop = useIsLargeDesktop();
-  const { windowHeight } = useDeviceType();
   const isLeftHanded = layoutPreference === 'left-handed';
 
-  const handleMenuButtonClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setisMenuOpen((prev) => !prev);
-  };
-
-  const handleBackdropClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setisMenuOpen(false);
-  };
-
-  const handleThemeClick = () => {
-    setIsThemeFading(true);
-    setTimeout(() => {
-      toggleTheme();
-      setIsThemeFading(false);
-    }, 150);
-  };
-
-  const menuStyles = {
+  const modalStyles = {
     root: {
-      transform: isMenuOpen
+      transform: isOpen
         ? 'translateX(0)'
         : `translateX(${isLeftHanded ? '-100%' : '100%'})`,
       transition: 'transform 0.3s ease-in-out',
@@ -119,7 +93,7 @@ export const Navigation: React.FC = () => {
       left: 0,
       right: 0,
       bottom: 0,
-      opacity: isMenuOpen ? (themeMode === 'dark' ? 0.3 : 0.8) : 0,
+      opacity: isOpen ? (themeMode === 'dark' ? 0.3 : 0.8) : 0,
       backgroundColor:
         themeMode === 'dark'
           ? theme.palette.themeDark
@@ -128,8 +102,271 @@ export const Navigation: React.FC = () => {
       display: 'block',
       cursor: 'pointer',
       transition: 'opacity 0.4s ease-in-out',
-      pointerEvents: isMenuOpen ? ('auto' as const) : ('none' as const),
+      pointerEvents: isOpen ? ('auto' as const) : ('none' as const),
     },
+  };
+
+  return (
+    <>
+      <div style={modalStyles.backdrop} onClick={onClose} />
+      <GridContainer
+        display='flex'
+        flexDirection='column'
+        position='fixed'
+        top={0}
+        right={isLeftHanded ? 'auto' : 0}
+        left={isLeftHanded ? 0 : 'auto'}
+        height='100vh'
+        style={modalStyles.root}
+      >
+        {children}
+      </GridContainer>
+    </>
+  );
+};
+
+const MenuContent: React.FC = () => {
+  const { theme, themeMode, layoutPreference } = useAppTheme();
+  const { windowHeight } = useDeviceType();
+  const isLeftHanded = layoutPreference === 'left-handed';
+  const { isHovered: isNavHovered, getHoverProps: getNavHoverProps } =
+    useMultiHoverState();
+  const { isHovered: isSocialHovered, getHoverProps: getSocialHoverProps } =
+    useMultiHoverState();
+
+  const styles = {
+    navTooltip: {
+      textAlign: (isLeftHanded
+        ? 'left'
+        : 'right') as React.CSSProperties['textAlign'],
+      color: theme.palette.themePrimary,
+      fontFamily: theme.typography.fonts.h2.fontFamily,
+      fontSize:
+        windowHeight < 700
+          ? theme.typography.fonts.h3.fontSize
+          : theme.typography.fonts.h2.fontSize,
+      fontWeight: theme.typography.fonts.h3.fontWeight,
+      letterSpacing: theme.typography.fonts.h2.letterSpacing,
+      lineHeight: theme.typography.lineHeights.tight,
+    },
+    navItem: {
+      textDecoration: 'none',
+      textAlign: (isLeftHanded
+        ? 'left'
+        : 'right') as React.CSSProperties['textAlign'],
+      color: theme.palette.themePrimary,
+      fontFamily: theme.typography.fonts.medium.fontFamily,
+      fontSize: theme.typography.fonts.medium.fontSize,
+      fontWeight: theme.typography.fonts.medium.fontWeight,
+      letterSpacing: theme.typography.fonts.medium.letterSpacing,
+      width: '75vw',
+      maxWidth: '350px',
+      borderBottom: `1px solid ${theme.palette.themeSecondary}`,
+      paddingBottom: theme.spacing.s,
+      display: 'flex',
+      justifyContent: isLeftHanded ? 'flex-start' : 'flex-end',
+      transition: 'border-width 0.1s ease-in-out',
+      '& > svg': {
+        alignSelf: isLeftHanded ? 'flex-start' : 'flex-end',
+        width: '120px',
+        height: '25px',
+      },
+    },
+  };
+
+  return (
+    <>
+      {/* Header with menu title */}
+      <ModalTitle title='Menu' />
+
+      {/* Scrollable content */}
+      <div style={{ flex: 1, overflowY: 'auto', padding: '0 2rem' }}>
+        <GridContainer
+          display='flex'
+          flexDirection='column'
+          alignItems={isLeftHanded ? 'flex-start' : 'flex-end'}
+          justifyContent='center'
+          gap='1rem'
+          margin={windowHeight < 700 ? '0.75rem 0 0' : '0'}
+        >
+          {navItems.map((item) => (
+            <a
+              key={item.path}
+              href={item.path}
+              {...getNavHoverProps(item.path)}
+              style={{
+                ...styles.navItem,
+                borderWidth: isNavHovered(item.path) ? '2px' : '1px',
+              }}
+            >
+              <h2
+                style={{
+                  ...styles.navTooltip,
+                  transform: `translateX(${isNavHovered(item.path) ? (isLeftHanded ? '6px' : '-6px') : '0'})`,
+                  transition: 'transform 0.3s ease-in-out',
+                }}
+              >
+                {item.label}
+              </h2>
+            </a>
+          ))}
+          <a
+            key={'Linktree'}
+            href={'https://linktr.ee/aplusandminus'}
+            target='_blank'
+            rel='noreferrer'
+            {...getNavHoverProps('https://linktr.ee/aplusandminus')}
+            style={{
+              ...styles.navItem,
+              borderBottom: 'none',
+              paddingTop: '0.5rem',
+              transform: `scale(${isNavHovered('https://linktr.ee/aplusandminus') ? 1.1 : 1})`,
+              transition: 'transform 0.3s ease-in-out',
+            }}
+          >
+            <LinktreeLogo isDarkMode={themeMode === 'dark'} />
+          </a>
+        </GridContainer>
+      </div>
+
+      {/* Fixed footer with social icons */}
+      <GridContainer
+        display='flex'
+        flexDirection='row'
+        alignItems='center'
+        justifyContent='space-between'
+        gap='1rem'
+        padding={windowHeight < 700 ? '1rem 2rem' : '2rem'}
+        style={{
+          backgroundColor:
+            theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
+          borderTop: `1px solid ${theme.palette.themeSecondary}`,
+          width: '100%',
+          flexShrink: 0,
+        }}
+      >
+        {getSocialIcons().map((item) => (
+          <div key={item.url} style={{ position: 'relative' }}>
+            <a
+              href={item.url}
+              target='_blank'
+              rel='noreferrer'
+              {...getSocialHoverProps(item.url)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: '24px',
+                height: '24px',
+              }}
+            >
+              {typeof item.iconName === 'string' ? (
+                <FluentIcon
+                  iconName={item.iconName}
+                  size='medium'
+                  color={theme.palette.themePrimary}
+                  style={{
+                    transform: `scale(${isSocialHovered(item.url) ? 1.15 : 1})`,
+                    transition: 'transform 0.3s ease-in-out',
+                  }}
+                />
+              ) : (
+                React.isValidElement(item.iconName) &&
+                React.cloneElement(item.iconName as React.ReactElement<any>, {
+                  style: {
+                    transform: `scale(${isSocialHovered(item.url) ? 1.15 : 1})`,
+                    transition: 'transform 0.3s ease-in-out',
+                  } as React.CSSProperties,
+                })
+              )}
+              <span
+                style={{
+                  position: 'absolute',
+                  top: '100%',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  opacity: isSocialHovered(item.url) ? 1 : 0,
+                  visibility: isSocialHovered(item.url) ? 'visible' : 'hidden',
+                  transition:
+                    'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+                  fontSize: theme.typography.fontSizes.clamp3,
+                  letterSpacing: theme.typography.letterSpacing.tight,
+                  fontWeight: theme.typography.fontWeights.semiBold,
+                  color: theme.palette.themePrimary,
+                  textTransform: 'lowercase' as const,
+                }}
+              >
+                {item.tooltip}
+              </span>
+            </a>
+          </div>
+        ))}
+      </GridContainer>
+    </>
+  );
+};
+
+const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
+  const { theme } = useAppTheme();
+
+  const modalTitleStyles = {
+    root: {
+      padding: '1.5rem 2rem',
+    },
+    menuTitle: {
+      color: theme.palette.themePrimary,
+      fontFamily: theme.typography.fonts.h2.fontFamily,
+      fontSize: theme.typography.fonts.h2.fontSize,
+      fontWeight: theme.typography.fontWeights.semiBold,
+      letterSpacing: theme.typography.fonts.h2.letterSpacing,
+      lineHeight: theme.typography.lineHeights.tight,
+      marginBottom: theme.spacing.m,
+      textTransform: 'lowercase' as const,
+    },
+  };
+
+  return (
+    <div style={modalTitleStyles.root}>
+      <h2 style={modalTitleStyles.menuTitle}>{title}</h2>
+    </div>
+  );
+};
+
+const SettingsContent: React.FC = () => {
+  return (
+    <div>
+      <ModalTitle title='Settings' />
+      {/* Add settings options here */}
+    </div>
+  );
+};
+
+export const Navigation: React.FC = () => {
+  const [activeModal, setActiveModal] = React.useState<
+    'menu' | 'settings' | null
+  >(null);
+  const [isThemeFading, setIsThemeFading] = React.useState(false);
+  const [isThemeHovered, themeHoverProps] = useHoverState();
+  const [isSettingsHovered, settingsHoverProps] = useHoverState();
+  const [isMenuHovered, menuHoverProps] = useHoverState();
+
+  const { layoutPreference, theme, themeMode, toggleTheme } = useAppTheme();
+  const { windowHeight } = useDeviceType();
+  const isLeftHanded = layoutPreference === 'left-handed';
+
+  const handleThemeClick = () => {
+    setIsThemeFading(true);
+    setTimeout(() => {
+      toggleTheme();
+      setIsThemeFading(false);
+    }, 150);
+  };
+
+  const handleModalClose = () => {
+    setActiveModal(null);
+  };
+
+  const menuStyles = {
     menuButtonWithText: {
       backgroundColor: 'transparent',
       border: 'none',
@@ -155,7 +392,6 @@ export const Navigation: React.FC = () => {
           ? theme.typography.fontSizes.clamp5
           : theme.typography.fontSizes.clamp6,
       transition: theme.animations.transitions.button,
-      transform: isMenuOpen ? 'rotate(180deg)' : 'rotate(0)',
     },
     menuText: {
       fontSize:
@@ -167,49 +403,6 @@ export const Navigation: React.FC = () => {
       margin: '0',
       color: theme.palette.themePrimary,
       textTransform: 'lowercase' as const,
-    },
-    navTooltip: {
-      textAlign: (isLeftHanded
-        ? 'left'
-        : 'right') as React.CSSProperties['textAlign'],
-      color: theme.palette.themePrimary,
-      fontFamily: theme.typography.fonts.h2.fontFamily,
-      fontSize:
-        windowHeight < 700
-          ? theme.typography.fonts.h3.fontSize
-          : theme.typography.fonts.h2.fontSize,
-      fontWeight: theme.typography.fonts.h3.fontWeight,
-      letterSpacing: theme.typography.fonts.h2.letterSpacing,
-      lineHeight: theme.typography.lineHeights.tight,
-    },
-    navItem: {
-      textDecoration: 'none',
-      textAlign: (isLeftHanded
-        ? 'left'
-        : 'right') as React.CSSProperties['textAlign'],
-      color: theme.palette.themePrimary,
-      fontFamily: theme.typography.fonts.medium.fontFamily,
-      fontSize: theme.typography.fonts.medium.fontSize,
-      fontWeight: theme.typography.fonts.medium.fontWeight,
-      letterSpacing: theme.typography.fonts.medium.letterSpacing,
-      width: isLargeDesktop
-        ? '25vw'
-        : isDesktop
-          ? '33vw'
-          : isTablet
-            ? '40vw'
-            : '75vw',
-      maxWidth: isLargeDesktop ? '350px' : 'none',
-      borderBottom: `1px solid ${theme.palette.themeSecondary}`,
-      paddingBottom: theme.spacing.s,
-      display: 'flex',
-      justifyContent: isLeftHanded ? 'flex-start' : 'flex-end',
-      transition: 'border-width 0.1s ease-in-out',
-      '& > svg': {
-        alignSelf: isLeftHanded ? 'flex-start' : 'flex-end',
-        width: '120px',
-        height: '25px',
-      },
     },
   };
 
@@ -269,15 +462,17 @@ export const Navigation: React.FC = () => {
           type='button'
           style={menuStyles.menuButtonWithText}
           {...settingsHoverProps}
-          onClick={() => setIsSettingsOpen(!isSettingsOpen)}
+          onClick={() =>
+            setActiveModal(activeModal === 'settings' ? null : 'settings')
+          }
         >
           <FluentIcon
-            iconName={isSettingsOpen ? 'ChromeClose' : 'Settings'}
+            iconName={activeModal === 'settings' ? 'ChromeClose' : 'Settings'}
             size='large'
             color={theme.palette.themePrimary}
             style={{
               ...menuStyles.menuIcon,
-              transform: `${isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)'} ${isSettingsOpen ? 'rotate(180deg)' : 'rotate(0)'}`,
+              transform: `${isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)'} ${activeModal === 'settings' ? 'rotate(180deg)' : 'rotate(0)'}`,
               transition: 'transform 0.3s ease-in-out',
             }}
           />
@@ -299,17 +494,19 @@ export const Navigation: React.FC = () => {
         </button>
         <button
           type='button'
-          onClick={handleMenuButtonClick}
+          onClick={() => setActiveModal(activeModal === 'menu' ? null : 'menu')}
           style={menuStyles.menuButtonWithText}
           {...menuHoverProps}
         >
           <FluentIcon
-            iconName={isMenuOpen ? 'ChromeClose' : 'GlobalNavButton'}
+            iconName={
+              activeModal === 'menu' ? 'ChromeClose' : 'GlobalNavButton'
+            }
             size='large'
             color={theme.palette.themePrimary}
             style={{
               ...menuStyles.menuIcon,
-              transform: `${isMenuHovered ? 'scale(1.15)' : 'scale(1)'} ${isMenuOpen ? 'rotate(180deg)' : 'rotate(0)'}`,
+              transform: `${isMenuHovered ? 'scale(1.15)' : 'scale(1)'} ${activeModal === 'menu' ? 'rotate(180deg)' : 'rotate(0)'}`,
               transition: 'transform 0.3s ease-in-out',
             }}
           />
@@ -320,8 +517,9 @@ export const Navigation: React.FC = () => {
               top: '100%',
               left: '50%',
               transform: 'translateX(-50%)',
-              opacity: isMenuHovered && !isMenuOpen ? 1 : 0,
-              visibility: isMenuHovered && !isMenuOpen ? 'visible' : 'hidden',
+              opacity: isMenuHovered && activeModal !== 'menu' ? 1 : 0,
+              visibility:
+                isMenuHovered && activeModal !== 'menu' ? 'visible' : 'hidden',
               transition:
                 'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
             }}
@@ -335,8 +533,9 @@ export const Navigation: React.FC = () => {
               top: '100%',
               left: '50%',
               transform: 'translateX(-50%)',
-              opacity: isMenuHovered && isMenuOpen ? 1 : 0,
-              visibility: isMenuHovered && isMenuOpen ? 'visible' : 'hidden',
+              opacity: isMenuHovered && activeModal === 'menu' ? 1 : 0,
+              visibility:
+                isMenuHovered && activeModal === 'menu' ? 'visible' : 'hidden',
               transition:
                 'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
             }}
@@ -346,188 +545,13 @@ export const Navigation: React.FC = () => {
         </button>
       </GridContainer>
 
-      {/* Backdrop */}
-      <div style={menuStyles.backdrop} onClick={handleBackdropClick} />
+      <Modal isOpen={activeModal === 'menu'} onClose={handleModalClose}>
+        <MenuContent />
+      </Modal>
 
-      {/* Menu */}
-      <div ref={menuRef}>
-        <GridContainer
-          display='flex'
-          flexDirection='column'
-          position='fixed'
-          top={0}
-          right={isLeftHanded ? 'auto' : 0}
-          left={isLeftHanded ? 0 : 'auto'}
-          height='100vh'
-          style={menuStyles.root}
-        >
-          {/* Header with empty space */}
-          <GridContainer
-            display='flex'
-            flexDirection='column'
-            gap='0.25rem'
-            alignItems='center'
-            justifyContent='center'
-            padding='2rem 0'
-            style={{ flexShrink: 0 }}
-          >
-            {windowHeight >= 700 && (
-              <h2 style={menuStyles.navTooltip}>&nbsp;</h2>
-            )}
-          </GridContainer>
-
-          {/* Scrollable content */}
-          <div style={{ flex: 1, overflowY: 'auto', padding: '0 2rem' }}>
-            <GridContainer
-              display='flex'
-              flexDirection='column'
-              alignItems={isLeftHanded ? 'flex-start' : 'flex-end'}
-              justifyContent='center'
-              gap='1rem'
-              margin={windowHeight < 700 ? '0.75rem 0 0' : '0'}
-            >
-              {navItems.map((item) => (
-                <a
-                  key={item.path}
-                  href={item.path}
-                  {...getNavHoverProps(item.path)}
-                  style={{
-                    ...menuStyles.navItem,
-                    borderWidth: isNavHovered(item.path) ? '2px' : '1px',
-                  }}
-                >
-                  <h2
-                    style={{
-                      ...menuStyles.navTooltip,
-                      transform: `translateX(${isNavHovered(item.path) ? (isLeftHanded ? '6px' : '-6px') : '0'})`,
-                      transition: 'transform 0.3s ease-in-out',
-                    }}
-                  >
-                    {item.label}
-                  </h2>
-                </a>
-              ))}
-              <a
-                key={'Linktree'}
-                href={'https://linktr.ee/aplusandminus'}
-                target='_blank'
-                rel='noreferrer'
-                {...getNavHoverProps('https://linktr.ee/aplusandminus')}
-                style={{
-                  ...menuStyles.navItem,
-                  borderBottom: 'none',
-                  paddingTop: '0.5rem',
-                  transform: `scale(${isNavHovered('https://linktr.ee/aplusandminus') ? 1.1 : 1})`,
-                  transition: 'transform 0.3s ease-in-out',
-                }}
-              >
-                <LinktreeLogo isDarkMode={themeMode === 'dark'} />
-              </a>
-            </GridContainer>
-          </div>
-
-          {/* Fixed footer with social icons */}
-          <GridContainer
-            display='flex'
-            flexDirection='row'
-            alignItems='center'
-            justifyContent='space-between'
-            gap='1rem'
-            padding={windowHeight < 700 ? '1rem 2rem' : '2rem'}
-            style={{
-              backgroundColor:
-                theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
-              borderTop: `1px solid ${theme.palette.themeSecondary}`,
-              width: '100%',
-              flexShrink: 0,
-            }}
-          >
-            {getSocialIcons().map((item) => (
-              <div style={{ position: 'relative' }}>
-                <a
-                  key={item.url}
-                  href={item.url}
-                  target='_blank'
-                  rel='noreferrer'
-                  {...getSocialHoverProps(item.url)}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: '24px',
-                    height: '24px',
-                  }}
-                >
-                  {typeof item.iconName === 'string' ? (
-                    <FluentIcon
-                      iconName={item.iconName}
-                      size='medium'
-                      color={theme.palette.themePrimary}
-                      style={{
-                        transform: `scale(${isSocialHovered(item.url) ? 1.15 : 1})`,
-                        transition: 'transform 0.3s ease-in-out',
-                      }}
-                    />
-                  ) : (
-                    React.isValidElement(item.iconName) &&
-                    React.cloneElement(
-                      item.iconName as React.ReactElement<any>,
-                      {
-                        style: {
-                          transform: `scale(${isSocialHovered(item.url) ? 1.15 : 1})`,
-                          transition: 'transform 0.3s ease-in-out',
-                        } as React.CSSProperties,
-                      }
-                    )
-                  )}
-                  <span
-                    style={{
-                      ...menuStyles.menuText,
-                      position: 'absolute',
-                      top: '100%',
-                      left: '50%',
-                      transform: 'translateX(-50%)',
-                      opacity: isSocialHovered(item.url) ? 1 : 0,
-                      visibility: isSocialHovered(item.url)
-                        ? 'visible'
-                        : 'hidden',
-                      transition:
-                        'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-                    }}
-                  >
-                    {item.tooltip}
-                  </span>
-                </a>
-              </div>
-            ))}
-          </GridContainer>
-        </GridContainer>
-      </div>
-
-      {/* Settings Panel */}
-      {isSettingsOpen && (
-        <GridContainer
-          display='flex'
-          flexDirection='column'
-          position='fixed'
-          top={0}
-          right={isLeftHanded ? 'auto' : 0}
-          left={isLeftHanded ? 0 : 'auto'}
-          height='100vh'
-          style={menuStyles.root}
-        >
-          {/* Add your settings content here */}
-          <h2
-            style={{
-              ...menuStyles.navTooltip,
-              marginBottom: theme.spacing.m,
-            }}
-          >
-            Settings
-          </h2>
-          {/* Add settings options here */}
-        </GridContainer>
-      )}
+      <Modal isOpen={activeModal === 'settings'} onClose={handleModalClose}>
+        <SettingsContent />
+      </Modal>
     </>
   );
 };
