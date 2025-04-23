@@ -81,17 +81,29 @@ export const useIsDesktop = () => {
   return useMediaQuery(`(min-width: ${breakpoints.lg}px)`);
 };
 
+export const useIsLargeDesktop = () => {
+  return useMediaQuery(`(min-width: ${breakpoints.xl}px)`);
+};
+
 // Additional helper for more precise detection
 export const useDeviceType = () => {
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const isDesktop = useIsDesktop();
+  const isLargeDesktop = useIsLargeDesktop();
 
   return {
     isMobile,
     isTablet,
     isDesktop,
-    deviceType: isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop',
+    isLargeDesktop,
+    deviceType: isMobile
+      ? 'mobile'
+      : isTablet
+        ? 'tablet'
+        : isDesktop
+          ? 'desktop'
+          : 'large-desktop',
   } as const;
 };
 

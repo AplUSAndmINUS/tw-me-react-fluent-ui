@@ -12,29 +12,36 @@ export const getSocialIcons = (): SocialIcon[] => [
   {
     iconName: <FacebookLogo />,
     url: 'https://www.facebook.com/aplusandminus',
+    tooltip: 'Facebook',
   },
   {
     iconName: <InstagramLogo />,
     url: 'https://www.instagram.com/aplusandminus',
+    tooltip: 'Instagram',
   },
   {
     iconName: <ThreadsLogo />,
     url: 'https://www.threads.net/aplusandminus',
+    tooltip: 'Threads',
   },
   {
     iconName: <LinkedInLogo />,
     url: 'https://www.linkedin.com/in/terencewaters',
+    tooltip: 'LinkedIn',
   },
   {
     iconName: <YouTubeLogo />,
     url: 'https://www.youtube.com/aplusandminus',
+    tooltip: 'YouTube',
   },
   {
     iconName: <TiktokLogo />,
     url: 'https://www.tiktok.com/@aplusandminus',
+    tooltip: 'TikTok',
   },
   {
     iconName: <MicrosoftLogo />,
     url: 'https://www.xbox.com/en-us/players/profile?player=aplusandminus',
+    tooltip: 'Xbox',
   },
 ];
