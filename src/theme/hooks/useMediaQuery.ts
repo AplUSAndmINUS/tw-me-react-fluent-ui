@@ -1,4 +1,5 @@
 import React from 'react';
+
 import { breakpoints } from '../theme';
 
 type MediaQueryComparison =
@@ -67,6 +68,23 @@ export const useMediaQuery = (
   return matches;
 };
 
+export const useWindowSize = () => {
+  const [windowHeight, setWindowHeight] = React.useState(0);
+  const [windowWidth, setWindowWidth] = React.useState(0);
+
+  React.useEffect(() => {
+    const handleResize = () => {
+    setWindowHeight(window.innerHeight);
+    setWindowWidth(window.innerWidth);
+  };
+  window.addEventListener('resize', handleResize);
+
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  return { windowHeight, windowWidth };
+};
+
 export const useIsMobile = () => {
   return useMediaQuery(`(max-width: ${breakpoints.sm - 1}px)`);
 };
@@ -91,6 +109,7 @@ export const useDeviceType = () => {
   const isTablet = useIsTablet();
   const isDesktop = useIsDesktop();
   const isLargeDesktop = useIsLargeDesktop();
+  const { windowHeight, windowWidth } = useWindowSize();
 
   return {
     isMobile,
@@ -104,6 +123,8 @@ export const useDeviceType = () => {
         : isDesktop
           ? 'desktop'
           : 'large-desktop',
+    windowHeight,
+    windowWidth,
   } as const;
 };
 

@@ -1,6 +1,7 @@
 import React from 'react';
 
 import {
+  useDeviceType,
   useIsTablet,
   useIsDesktop,
   useIsLargeDesktop,
@@ -68,6 +69,7 @@ export const Navigation: React.FC = () => {
   const isTablet = useIsTablet();
   const isDesktop = useIsDesktop();
   const isLargeDesktop = useIsLargeDesktop();
+  const { windowHeight } = useDeviceType();
   const isLeftHanded = layoutPreference === 'left-handed';
 
   const handleMenuButtonClick = (e: React.MouseEvent) => {
@@ -352,7 +354,7 @@ export const Navigation: React.FC = () => {
             justifyContent='center'
             padding='2rem 0'
           >
-            <h2 style={menuStyles.navTooltip}>&nbsp;</h2>
+            {windowHeight >= 700 && <h2 style={menuStyles.navTooltip}>&nbsp;</h2>}
           </GridContainer>
 
           <GridContainer
