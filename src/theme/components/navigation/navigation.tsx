@@ -1,5 +1,5 @@
 import React from 'react';
-import { IDropdownOption, Slider } from '@fluentui/react';
+import { IDropdownOption } from '@fluentui/react';
 
 import { useIsMobile } from '../../hooks/useMediaQuery';
 import { useAppTheme } from '../../ThemeProvider';
@@ -308,7 +308,8 @@ const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
 
   const modalTitleStyles = {
     root: {
-      padding: 'clamp(1.5rem, 1vh, 2rem) clamp(2rem, 1vh, 2rem) 1rem clamp(2rem, 1vh, 2rem)',
+      padding:
+        'clamp(1.5rem, 1vh, 2rem) clamp(2rem, 1vh, 2rem) 1rem clamp(2rem, 1vh, 2rem)',
       marginBottom: 'clamp(1.5rem, 1vh, 2rem)',
     },
     menuTitle: {
@@ -332,9 +333,12 @@ const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
   );
 };
 
-const SettingsContent: React.FC = () => {
+const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
+  handleThemeClick,
+}) => {
   const {
     theme,
+    themeMode,
     readingDirection,
     layoutPreference,
     toggleReadingDirection,
@@ -371,11 +375,10 @@ const SettingsContent: React.FC = () => {
     paragraph: {
       color: theme.palette.neutralPrimary,
       fontFamily: theme.typography.fonts.body.fontFamily,
-      fontSize: theme.typography.fonts.mediumPlus.fontSize,
-      fontWeight: theme.typography.fonts.medium.fontWeight,
-      letterSpacing: theme.typography.fonts.medium.letterSpacing,
+      fontSize: theme.typography.fonts.body.fontSize,
+      fontWeight: theme.typography.fonts.body.fontWeight,
+      letterSpacing: theme.typography.fonts.body.letterSpacing,
       lineHeight: theme.typography.lineHeights.tight,
-      marginTop: '1rem',
     },
     section: {
       display: 'flex',
@@ -423,8 +426,16 @@ const SettingsContent: React.FC = () => {
         </div>
         <div style={settingsStyles.section}>
           <FluentToggle
+            label='Enable Dark Mode'
+            checked={themeMode === 'dark'}
+            onChange={handleThemeClick}
+          />
+        </div>
+        <div style={settingsStyles.section}>
+          <FluentToggle
             label='Enable High Contrast'
             checked={highContrast}
+            disabled={themeMode === 'dark'}
             onChange={setHighContrast}
           />
         </div>
@@ -445,14 +456,13 @@ const SettingsContent: React.FC = () => {
         <div
           style={{ ...settingsStyles.section, ...settingsStyles.lastSection }}
         >
-          <Slider
-            label='Font Size'
+          <FluentSlider
+            label={`Font Size (${fontSize}%)`}
             min={75}
             max={150}
             step={5}
             value={fontSize}
             onChange={setFontSize}
-            valueFormat={(value) => `${value}%`}
             styles={settingsStyles.slider}
           />
         </div>
@@ -487,6 +497,7 @@ export const Navigation: React.FC = () => {
   const [isThemeHovered, themeHoverProps] = useHoverState();
   const [isSettingsHovered, settingsHoverProps] = useHoverState();
   const [isMenuHovered, menuHoverProps] = useHoverState();
+  const isMobile = useIsMobile();
 
   const { layoutPreference, theme, themeMode, toggleTheme } = useAppTheme();
   const isLeftHanded = layoutPreference === 'left-handed';
@@ -583,40 +594,42 @@ export const Navigation: React.FC = () => {
           backgroundColor: 'transparent',
         }}
       >
-        <button
-          type='button'
-          style={menuStyles.menuButtonWithText}
-          onClick={handleThemeClick}
-          {...themeHoverProps}
-        >
-          <FluentIcon
-            iconName={themeMode === 'dark' ? 'Contrast' : 'Light'}
-            size='large'
-            color={theme.palette.themePrimary}
-            style={{
-              ...menuStyles.menuIcon,
-              opacity: isThemeFading ? 0 : 1,
-              transform: `${themeMode === 'light' ? 'scale(1.15)' : 'scale(1)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
-              transition:
-                'opacity 0.3s ease-in-out, transform 0.3s ease-in-out',
-            }}
-          />
-          <span
-            style={{
-              ...menuStyles.menuText,
-              position: 'absolute',
-              top: '100%',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              opacity: isThemeHovered ? 1 : 0,
-              visibility: isThemeHovered ? 'visible' : 'hidden',
-              transition:
-                'opacity 0.3s ease-in-out, visibility 0.3s ease-in-out',
-            }}
+        {(activeModal === null || (activeModal !== null && !isMobile)) && (
+          <button
+            type='button'
+            style={menuStyles.menuButtonWithText}
+            onClick={handleThemeClick}
+            {...themeHoverProps}
           >
-            Toggle Theme
-          </span>
-        </button>
+            <FluentIcon
+              iconName={themeMode === 'dark' ? 'Contrast' : 'Light'}
+              size='large'
+              color={theme.palette.themePrimary}
+              style={{
+                ...menuStyles.menuIcon,
+                opacity: isThemeFading ? 0 : 1,
+                transform: `${themeMode === 'light' ? 'scale(1.15)' : 'scale(1)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
+                transition:
+                  'opacity 0.3s ease-in-out, transform 0.3s ease-in-out',
+              }}
+            />
+            <span
+              style={{
+                ...menuStyles.menuText,
+                position: 'absolute',
+                top: '100%',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                opacity: isThemeHovered ? 1 : 0,
+                visibility: isThemeHovered ? 'visible' : 'hidden',
+                transition:
+                  'opacity 0.3s ease-in-out, visibility 0.3s ease-in-out',
+              }}
+            >
+              Toggle Theme
+            </span>
+          </button>
+        )}
         <button
           type='button'
           style={menuStyles.menuButtonWithText}
@@ -712,7 +725,9 @@ export const Navigation: React.FC = () => {
           }}
         >
           {activeModal === 'menu' && <MenuContent />}
-          {activeModal === 'settings' && <SettingsContent />}
+          {activeModal === 'settings' && (
+            <SettingsContent handleThemeClick={handleThemeClick} />
+          )}
         </div>
       </Modal>
     </>

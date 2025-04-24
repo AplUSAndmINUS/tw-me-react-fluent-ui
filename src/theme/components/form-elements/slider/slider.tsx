@@ -1,6 +1,7 @@
 import React from 'react';
 import { ISliderStyles, Slider } from '@fluentui/react';
-import { useAppTheme } from '@/theme/ThemeProvider';
+
+import { useAppTheme } from '../../../ThemeProvider';
 
 interface SliderProps {
   label: string;
@@ -25,28 +26,22 @@ export const FluentSlider: React.FC<SliderProps> = ({
 
   const sliderStyles: Partial<ISliderStyles> = {
     root: {
-      width: '100%',
       userSelect: 'none',
       fontFamily: theme.typography.fonts.body.fontFamily,
     },
     titleLabel: {
+      color: theme.palette.neutralPrimary,
       fontFamily: theme.typography.fonts.body.fontFamily,
-      fontSize: theme.typography.fontSizes.clamp2,
-      fontWeight: theme.typography.fontWeights.medium as 500,
+      fontSize: theme.typography.fontSizes.clamp4,
+      fontWeight: theme.typography.fonts.medium.fontWeight,
       letterSpacing: theme.typography.letterSpacing.normal,
       lineHeight: theme.typography.lineHeights.tight,
+      paddingTop: theme.spacing.xs,
       paddingBottom: theme.spacing.s,
       textTransform: 'lowercase' as const,
     },
     valueLabel: {
-      fontFamily: theme.typography.fonts.body.fontFamily,
-      fontSize: theme.typography.fontSizes.clamp3,
-      fontWeight: theme.typography.fontWeights.regular as 400,
-      color: theme.palette.neutralPrimary,
-      textTransform: 'lowercase' as const,
-    },
-    lineContainer: {
-      padding: theme.spacing.s,
+      display: 'none',
     },
     container: {
       backgroundColor: 'transparent',
@@ -59,6 +54,8 @@ export const FluentSlider: React.FC<SliderProps> = ({
     },
     slideBox: {
       userSelect: 'none',
+      paddingLeft: 0,
+      paddingRight: 0,
       selectors: {
         ':hover': {
           cursor: 'pointer',
@@ -78,13 +75,16 @@ export const FluentSlider: React.FC<SliderProps> = ({
       borderWidth: 2,
       borderStyle: 'solid',
       borderColor: theme.palette.themePrimary,
-      backgroundColor: theme.palette.neutralLight,
-      width: 24,
-      height: 24,
+      backgroundColor: theme.palette.white,
+      zIndex: 4,
+      width: 18,
+      height: 18,
       cursor: 'grab',
+      borderRadius: '50%',
       selectors: {
         ':hover': {
           backgroundColor: theme.palette.themeLighter,
+          transition: 'transform 0.2s ease-in-out',
         },
         ':active': {
           cursor: 'grabbing',

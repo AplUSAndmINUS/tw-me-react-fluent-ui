@@ -653,8 +653,8 @@ export const darkTheme: IExtendedTheme = createExtendedTheme(
       themeSecondary: '#B8CCEB', // Slightly lighter blue
       themeTertiary: '#CAD9F2', // Even lighter blue for tertiary
       themeLight: '#E2EAF6', // Very light blue
-      themeDark: '#8AA6C7', // Slightly darker version of primary
-      themeDarker: '#7591B2', // Darker blue but still visible on dark bg
+      themeDark: '#5A789D', // Darker steel blue
+      themeDarker: '#445F7E', // Much darker blue for better contrast
       themeLighter: '#EDF2F9', // Very light blue-gray
       themeLighterAlt: '#F5F8FC', // Lightest blue-gray
       neutralPrimary: '#FFFFFF', // White for primary text

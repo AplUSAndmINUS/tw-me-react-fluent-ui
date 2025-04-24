@@ -1,6 +1,7 @@
 import React from 'react';
 import {
-  Button,
+  PrimaryButton,
+  DefaultButton,
   IconButton,
   IButtonProps,
   IButtonStyles,
@@ -23,23 +24,9 @@ interface ButtonProps extends Omit<IButtonProps, 'size'> {
   className?: string;
   icon?: string | IIconProps;
   iconPosition?: 'start' | 'end';
-  iconProps?: IIconProps;
   showIconOnly?: boolean;
   rotate?: number;
   text?: string;
-  color?:
-    | 'disabled'
-    | 'action'
-    | 'inherit'
-    | 'primary'
-    | 'secondary'
-    | 'error'
-    | 'info'
-    | 'success'
-    | 'warning';
-  fontSize?: 'small' | 'medium' | 'inherit' | 'large';
-  IconName?: React.ComponentType<{ className?: string }>;
-  linkTo?: string;
 }
 
 export const FluentButton: React.FC<ButtonProps> = ({
@@ -53,161 +40,129 @@ export const FluentButton: React.FC<ButtonProps> = ({
   showIconOnly = false,
   rotate = 0,
   text,
-  color,
-  fontSize,
-  IconName,
-  linkTo,
   ...props
 }) => {
-  const { fluentTheme } = useAppTheme();
+  const { theme } = useAppTheme();
 
   const getColorFromVariant = (variant: string) => {
     switch (variant) {
       case 'primary':
-        return fluentTheme.palette.themePrimary;
+        return theme.isInverted
+          ? theme.palette.themeDarker
+          : theme.palette.themePrimary;
       case 'secondary':
-        return fluentTheme.palette.themeSecondary;
+        return theme.palette.themeSecondary;
       case 'tertiary':
-        return fluentTheme.palette.themeTertiary;
+        return theme.palette.themeTertiary;
       case 'success':
-        return fluentTheme.semanticColors.successText;
+        return theme.semanticColors.successText;
       case 'error':
-        return fluentTheme.semanticColors.errorText;
+        return theme.semanticColors.errorText;
       case 'warning':
-        return fluentTheme.semanticColors.warningText;
+        return theme.semanticColors.warningText;
       case 'info':
-        return fluentTheme.palette.themeTertiary;
+        return theme.palette.themeTertiary;
       default:
-        return fluentTheme.palette.themePrimary;
+        return theme.isInverted
+          ? theme.palette.themeDarker
+          : theme.palette.themePrimary;
     }
-  };
-
-  const getColorWithOpacity = (color: string, opacity: number) => {
-    // Convert hex to rgb
-    const r = parseInt(color.slice(1, 3), 16);
-    const g = parseInt(color.slice(3, 5), 16);
-    const b = parseInt(color.slice(5, 7), 16);
-    return `rgba(${r}, ${g}, ${b}, ${opacity})`;
-  };
-
-  const sharedStyles = {
-    backgroundColor: isOutlined ? 'transparent' : getColorFromVariant(variant),
-    color: isOutlined
-      ? getColorFromVariant(variant)
-      : fluentTheme.palette.white,
-    border: isOutlined ? `1px solid ${getColorFromVariant(variant)}` : 'none',
-    transition: fluentTheme.animations.transitions.button,
-    fontFamily: fluentTheme.typography.fonts.medium.fontFamily,
-    fontSize:
-      size === 'large'
-        ? fluentTheme.typography.fontSizes.lg
-        : fluentTheme.typography.fonts.medium.fontSize,
-    transform: rotate !== 0 ? `rotate(${rotate}deg)` : 'none',
-    padding:
-      size === 'small'
-        ? '0.25rem 0.5rem'
-        : size === 'large'
-          ? '10px 20px'
-          : '8px 16px',
-  };
-
-  const sharedSelectors = {
-    '&:hover': {
-      backgroundColor: isOutlined
-        ? getColorWithOpacity(getColorFromVariant(variant), 0.1) // 10% opacity
-        : getColorWithOpacity(getColorFromVariant(variant), 0.9), // 90% opacity
-      color: isOutlined
-        ? getColorFromVariant(variant)
-        : fluentTheme.palette.white,
-    },
-    '&:focus': {
-      outline: `2px solid ${getColorFromVariant(variant)}`,
-      outlineOffset: '2px',
-    },
-    '&:active': {
-      backgroundColor: isOutlined
-        ? getColorWithOpacity(getColorFromVariant(variant), 0.2) // 20% opacity
-        : getColorWithOpacity(getColorFromVariant(variant), 0.8), // 80% opacity
-      transform:
-        rotate !== 0 ? `rotate(${rotate}deg) scale(0.98)` : 'scale(0.98)',
-      transition: fluentTheme.animations.transitions.button,
-    },
-    '&:disabled': {
-      backgroundColor: isOutlined
-        ? 'transparent'
-        : fluentTheme.palette.neutralLight,
-      color: fluentTheme.palette.neutralTertiary,
-      border: isOutlined
-        ? `1px solid ${fluentTheme.palette.neutralTertiary}`
-        : 'none',
-      cursor: 'not-allowed',
-    },
-    '&[data-is-focus-visible]': {
-      outline: `2px solid ${getColorFromVariant(variant)}`,
-      outlineOffset: '2px',
-    },
   };
 
   const buttonStyles: IButtonStyles = {
     root: {
-      ...sharedStyles,
-      display: 'flex',
-      alignItems: 'center',
-      gap: '8px',
-      flexDirection: iconPosition === 'start' ? 'row' : 'row-reverse',
-      selectors: sharedSelectors,
+      backgroundColor: isOutlined
+        ? 'transparent'
+        : getColorFromVariant(variant),
+      color: isOutlined ? getColorFromVariant(variant) : theme.palette.white,
+      border: isOutlined ? `1px solid ${getColorFromVariant(variant)}` : 'none',
+      transition: theme.animations.transitions.button,
+      fontFamily: theme.typography.fonts.medium.fontFamily,
+      fontSize:
+        size === 'large'
+          ? theme.typography.fontSizes.lg
+          : theme.typography.fonts.medium.fontSize,
+      transform: rotate !== 0 ? `rotate(${rotate}deg)` : 'none',
+      padding:
+        size === 'small'
+          ? '0.25rem 0.5rem'
+          : size === 'large'
+            ? '10px 20px'
+            : '8px 16px',
+      textTransform: 'lowercase',
+      selectors: {
+        ':hover': {
+          backgroundColor: getColorFromVariant(variant),
+          color: theme.palette.white,
+          borderColor: getColorFromVariant(variant),
+        },
+        ':active': {
+          backgroundColor: theme.isInverted
+            ? theme.palette.themePrimary
+            : theme.palette.themeDarker,
+          transform:
+            rotate !== 0 ? `rotate(${rotate}deg) scale(0.98)` : 'scale(0.98)',
+        },
+        ':disabled': {
+          backgroundColor: isOutlined
+            ? 'transparent'
+            : theme.palette.neutralLight,
+          color: theme.palette.neutralTertiary,
+          border: isOutlined
+            ? `1px solid ${theme.palette.neutralTertiary}`
+            : 'none',
+        },
+      },
+    },
+    label: {
+      fontWeight: theme.typography.fontWeights.regular as 400,
+      fontSize: 'inherit',
+      color: 'inherit',
+    },
+    icon: {
+      color: 'inherit',
     },
   };
 
-  const renderIcon = () => {
-    if (IconName) {
-      return <IconName className='icon' />;
-    }
+  const iconProps: IIconProps | undefined =
+    typeof icon === 'string' ? { iconName: icon } : icon;
 
-    if (icon) {
-      const iconProps = typeof icon === 'string' ? { iconName: icon } : icon;
-      return (
-        <IconButton
-          iconProps={iconProps}
-          styles={{
-            root: {
-              margin: 0,
-              padding: 0,
-              height: 'auto',
-              color: 'inherit',
-            },
-          }}
-        />
-      );
-    }
-
-    return null;
-  };
-
-  // If it's an icon-only button, render IconButton
-  if (showIconOnly && (icon || IconName)) {
+  if (showIconOnly && icon) {
     return (
       <IconButton
         {...props}
-        styles={{
-          root: {
-            ...sharedStyles,
-            selectors: sharedSelectors,
-          },
-        }}
-      >
-        {renderIcon()}
-      </IconButton>
+        iconProps={iconProps}
+        styles={buttonStyles}
+        className={className}
+      />
     );
   }
 
-  // If it has both icon and text, or just text
+  const ButtonComponent = variant === 'primary' ? PrimaryButton : DefaultButton;
+
   return (
-    <Button {...props} styles={buttonStyles} className={className}>
-      {iconPosition === 'start' && renderIcon()}
+    <ButtonComponent
+      {...props}
+      iconProps={iconProps}
+      styles={buttonStyles}
+      className={className}
+    >
+      {iconPosition === 'start' && icon && (
+        <span className='ms-Button-icon'>
+          <i
+            className={`ms-Icon ms-Icon--${typeof icon === 'string' ? icon : (icon as IIconProps).iconName}`}
+          />
+        </span>
+      )}
       {children || text}
-      {iconPosition === 'end' && renderIcon()}
-    </Button>
+      {iconPosition === 'end' && icon && (
+        <span className='ms-Button-icon'>
+          <i
+            className={`ms-Icon ms-Icon--${typeof icon === 'string' ? icon : (icon as IIconProps).iconName}`}
+          />
+        </span>
+      )}
+    </ButtonComponent>
   );
 };
 

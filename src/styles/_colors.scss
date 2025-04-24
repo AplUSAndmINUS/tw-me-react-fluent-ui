@@ -33,6 +33,8 @@ $neutral-quaternary-alt-light: #605e5c; // Alt dark gray
 $blue-primary-dark: #a5c0e1; // Light steel blue from the image
 $blue-secondary-dark: #b8cceb; // Slightly lighter blue
 $blue-tertiary-dark: #cad9f2; // Even lighter blue
+$blue-dark: #5a789d; // Darker steel blue
+$blue-darker-dark: #445f7e; // Much darker blue for better contrast
 $success-dark: #92c353; // Lighter green for dark theme
 $error-dark: #f1707b; // Lighter red for dark theme
 $warning-dark: #ffd335; // Brighter yellow for dark theme
@@ -366,8 +368,8 @@ $tritanopia-link-hover: #ff0000;
   --secondary: #{$blue-secondary-dark};
   --tertiary: #{$blue-tertiary-dark};
   --light: #{$background-dark};
-  --dark: #{$black};
-  --darker: #{$light-black};
+  --dark: #{$blue-dark};
+  --darker: #{$blue-darker-dark};
   --lighter: #{$white};
   --lighter-alt: #{$darker-white};
   --neutral-primary: #{$text-primary-dark};
