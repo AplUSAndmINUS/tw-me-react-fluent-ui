@@ -5,6 +5,8 @@
     font-family: $font-family !important;
     font-size: $font-size-clamp4 !important;
     @include font-variation-settings($font-weight-regular, $font-width-normal);
+    background-color: transparent !important;
+    border-color: var(--themePrimary) !important;
   }
 
   .ms-Dropdown-title {
@@ -15,6 +17,9 @@
     height: 36px !important;
     display: flex !important;
     align-items: center !important;
+    background-color: transparent !important;
+    color: var(--neutralPrimary) !important;
+    border-color: var(--themePrimary) !important;
     @include font-variation-settings($font-weight-regular, $font-width-normal);
   }
 
@@ -22,6 +27,7 @@
   .dropdownOptionText-136 {
     font-family: $font-family !important;
     font-size: $font-size-clamp4 !important;
+    color: var(--neutralPrimary) !important;
     @include font-variation-settings($font-weight-regular, $font-width-normal);
   }
 
@@ -30,26 +36,35 @@
     font-size: $font-size-clamp4 !important;
     @include font-variation-settings($font-weight-regular, $font-width-normal);
     padding: 4px 0 !important;
+    background-color: var(--neutralLight) !important;
+    border-color: var(--themePrimary) !important;
   }
 
   .ms-Dropdown-item {
     font-family: $font-family !important;
     font-size: $font-size-clamp4 !important;
     padding: 8px !important;
+    color: var(--neutralPrimary) !important;
+    background-color: transparent !important;
     @include font-variation-settings($font-weight-regular, $font-width-normal);
 
     &:hover {
-      background-color: var(--themePrimary) !important;
-      color: var(--white) !important;
+      background-color: var(--themeDark) !important;
+      color: var(--neutralLight) !important;
     }
 
     &.is-selected {
-      background-color: var(--themePrimary) !important;
-      color: var(--white) !important;
+      background-color: var(--themeDark) !important;
+      color: var(--neutralLight) !important;
     }
   }
 
   .ms-Button.ms-Dropdown-item {
     padding: 8px !important;
+  }
+
+  // Caret color
+  .ms-Dropdown-caretDown {
+    color: var(--themePrimary) !important;
   }
 }
