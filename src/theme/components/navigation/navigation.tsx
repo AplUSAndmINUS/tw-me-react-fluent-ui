@@ -452,7 +452,11 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
             <FluentDropdown
               label='Colorblindness Mode'
               options={colorblindOptions}
-              defaultSelectedKey={themeMode === 'light' ? 'none' : themeMode}
+              defaultSelectedKey={
+                themeMode === 'light' || themeMode === 'dark'
+                  ? 'none'
+                  : themeMode
+              }
               onChange={handleColorblindChange}
               disabled={theme.themeMode === 'high-contrast'}
             />

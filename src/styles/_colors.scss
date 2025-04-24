@@ -52,11 +52,11 @@ $neutral-quaternary-alt-dark: #605e5c; // Alt dark gray
 // =============================================
 
 // High Contrast Theme Colors
-$hc-primary: #ffffff; // Pure white for primary elements
-$hc-secondary: #ffffff; // Keep white for secondary elements
-$hc-tertiary: #cccccc; // Light gray for tertiary elements
-$hc-background: #000000; // Pure black background
-$hc-text: #ffffff; // Pure white text
+$hc-primary: #0000ff;
+$hc-secondary: #ffffff;
+$hc-tertiary: #cccccc;
+$hc-background: #000000;
+$hc-text: #ffffff;
 $hc-light: #ffffff;
 $hc-dark: #000000;
 $hc-darker: #000000;
@@ -68,7 +68,7 @@ $hc-neutral-tertiary: #cccccc;
 $hc-neutral-tertiary-alt: #ffffff;
 $hc-neutral-quaternary: #ffffff;
 $hc-neutral-quaternary-alt: #ffffff;
-$hc-accent: #ffffff;
+$hc-accent: #0000ff;
 $hc-black: #000000;
 $hc-white: #ffffff;
 $hc-neutral-light: #ffffff;
@@ -77,13 +77,13 @@ $hc-neutral-lighter-alt: #ffffff;
 $hc-error: #ff0000;
 $hc-success: #00ff00;
 $hc-warning: #ffff00;
-$hc-link: #ffffff;
+$hc-link: #0000ff;
 $hc-link-hover: #cccccc;
 
 // Protanopia (Red-blind) Theme Colors
-$protanopia-primary: #0078d4; // Deep blue
-$protanopia-secondary: #2b88d8; // Medium blue
-$protanopia-tertiary: #71afe5; // Light blue
+$protanopia-primary: #0078d4;
+$protanopia-secondary: #2b88d8;
+$protanopia-tertiary: #71afe5;
 $protanopia-light: #c7e0f4;
 $protanopia-dark: #005a9e;
 $protanopia-darker: #004578;
@@ -93,19 +93,19 @@ $protanopia-neutral-primary: #333333;
 $protanopia-neutral-secondary: #666666;
 $protanopia-neutral-tertiary: #a6a6a6;
 $protanopia-neutral-tertiary-alt: #c8c8c8;
-$protanopia-neutral-quaternary: #0e8c77; // Updated dark teal for error states
-$protanopia-neutral-quaternary-alt: #1b5e20; // Updated dark green for success states
+$protanopia-neutral-quaternary: #0e8c77;
+$protanopia-neutral-quaternary-alt: #1b5e20;
 $protanopia-accent: #0078d4;
-$protanopia-error: #0e8c77; // Updated dark teal for error states
-$protanopia-success: #1b5e20; // Updated dark green for success states
-$protanopia-warning: #ffb900; // Yellow for warnings
+$protanopia-error: #0e8c77;
+$protanopia-success: #1b5e20;
+$protanopia-warning: #ffb900;
 $protanopia-link: #0078d4;
 $protanopia-link-hover: #004578;
 
 // Deuteranopia (Green-blind) Theme Colors
-$deuteranopia-primary: #0063b1; // Deep blue
-$deuteranopia-secondary: #4894fe; // Medium blue
-$deuteranopia-tertiary: #ffb900; // Yellow/gold
+$deuteranopia-primary: #0063b1;
+$deuteranopia-secondary: #4894fe;
+$deuteranopia-tertiary: #ffb900;
 $deuteranopia-light: #c7e0f4;
 $deuteranopia-dark: #004578;
 $deuteranopia-darker: #002850;
@@ -118,16 +118,16 @@ $deuteranopia-neutral-tertiary-alt: #c8c8c8;
 $deuteranopia-neutral-quaternary: #ffb900;
 $deuteranopia-neutral-quaternary-alt: #4894fe;
 $deuteranopia-accent: #4894fe;
-$deuteranopia-error: #e81123; // Red
-$deuteranopia-success: #4894fe; // Using blue for success
-$deuteranopia-warning: #ffb900; // Yellow for warnings
+$deuteranopia-error: #e81123;
+$deuteranopia-success: #4894fe;
+$deuteranopia-warning: #ffb900;
 $deuteranopia-link: #0063b1;
 $deuteranopia-link-hover: #004578;
 
 // Tritanopia (Blue-blind) Theme Colors
-$tritanopia-primary: #d13438; // Vibrant red
-$tritanopia-secondary: #ff8c00; // Dark orange
-$tritanopia-tertiary: #107c10; // Green
+$tritanopia-primary: #d13438;
+$tritanopia-secondary: #ff8c00;
+$tritanopia-tertiary: #107c10;
 $tritanopia-light: #e8a3a3;
 $tritanopia-dark: #a4262c;
 $tritanopia-darker: #761721;
@@ -137,12 +137,12 @@ $tritanopia-neutral-primary: #333333;
 $tritanopia-neutral-secondary: #666666;
 $tritanopia-neutral-tertiary: #a6a6a6;
 $tritanopia-neutral-tertiary-alt: #c8c8c8;
-$tritanopia-neutral-quaternary: #ff8c00; // Orange for error states
-$tritanopia-neutral-quaternary-alt: #107c10; // Green for success states
+$tritanopia-neutral-quaternary: #ff8c00;
+$tritanopia-neutral-quaternary-alt: #107c10;
 $tritanopia-accent: #107c10;
-$tritanopia-error: #ff8c00; // Orange for error states
-$tritanopia-success: #107c10; // Green for success states
-$tritanopia-warning: #ff8c00; // Orange for warnings
+$tritanopia-error: #ff8c00;
+$tritanopia-success: #107c10;
+$tritanopia-warning: #ff8c00;
 $tritanopia-link: #d13438;
 $tritanopia-link-hover: #a4262c;
 
