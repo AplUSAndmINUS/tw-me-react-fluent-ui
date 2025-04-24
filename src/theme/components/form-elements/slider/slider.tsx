@@ -56,6 +56,24 @@ export const FluentSlider: React.FC<SliderProps> = ({
       selectors: {
         ':hover': {
           cursor: 'pointer',
+          '.ms-Slider-active': {
+            backgroundColor:
+              theme.themeMode === 'grayscale'
+                ? theme.palette.neutralPrimary
+                : getThemedBackgroundColor(),
+          },
+          '.ms-Slider-inactive': {
+            backgroundColor:
+              theme.themeMode === 'grayscale'
+                ? 'rgb(200, 200, 200)'
+                : theme.palette.neutralTertiaryAlt,
+          },
+          '.ms-Slider-thumb': {
+            borderColor:
+              theme.themeMode === 'grayscale'
+                ? theme.palette.neutralPrimary
+                : getThemedTextColor(),
+          },
         },
       },
     },
@@ -82,8 +100,14 @@ export const FluentSlider: React.FC<SliderProps> = ({
       transition: 'all 0.2s ease-in-out',
       selectors: {
         ':hover': {
-          borderColor: getThemedBackgroundColor(),
-          backgroundColor: getThemedBackgroundColor(),
+          borderColor:
+            theme.themeMode === 'grayscale'
+              ? theme.palette.neutralPrimary
+              : theme.palette.themePrimary,
+          backgroundColor:
+            theme.themeMode === 'grayscale'
+              ? theme.palette.white
+              : getThemedBackgroundColor(),
         },
         ':active': {
           cursor: 'grabbing',
@@ -100,7 +124,10 @@ export const FluentSlider: React.FC<SliderProps> = ({
       },
     },
     activeSection: {
-      backgroundColor: getThemedBackgroundColor(),
+      backgroundColor:
+        theme.themeMode === 'grayscale'
+          ? theme.palette.neutralPrimary
+          : getThemedBackgroundColor(),
       transition: 'background-color 0.2s ease-in-out',
       ':hover': {
         backgroundColor: getThemedBackgroundColor(),
