@@ -2,7 +2,7 @@
    Based on Eric Meyer's reset but with modern improvements
 */
 
-@use './_typography';
+@use './_typography' as typography;
 
 /* Box sizing rules */
 *,
