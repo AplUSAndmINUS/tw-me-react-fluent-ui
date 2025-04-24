@@ -20,7 +20,7 @@ interface ToggleProps {
     | 'success';
 }
 
-export const ToggleComponent: React.FC<ToggleProps> = ({
+export const FluentToggle: React.FC<ToggleProps> = ({
   label,
   checked,
   onChange,
@@ -76,4 +76,4 @@ export const ToggleComponent: React.FC<ToggleProps> = ({
   );
 };
 
-export default ToggleComponent;
+export default FluentToggle;
