@@ -311,13 +311,13 @@ const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
 
   const modalTitleStyles = {
     root: {
-      padding: '1.5rem 2rem',
+      padding: '1rem 2rem',
     },
     menuTitle: {
       color: theme.palette.themePrimary,
       fontFamily: theme.typography.fonts.h2.fontFamily,
-      fontSize: theme.typography.fonts.h2.fontSize,
-      fontWeight: theme.typography.fontWeights.semiBold,
+      fontSize: theme.typography.fonts.h1.fontSize,
+      fontWeight: theme.typography.fontWeights.thin,
       letterSpacing: theme.typography.fonts.h2.letterSpacing,
       lineHeight: theme.typography.lineHeights.tight,
       marginBottom: theme.spacing.m,
