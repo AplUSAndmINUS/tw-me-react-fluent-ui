@@ -653,37 +653,37 @@ export const lightTheme: IExtendedTheme = createExtendedTheme(
 export const darkTheme: IExtendedTheme = createExtendedTheme(
   createTheme({
     palette: {
-      themePrimary: '#A5C0E1', // Light steel blue from the image
-      themeSecondary: '#B8CCEB', // Slightly lighter blue
-      themeTertiary: '#CAD9F2', // Even lighter blue for tertiary
-      themeLight: '#E2EAF6', // Very light blue
-      themeDark: '#3F5FA1', // Lighter version using 4A as base
-      themeDarker: '#445F7E', // Much darker blue for better contrast
-      themeLighter: '#EDF2F9', // Very light blue-gray
-      themeLighterAlt: '#F5F8FC', // Lightest blue-gray
-      neutralPrimary: '#FFFFFF', // White for primary text
-      neutralSecondary: '#E1DFDD', // Light gray for secondary text
-      neutralTertiary: '#C8C6C4', // Gray for tertiary text
-      neutralTertiaryAlt: '#A19F9D', // Alt gray
-      neutralQuaternary: '#484644', // Dark gray
-      neutralQuaternaryAlt: '#605E5C', // Alt dark gray
-      neutralDark: '#201F1E', // Very dark gray
-      neutralLight: '#292827', // Slightly lighter than background
+      themePrimary: '#A5C0E1',
+      themeSecondary: '#B8CCEB',
+      themeTertiary: '#CAD9F2',
+      themeLight: '#E2EAF6',
+      themeDark: '#3F5FA1',
+      themeDarker: '#445F7E',
+      themeLighter: '#EDF2F9',
+      themeLighterAlt: '#F5F8FC',
+      neutralPrimary: '#FFFFFF',
+      neutralSecondary: '#E1DFDD',
+      neutralTertiary: '#C8C6C4',
+      neutralTertiaryAlt: '#A19F9D',
+      neutralQuaternary: '#3A3A3A', // Increased contrast
+      neutralQuaternaryAlt: '#4A4A4A', // Increased contrast
+      neutralDark: '#201F1E',
+      neutralLight: '#292827',
       accent: '#CAD9F2',
     },
     semanticColors: {
       bodyText: '#FFFFFF',
-      bodyBackground: '#1F1F1F', // Dark background
-      errorText: '#F1707B', // Lighter red for dark theme
+      bodyBackground: '#1F1F1F',
+      errorText: '#F1707B',
       errorBackground: '#442726',
-      successText: '#92C353', // Lighter green for dark theme
+      successText: '#92C353',
       successBackground: '#393D1B',
       successIcon: '#92C353',
-      messageText: '#FFD335', // Brighter yellow for dark theme
+      messageText: '#FFD335',
       warningText: '#FFD335',
       warningBackground: '#433519',
-      link: '#A5C0E1', // Using primary color for links
-      linkHovered: '#CAD9F2', // Using lighter color for hover
+      link: '#A5C0E1',
+      linkHovered: '#CAD9F2',
     },
     isInverted: true,
   }),
@@ -697,38 +697,38 @@ export const darkTheme: IExtendedTheme = createExtendedTheme(
 export const highContrastTheme: IExtendedTheme = createExtendedTheme(
   createTheme({
     palette: {
-      themePrimary: '#0000FF', // Pure white for primary elements
-      themeSecondary: '#FFFFFF', // Keep white for secondary elements
-      themeTertiary: '#CCCCCC', // Light gray for tertiary elements
-      themeLight: '#FFFFFF',
-      themeDark: '#000000', // Pure black
+      themePrimary: '#0000FF',
+      themeSecondary: '#F8F8F8',
+      themeTertiary: '#CCCCCC',
+      themeLight: '#F8F8F8',
+      themeDark: '#000000',
       themeDarker: '#000000',
-      themeLighter: '#FFFFFF',
-      themeLighterAlt: '#FFFFFF',
-      neutralPrimary: '#FFFFFF', // Pure white for text
-      neutralSecondary: '#FFFFFF',
+      themeLighter: '#F8F8F8',
+      themeLighterAlt: '#F8F8F8',
+      neutralPrimary: '#FFFFFF',
+      neutralSecondary: '#F8F8F8',
       neutralTertiary: '#CCCCCC',
-      neutralTertiaryAlt: '#FFFFFF',
-      neutralQuaternary: '#FFFFFF',
-      neutralQuaternaryAlt: '#FFFFFF',
+      neutralTertiaryAlt: '#F8F8F8',
+      neutralQuaternary: '#F8F8F8',
+      neutralQuaternaryAlt: '#F8F8F8',
       accent: '#0000FF',
-      black: '#000000',
-      white: '#FFFFFF',
-      neutralLight: '#FFFFFF',
-      neutralLighter: '#FFFFFF',
-      neutralLighterAlt: '#FFFFFF',
+      black: '#121212',
+      white: '#F8F8F8',
+      neutralLight: '#F8F8F8',
+      neutralLighter: '#F8F8F8',
+      neutralLighterAlt: '#F8F8F8',
     },
     semanticColors: {
-      bodyText: '#FFFFFF',
-      bodyBackground: '#000000',
+      bodyText: '#F8F8F8',
+      bodyBackground: '#121212',
       errorText: '#FF0000',
-      errorBackground: '#000000',
+      errorBackground: '#121212',
       successText: '#00FF00',
-      successBackground: '#000000',
+      successBackground: '#121212',
       successIcon: '#00FF00',
       messageText: '#FFFF00',
       warningText: '#FFFF00',
-      warningBackground: '#000000',
+      warningBackground: '#121212',
       link: '#0000FF',
       linkHovered: '#CCCCCC',
     },
@@ -739,33 +739,33 @@ export const highContrastTheme: IExtendedTheme = createExtendedTheme(
     themeMode: 'high-contrast' as ThemeMode,
     gradients: {
       dark: {
-        solid: '#000000',
-        background: '#000000',
-        menu: '#000000',
-        radial: '#000000',
-        vignette: '#000000',
-        linear: '#000000',
+        solid: '#121212',
+        background: '#121212',
+        menu: '#121212',
+        radial: '#121212',
+        vignette: '#121212',
+        linear: '#121212',
       },
       light: {
-        solid: '#000000',
-        background: '#000000',
-        menu: '#000000',
-        radial: '#000000',
-        vignette: '#000000',
-        linear: '#000000',
+        solid: '#121212',
+        background: '#121212',
+        menu: '#121212',
+        radial: '#121212',
+        vignette: '#121212',
+        linear: '#121212',
       },
       components: {
         card: {
-          dark: '#000000',
-          light: '#000000',
+          dark: '#121212',
+          light: '#121212',
         },
         button: {
-          dark: '#000000',
-          light: '#000000',
+          dark: '#121212',
+          light: '#121212',
         },
         modal: {
-          dark: '#000000',
-          light: '#000000',
+          dark: '#121212',
+          light: '#121212',
         },
       },
     },
@@ -831,7 +831,7 @@ export const deuteranopiaTheme: IExtendedTheme = createExtendedTheme(
       neutralSecondary: '#666666',
       neutralTertiary: '#a6a6a6',
       neutralTertiaryAlt: '#c8c8c8',
-      neutralQuaternary: '#FFB900',
+      neutralQuaternary: '#E6B800', // Muted yellow
       neutralQuaternaryAlt: '#4894FE',
       neutralDark: '#004578',
       neutralLight: '#f3f2f1',
@@ -844,8 +844,8 @@ export const deuteranopiaTheme: IExtendedTheme = createExtendedTheme(
       errorBackground: '#FDE7E7',
       successText: '#4894FE',
       successBackground: '#EFF6FC',
-      messageText: '#FFB900',
-      warningText: '#FFB900',
+      messageText: '#E6B800', // Muted yellow
+      warningText: '#E6B800', // Muted yellow
       warningBackground: '#FFF4CE',
       link: '#0063B1',
       linkHovered: '#004578',
