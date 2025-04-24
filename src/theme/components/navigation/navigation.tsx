@@ -1,10 +1,11 @@
 import React from 'react';
 
-import { useDeviceType, useIsMobile } from '../../hooks/useMediaQuery';
+import { useIsMobile } from '../../hooks/useMediaQuery';
 import { useAppTheme } from '../../ThemeProvider';
 import { GridContainer } from '../../layouts/grid-components';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { FluentIconProps } from '../fluent-icon/fluent-icon';
+import { FluentToggle } from '../form-elements/toggle/toggle';
 import LinktreeLogo from '../../../assets/svgs/LinktreeLogo';
 import { getSocialIcons } from '../../../services/constants/social-icons';
 import { useHoverState, useMultiHoverState } from '../../hooks/useHoverState';
@@ -133,7 +134,7 @@ const MenuContent: React.FC = () => {
       display: 'flex',
       flexDirection: 'column' as const,
       minHeight: 0,
-      padding: '0 1rem',
+      padding: '0 2rem',
     },
     navTooltip: {
       textAlign: (isLeftHanded
@@ -303,17 +304,17 @@ const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
 
   const modalTitleStyles = {
     root: {
-      padding: 'clamp(1.5rem, 1vh, 2rem)',
-      marginTop: 'clamp(3.5rem, 1vh, 1rem)',
+      padding: 'clamp(1.5rem, 1vh, 2rem) 0 1rem clamp(2rem, 1vh, 2rem)',
+      marginBottom: 'clamp(1.5rem, 1vh, 2rem)',
     },
     menuTitle: {
       color: theme.palette.themePrimary,
       fontFamily: theme.typography.fonts.h2.fontFamily,
-      fontSize: 'clamp(3rem, 3.5vh, 3rem)',
+      fontSize: 'clamp(3.5rem, 3.5vh, 3rem)',
       fontWeight: theme.typography.fontWeights.thin,
       letterSpacing: theme.typography.fonts.h2.letterSpacing,
       lineHeight: theme.typography.lineHeights.tight,
-      textAlign: (layoutPreference === 'left-handed' ? 'left' : 'right') as
+      textAlign: (layoutPreference === 'left-handed' ? 'right' : 'left') as
         | 'left'
         | 'right',
       textTransform: 'lowercase' as const,
@@ -347,7 +348,6 @@ export const Navigation: React.FC = () => {
   const [isMenuHovered, menuHoverProps] = useHoverState();
 
   const { layoutPreference, theme, themeMode, toggleTheme } = useAppTheme();
-  const { windowHeight } = useDeviceType();
   const isLeftHanded = layoutPreference === 'left-handed';
 
   const handleThemeClick = () => {
@@ -401,7 +401,7 @@ export const Navigation: React.FC = () => {
       flexDirection: 'column' as const,
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.spacing.xxs,
+      gap: '1rem',
       cursor: 'pointer',
       padding: theme.spacing.s,
       color: theme.palette.neutralPrimary,
@@ -432,11 +432,11 @@ export const Navigation: React.FC = () => {
         justifyContent={isLeftHanded ? 'flex-start' : 'flex-end'}
         alignItems='center'
         position='fixed'
-        gap='1.5rem'
+        gap='1rem'
         top={0}
         right={isLeftHanded ? 'auto' : 0}
         left={isLeftHanded ? 0 : 'auto'}
-        padding={theme.spacing.l}
+        padding='2.5rem 1.5rem 1.5rem 1.5rem'
         style={{
           zIndex: theme.zIndices.menu + 1,
           backgroundColor: 'transparent',
