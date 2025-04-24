@@ -135,6 +135,18 @@ const MenuContent: React.FC = () => {
     useMultiHoverState();
 
   const styles = {
+    root: {
+      display: 'flex',
+      flexDirection: 'column' as const,
+      height: '100%',
+    },
+    contentContainer: {
+      flex: '1 1 auto',
+      overflowY: 'auto' as const,
+      display: 'flex',
+      flexDirection: 'column' as const,
+      minHeight: 0, // Important for Firefox
+    },
     navTooltip: {
       textAlign: (isLeftHanded
         ? 'left'
@@ -172,79 +184,80 @@ const MenuContent: React.FC = () => {
         height: '25px',
       },
     },
+    footer: {
+      display: 'flex',
+      flexDirection: 'row' as const,
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: '1rem',
+      padding: windowHeight < 700 ? '1rem 2rem' : '2rem',
+      backgroundColor:
+        theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
+      borderTop: `1px solid ${theme.palette.themeSecondary}`,
+      width: '100%',
+      flexShrink: 0,
+    },
   };
 
   return (
-    <>
+    <div style={styles.root}>
       {/* Header with menu title */}
       <ModalTitle title='Menu' />
 
       {/* Scrollable content */}
-      <div style={{ flex: 1, overflowY: 'auto', padding: '0 2rem' }}>
-        <GridContainer
-          display='flex'
-          flexDirection='column'
-          alignItems={isLeftHanded ? 'flex-start' : 'flex-end'}
-          justifyContent='center'
-          gap='1rem'
-          margin={windowHeight < 700 ? '0.75rem 0 0' : '0'}
-        >
-          {navItems.map((item) => (
-            <a
-              key={item.path}
-              href={item.path}
-              {...getNavHoverProps(item.path)}
-              style={{
-                ...styles.navItem,
-                borderWidth: isNavHovered(item.path) ? '2px' : '1px',
-              }}
-            >
-              <h2
+      <div style={styles.contentContainer}>
+        <div style={{ padding: '0 2rem' }}>
+          <GridContainer
+            display='flex'
+            flexDirection='column'
+            alignItems={isLeftHanded ? 'flex-start' : 'flex-end'}
+            justifyContent='center'
+            gap='1rem'
+            margin={windowHeight < 700 ? '0.75rem 0 0' : '0'}
+          >
+            {navItems.map((item) => (
+              <a
+                key={item.path}
+                href={item.path}
+                {...getNavHoverProps(item.path)}
                 style={{
-                  ...styles.navTooltip,
-                  transform: `translateX(${isNavHovered(item.path) ? (isLeftHanded ? '6px' : '-6px') : '0'})`,
-                  transition: 'transform 0.3s ease-in-out',
+                  ...styles.navItem,
+                  borderWidth: isNavHovered(item.path) ? '2px' : '1px',
                 }}
               >
-                {item.label}
-              </h2>
+                <h2
+                  style={{
+                    ...styles.navTooltip,
+                    transform: `translateX(${isNavHovered(item.path) ? (isLeftHanded ? '6px' : '-6px') : '0'})`,
+                    transition: 'transform 0.3s ease-in-out',
+                  }}
+                >
+                  {item.label}
+                </h2>
+              </a>
+            ))}
+            <a
+              key={'Linktree'}
+              href={'https://linktr.ee/aplusandminus'}
+              target='_blank'
+              rel='noreferrer'
+              {...getNavHoverProps('https://linktr.ee/aplusandminus')}
+              style={{
+                ...styles.navItem,
+                borderBottom: 'none',
+                paddingTop: '0.5rem',
+                transform: `scale(${isNavHovered('https://linktr.ee/aplusandminus') ? 1.1 : 1})`,
+                transition: 'transform 0.3s ease-in-out',
+              }}
+            >
+              <LinktreeLogo isDarkMode={themeMode === 'dark'} />
             </a>
-          ))}
-          <a
-            key={'Linktree'}
-            href={'https://linktr.ee/aplusandminus'}
-            target='_blank'
-            rel='noreferrer'
-            {...getNavHoverProps('https://linktr.ee/aplusandminus')}
-            style={{
-              ...styles.navItem,
-              borderBottom: 'none',
-              paddingTop: '0.5rem',
-              transform: `scale(${isNavHovered('https://linktr.ee/aplusandminus') ? 1.1 : 1})`,
-              transition: 'transform 0.3s ease-in-out',
-            }}
-          >
-            <LinktreeLogo isDarkMode={themeMode === 'dark'} />
-          </a>
-        </GridContainer>
+          </GridContainer>
+        </div>
       </div>
 
       {/* Fixed footer with social icons */}
-      <GridContainer
-        display='flex'
-        flexDirection='row'
-        alignItems='center'
-        justifyContent='space-between'
-        gap='1rem'
-        padding={windowHeight < 700 ? '1rem 2rem' : '2rem'}
-        style={{
-          backgroundColor:
-            theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
-          borderTop: `1px solid ${theme.palette.themeSecondary}`,
-          width: '100%',
-          flexShrink: 0,
-        }}
-      >
+      <div style={styles.footer}>
         {getSocialIcons().map((item) => (
           <div key={item.url} style={{ position: 'relative' }}>
             <a
@@ -301,8 +314,8 @@ const MenuContent: React.FC = () => {
             </a>
           </div>
         ))}
-      </GridContainer>
-    </>
+      </div>
+    </div>
   );
 };
 
@@ -346,6 +359,7 @@ export const Navigation: React.FC = () => {
     'menu' | 'settings' | null
   >(null);
   const [isThemeFading, setIsThemeFading] = React.useState(false);
+  const [isViewTransitioning, setIsViewTransitioning] = React.useState(false);
   const [isThemeHovered, themeHoverProps] = useHoverState();
   const [isSettingsHovered, settingsHoverProps] = useHoverState();
   const [isMenuHovered, menuHoverProps] = useHoverState();
@@ -364,6 +378,34 @@ export const Navigation: React.FC = () => {
 
   const handleModalClose = () => {
     setActiveModal(null);
+  };
+
+  const handleSettingsClick = () => {
+    if (activeModal === 'settings') {
+      setActiveModal(null);
+    } else if (activeModal === 'menu') {
+      setIsViewTransitioning(true);
+      setTimeout(() => {
+        setActiveModal('settings');
+        setIsViewTransitioning(false);
+      }, 300);
+    } else {
+      setActiveModal('settings');
+    }
+  };
+
+  const handleMenuClick = () => {
+    if (activeModal === 'menu') {
+      setActiveModal(null);
+    } else if (activeModal === 'settings') {
+      setIsViewTransitioning(true);
+      setTimeout(() => {
+        setActiveModal('menu');
+        setIsViewTransitioning(false);
+      }, 300);
+    } else {
+      setActiveModal('menu');
+    }
   };
 
   const menuStyles = {
@@ -462,9 +504,7 @@ export const Navigation: React.FC = () => {
           type='button'
           style={menuStyles.menuButtonWithText}
           {...settingsHoverProps}
-          onClick={() =>
-            setActiveModal(activeModal === 'settings' ? null : 'settings')
-          }
+          onClick={handleSettingsClick}
         >
           <FluentIcon
             iconName={activeModal === 'settings' ? 'ChromeClose' : 'Settings'}
@@ -494,7 +534,7 @@ export const Navigation: React.FC = () => {
         </button>
         <button
           type='button'
-          onClick={() => setActiveModal(activeModal === 'menu' ? null : 'menu')}
+          onClick={handleMenuClick}
           style={menuStyles.menuButtonWithText}
           {...menuHoverProps}
         >
@@ -545,12 +585,18 @@ export const Navigation: React.FC = () => {
         </button>
       </GridContainer>
 
-      <Modal isOpen={activeModal === 'menu'} onClose={handleModalClose}>
-        <MenuContent />
-      </Modal>
-
-      <Modal isOpen={activeModal === 'settings'} onClose={handleModalClose}>
-        <SettingsContent />
+      <Modal isOpen={activeModal !== null} onClose={handleModalClose}>
+        <div
+          style={{
+            opacity: isViewTransitioning ? 0 : 1,
+            transition: 'opacity 0.3s ease-in-out',
+            height: '100%',
+            width: '100%',
+          }}
+        >
+          {activeModal === 'menu' && <MenuContent />}
+          {activeModal === 'settings' && <SettingsContent />}
+        </div>
       </Modal>
     </>
   );
