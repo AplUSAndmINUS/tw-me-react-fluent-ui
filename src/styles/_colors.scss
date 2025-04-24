@@ -93,11 +93,11 @@ $protanopia-neutral-primary: #333333;
 $protanopia-neutral-secondary: #666666;
 $protanopia-neutral-tertiary: #a6a6a6;
 $protanopia-neutral-tertiary-alt: #c8c8c8;
-$protanopia-neutral-quaternary: #ffb900;
-$protanopia-neutral-quaternary-alt: #2d8d00;
+$protanopia-neutral-quaternary: #0e8c77; // Updated dark teal for error states
+$protanopia-neutral-quaternary-alt: #1b5e20; // Updated dark green for success states
 $protanopia-accent: #0078d4;
-$protanopia-error: #d83b01; // Orange for error states
-$protanopia-success: #2d8d00; // Modified green
+$protanopia-error: #0e8c77; // Updated dark teal for error states
+$protanopia-success: #1b5e20; // Updated dark green for success states
 $protanopia-warning: #ffb900; // Yellow for warnings
 $protanopia-link: #0078d4;
 $protanopia-link-hover: #004578;
@@ -137,11 +137,11 @@ $tritanopia-neutral-primary: #333333;
 $tritanopia-neutral-secondary: #666666;
 $tritanopia-neutral-tertiary: #a6a6a6;
 $tritanopia-neutral-tertiary-alt: #c8c8c8;
-$tritanopia-neutral-quaternary: #ff8c00;
-$tritanopia-neutral-quaternary-alt: #107c10;
+$tritanopia-neutral-quaternary: #ff8c00; // Orange for error states
+$tritanopia-neutral-quaternary-alt: #107c10; // Green for success states
 $tritanopia-accent: #107c10;
-$tritanopia-error: #d13438; // Red
-$tritanopia-success: #107c10; // Green
+$tritanopia-error: #ff8c00; // Orange for error states
+$tritanopia-success: #107c10; // Green for success states
 $tritanopia-warning: #ff8c00; // Orange for warnings
 $tritanopia-link: #d13438;
 $tritanopia-link-hover: #a4262c;

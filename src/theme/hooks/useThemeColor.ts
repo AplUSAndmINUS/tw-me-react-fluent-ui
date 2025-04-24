@@ -6,7 +6,10 @@ export const useThemeColor = () => {
   const getThemedColor = (
     colorType: 'primary' | 'secondary' | 'tertiary' = 'primary'
   ) => {
-    if (theme.themeMode === 'high-contrast') {
+    if (
+      theme.themeMode === 'high-contrast' ||
+      theme.themeMode === 'grayscale'
+    ) {
       return theme.palette.themePrimary;
     }
 
@@ -29,6 +32,8 @@ export const useThemeColor = () => {
   const getThemedBackgroundColor = () => {
     if (theme.themeMode === 'high-contrast') {
       return theme.palette.themePrimary;
+    } else if (theme.themeMode === 'grayscale') {
+      return theme.palette.neutralPrimary;
     }
     return theme.isInverted
       ? theme.palette.themeDark

@@ -57,9 +57,13 @@ export const FluentButton: React.FC<ButtonProps> = ({
       case 'tertiary':
         return theme.palette.themeTertiary;
       case 'success':
-        return theme.semanticColors.successText;
+        return theme.themeMode === 'protanopia'
+          ? theme.palette.neutralQuaternaryAlt
+          : theme.semanticColors.successText;
       case 'error':
-        return theme.semanticColors.errorText;
+        return theme.themeMode === 'protanopia'
+          ? theme.palette.neutralQuaternary
+          : theme.semanticColors.errorText;
       case 'warning':
         return theme.semanticColors.warningText;
       case 'info':

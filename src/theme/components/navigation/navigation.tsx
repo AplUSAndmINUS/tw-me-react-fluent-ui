@@ -349,6 +349,7 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
     toggleLayoutPreference,
     setThemeMode,
     themeMode,
+    setAccessibilityTheme,
   } = useAppTheme();
   const [fontSize, setFontSize] = React.useState(100);
   const [highContrast, setHighContrast] = React.useState(
@@ -369,14 +370,18 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
   ): void => {
     if (!option) return;
     const mode = option.key as string;
+    setAccessibilityTheme(mode === 'none' ? 'light' : (mode as ThemeMode));
     setThemeMode(mode === 'none' ? 'light' : (mode as ThemeMode));
   };
 
   const handleHighContrastChange = (checked: boolean): void => {
     setHighContrast(checked);
-    setThemeMode(
-      checked ? 'high-contrast' : theme.isInverted ? 'dark' : 'light'
-    );
+    if (checked) {
+      setAccessibilityTheme('light');
+      setThemeMode('high-contrast');
+    } else {
+      setThemeMode(theme.isInverted ? 'dark' : 'light');
+    }
   };
 
   const settingsStyles = {
@@ -411,7 +416,7 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
     container: {
       display: 'flex',
       flexDirection: 'column' as const,
-      gap: '1.5rem',
+      gap: '1rem',
     },
     paragraph: {
       color: theme.palette.neutralPrimary,
@@ -447,7 +452,7 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
             <FluentDropdown
               label='Colorblindness Mode'
               options={colorblindOptions}
-              defaultSelectedKey='none'
+              defaultSelectedKey={themeMode === 'light' ? 'none' : themeMode}
               onChange={handleColorblindChange}
               disabled={theme.themeMode === 'high-contrast'}
             />
@@ -527,11 +532,15 @@ export const Navigation: React.FC = () => {
   const [isMenuHovered, menuHoverProps] = useHoverState();
   const isMobile = useIsMobile();
 
-  const { theme, readingDirection, layoutPreference, setThemeMode } =
+  const { theme, readingDirection, layoutPreference, setThemeMode, themeMode } =
     useAppTheme();
   const isLeftHanded = layoutPreference === 'left-handed';
 
   const handleThemeClick = () => {
+    // Don't allow theme toggle if in colorblindness or high-contrast mode
+    if (themeMode !== 'light' && themeMode !== 'dark') {
+      return;
+    }
     setThemeMode(theme.isInverted ? 'light' : 'dark');
   };
 
@@ -579,7 +588,6 @@ export const Navigation: React.FC = () => {
       alignItems: 'center',
       justifyContent: 'center',
       gap: '1rem',
-      cursor: 'pointer',
       padding: theme.spacing.s,
       color:
         theme.themeMode === 'high-contrast'
@@ -587,6 +595,7 @@ export const Navigation: React.FC = () => {
           : theme.palette.neutralPrimary,
       margin: '0 4px',
       transition: 'all 0.3s ease-in-out',
+      cursor: 'pointer',
       '&:focus': {
         outline: 'none',
       },
@@ -631,9 +640,16 @@ export const Navigation: React.FC = () => {
           (activeModal === null || !isMobile) && (
             <button
               type='button'
-              style={menuStyles.menuButtonWithText}
+              style={{
+                ...menuStyles.menuButtonWithText,
+                cursor:
+                  themeMode !== 'light' && themeMode !== 'dark'
+                    ? 'not-allowed'
+                    : 'pointer',
+              }}
               onClick={handleThemeClick}
               {...themeHoverProps}
+              disabled={themeMode !== 'light' && themeMode !== 'dark'}
             >
               <FluentIcon
                 iconName={theme.isInverted ? 'Contrast' : 'Light'}
@@ -643,6 +659,8 @@ export const Navigation: React.FC = () => {
                   ...menuStyles.menuIcon,
                   transform: `${theme.isInverted ? 'scale(1)' : 'scale(1.15)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
                   transition: 'transform 0.3s ease-in-out',
+                  opacity:
+                    themeMode !== 'light' && themeMode !== 'dark' ? 0.5 : 1,
                 }}
               />
               <span
@@ -661,7 +679,9 @@ export const Navigation: React.FC = () => {
                   padding: '0',
                 }}
               >
-                Toggle Theme
+                {themeMode !== 'light' && themeMode !== 'dark'
+                  ? 'Theme Locked'
+                  : 'Toggle Theme'}
               </span>
             </button>
           )}
