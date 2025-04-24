@@ -1025,12 +1025,18 @@ export const applyThemeToDocument = (themeMode: ThemeMode) => {
   const root = document.documentElement;
   const theme = themeMap[themeMode];
 
-  // Apply CSS variables
+  // Add transition properties to root element
+  root.style.setProperty(
+    'transition',
+    'background-color 0.3s ease-in-out, color 0.3s ease-in-out, border-color 0.3s ease-in-out'
+  );
+
+  // Apply CSS variables with transitions
   Object.entries(theme.palette).forEach(([key, value]) => {
     root.style.setProperty(`--${key}`, value);
   });
 
-  // Apply semantic colors
+  // Apply semantic colors with transitions
   Object.entries(theme.semanticColors).forEach(([key, value]) => {
     root.style.setProperty(`--${key}`, value);
   });
