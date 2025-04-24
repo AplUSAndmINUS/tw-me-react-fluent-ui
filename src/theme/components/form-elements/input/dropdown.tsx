@@ -26,7 +26,7 @@ const FluentDropdown: React.FC<DropdownProps> = ({
   disabled,
 }) => {
   const { theme } = useAppTheme();
-  const { getThemedColor, getThemedTextColor } = useThemeColor();
+  const { getThemedTextColor } = useThemeColor();
 
   const dropdownStyles: Partial<IDropdownStyles> = {
     root: {

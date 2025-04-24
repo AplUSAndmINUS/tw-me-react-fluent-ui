@@ -788,8 +788,8 @@ export const protanopiaTheme: IExtendedTheme = createExtendedTheme(
       neutralSecondary: '#666666',
       neutralTertiary: '#a6a6a6',
       neutralTertiaryAlt: '#c8c8c8',
-      neutralQuaternary: '#FFB900',
-      neutralQuaternaryAlt: '#2D8D00',
+      neutralQuaternary: '#0E8C77', // Dark teal for error states
+      neutralQuaternaryAlt: '#1B5E20', // Dark green for success states
       neutralDark: '#004578',
       neutralLight: '#f3f2f1',
       accent: '#A5C0E1',
@@ -797,10 +797,10 @@ export const protanopiaTheme: IExtendedTheme = createExtendedTheme(
     semanticColors: {
       bodyText: '#333333',
       bodyBackground: '#ffffff',
-      errorText: '#D83B01',
-      errorBackground: '#FDE7E7',
-      successText: '#2D8D00',
-      successBackground: '#DFF6DD',
+      errorText: '#0E8C77', // Dark teal for error states
+      errorBackground: '#E0F2F1', // Light teal background
+      successText: '#1B5E20', // Dark green for success states
+      successBackground: '#E8F5E9', // Light green background
       messageText: '#FFB900',
       warningText: '#FFB900',
       warningBackground: '#FFF4CE',
@@ -874,8 +874,8 @@ export const tritanopiaTheme: IExtendedTheme = createExtendedTheme(
       neutralSecondary: '#666666',
       neutralTertiary: '#a6a6a6',
       neutralTertiaryAlt: '#c8c8c8',
-      neutralQuaternary: '#FF8C00',
-      neutralQuaternaryAlt: '#107C10',
+      neutralQuaternary: '#FF8C00', // Orange for error states
+      neutralQuaternaryAlt: '#107C10', // Green for success states
       neutralDark: '#A4262C',
       neutralLight: '#f3f2f1',
       accent: '#107C10',
@@ -883,10 +883,10 @@ export const tritanopiaTheme: IExtendedTheme = createExtendedTheme(
     semanticColors: {
       bodyText: '#333333',
       bodyBackground: '#ffffff',
-      errorText: '#D13438',
-      errorBackground: '#FDE7E7',
-      successText: '#107C10',
-      successBackground: '#DFF6DD',
+      errorText: '#FF8C00', // Orange for error states
+      errorBackground: '#FFF3E0', // Light orange background
+      successText: '#107C10', // Green for success states
+      successBackground: '#E8F5E9', // Light green background
       messageText: '#FF8C00',
       warningText: '#FF8C00',
       warningBackground: '#FFF4CE',

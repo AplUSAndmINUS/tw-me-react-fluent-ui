@@ -65,6 +65,7 @@ export const FluentSlider: React.FC<SliderProps> = ({
       selectors: {
         ':hover': {
           cursor: 'pointer',
+          backgroundColor: getThemedBackgroundColor(),
         },
       },
     },
@@ -81,8 +82,8 @@ export const FluentSlider: React.FC<SliderProps> = ({
       transition: 'all 0.2s ease-in-out',
       selectors: {
         ':hover': {
-          borderColor: theme.palette.themeDarker,
-          backgroundColor: theme.palette.themeLighter,
+          borderColor: getThemedBackgroundColor(),
+          backgroundColor: getThemedBackgroundColor(),
         },
         ':active': {
           cursor: 'grabbing',
@@ -101,6 +102,9 @@ export const FluentSlider: React.FC<SliderProps> = ({
     activeSection: {
       backgroundColor: getThemedBackgroundColor(),
       transition: 'background-color 0.2s ease-in-out',
+      ':hover': {
+        backgroundColor: getThemedBackgroundColor(),
+      },
     },
     inactiveSection: {
       backgroundColor:
