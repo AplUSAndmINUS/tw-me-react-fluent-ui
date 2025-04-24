@@ -1,5 +1,5 @@
 import React from 'react';
-import { Toggle } from '@fluentui/react';
+import { Toggle, IToggleStyles } from '@fluentui/react';
 
 import { useAppTheme } from '../../../ThemeProvider';
 
@@ -31,9 +31,9 @@ export const FluentToggle: React.FC<ToggleProps> = ({
 }) => {
   const { theme } = useAppTheme();
 
-  const toggleStyles = {
+  const toggleStyles: Partial<IToggleStyles> = {
     root: {
-      backgroundColor: theme.palette.neutralLighter,
+      backgroundColor: 'transparent',
     },
     label: {
       color: theme.palette.neutralPrimary,
@@ -68,9 +68,8 @@ export const FluentToggle: React.FC<ToggleProps> = ({
                       ? theme.semanticColors.successBackground
                       : theme.palette.themePrimary
         }
-        style={{ ...toggleStyles.root, ...style }}
+        styles={toggleStyles}
       >
-        <span style={toggleStyles.label}>{label}</span>
       </Toggle>
     </div>
   );

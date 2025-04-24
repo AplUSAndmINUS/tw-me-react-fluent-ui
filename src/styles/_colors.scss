@@ -504,3 +504,77 @@ $tritanopia-link-hover: #ff0000;
   --link: #{$tritanopia-link};
   --link-hover: #{$tritanopia-link-hover};
 }
+
+// Grayscale Theme Colors
+$grayscale-primary: #404040; // Primary interactive elements
+$grayscale-secondary: #666666; // Secondary interactive elements
+$grayscale-tertiary: #808080; // Tertiary elements
+$grayscale-light: #e0e0e0; // Light backgrounds
+$grayscale-dark: #333333; // Dark text and borders
+$grayscale-darker: #1a1a1a; // Darkest elements
+$grayscale-lighter: #f0f0f0; // Lighter backgrounds
+$grayscale-lighter-alt: #f8f8f8; // Lightest backgrounds
+$grayscale-neutral-primary: #000000; // Primary text
+$grayscale-neutral-secondary: #666666; // Secondary text
+$grayscale-neutral-tertiary: #a6a6a6; // Disabled text
+$grayscale-neutral-tertiary-alt: #c8c8c8; // Borders
+$grayscale-neutral-quaternary: #d9d9d9; // Light borders
+$grayscale-neutral-quaternary-alt: #e6e6e6; // Light backgrounds
+$grayscale-accent: #808080; // Accent elements
+$grayscale-error: #4d0000; // Dark red in grayscale
+$grayscale-success: #1a1a1a; // Dark gray for success
+$grayscale-warning: #4d4d4d; // Mid gray for warnings
+$grayscale-link: #404040; // Link color
+$grayscale-link-hover: #1a1a1a; // Link hover color
+
+// Grayscale Gradients
+$gradient-grayscale-radial: radial-gradient(
+  circle at center,
+  #ffffff 0%,
+  #f0f0f0 30%,
+  #e0e0e0 70%,
+  #d0d0d0 100%
+);
+$gradient-grayscale-linear: linear-gradient(
+  90deg,
+  #f0f0f0 0%,
+  #ffffff 50%,
+  #f0f0f0 100%
+);
+$gradient-card-grayscale: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+$gradient-button-grayscale: linear-gradient(90deg, #ffffff 0%, #f0f0f0 100%);
+$gradient-modal-grayscale: radial-gradient(
+  circle at center,
+  #ffffff 0%,
+  #f0f0f0 30%,
+  #e0e0e0 100%
+);
+
+// Add Grayscale Theme Mixin after other theme mixins
+@mixin grayscale-theme {
+  --primary: #{$grayscale-primary};
+  --secondary: #{$grayscale-secondary};
+  --tertiary: #{$grayscale-tertiary};
+  --light: #{$grayscale-light};
+  --dark: #{$grayscale-dark};
+  --darker: #{$grayscale-darker};
+  --lighter: #{$grayscale-lighter};
+  --lighter-alt: #{$grayscale-lighter-alt};
+  --neutral-primary: #{$grayscale-neutral-primary};
+  --neutral-secondary: #{$grayscale-neutral-secondary};
+  --neutral-tertiary: #{$grayscale-neutral-tertiary};
+  --neutral-tertiary-alt: #{$grayscale-neutral-tertiary-alt};
+  --neutral-quaternary: #{$grayscale-neutral-quaternary};
+  --neutral-quaternary-alt: #{$grayscale-neutral-quaternary-alt};
+  --accent: #{$grayscale-accent};
+  --black: #{$black};
+  --white: #{$white};
+  --neutral-light: #{$white};
+  --neutral-lighter: #{$grayscale-lighter};
+  --neutral-lighter-alt: #{$grayscale-lighter-alt};
+  --error: #{$grayscale-error};
+  --success: #{$grayscale-success};
+  --warning: #{$grayscale-warning};
+  --link: #{$grayscale-link};
+  --link-hover: #{$grayscale-link-hover};
+}

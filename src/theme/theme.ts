@@ -850,6 +850,46 @@ export const tritanopiaTheme: IExtendedTheme = createExtendedTheme(
   baseExtendedProps
 );
 
+// Grayscale Theme
+export const grayscaleTheme: IExtendedTheme = createExtendedTheme(
+  createTheme({
+    palette: {
+      themePrimary: '#404040', // Primary interactive elements
+      themeSecondary: '#666666', // Secondary interactive elements
+      themeTertiary: '#808080', // Tertiary elements
+      themeLight: '#E0E0E0', // Light backgrounds
+      themeDark: '#333333', // Dark text and borders
+      themeDarker: '#1A1A1A', // Darkest elements
+      themeLighter: '#F0F0F0', // Lighter backgrounds
+      themeLighterAlt: '#F8F8F8', // Lightest backgrounds
+      neutralPrimary: '#000000', // Primary text
+      neutralSecondary: '#666666', // Secondary text
+      neutralTertiary: '#A6A6A6', // Disabled text
+      neutralTertiaryAlt: '#C8C8C8', // Borders
+      neutralQuaternary: '#D9D9D9', // Light borders
+      neutralQuaternaryAlt: '#E6E6E6', // Light backgrounds
+      neutralDark: '#1A1A1A', // Dark text
+      neutralLight: '#FFFFFF', // Light text
+      accent: '#808080', // Accent elements
+    },
+    semanticColors: {
+      bodyText: '#000000',
+      bodyBackground: '#FFFFFF',
+      errorText: '#4D0000', // Dark red in grayscale
+      errorBackground: '#F2F2F2',
+      successText: '#1A1A1A', // Dark gray for success
+      successBackground: '#E6E6E6',
+      messageText: '#4D4D4D', // Mid gray for messages
+      warningText: '#4D4D4D',
+      warningBackground: '#F2F2F2',
+      link: '#404040',
+      linkHovered: '#1A1A1A',
+    },
+    isInverted: false,
+  }),
+  baseExtendedProps
+);
+
 // Theme validation type
 export type ThemeValidation = {
   isValid: boolean;
@@ -969,7 +1009,8 @@ export type ThemeMode =
   | 'high-contrast'
   | 'protanopia'
   | 'deuteranopia'
-  | 'tritanopia';
+  | 'tritanopia'
+  | 'grayscale';
 
 export type ReadingDirection = 'ltr' | 'rtl';
 export type LayoutPreference = 'right-handed' | 'left-handed';
@@ -997,6 +1038,7 @@ export const themeMap: Record<ThemeMode, IExtendedTheme> = {
   protanopia: protanopiaTheme,
   deuteranopia: deuteranopiaTheme,
   tritanopia: tritanopiaTheme,
+  grayscale: grayscaleTheme,
 };
 
 // Theme persistence key

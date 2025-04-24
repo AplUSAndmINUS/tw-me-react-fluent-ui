@@ -22,9 +22,31 @@ const FluentDropdown: React.FC<DropdownProps> = ({
 }) => {
   const { theme } = useAppTheme();
 
-  const dropdownStyles = {
+  const dropdownStyles: Partial<IDropdownStyles> = {
     root: {
       width: '100%',
+    },
+    label: {
+      fontFamily: theme.typography.fonts.body.fontFamily,
+      fontSize: theme.typography.fontSizes.clamp4,
+      fontWeight: theme.typography.fontWeights.medium as 500,
+      letterSpacing: theme.typography.letterSpacing.normal,
+      lineHeight: theme.typography.lineHeights.tight,
+      textTransform: 'lowercase' as const,
+    },
+    dropdown: {
+      padding: theme.spacing.m,
+      borderRadius: theme.spacing.s2,
+      fontFamily: theme.typography.fonts.body.fontFamily,
+      fontSize: theme.typography.fontSizes.clamp4,
+      fontWeight: theme.typography.fontWeights.medium as 500,
+      letterSpacing: theme.typography.letterSpacing.normal,
+      lineHeight: theme.typography.lineHeights.tight,
+    },
+    dropdownOptionText: {
+      fontFamily: theme.typography.fonts.body.fontFamily,
+      fontSize: theme.typography.fonts.medium.fontSize,
+      fontWeight: theme.typography.fontWeights.medium as 500,
     },
   };
 
