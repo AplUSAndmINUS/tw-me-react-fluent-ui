@@ -27,6 +27,7 @@ const FluentDropdown: React.FC<DropdownProps> = ({
       width: '100%',
     },
     label: {
+      color: theme.palette.neutralPrimary,
       fontFamily: theme.typography.fonts.body.fontFamily,
       fontSize: theme.typography.fontSizes.clamp4,
       fontWeight: theme.typography.fontWeights.medium as 500,

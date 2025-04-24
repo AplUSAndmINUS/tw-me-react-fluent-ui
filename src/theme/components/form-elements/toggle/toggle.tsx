@@ -43,6 +43,11 @@ export const FluentToggle: React.FC<ToggleProps> = ({
       letterSpacing: theme.typography.fonts.medium.letterSpacing,
       fontFamily: theme.typography.fonts.medium.fontFamily,
     },
+    pill: {
+      '&:hover': {
+        cursor: disabled ? 'not-allowed' : 'pointer',
+      },
+    },
   };
 
   return (
