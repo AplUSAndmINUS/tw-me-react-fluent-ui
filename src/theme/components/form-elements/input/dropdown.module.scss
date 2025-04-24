@@ -1,0 +1,55 @@
+@use '../../../../styles/typography' as *;
+
+:global {
+  .ms-Dropdown {
+    font-family: $font-family !important;
+    font-size: $font-size-clamp4 !important;
+    @include font-variation-settings($font-weight-regular, $font-width-normal);
+  }
+
+  .ms-Dropdown-title {
+    font-family: $font-family !important;
+    font-size: $font-size-clamp4 !important;
+    padding: 7px 8px !important;
+    line-height: 20px !important;
+    height: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    @include font-variation-settings($font-weight-regular, $font-width-normal);
+  }
+
+  .ms-Dropdown-optionText,
+  .dropdownOptionText-136 {
+    font-family: $font-family !important;
+    font-size: $font-size-clamp4 !important;
+    @include font-variation-settings($font-weight-regular, $font-width-normal);
+  }
+
+  .ms-Dropdown-items {
+    font-family: $font-family !important;
+    font-size: $font-size-clamp4 !important;
+    @include font-variation-settings($font-weight-regular, $font-width-normal);
+    padding: 4px 0 !important;
+  }
+
+  .ms-Dropdown-item {
+    font-family: $font-family !important;
+    font-size: $font-size-clamp4 !important;
+    padding: 8px !important;
+    @include font-variation-settings($font-weight-regular, $font-width-normal);
+
+    &:hover {
+      background-color: var(--themePrimary) !important;
+      color: var(--white) !important;
+    }
+
+    &.is-selected {
+      background-color: var(--themePrimary) !important;
+      color: var(--white) !important;
+    }
+  }
+
+  .ms-Button.ms-Dropdown-item {
+    padding: 8px !important;
+  }
+}
