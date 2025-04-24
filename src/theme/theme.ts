@@ -365,6 +365,24 @@ export const typography = {
       textShadow: 'var(--text-shadow-h6)',
       textTransform: 'uppercase',
     },
+    body: {
+      fontFamily:
+        'Roboto Flex, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
+      fontSize: 'clamp(1rem, 2cqi, 1rem)',
+      fontWeight: '400' as '400',
+      fontVariationSettings: '"wght" 400, "wdth" 125, "slnt" 0',
+      letterSpacing: '0.1px',
+      lineHeight: '1.5',
+    },
+    bodySmall: {
+      fontFamily:
+        'Roboto Flex, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
+      fontSize: 'clamp(0.875rem, 1.75cqi, 0.875rem)',
+      fontWeight: '400' as '400',
+      fontVariationSettings: '"wght" 400, "wdth" 125, "slnt" 0',
+      letterSpacing: '0.1px',
+      lineHeight: '1.5',
+    },
   },
   lineHeights: {
     tight: 1.2,

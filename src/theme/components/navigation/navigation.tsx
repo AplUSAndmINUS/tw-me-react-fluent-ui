@@ -1,11 +1,6 @@
 import React from 'react';
 
-import {
-  useDeviceType,
-  useIsTablet,
-  useIsDesktop,
-  useIsLargeDesktop,
-} from '../../hooks/useMediaQuery';
+import { useDeviceType, useIsMobile } from '../../hooks/useMediaQuery';
 import { useAppTheme } from '../../ThemeProvider';
 import { GridContainer } from '../../layouts/grid-components';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
@@ -62,9 +57,7 @@ interface ModalProps {
 
 const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, title }) => {
   const { theme, themeMode, layoutPreference } = useAppTheme();
-  const isTablet = useIsTablet();
-  const isDesktop = useIsDesktop();
-  const isLargeDesktop = useIsLargeDesktop();
+  const isMobile = useIsMobile();
   const isLeftHanded = layoutPreference === 'left-handed';
 
   const modalStyles = {
@@ -76,13 +69,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, title }) => {
       background: theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
       zIndex: theme.zIndices.menu,
       boxShadow: theme.shadows.menu,
-      width: isLargeDesktop
-        ? '33vw'
-        : isDesktop
-          ? '40vw'
-          : isTablet
-            ? '50vw'
-            : '100vw',
+      width: isMobile ? '100%' : '450px',
       height: '100vh',
       display: 'flex',
       flexDirection: 'column' as const,
@@ -127,7 +114,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, title }) => {
 
 const MenuContent: React.FC = () => {
   const { theme, themeMode, layoutPreference } = useAppTheme();
-  const { windowHeight } = useDeviceType();
+  const isMobile = useIsMobile();
   const isLeftHanded = layoutPreference === 'left-handed';
   const { isHovered: isNavHovered, getHoverProps: getNavHoverProps } =
     useMultiHoverState();
@@ -145,7 +132,8 @@ const MenuContent: React.FC = () => {
       overflowY: 'auto' as const,
       display: 'flex',
       flexDirection: 'column' as const,
-      minHeight: 0, // Important for Firefox
+      minHeight: 0,
+      padding: '0 1rem',
     },
     navTooltip: {
       textAlign: (isLeftHanded
@@ -153,10 +141,7 @@ const MenuContent: React.FC = () => {
         : 'right') as React.CSSProperties['textAlign'],
       color: theme.palette.themePrimary,
       fontFamily: theme.typography.fonts.h2.fontFamily,
-      fontSize:
-        windowHeight < 700
-          ? theme.typography.fonts.h3.fontSize
-          : theme.typography.fonts.h2.fontSize,
+      fontSize: 'clamp(1.5rem, 3vh, 2rem)',
       fontWeight: theme.typography.fonts.h3.fontWeight,
       letterSpacing: theme.typography.fonts.h2.letterSpacing,
       lineHeight: theme.typography.lineHeights.tight,
@@ -171,17 +156,17 @@ const MenuContent: React.FC = () => {
       fontSize: theme.typography.fonts.medium.fontSize,
       fontWeight: theme.typography.fonts.medium.fontWeight,
       letterSpacing: theme.typography.fonts.medium.letterSpacing,
-      width: '75vw',
-      maxWidth: '350px',
+      width: '95%',
+      maxWidth: isMobile ? '100%' : '400px',
       borderBottom: `1px solid ${theme.palette.themeSecondary}`,
-      paddingBottom: theme.spacing.s,
+      paddingBlock: 'clamp(0.5rem, 1.5vh, 1rem)',
       display: 'flex',
       justifyContent: isLeftHanded ? 'flex-start' : 'flex-end',
       transition: 'border-width 0.1s ease-in-out',
       '& > svg': {
         alignSelf: isLeftHanded ? 'flex-start' : 'flex-end',
-        width: '120px',
-        height: '25px',
+        width: 'clamp(100px, 30%, 120px)',
+        height: 'auto',
       },
     },
     footer: {
@@ -190,7 +175,7 @@ const MenuContent: React.FC = () => {
       alignItems: 'center',
       justifyContent: 'space-between',
       gap: '1rem',
-      padding: windowHeight < 700 ? '1rem 2rem' : '2rem',
+      padding: 'clamp(1rem, 2vh, 2rem)',
       backgroundColor:
         theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
       borderTop: `1px solid ${theme.palette.themeSecondary}`,
@@ -201,62 +186,56 @@ const MenuContent: React.FC = () => {
 
   return (
     <div style={styles.root}>
-      {/* Header with menu title */}
       <ModalTitle title='Menu' />
-
-      {/* Scrollable content */}
       <div style={styles.contentContainer}>
-        <div style={{ padding: '0 2rem' }}>
-          <GridContainer
-            display='flex'
-            flexDirection='column'
-            alignItems={isLeftHanded ? 'flex-start' : 'flex-end'}
-            justifyContent='center'
-            gap='1rem'
-            margin={windowHeight < 700 ? '0.75rem 0 0' : '0'}
-          >
-            {navItems.map((item) => (
-              <a
-                key={item.path}
-                href={item.path}
-                {...getNavHoverProps(item.path)}
-                style={{
-                  ...styles.navItem,
-                  borderWidth: isNavHovered(item.path) ? '2px' : '1px',
-                }}
-              >
-                <h2
-                  style={{
-                    ...styles.navTooltip,
-                    transform: `translateX(${isNavHovered(item.path) ? (isLeftHanded ? '6px' : '-6px') : '0'})`,
-                    transition: 'transform 0.3s ease-in-out',
-                  }}
-                >
-                  {item.label}
-                </h2>
-              </a>
-            ))}
+        <GridContainer
+          display='flex'
+          flexDirection='column'
+          alignItems={isLeftHanded ? 'flex-start' : 'flex-end'}
+          justifyContent='center'
+          gap='clamp(0.5rem, 0.5vh, 1rem)'
+          margin={0}
+          width='100%'
+        >
+          {navItems.map((item) => (
             <a
-              key={'Linktree'}
-              href={'https://linktr.ee/aplusandminus'}
-              target='_blank'
-              rel='noreferrer'
-              {...getNavHoverProps('https://linktr.ee/aplusandminus')}
+              key={item.path}
+              href={item.path}
+              {...getNavHoverProps(item.path)}
               style={{
                 ...styles.navItem,
-                borderBottom: 'none',
-                paddingTop: '0.5rem',
-                transform: `scale(${isNavHovered('https://linktr.ee/aplusandminus') ? 1.1 : 1})`,
-                transition: 'transform 0.3s ease-in-out',
+                borderWidth: isNavHovered(item.path) ? '2px' : '1px',
               }}
             >
-              <LinktreeLogo isDarkMode={themeMode === 'dark'} />
+              <h2
+                style={{
+                  ...styles.navTooltip,
+                  transform: `translateX(${isNavHovered(item.path) ? (isLeftHanded ? '6px' : '-6px') : '0'})`,
+                  transition: 'transform 0.3s ease-in-out',
+                }}
+              >
+                {item.label}
+              </h2>
             </a>
-          </GridContainer>
-        </div>
+          ))}
+          <a
+            key={'Linktree'}
+            href={'https://linktr.ee/aplusandminus'}
+            target='_blank'
+            rel='noreferrer'
+            {...getNavHoverProps('https://linktr.ee/aplusandminus')}
+            style={{
+              ...styles.navItem,
+              borderBottom: 'none',
+              paddingTop: 'clamp(0.5rem, 1vh, 1rem)',
+              transform: `scale(${isNavHovered('https://linktr.ee/aplusandminus') ? 1.1 : 1})`,
+              transition: 'transform 0.3s ease-in-out',
+            }}
+          >
+            <LinktreeLogo isDarkMode={themeMode === 'dark'} />
+          </a>
+        </GridContainer>
       </div>
-
-      {/* Fixed footer with social icons */}
       <div style={styles.footer}>
         {getSocialIcons().map((item) => (
           <div key={item.url} style={{ position: 'relative' }}>
@@ -324,12 +303,12 @@ const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
 
   const modalTitleStyles = {
     root: {
-      padding: '1rem 2rem',
+      padding: 'clamp(1rem, 2vh, 2rem)',
     },
     menuTitle: {
       color: theme.palette.themePrimary,
       fontFamily: theme.typography.fonts.h2.fontFamily,
-      fontSize: theme.typography.fonts.h1.fontSize,
+      fontSize: 'clamp(3rem, 4.5vh, 4rem)',
       fontWeight: theme.typography.fontWeights.thin,
       letterSpacing: theme.typography.fonts.h2.letterSpacing,
       lineHeight: theme.typography.lineHeights.tight,
