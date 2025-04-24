@@ -371,11 +371,31 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
   };
 
   const settingsStyles = {
+    root: {
+      display: 'flex',
+      flexDirection: 'column' as const,
+      height: '100%',
+      overflow: 'hidden',
+    },
+    scrollContainer: {
+      flex: '1 1 auto',
+      overflowY: 'auto' as const,
+      paddingInline: '2rem',
+      paddingBottom: '2rem',
+    },
+    buttonsContainer: {
+      display: 'flex',
+      flexDirection: 'column' as const,
+      gap: '1rem',
+      padding: '1rem 2rem',
+      borderTop: `1px solid ${theme.palette.themeSecondary}`,
+      backgroundColor:
+        theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
+    },
     container: {
       display: 'flex',
       flexDirection: 'column' as const,
       gap: '1.5rem',
-      padding: '0 2rem',
     },
     paragraph: {
       color: theme.palette.neutralPrimary,
@@ -390,20 +410,6 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
       flexDirection: 'column' as const,
       gap: '1rem',
     },
-    lastSection: {
-      marginBottom: '3rem',
-    },
-    dropdown: {
-      root: {
-        width: '100%',
-      },
-      title: {
-        borderColor: theme.palette.themePrimary,
-      },
-      dropdown: {
-        borderColor: theme.palette.themePrimary,
-      },
-    },
     slider: {
       root: {
         width: '100%',
@@ -412,65 +418,66 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
   };
 
   return (
-    <>
+    <div style={settingsStyles.root}>
       <ModalTitle title='Settings' />
-      <div style={settingsStyles.container}>
-        <div style={settingsStyles.section}>
-          <p style={settingsStyles.paragraph}>
-            Use these settings to customize your experience while on my site.
-            You can set things like colorblindness mode, larger fonts, high
-            contrast, and even left-handed viewing!
-          </p>
-          <FluentDropdown
-            label='Colorblindness Mode'
-            options={colorblindOptions}
-            styles={settingsStyles.dropdown}
-            defaultSelectedKey='none'
-            onChange={handleColorblindChange}
-          />
+      <div style={settingsStyles.scrollContainer}>
+        <div style={settingsStyles.container}>
+          <div style={settingsStyles.section}>
+            <p style={settingsStyles.paragraph}>
+              Use these settings to customize your experience while on my site.
+              You can set things like colorblindness mode, larger fonts, high
+              contrast, and even left-handed viewing!
+            </p>
+            <FluentDropdown
+              label='Colorblindness Mode'
+              options={colorblindOptions}
+              defaultSelectedKey='none'
+              onChange={handleColorblindChange}
+            />
+          </div>
+          <div style={settingsStyles.section}>
+            <FluentSlider
+              label={`Font Size (${fontSize}%)`}
+              min={75}
+              max={150}
+              step={5}
+              value={fontSize}
+              onChange={setFontSize}
+              styles={settingsStyles.slider}
+            />
+          </div>
+          <div style={settingsStyles.section}>
+            <FluentToggle
+              label='Enable Dark Mode'
+              checked={themeMode === 'dark'}
+              onChange={handleThemeClick}
+            />
+          </div>
+          <div style={settingsStyles.section}>
+            <FluentToggle
+              label='Enable High Contrast'
+              checked={highContrast}
+              disabled={themeMode === 'dark'}
+              onChange={setHighContrast}
+            />
+          </div>
+          <div style={settingsStyles.section}>
+            <FluentToggle
+              label='Display content for left-handed people'
+              checked={layoutPreference === 'left-handed'}
+              onChange={toggleLayoutPreference}
+            />
+          </div>
+          <div style={settingsStyles.section}>
+            <FluentToggle
+              label='Show content read right-to-left'
+              checked={readingDirection === 'rtl'}
+              onChange={toggleReadingDirection}
+            />
+          </div>
         </div>
-        <div style={settingsStyles.section}>
-          <FluentToggle
-            label='Enable Dark Mode'
-            checked={themeMode === 'dark'}
-            onChange={handleThemeClick}
-          />
-        </div>
-        <div style={settingsStyles.section}>
-          <FluentToggle
-            label='Enable High Contrast'
-            checked={highContrast}
-            disabled={themeMode === 'dark'}
-            onChange={setHighContrast}
-          />
-        </div>
-        <div style={settingsStyles.section}>
-          <FluentToggle
-            label='Left-handed Usage'
-            checked={layoutPreference === 'left-handed'}
-            onChange={toggleLayoutPreference}
-          />
-        </div>
-        <div style={settingsStyles.section}>
-          <FluentToggle
-            label='Right to Left Reading'
-            checked={readingDirection === 'rtl'}
-            onChange={toggleReadingDirection}
-          />
-        </div>
-        <div
-          style={{ ...settingsStyles.section, ...settingsStyles.lastSection }}
-        >
-          <FluentSlider
-            label={`Font Size (${fontSize}%)`}
-            min={75}
-            max={150}
-            step={5}
-            value={fontSize}
-            onChange={setFontSize}
-            styles={settingsStyles.slider}
-          />
-        </div>
+      </div>
+      <div style={settingsStyles.buttonsContainer}>
         <FluentButton
           variant='primary'
           onClick={() => {
@@ -489,7 +496,7 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
           reset settings
         </FluentButton>
       </div>
-    </>
+    </div>
   );
 };
 

@@ -27,15 +27,15 @@ export const FluentSlider: React.FC<SliderProps> = ({
   const sliderStyles: Partial<ISliderStyles> = {
     root: {
       userSelect: 'none',
-      fontFamily: theme.typography.fonts.body.fontFamily,
+      fontFamily: theme.typography.fonts.body.fontFamily, 
     },
     titleLabel: {
       color: theme.palette.neutralPrimary,
       fontFamily: theme.typography.fonts.body.fontFamily,
       fontSize: theme.typography.fontSizes.clamp4,
-      fontWeight: theme.typography.fonts.medium.fontWeight,
+      fontWeight: theme.typography.fontWeights.regular as 400,
       letterSpacing: theme.typography.letterSpacing.normal,
-      lineHeight: theme.typography.lineHeights.tight,
+      lineHeight: theme.typography.lineHeights.normal,
       paddingTop: theme.spacing.xs,
       paddingBottom: theme.spacing.s,
       textTransform: 'lowercase' as const,
@@ -46,11 +46,6 @@ export const FluentSlider: React.FC<SliderProps> = ({
     container: {
       backgroundColor: 'transparent',
       userSelect: 'none',
-      selectors: {
-        ':hover': {
-          cursor: 'pointer',
-        },
-      },
     },
     slideBox: {
       userSelect: 'none',
@@ -76,15 +71,16 @@ export const FluentSlider: React.FC<SliderProps> = ({
       borderStyle: 'solid',
       borderColor: theme.palette.themePrimary,
       backgroundColor: theme.palette.white,
+      width: 20,
+      height: 20,
       zIndex: 4,
-      width: 18,
-      height: 18,
-      cursor: 'grab',
       borderRadius: '50%',
+      cursor: 'grab',
+      transition: 'all 0.2s ease-in-out',
       selectors: {
         ':hover': {
+          borderColor: theme.palette.themeDarker,
           backgroundColor: theme.palette.themeLighter,
-          transition: 'transform 0.2s ease-in-out',
         },
         ':active': {
           cursor: 'grabbing',
@@ -92,16 +88,19 @@ export const FluentSlider: React.FC<SliderProps> = ({
         },
         ':focus': {
           borderColor: theme.palette.themeDarker,
+          boxShadow: `0 0 0 2px ${theme.palette.themeLighter}`,
           outline: 'none',
         },
       },
     },
     activeSection: {
       backgroundColor: theme.palette.themePrimary,
+      transition: 'background-color 0.2s ease-in-out',
     },
     inactiveSection: {
-      backgroundColor: theme.palette.neutralTertiary,
-      opacity: 0.5,
+      backgroundColor: theme.palette.neutralTertiaryAlt,
+      opacity: theme.isInverted ? 0.3 : 0.5,
+      transition: 'background-color 0.2s ease-in-out',
     },
   };
 
