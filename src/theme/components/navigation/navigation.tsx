@@ -12,6 +12,7 @@ import { getSocialIcons } from '../../../services/constants/social-icons';
 import { useHoverState, useMultiHoverState } from '../../hooks/useHoverState';
 import FluentDropdown from '../form-elements/input/dropdown';
 import FluentSlider from '../form-elements/slider/slider';
+import FluentButton from '../button/button';
 interface NavItem {
   label: string;
   path: string;
@@ -307,7 +308,7 @@ const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
 
   const modalTitleStyles = {
     root: {
-      padding: 'clamp(1.5rem, 1vh, 2rem) 0 1rem clamp(2rem, 1vh, 2rem)',
+      padding: 'clamp(1.5rem, 1vh, 2rem) clamp(2rem, 1vh, 2rem) 1rem clamp(2rem, 1vh, 2rem)',
       marginBottom: 'clamp(1.5rem, 1vh, 2rem)',
     },
     menuTitle: {
@@ -344,9 +345,10 @@ const SettingsContent: React.FC = () => {
 
   const colorblindOptions: IDropdownOption[] = [
     { key: 'none', text: 'None' },
-    { key: 'protanopia', text: 'Protanopia' },
-    { key: 'deuteranopia', text: 'Deuteranopia' },
-    { key: 'tritanopia', text: 'Tritanopia' },
+    { key: 'grayscale', text: 'Grayscale' },
+    { key: 'protanopia', text: 'Protanopia (Red-Colorblind)' },
+    { key: 'deuteranopia', text: 'Deuteranopia (Green-Colorblind)' },
+    { key: 'tritanopia', text: 'Tritanopia (Blue-Colorblind)' },
   ];
 
   const handleColorblindChange = (
@@ -379,6 +381,9 @@ const SettingsContent: React.FC = () => {
       display: 'flex',
       flexDirection: 'column' as const,
       gap: '1rem',
+    },
+    lastSection: {
+      marginBottom: '3rem',
     },
     dropdown: {
       root: {
@@ -425,19 +430,21 @@ const SettingsContent: React.FC = () => {
         </div>
         <div style={settingsStyles.section}>
           <FluentToggle
-            label='Right to Left Reading'
-            checked={readingDirection === 'rtl'}
-            onChange={toggleReadingDirection}
-          />
-        </div>
-        <div style={settingsStyles.section}>
-          <FluentToggle
             label='Left-handed Usage'
             checked={layoutPreference === 'left-handed'}
             onChange={toggleLayoutPreference}
           />
         </div>
         <div style={settingsStyles.section}>
+          <FluentToggle
+            label='Right to Left Reading'
+            checked={readingDirection === 'rtl'}
+            onChange={toggleReadingDirection}
+          />
+        </div>
+        <div
+          style={{ ...settingsStyles.section, ...settingsStyles.lastSection }}
+        >
           <Slider
             label='Font Size'
             min={75}
@@ -449,6 +456,23 @@ const SettingsContent: React.FC = () => {
             styles={settingsStyles.slider}
           />
         </div>
+        <FluentButton
+          variant='primary'
+          onClick={() => {
+            console.log('Save settings clicked');
+          }}
+        >
+          save settings
+        </FluentButton>
+        <FluentButton
+          variant='error'
+          isOutlined
+          onClick={() => {
+            console.log('Reset settings clicked');
+          }}
+        >
+          reset settings
+        </FluentButton>
       </div>
     </>
   );
