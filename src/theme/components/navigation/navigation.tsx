@@ -299,20 +299,23 @@ const MenuContent: React.FC = () => {
 };
 
 const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
-  const { theme } = useAppTheme();
+  const { theme, layoutPreference } = useAppTheme();
 
   const modalTitleStyles = {
     root: {
-      padding: 'clamp(1rem, 2vh, 2rem)',
+      padding: 'clamp(1.5rem, 1vh, 2rem)',
+      marginTop: 'clamp(3.5rem, 1vh, 1rem)',
     },
     menuTitle: {
       color: theme.palette.themePrimary,
       fontFamily: theme.typography.fonts.h2.fontFamily,
-      fontSize: 'clamp(3rem, 4.5vh, 4rem)',
+      fontSize: 'clamp(3rem, 3.5vh, 3rem)',
       fontWeight: theme.typography.fontWeights.thin,
       letterSpacing: theme.typography.fonts.h2.letterSpacing,
       lineHeight: theme.typography.lineHeights.tight,
-      marginBottom: theme.spacing.m,
+      textAlign: (layoutPreference === 'left-handed' ? 'left' : 'right') as
+        | 'left'
+        | 'right',
       textTransform: 'lowercase' as const,
     },
   };
@@ -392,8 +395,8 @@ export const Navigation: React.FC = () => {
       backgroundColor: 'transparent',
       border: 'none',
       position: 'relative' as const,
-      width: windowHeight < 700 ? '32px' : '40px',
-      height: windowHeight < 700 ? '32px' : '40px',
+      width: '40px',
+      height: '40px',
       display: 'flex',
       flexDirection: 'column' as const,
       alignItems: 'center',
@@ -408,17 +411,11 @@ export const Navigation: React.FC = () => {
       },
     },
     menuIcon: {
-      fontSize:
-        windowHeight < 700
-          ? theme.typography.fontSizes.clamp5
-          : theme.typography.fontSizes.clamp6,
+      fontSize: '24px',
       transition: theme.animations.transitions.button,
     },
     menuText: {
-      fontSize:
-        windowHeight < 700
-          ? theme.typography.fontSizes.clamp3
-          : theme.typography.fontSizes.clamp4,
+      fontSize: '14px',
       letterSpacing: theme.typography.letterSpacing.tight,
       fontWeight: theme.typography.fontWeights.semiBold,
       margin: '0',
@@ -458,9 +455,9 @@ export const Navigation: React.FC = () => {
             style={{
               ...menuStyles.menuIcon,
               opacity: isThemeFading ? 0 : 1,
+              transform: `${themeMode === 'light' ? 'scale(1.15)' : 'scale(1)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
               transition:
                 'opacity 0.3s ease-in-out, transform 0.3s ease-in-out',
-              transform: `${themeMode === 'light' ? 'scale(1.15)' : 'scale(1)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
             }}
           />
           <span
@@ -473,7 +470,7 @@ export const Navigation: React.FC = () => {
               opacity: isThemeHovered ? 1 : 0,
               visibility: isThemeHovered ? 'visible' : 'hidden',
               transition:
-                'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+                'opacity 0.3s ease-in-out, visibility 0.3s ease-in-out',
             }}
           >
             Toggle Theme
