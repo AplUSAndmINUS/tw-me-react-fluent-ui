@@ -2,6 +2,7 @@ import React from 'react';
 import { Dropdown, IDropdownOption, IDropdownStyles } from '@fluentui/react';
 
 import { useAppTheme } from '../../../ThemeProvider';
+import { useThemeColor } from '../../../hooks/useThemeColor';
 import './dropdown.module.scss';
 
 interface DropdownProps {
@@ -13,6 +14,7 @@ interface DropdownProps {
     option?: IDropdownOption
   ) => void;
   styles?: Partial<IDropdownStyles>;
+  disabled?: boolean;
 }
 
 const FluentDropdown: React.FC<DropdownProps> = ({
@@ -21,25 +23,29 @@ const FluentDropdown: React.FC<DropdownProps> = ({
   defaultSelectedKey,
   onChange,
   styles,
+  disabled,
 }) => {
   const { theme } = useAppTheme();
+  const { getThemedColor, getThemedTextColor } = useThemeColor();
 
   const dropdownStyles: Partial<IDropdownStyles> = {
     root: {
       width: '100%',
       selectors: {
         '.ms-Dropdown-title': {
-          borderColor: theme.palette.themePrimary,
+          borderColor: getThemedTextColor(),
           backgroundColor: 'transparent',
-          border: `1px solid ${theme.palette.themePrimary}`,
+          border: `1px solid ${getThemedTextColor()}`,
           borderRadius: theme.spacing.s2,
           padding: theme.spacing.s,
           fontFamily: theme.typography.fonts.body.fontFamily,
           fontVariationSettings:
             theme.typography.fonts.body.fontVariationSettings,
+          cursor: disabled ? 'not-allowed' : 'pointer',
         },
         '.ms-Dropdown-caretDownWrapper': {
           right: theme.spacing.s,
+          cursor: 'inherit',
         },
         '.ms-Dropdown': {
           fontFamily: theme.typography.fonts.body.fontFamily,
@@ -66,6 +72,12 @@ const FluentDropdown: React.FC<DropdownProps> = ({
           fontVariationSettings:
             theme.typography.fonts.body.fontVariationSettings,
         },
+        '&:hover': {
+          cursor: disabled ? 'not-allowed' : 'pointer',
+        },
+        '&:disabled': {
+          cursor: 'not-allowed',
+        },
       },
     },
     label: {
@@ -80,7 +92,7 @@ const FluentDropdown: React.FC<DropdownProps> = ({
       marginBottom: theme.spacing.s,
     },
     dropdown: {
-      borderColor: theme.palette.themePrimary,
+      borderColor: getThemedTextColor(),
       fontFamily: theme.typography.fonts.body.fontFamily,
       fontVariationSettings: theme.typography.fonts.body.fontVariationSettings,
       fontSize: theme.typography.fontSizes.clamp4,
@@ -89,14 +101,16 @@ const FluentDropdown: React.FC<DropdownProps> = ({
       selectors: {
         ':hover': {
           borderColor: theme.palette.themeDark,
+          cursor: disabled ? 'not-allowed' : 'pointer',
         },
         ':focus': {
           borderColor: theme.palette.themeDarker,
+          cursor: disabled ? 'not-allowed' : 'pointer',
         },
       },
     },
     title: {
-      borderColor: theme.palette.themePrimary,
+      borderColor: getThemedTextColor(),
       color: theme.palette.neutralPrimary,
       fontFamily: theme.typography.fonts.body.fontFamily,
       fontVariationSettings: theme.typography.fonts.body.fontVariationSettings,
@@ -127,10 +141,14 @@ const FluentDropdown: React.FC<DropdownProps> = ({
       fontWeight: theme.typography.fonts.medium.fontWeight,
       letterSpacing: theme.typography.letterSpacing.normal,
       color: theme.palette.neutralPrimary,
+      cursor: disabled ? 'not-allowed' : 'pointer',
       selectors: {
         ':hover': {
-          backgroundColor: theme.palette.neutralLighter,
+          backgroundColor: disabled
+            ? 'transparent'
+            : theme.palette.neutralLighter,
           color: theme.palette.neutralPrimary,
+          cursor: disabled ? 'not-allowed' : 'pointer',
         },
       },
     },
@@ -156,6 +174,7 @@ const FluentDropdown: React.FC<DropdownProps> = ({
       defaultSelectedKey={defaultSelectedKey}
       onChange={onChange}
       styles={{ ...dropdownStyles, ...styles }}
+      disabled={disabled}
     />
   );
 };

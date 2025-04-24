@@ -2,6 +2,7 @@ import React from 'react';
 import { Toggle, IToggleStyles } from '@fluentui/react';
 
 import { useAppTheme } from '../../../ThemeProvider';
+import { useThemeColor } from '../../../hooks/useThemeColor';
 
 interface ToggleProps {
   label: string;
@@ -30,6 +31,7 @@ export const FluentToggle: React.FC<ToggleProps> = ({
   variant = 'default',
 }) => {
   const { theme } = useAppTheme();
+  const { getThemedBackgroundColor, getThemedTextColor } = useThemeColor();
 
   const toggleStyles: Partial<IToggleStyles> = {
     root: {
@@ -44,8 +46,38 @@ export const FluentToggle: React.FC<ToggleProps> = ({
       fontFamily: theme.typography.fonts.medium.fontFamily,
     },
     pill: {
+      backgroundColor: checked
+        ? getThemedBackgroundColor()
+        : theme.isInverted
+          ? theme.palette.black
+          : theme.palette.neutralLight,
       '&:hover': {
         cursor: disabled ? 'not-allowed' : 'pointer',
+        backgroundColor:
+          theme.themeMode === 'high-contrast'
+            ? checked
+              ? getThemedBackgroundColor()
+              : theme.palette.neutralTertiaryAlt
+            : theme.isInverted
+              ? checked
+                ? theme.palette.themeDark
+                : theme.palette.neutralTertiary
+              : checked
+                ? theme.palette.themeLight
+                : theme.palette.neutralLighter,
+      },
+      '&:disabled': {
+        backgroundColor: theme.palette.neutralTertiary,
+      },
+    },
+    thumb: {
+      selectors: {
+        ':hover': {
+          backgroundColor:
+            theme.themeMode === 'high-contrast'
+              ? theme.palette.white
+              : theme.palette.black,
+        },
       },
     },
   };
@@ -58,24 +90,9 @@ export const FluentToggle: React.FC<ToggleProps> = ({
         onChange={(ev, checked) => onChange(checked!)}
         disabled={disabled}
         className={className}
-        color={
-          variant === 'primary'
-            ? theme.palette.themePrimary
-            : variant === 'secondary'
-              ? theme.palette.themeSecondary
-              : variant === 'tertiary'
-                ? theme.palette.themeTertiary
-                : variant === 'danger'
-                  ? theme.semanticColors.errorBackground
-                  : variant === 'warning'
-                    ? theme.semanticColors.warningBackground
-                    : variant === 'success'
-                      ? theme.semanticColors.successBackground
-                      : theme.palette.themePrimary
-        }
+        color={getThemedTextColor()}
         styles={toggleStyles}
-      >
-      </Toggle>
+      ></Toggle>
     </div>
   );
 };

@@ -13,6 +13,8 @@ import { useHoverState, useMultiHoverState } from '../../hooks/useHoverState';
 import FluentDropdown from '../form-elements/input/dropdown';
 import FluentSlider from '../form-elements/slider/slider';
 import FluentButton from '../button/button';
+import { ThemeMode } from '../../theme';
+
 interface NavItem {
   label: string;
   path: string;
@@ -60,8 +62,7 @@ interface ModalProps {
 }
 
 const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, title }) => {
-  const { theme, themeMode, layoutPreference, readingDirection } =
-    useAppTheme();
+  const { theme, layoutPreference, readingDirection } = useAppTheme();
   const isMobile = useIsMobile();
   const isLeftHanded = layoutPreference === 'left-handed';
 
@@ -86,11 +87,10 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, title }) => {
       left: 0,
       right: 0,
       bottom: 0,
-      opacity: isOpen ? (themeMode === 'dark' ? 0.3 : 0.8) : 0,
-      backgroundColor:
-        themeMode === 'dark'
-          ? theme.palette.themeDark
-          : theme.palette.themePrimary,
+      opacity: isOpen ? (theme.isInverted ? 0.3 : 0.8) : 0,
+      backgroundColor: theme.isInverted
+        ? theme.palette.themeDark
+        : theme.palette.themePrimary,
       zIndex: theme.zIndices.menu - 1,
       display: 'block',
       cursor: 'pointer',
@@ -122,7 +122,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, title }) => {
 };
 
 const MenuContent: React.FC = () => {
-  const { theme, themeMode, layoutPreference } = useAppTheme();
+  const { theme, layoutPreference } = useAppTheme();
   const isMobile = useIsMobile();
   const isLeftHanded = layoutPreference === 'left-handed';
   const { isHovered: isNavHovered, getHoverProps: getNavHoverProps } =
@@ -242,7 +242,7 @@ const MenuContent: React.FC = () => {
               transition: 'transform 0.3s ease-in-out',
             }}
           >
-            <LinktreeLogo isDarkMode={themeMode === 'dark'} />
+            <LinktreeLogo isDarkMode={theme.isInverted} />
           </a>
         </GridContainer>
       </div>
@@ -343,14 +343,17 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
 }) => {
   const {
     theme,
-    themeMode,
     readingDirection,
     layoutPreference,
     toggleReadingDirection,
     toggleLayoutPreference,
+    setThemeMode,
+    themeMode,
   } = useAppTheme();
   const [fontSize, setFontSize] = React.useState(100);
-  const [highContrast, setHighContrast] = React.useState(false);
+  const [highContrast, setHighContrast] = React.useState(
+    themeMode === 'high-contrast'
+  );
 
   const colorblindOptions: IDropdownOption[] = [
     { key: 'none', text: 'None' },
@@ -363,11 +366,17 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
   const handleColorblindChange = (
     event: React.FormEvent<HTMLDivElement>,
     option?: IDropdownOption
-  ) => {
-    if (option) {
-      // Handle colorblind mode change
-      console.log('Selected colorblind mode:', option.key);
-    }
+  ): void => {
+    if (!option) return;
+    const mode = option.key as string;
+    setThemeMode(mode === 'none' ? 'light' : (mode as ThemeMode));
+  };
+
+  const handleHighContrastChange = (checked: boolean): void => {
+    setHighContrast(checked);
+    setThemeMode(
+      checked ? 'high-contrast' : theme.isInverted ? 'dark' : 'light'
+    );
   };
 
   const settingsStyles = {
@@ -376,6 +385,10 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
       flexDirection: 'column' as const,
       height: '100%',
       overflow: 'hidden',
+      border:
+        theme.themeMode === 'high-contrast'
+          ? `2px solid ${theme.palette.white}`
+          : 'none',
     },
     scrollContainer: {
       flex: '1 1 auto',
@@ -388,7 +401,10 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
       flexDirection: 'column' as const,
       gap: '1rem',
       padding: '1rem 2rem',
-      borderTop: `1px solid ${theme.palette.themeSecondary}`,
+      borderTop:
+        theme.themeMode === 'high-contrast'
+          ? `2px solid ${theme.palette.white}`
+          : `1px solid ${theme.palette.themeSecondary}`,
       backgroundColor:
         theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
     },
@@ -433,6 +449,7 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
               options={colorblindOptions}
               defaultSelectedKey='none'
               onChange={handleColorblindChange}
+              disabled={theme.themeMode === 'high-contrast'}
             />
           </div>
           <div style={settingsStyles.section}>
@@ -449,16 +466,16 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
           <div style={settingsStyles.section}>
             <FluentToggle
               label='Enable Dark Mode'
-              checked={themeMode === 'dark'}
+              checked={theme.isInverted}
               onChange={handleThemeClick}
+              disabled={theme.themeMode === 'high-contrast'}
             />
           </div>
           <div style={settingsStyles.section}>
             <FluentToggle
               label='Enable High Contrast'
               checked={highContrast}
-              disabled={themeMode === 'dark'}
-              onChange={setHighContrast}
+              onChange={handleHighContrastChange}
             />
           </div>
           <div style={settingsStyles.section}>
@@ -504,23 +521,18 @@ export const Navigation: React.FC = () => {
   const [activeModal, setActiveModal] = React.useState<
     'menu' | 'settings' | null
   >(null);
-  const [isThemeFading, setIsThemeFading] = React.useState(false);
   const [isViewTransitioning, setIsViewTransitioning] = React.useState(false);
   const [isThemeHovered, themeHoverProps] = useHoverState();
   const [isSettingsHovered, settingsHoverProps] = useHoverState();
   const [isMenuHovered, menuHoverProps] = useHoverState();
   const isMobile = useIsMobile();
 
-  const { layoutPreference, theme, themeMode, toggleTheme, readingDirection } =
+  const { theme, readingDirection, layoutPreference, setThemeMode } =
     useAppTheme();
   const isLeftHanded = layoutPreference === 'left-handed';
 
   const handleThemeClick = () => {
-    setIsThemeFading(true);
-    setTimeout(() => {
-      toggleTheme();
-      setIsThemeFading(false);
-    }, 150);
+    setThemeMode(theme.isInverted ? 'light' : 'dark');
   };
 
   const handleModalClose = () => {
@@ -569,7 +581,10 @@ export const Navigation: React.FC = () => {
       gap: '1rem',
       cursor: 'pointer',
       padding: theme.spacing.s,
-      color: theme.palette.neutralPrimary,
+      color:
+        theme.themeMode === 'high-contrast'
+          ? theme.palette.white
+          : theme.palette.neutralPrimary,
       margin: '0 4px',
       transition: 'all 0.3s ease-in-out',
       '&:focus': {
@@ -585,7 +600,10 @@ export const Navigation: React.FC = () => {
       letterSpacing: theme.typography.letterSpacing.tight,
       fontWeight: theme.typography.fontWeights.semiBold,
       margin: '0',
-      color: theme.palette.themePrimary,
+      color:
+        theme.themeMode === 'high-contrast'
+          ? theme.palette.white
+          : theme.palette.themePrimary,
       textTransform: 'lowercase' as const,
     },
   };
@@ -609,42 +627,44 @@ export const Navigation: React.FC = () => {
           transition: 'all 0.3s ease-in-out',
         }}
       >
-        {(activeModal === null || (activeModal !== null && !isMobile)) && (
-          <button
-            type='button'
-            style={menuStyles.menuButtonWithText}
-            onClick={handleThemeClick}
-            {...themeHoverProps}
-          >
-            <FluentIcon
-              iconName={themeMode === 'dark' ? 'Contrast' : 'Light'}
-              size='large'
-              color={theme.palette.themePrimary}
-              style={{
-                ...menuStyles.menuIcon,
-                opacity: isThemeFading ? 0 : 1,
-                transform: `${themeMode === 'light' ? 'scale(1.15)' : 'scale(1)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
-                transition:
-                  'opacity 0.3s ease-in-out, transform 0.3s ease-in-out',
-              }}
-            />
-            <span
-              style={{
-                ...menuStyles.menuText,
-                position: 'absolute',
-                top: '100%',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                opacity: isThemeHovered ? 1 : 0,
-                visibility: isThemeHovered ? 'visible' : 'hidden',
-                transition:
-                  'opacity 0.3s ease-in-out, visibility 0.3s ease-in-out',
-              }}
+        {theme.themeMode !== 'high-contrast' &&
+          (activeModal === null || !isMobile) && (
+            <button
+              type='button'
+              style={menuStyles.menuButtonWithText}
+              onClick={handleThemeClick}
+              {...themeHoverProps}
             >
-              Toggle Theme
-            </span>
-          </button>
-        )}
+              <FluentIcon
+                iconName={theme.isInverted ? 'Contrast' : 'Light'}
+                size='large'
+                color={theme.palette.themePrimary}
+                style={{
+                  ...menuStyles.menuIcon,
+                  transform: `${theme.isInverted ? 'scale(1)' : 'scale(1.15)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
+                  transition: 'transform 0.3s ease-in-out',
+                }}
+              />
+              <span
+                style={{
+                  ...menuStyles.menuText,
+                  position: 'absolute',
+                  top: '100%',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  opacity: isThemeHovered ? 1 : 0,
+                  visibility: isThemeHovered ? 'visible' : 'hidden',
+                  transition:
+                    'opacity 0.3s ease-in-out, visibility 0.3s ease-in-out',
+                  color: theme.palette.themePrimary,
+                  backgroundColor: 'transparent',
+                  padding: '0',
+                }}
+              >
+                Toggle Theme
+              </span>
+            </button>
+          )}
         <button
           type='button'
           style={menuStyles.menuButtonWithText}
@@ -654,7 +674,11 @@ export const Navigation: React.FC = () => {
           <FluentIcon
             iconName={activeModal === 'settings' ? 'ChromeClose' : 'Settings'}
             size='large'
-            color={theme.palette.themePrimary}
+            color={
+              theme.themeMode === 'high-contrast'
+                ? theme.palette.white
+                : theme.palette.themePrimary
+            }
             style={{
               ...menuStyles.menuIcon,
               transform: `${isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)'} ${activeModal === 'settings' ? 'rotate(180deg)' : 'rotate(0)'}`,
@@ -672,6 +696,18 @@ export const Navigation: React.FC = () => {
               visibility: isSettingsHovered ? 'visible' : 'hidden',
               transition:
                 'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+              color:
+                theme.themeMode === 'high-contrast'
+                  ? theme.palette.white
+                  : theme.palette.themePrimary,
+              backgroundColor:
+                theme.themeMode === 'high-contrast' && isSettingsHovered
+                  ? theme.palette.black
+                  : 'transparent',
+              padding:
+                theme.themeMode === 'high-contrast' && isSettingsHovered
+                  ? '4px 8px'
+                  : '0',
             }}
           >
             Settings
@@ -688,10 +724,14 @@ export const Navigation: React.FC = () => {
               activeModal === 'menu' ? 'ChromeClose' : 'GlobalNavButton'
             }
             size='large'
-            color={theme.palette.themePrimary}
+            color={
+              theme.themeMode === 'high-contrast'
+                ? theme.palette.white
+                : theme.palette.themePrimary
+            }
             style={{
               ...menuStyles.menuIcon,
-              transform: `${isMenuHovered ? 'scale(1.15)' : 'scale(1)'} ${activeModal === 'menu' ? 'rotate(180deg)' : 'rotate(0)'}`,
+              transform: `${isMenuHovered ? 'scale(1.3)' : 'scale(1.15)'} ${activeModal === 'menu' ? 'rotate(180deg)' : 'rotate(0)'}`,
               transition: 'transform 0.3s ease-in-out',
             }}
           />
@@ -707,6 +747,18 @@ export const Navigation: React.FC = () => {
                 isMenuHovered && activeModal !== 'menu' ? 'visible' : 'hidden',
               transition:
                 'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+              color:
+                theme.themeMode === 'high-contrast'
+                  ? theme.palette.white
+                  : theme.palette.themePrimary,
+              backgroundColor:
+                theme.themeMode === 'high-contrast' && isMenuHovered
+                  ? theme.palette.black
+                  : 'transparent',
+              padding:
+                theme.themeMode === 'high-contrast' && isMenuHovered
+                  ? '4px 8px'
+                  : '0',
             }}
           >
             Menu
@@ -723,6 +775,18 @@ export const Navigation: React.FC = () => {
                 isMenuHovered && activeModal === 'menu' ? 'visible' : 'hidden',
               transition:
                 'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+              color:
+                theme.themeMode === 'high-contrast'
+                  ? theme.palette.white
+                  : theme.palette.themePrimary,
+              backgroundColor:
+                theme.themeMode === 'high-contrast' && isMenuHovered
+                  ? theme.palette.black
+                  : 'transparent',
+              padding:
+                theme.themeMode === 'high-contrast' && isMenuHovered
+                  ? '4px 8px'
+                  : '0',
             }}
           >
             Close

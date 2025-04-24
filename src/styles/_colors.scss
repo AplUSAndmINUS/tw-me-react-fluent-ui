@@ -33,7 +33,7 @@ $neutral-quaternary-alt-light: #605e5c; // Alt dark gray
 $blue-primary-dark: #a5c0e1; // Light steel blue from the image
 $blue-secondary-dark: #b8cceb; // Slightly lighter blue
 $blue-tertiary-dark: #cad9f2; // Even lighter blue
-$blue-dark: #5a789d; // Darker steel blue
+$blue-dark: #3f5fa1; // Darker steel blue
 $blue-darker-dark: #445f7e; // Much darker blue for better contrast
 $success-dark: #92c353; // Lighter green for dark theme
 $error-dark: #f1707b; // Lighter red for dark theme
@@ -52,112 +52,99 @@ $neutral-quaternary-alt-dark: #605e5c; // Alt dark gray
 // =============================================
 
 // High Contrast Theme Colors
-$hc-primary: #0000ff;
-$hc-secondary: #ff0000;
-$hc-tertiary: #00ff00;
-$hc-background: #000000;
-$hc-text: #ffffff;
-$hc-light: #ffff00;
+$hc-primary: #ffffff; // Pure white for primary elements
+$hc-secondary: #ffffff; // Keep white for secondary elements
+$hc-tertiary: #cccccc; // Light gray for tertiary elements
+$hc-background: #000000; // Pure black background
+$hc-text: #ffffff; // Pure white text
+$hc-light: #ffffff;
 $hc-dark: #000000;
 $hc-darker: #000000;
 $hc-lighter: #ffffff;
 $hc-lighter-alt: #ffffff;
 $hc-neutral-primary: #ffffff;
-$hc-neutral-secondary: #00ffff;
-$hc-neutral-tertiary: #ff00ff;
+$hc-neutral-secondary: #ffffff;
+$hc-neutral-tertiary: #cccccc;
 $hc-neutral-tertiary-alt: #ffffff;
-$hc-neutral-quaternary: #00ff00;
-$hc-neutral-quaternary-alt: #ff00ff;
-$hc-accent: #ff0000;
+$hc-neutral-quaternary: #ffffff;
+$hc-neutral-quaternary-alt: #ffffff;
+$hc-accent: #ffffff;
 $hc-black: #000000;
 $hc-white: #ffffff;
-$hc-neutral-light: #00ffff;
-$hc-neutral-lighter: #ff00ff;
+$hc-neutral-light: #ffffff;
+$hc-neutral-lighter: #ffffff;
 $hc-neutral-lighter-alt: #ffffff;
+$hc-error: #ff0000;
+$hc-success: #00ff00;
+$hc-warning: #ffff00;
+$hc-link: #ffffff;
+$hc-link-hover: #cccccc;
 
 // Protanopia (Red-blind) Theme Colors
-$protanopia-primary: #0044ff;
-$protanopia-secondary: #00aa00;
-$protanopia-tertiary: #ffaa00;
-$protanopia-light: #00ffff;
-$protanopia-dark: #000000;
-$protanopia-darker: #000000;
-$protanopia-lighter: #ffffff;
-$protanopia-lighter-alt: #ffffff;
-$protanopia-neutral-primary: #ffffff;
-$protanopia-neutral-secondary: #00ffff;
-$protanopia-neutral-tertiary: #00aa00;
-$protanopia-neutral-tertiary-alt: #ffffff;
-$protanopia-neutral-quaternary: #ffaa00;
-$protanopia-neutral-quaternary-alt: #00aa00;
-$protanopia-accent: #0044ff;
-$protanopia-black: #000000;
-$protanopia-white: #ffffff;
-$protanopia-neutral-light: #00ffff;
-$protanopia-neutral-lighter: #00aa00;
-$protanopia-neutral-lighter-alt: #ffffff;
 $protanopia-primary: #0078d4; // Deep blue
 $protanopia-secondary: #2b88d8; // Medium blue
 $protanopia-tertiary: #71afe5; // Light blue
+$protanopia-light: #c7e0f4;
+$protanopia-dark: #005a9e;
+$protanopia-darker: #004578;
+$protanopia-lighter: #deecf9;
+$protanopia-lighter-alt: #eff6fc;
+$protanopia-neutral-primary: #333333;
+$protanopia-neutral-secondary: #666666;
+$protanopia-neutral-tertiary: #a6a6a6;
+$protanopia-neutral-tertiary-alt: #c8c8c8;
+$protanopia-neutral-quaternary: #ffb900;
+$protanopia-neutral-quaternary-alt: #2d8d00;
+$protanopia-accent: #0078d4;
 $protanopia-error: #d83b01; // Orange for error states
 $protanopia-success: #2d8d00; // Modified green
 $protanopia-warning: #ffb900; // Yellow for warnings
+$protanopia-link: #0078d4;
+$protanopia-link-hover: #004578;
 
 // Deuteranopia (Green-blind) Theme Colors
-$deuteranopia-primary: #ff0000;
-$deuteranopia-secondary: #0000ff;
-$deuteranopia-tertiary: #ff00ff;
-$deuteranopia-light: #00ffff;
-$deuteranopia-dark: #000000;
-$deuteranopia-darker: #000000;
-$deuteranopia-lighter: #ffffff;
-$deuteranopia-lighter-alt: #ffffff;
-$deuteranopia-neutral-primary: #ffffff;
-$deuteranopia-neutral-secondary: #00ffff;
-$deuteranopia-neutral-tertiary: #0000ff;
-$deuteranopia-neutral-tertiary-alt: #ffffff;
-$deuteranopia-neutral-quaternary: #ff00ff;
-$deuteranopia-neutral-quaternary-alt: #0000ff;
-$deuteranopia-accent: #ff0000;
-$deuteranopia-black: #000000;
-$deuteranopia-white: #ffffff;
-$deuteranopia-neutral-light: #00ffff;
-$deuteranopia-neutral-lighter: #0000ff;
-$deuteranopia-neutral-lighter-alt: #ffffff;
 $deuteranopia-primary: #0063b1; // Deep blue
 $deuteranopia-secondary: #4894fe; // Medium blue
 $deuteranopia-tertiary: #ffb900; // Yellow/gold
+$deuteranopia-light: #c7e0f4;
+$deuteranopia-dark: #004578;
+$deuteranopia-darker: #002850;
+$deuteranopia-lighter: #deecf9;
+$deuteranopia-lighter-alt: #eff6fc;
+$deuteranopia-neutral-primary: #333333;
+$deuteranopia-neutral-secondary: #666666;
+$deuteranopia-neutral-tertiary: #a6a6a6;
+$deuteranopia-neutral-tertiary-alt: #c8c8c8;
+$deuteranopia-neutral-quaternary: #ffb900;
+$deuteranopia-neutral-quaternary-alt: #4894fe;
+$deuteranopia-accent: #4894fe;
 $deuteranopia-error: #e81123; // Red
 $deuteranopia-success: #4894fe; // Using blue for success
 $deuteranopia-warning: #ffb900; // Yellow for warnings
+$deuteranopia-link: #0063b1;
+$deuteranopia-link-hover: #004578;
 
 // Tritanopia (Blue-blind) Theme Colors
-$tritanopia-primary: #ff0000;
-$tritanopia-secondary: #00ff00;
-$tritanopia-tertiary: #ff00ff;
-$tritanopia-light: #ffff00;
-$tritanopia-dark: #000000;
-$tritanopia-darker: #000000;
-$tritanopia-lighter: #ffffff;
-$tritanopia-lighter-alt: #ffffff;
-$tritanopia-neutral-primary: #ffffff;
-$tritanopia-neutral-secondary: #00ff00;
-$tritanopia-neutral-tertiary: #ff0000;
-$tritanopia-neutral-tertiary-alt: #ffffff;
-$tritanopia-neutral-quaternary: #ff00ff;
-$tritanopia-neutral-quaternary-alt: #ff0000;
-$tritanopia-accent: #00ff00;
-$tritanopia-black: #000000;
-$tritanopia-white: #ffffff;
-$tritanopia-neutral-light: #ffff00;
-$tritanopia-neutral-lighter: #ff0000;
-$tritanopia-neutral-lighter-alt: #ffffff;
 $tritanopia-primary: #d13438; // Vibrant red
 $tritanopia-secondary: #ff8c00; // Dark orange
 $tritanopia-tertiary: #107c10; // Green
+$tritanopia-light: #e8a3a3;
+$tritanopia-dark: #a4262c;
+$tritanopia-darker: #761721;
+$tritanopia-lighter: #fde7e7;
+$tritanopia-lighter-alt: #fef4f4;
+$tritanopia-neutral-primary: #333333;
+$tritanopia-neutral-secondary: #666666;
+$tritanopia-neutral-tertiary: #a6a6a6;
+$tritanopia-neutral-tertiary-alt: #c8c8c8;
+$tritanopia-neutral-quaternary: #ff8c00;
+$tritanopia-neutral-quaternary-alt: #107c10;
+$tritanopia-accent: #107c10;
 $tritanopia-error: #d13438; // Red
 $tritanopia-success: #107c10; // Green
 $tritanopia-warning: #ff8c00; // Orange for warnings
+$tritanopia-link: #d13438;
+$tritanopia-link-hover: #a4262c;
 
 // =============================================
 // Gradients
@@ -408,8 +395,8 @@ $tritanopia-link-hover: #ff0000;
   --neutral-quaternary: #{$hc-text};
   --neutral-quaternary-alt: #{$hc-text};
   --accent: #{$hc-text};
-  --black: #{$hc-text};
-  --white: #{$hc-text};
+  --black: #{$hc-black};
+  --white: #{$hc-white};
   --neutral-light: #{$hc-text};
   --neutral-lighter: #{$hc-text};
   --neutral-lighter-alt: #{$hc-text};
@@ -418,6 +405,11 @@ $tritanopia-link-hover: #ff0000;
   --warning: #{$hc-warning};
   --link: #{$hc-link};
   --link-hover: #{$hc-link-hover};
+
+  // Additional high contrast specific overrides
+  background-color: #{$hc-background};
+  color: #{$hc-text};
+  border-color: #{$hc-text};
 }
 
 // Protanopia (Red-blind) Theme Mixin

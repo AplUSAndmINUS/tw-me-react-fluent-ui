@@ -2,6 +2,7 @@ import React from 'react';
 import { ISliderStyles, Slider } from '@fluentui/react';
 
 import { useAppTheme } from '../../../ThemeProvider';
+import { useThemeColor } from '../../../hooks/useThemeColor';
 
 interface SliderProps {
   label: string;
@@ -23,11 +24,12 @@ export const FluentSlider: React.FC<SliderProps> = ({
   styles,
 }) => {
   const { theme } = useAppTheme();
+  const { getThemedBackgroundColor, getThemedTextColor } = useThemeColor();
 
   const sliderStyles: Partial<ISliderStyles> = {
     root: {
       userSelect: 'none',
-      fontFamily: theme.typography.fonts.body.fontFamily, 
+      fontFamily: theme.typography.fonts.body.fontFamily,
     },
     titleLabel: {
       color: theme.palette.neutralPrimary,
@@ -69,7 +71,7 @@ export const FluentSlider: React.FC<SliderProps> = ({
     thumb: {
       borderWidth: 2,
       borderStyle: 'solid',
-      borderColor: theme.palette.themePrimary,
+      borderColor: getThemedTextColor(),
       backgroundColor: theme.palette.white,
       width: 20,
       height: 20,
@@ -84,7 +86,10 @@ export const FluentSlider: React.FC<SliderProps> = ({
         },
         ':active': {
           cursor: 'grabbing',
-          backgroundColor: theme.palette.themeLight,
+          backgroundColor:
+            theme.themeMode === 'high-contrast'
+              ? theme.palette.white
+              : theme.palette.themeLight,
         },
         ':focus': {
           borderColor: theme.palette.themeDarker,
@@ -94,12 +99,14 @@ export const FluentSlider: React.FC<SliderProps> = ({
       },
     },
     activeSection: {
-      backgroundColor: theme.palette.themePrimary,
+      backgroundColor: getThemedBackgroundColor(),
       transition: 'background-color 0.2s ease-in-out',
     },
     inactiveSection: {
-      backgroundColor: theme.palette.neutralTertiaryAlt,
-      opacity: theme.isInverted ? 0.3 : 0.5,
+      backgroundColor:
+        theme.themeMode === 'high-contrast'
+          ? theme.palette.white
+          : theme.palette.neutralTertiaryAlt,
       transition: 'background-color 0.2s ease-in-out',
     },
   };

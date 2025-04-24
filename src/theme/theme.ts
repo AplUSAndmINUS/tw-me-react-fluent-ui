@@ -9,6 +9,7 @@ export interface IExtendedTheme extends ITheme {
   breakpoints: typeof breakpoints;
   mediaQueries: typeof mediaQueries;
   typography: typeof typography;
+  themeMode: ThemeMode;
 }
 
 export interface IExtendedSpacing extends ISpacing {
@@ -642,7 +643,10 @@ export const lightTheme: IExtendedTheme = createExtendedTheme(
     },
     isInverted: false,
   }),
-  baseExtendedProps
+  {
+    ...baseExtendedProps,
+    themeMode: 'light' as ThemeMode,
+  }
 );
 
 // Dark Theme
@@ -653,7 +657,7 @@ export const darkTheme: IExtendedTheme = createExtendedTheme(
       themeSecondary: '#B8CCEB', // Slightly lighter blue
       themeTertiary: '#CAD9F2', // Even lighter blue for tertiary
       themeLight: '#E2EAF6', // Very light blue
-      themeDark: '#5A789D', // Darker steel blue
+      themeDark: '#3F5FA1', // Lighter version using 4A as base
       themeDarker: '#445F7E', // Much darker blue for better contrast
       themeLighter: '#EDF2F9', // Very light blue-gray
       themeLighterAlt: '#F5F8FC', // Lightest blue-gray
@@ -683,32 +687,35 @@ export const darkTheme: IExtendedTheme = createExtendedTheme(
     },
     isInverted: true,
   }),
-  baseExtendedProps
+  {
+    ...baseExtendedProps,
+    themeMode: 'dark' as ThemeMode,
+  }
 );
 
 // High Contrast Theme
 export const highContrastTheme: IExtendedTheme = createExtendedTheme(
   createTheme({
     palette: {
-      themePrimary: '#0000FF',
-      themeSecondary: '#FF0000',
-      themeTertiary: '#00FF00',
-      themeLight: '#FFFF00',
-      themeDark: '#000000',
+      themePrimary: '#0000FF', // Pure white for primary elements
+      themeSecondary: '#FFFFFF', // Keep white for secondary elements
+      themeTertiary: '#CCCCCC', // Light gray for tertiary elements
+      themeLight: '#FFFFFF',
+      themeDark: '#000000', // Pure black
       themeDarker: '#000000',
       themeLighter: '#FFFFFF',
       themeLighterAlt: '#FFFFFF',
-      neutralPrimary: '#FFFFFF',
-      neutralSecondary: '#00FFFF',
-      neutralTertiary: '#FF00FF',
+      neutralPrimary: '#FFFFFF', // Pure white for text
+      neutralSecondary: '#FFFFFF',
+      neutralTertiary: '#CCCCCC',
       neutralTertiaryAlt: '#FFFFFF',
-      neutralQuaternary: '#00FF00',
-      neutralQuaternaryAlt: '#FF00FF',
-      accent: '#FF0000',
+      neutralQuaternary: '#FFFFFF',
+      neutralQuaternaryAlt: '#FFFFFF',
+      accent: '#0000FF',
       black: '#000000',
       white: '#FFFFFF',
-      neutralLight: '#00FFFF',
-      neutralLighter: '#FF00FF',
+      neutralLight: '#FFFFFF',
+      neutralLighter: '#FFFFFF',
       neutralLighterAlt: '#FFFFFF',
     },
     semanticColors: {
@@ -723,11 +730,46 @@ export const highContrastTheme: IExtendedTheme = createExtendedTheme(
       warningText: '#FFFF00',
       warningBackground: '#000000',
       link: '#0000FF',
-      linkHovered: '#00FFFF',
+      linkHovered: '#CCCCCC',
     },
     isInverted: true,
   }),
-  baseExtendedProps
+  {
+    ...baseExtendedProps,
+    themeMode: 'high-contrast' as ThemeMode,
+    gradients: {
+      dark: {
+        solid: '#000000',
+        background: '#000000',
+        menu: '#000000',
+        radial: '#000000',
+        vignette: '#000000',
+        linear: '#000000',
+      },
+      light: {
+        solid: '#000000',
+        background: '#000000',
+        menu: '#000000',
+        radial: '#000000',
+        vignette: '#000000',
+        linear: '#000000',
+      },
+      components: {
+        card: {
+          dark: '#000000',
+          light: '#000000',
+        },
+        button: {
+          dark: '#000000',
+          light: '#000000',
+        },
+        modal: {
+          dark: '#000000',
+          light: '#000000',
+        },
+      },
+    },
+  }
 );
 
 // Protanopia Theme
@@ -767,7 +809,10 @@ export const protanopiaTheme: IExtendedTheme = createExtendedTheme(
     },
     isInverted: false,
   }),
-  baseExtendedProps
+  {
+    ...baseExtendedProps,
+    themeMode: 'protanopia' as ThemeMode,
+  }
 );
 
 // Deuteranopia Theme
@@ -807,7 +852,10 @@ export const deuteranopiaTheme: IExtendedTheme = createExtendedTheme(
     },
     isInverted: false,
   }),
-  baseExtendedProps
+  {
+    ...baseExtendedProps,
+    themeMode: 'deuteranopia' as ThemeMode,
+  }
 );
 
 // Tritanopia Theme
@@ -847,7 +895,10 @@ export const tritanopiaTheme: IExtendedTheme = createExtendedTheme(
     },
     isInverted: false,
   }),
-  baseExtendedProps
+  {
+    ...baseExtendedProps,
+    themeMode: 'tritanopia' as ThemeMode,
+  }
 );
 
 // Grayscale Theme
@@ -887,7 +938,10 @@ export const grayscaleTheme: IExtendedTheme = createExtendedTheme(
     },
     isInverted: false,
   }),
-  baseExtendedProps
+  {
+    ...baseExtendedProps,
+    themeMode: 'grayscale' as ThemeMode,
+  }
 );
 
 // Theme validation type

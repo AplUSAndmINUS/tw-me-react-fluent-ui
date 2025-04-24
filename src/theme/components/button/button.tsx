@@ -47,9 +47,11 @@ export const FluentButton: React.FC<ButtonProps> = ({
   const getColorFromVariant = (variant: string) => {
     switch (variant) {
       case 'primary':
-        return theme.isInverted
-          ? theme.palette.themeDarker
-          : theme.palette.themePrimary;
+        return theme.themeMode === 'high-contrast'
+          ? theme.palette.themePrimary
+          : theme.isInverted
+            ? theme.palette.themeDark
+            : theme.palette.themePrimary;
       case 'secondary':
         return theme.palette.themeSecondary;
       case 'tertiary':
@@ -64,7 +66,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
         return theme.palette.themeTertiary;
       default:
         return theme.isInverted
-          ? theme.palette.themeDarker
+          ? theme.palette.themeDark
           : theme.palette.themePrimary;
     }
   };
@@ -75,7 +77,11 @@ export const FluentButton: React.FC<ButtonProps> = ({
         ? 'transparent'
         : getColorFromVariant(variant),
       color: isOutlined ? getColorFromVariant(variant) : theme.palette.white,
-      border: isOutlined ? `1px solid ${getColorFromVariant(variant)}` : 'none',
+      border: isOutlined
+        ? `1px solid ${getColorFromVariant(variant)}`
+        : theme.themeMode === 'high-contrast'
+          ? 'none'
+          : '1px solid transparent',
       transition: theme.animations.transitions.button,
       fontFamily: theme.typography.fonts.medium.fontFamily,
       fontSize:
@@ -91,26 +97,78 @@ export const FluentButton: React.FC<ButtonProps> = ({
             : '8px 16px',
       textTransform: 'lowercase',
       selectors: {
+        '&.ms-Button.ms-Button--primary': {
+          backgroundColor: isOutlined
+            ? 'transparent'
+            : getColorFromVariant(variant),
+          border: isOutlined
+            ? `1px solid ${getColorFromVariant(variant)}`
+            : '1px solid transparent',
+          '&:hover': {
+            backgroundColor: theme.palette.themeDarker,
+            border: theme.palette.themeDarker,
+            '& .ms-Button-flexContainer': {
+              backgroundColor: 'inherit',
+            },
+          },
+          '&:active': {
+            backgroundColor: theme.palette.themeDarker,
+            border: theme.palette.themeDarker,
+            '& .ms-Button-flexContainer': {
+              backgroundColor: 'inherit',
+            },
+          },
+        },
         ':hover': {
-          backgroundColor: getColorFromVariant(variant),
-          color: theme.palette.white,
-          borderColor: getColorFromVariant(variant),
+          backgroundColor:
+            theme.themeMode === 'high-contrast'
+              ? theme.palette.white
+              : getColorFromVariant(variant),
+          color:
+            theme.themeMode === 'high-contrast'
+              ? theme.palette.white
+              : theme.palette.white,
+          border:
+            theme.themeMode === 'high-contrast'
+              ? 'none'
+              : `1px solid ${getColorFromVariant(variant)}`,
         },
         ':active': {
-          backgroundColor: theme.isInverted
-            ? theme.palette.themePrimary
-            : theme.palette.themeDarker,
+          backgroundColor:
+            theme.themeMode === 'high-contrast'
+              ? theme.palette.white
+              : theme.isInverted
+                ? theme.palette.themeDark
+                : theme.palette.themeDarker,
           transform:
-            rotate !== 0 ? `rotate(${rotate}deg) scale(0.98)` : 'scale(0.98)',
+            theme.themeMode === 'high-contrast'
+              ? rotate !== 0
+                ? `rotate(${rotate}deg)`
+                : 'none'
+              : rotate !== 0
+                ? `rotate(${rotate}deg) scale(0.98)`
+                : 'scale(0.98)',
+          border:
+            theme.themeMode === 'high-contrast'
+              ? 'none'
+              : `1px solid ${getColorFromVariant(variant)}`,
         },
         ':disabled': {
           backgroundColor: isOutlined
             ? 'transparent'
-            : theme.palette.neutralLight,
-          color: theme.palette.neutralTertiary,
+            : theme.themeMode === 'high-contrast'
+              ? theme.palette.neutralTertiary
+              : theme.palette.neutralLight,
+          color:
+            theme.themeMode === 'high-contrast'
+              ? theme.palette.neutralTertiary
+              : theme.palette.neutralTertiary,
           border: isOutlined
             ? `1px solid ${theme.palette.neutralTertiary}`
-            : 'none',
+            : theme.themeMode === 'high-contrast'
+              ? 'none'
+              : 'none',
+          cursor: 'not-allowed',
         },
       },
     },
