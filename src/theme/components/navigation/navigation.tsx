@@ -1,4 +1,5 @@
 import React from 'react';
+import { IDropdownOption, Slider } from '@fluentui/react';
 
 import { useIsMobile } from '../../hooks/useMediaQuery';
 import { useAppTheme } from '../../ThemeProvider';
@@ -9,7 +10,8 @@ import { FluentToggle } from '../form-elements/toggle/toggle';
 import LinktreeLogo from '../../../assets/svgs/LinktreeLogo';
 import { getSocialIcons } from '../../../services/constants/social-icons';
 import { useHoverState, useMultiHoverState } from '../../hooks/useHoverState';
-
+import FluentDropdown from '../form-elements/input/dropdown';
+import FluentSlider from '../form-elements/slider/slider';
 interface NavItem {
   label: string;
   path: string;
@@ -211,6 +213,7 @@ const MenuContent: React.FC = () => {
               <h2
                 style={{
                   ...styles.navTooltip,
+                  textShadow: 'none',
                   transform: `translateX(${isNavHovered(item.path) ? (isLeftHanded ? '6px' : '-6px') : '0'})`,
                   transition: 'transform 0.3s ease-in-out',
                 }}
@@ -308,7 +311,7 @@ const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
       marginBottom: 'clamp(1.5rem, 1vh, 2rem)',
     },
     menuTitle: {
-      color: theme.palette.themePrimary,
+      color: theme.palette.neutralSecondary,
       fontFamily: theme.typography.fonts.h2.fontFamily,
       fontSize: 'clamp(3.5rem, 3.5vh, 3rem)',
       fontWeight: theme.typography.fontWeights.thin,
@@ -329,11 +332,125 @@ const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
 };
 
 const SettingsContent: React.FC = () => {
+  const {
+    theme,
+    readingDirection,
+    layoutPreference,
+    toggleReadingDirection,
+    toggleLayoutPreference,
+  } = useAppTheme();
+  const [fontSize, setFontSize] = React.useState(100);
+  const [highContrast, setHighContrast] = React.useState(false);
+
+  const colorblindOptions: IDropdownOption[] = [
+    { key: 'none', text: 'None' },
+    { key: 'protanopia', text: 'Protanopia' },
+    { key: 'deuteranopia', text: 'Deuteranopia' },
+    { key: 'tritanopia', text: 'Tritanopia' },
+  ];
+
+  const handleColorblindChange = (
+    event: React.FormEvent<HTMLDivElement>,
+    option?: IDropdownOption
+  ) => {
+    if (option) {
+      // Handle colorblind mode change
+      console.log('Selected colorblind mode:', option.key);
+    }
+  };
+
+  const settingsStyles = {
+    container: {
+      display: 'flex',
+      flexDirection: 'column' as const,
+      gap: '1.5rem',
+      padding: '0 2rem',
+    },
+    paragraph: {
+      color: theme.palette.neutralPrimary,
+      fontFamily: theme.typography.fonts.body.fontFamily,
+      fontSize: theme.typography.fonts.mediumPlus.fontSize,
+      fontWeight: theme.typography.fonts.medium.fontWeight,
+      letterSpacing: theme.typography.fonts.medium.letterSpacing,
+      lineHeight: theme.typography.lineHeights.tight,
+      marginTop: '1rem',
+    },
+    section: {
+      display: 'flex',
+      flexDirection: 'column' as const,
+      gap: '1rem',
+    },
+    dropdown: {
+      root: {
+        width: '100%',
+      },
+      title: {
+        borderColor: theme.palette.themePrimary,
+      },
+      dropdown: {
+        borderColor: theme.palette.themePrimary,
+      },
+    },
+    slider: {
+      root: {
+        width: '100%',
+      },
+    },
+  };
+
   return (
-    <div>
+    <>
       <ModalTitle title='Settings' />
-      {/* Add settings options here */}
-    </div>
+      <div style={settingsStyles.container}>
+        <div style={settingsStyles.section}>
+          <p style={settingsStyles.paragraph}>
+            Use these settings to customize your experience while on my site.
+            You can set things like colorblindness mode, larger fonts, high
+            contrast, and even left-handed viewing!
+          </p>
+          <FluentDropdown
+            label='Colorblindness Mode'
+            options={colorblindOptions}
+            styles={settingsStyles.dropdown}
+            defaultSelectedKey='none'
+            onChange={handleColorblindChange}
+          />
+        </div>
+        <div style={settingsStyles.section}>
+          <FluentToggle
+            label='Enable High Contrast'
+            checked={highContrast}
+            onChange={setHighContrast}
+          />
+        </div>
+        <div style={settingsStyles.section}>
+          <FluentToggle
+            label='Right to Left Reading'
+            checked={readingDirection === 'rtl'}
+            onChange={toggleReadingDirection}
+          />
+        </div>
+        <div style={settingsStyles.section}>
+          <FluentToggle
+            label='Left-handed Usage'
+            checked={layoutPreference === 'left-handed'}
+            onChange={toggleLayoutPreference}
+          />
+        </div>
+        <div style={settingsStyles.section}>
+          <Slider
+            label='Font Size'
+            min={75}
+            max={150}
+            step={5}
+            value={fontSize}
+            onChange={setFontSize}
+            valueFormat={(value) => `${value}%`}
+            styles={settingsStyles.slider}
+          />
+        </div>
+      </div>
+    </>
   );
 };
 
