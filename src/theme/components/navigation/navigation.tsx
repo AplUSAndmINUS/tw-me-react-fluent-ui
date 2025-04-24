@@ -60,7 +60,8 @@ interface ModalProps {
 }
 
 const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, title }) => {
-  const { theme, themeMode, layoutPreference } = useAppTheme();
+  const { theme, themeMode, layoutPreference, readingDirection } =
+    useAppTheme();
   const isMobile = useIsMobile();
   const isLeftHanded = layoutPreference === 'left-handed';
 
@@ -69,7 +70,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, title }) => {
       transform: isOpen
         ? 'translateX(0)'
         : `translateX(${isLeftHanded ? '-100%' : '100%'})`,
-      transition: 'transform 0.3s ease-in-out',
+      transition: 'all 0.3s ease-in-out',
       background: theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
       zIndex: theme.zIndices.menu,
       boxShadow: theme.shadows.menu,
@@ -77,6 +78,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, title }) => {
       height: '100vh',
       display: 'flex',
       flexDirection: 'column' as const,
+      direction: readingDirection,
     },
     backdrop: {
       position: 'fixed' as const,
@@ -108,7 +110,10 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, title }) => {
         right={isLeftHanded ? 'auto' : 0}
         left={isLeftHanded ? 0 : 'auto'}
         height='100vh'
-        style={modalStyles.root}
+        style={{
+          ...modalStyles.root,
+          transition: 'all 0.3s ease-in-out, transform 0.3s ease-in-out',
+        }}
       >
         {children}
       </GridContainer>
@@ -499,7 +504,8 @@ export const Navigation: React.FC = () => {
   const [isMenuHovered, menuHoverProps] = useHoverState();
   const isMobile = useIsMobile();
 
-  const { layoutPreference, theme, themeMode, toggleTheme } = useAppTheme();
+  const { layoutPreference, theme, themeMode, toggleTheme, readingDirection } =
+    useAppTheme();
   const isLeftHanded = layoutPreference === 'left-handed';
 
   const handleThemeClick = () => {
@@ -558,6 +564,7 @@ export const Navigation: React.FC = () => {
       padding: theme.spacing.s,
       color: theme.palette.neutralPrimary,
       margin: '0 4px',
+      transition: 'all 0.3s ease-in-out',
       '&:focus': {
         outline: 'none',
       },
@@ -592,6 +599,7 @@ export const Navigation: React.FC = () => {
         style={{
           zIndex: theme.zIndices.menu + 1,
           backgroundColor: 'transparent',
+          transition: 'all 0.3s ease-in-out',
         }}
       >
         {(activeModal === null || (activeModal !== null && !isMobile)) && (
@@ -719,9 +727,10 @@ export const Navigation: React.FC = () => {
         <div
           style={{
             opacity: isViewTransitioning ? 0 : 1,
-            transition: 'opacity 0.3s ease-in-out',
+            transition: 'all 0.3s ease-in-out',
             height: '100%',
             width: '100%',
+            direction: readingDirection,
           }}
         >
           {activeModal === 'menu' && <MenuContent />}
