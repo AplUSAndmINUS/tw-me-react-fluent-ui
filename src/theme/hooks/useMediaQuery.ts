@@ -74,10 +74,10 @@ export const useWindowSize = () => {
 
   React.useEffect(() => {
     const handleResize = () => {
-    setWindowHeight(window.innerHeight);
-    setWindowWidth(window.innerWidth);
-  };
-  window.addEventListener('resize', handleResize);
+      setWindowHeight(window.innerHeight);
+      setWindowWidth(window.innerWidth);
+    };
+    window.addEventListener('resize', handleResize);
 
     return () => window.removeEventListener('resize', handleResize);
   }, []);
@@ -113,6 +113,27 @@ export const useIsPortrait = () => {
   return windowWidth < windowHeight;
 };
 
+export const useDeviceOrientation = () => {
+  const [orientation, setOrientation] = React.useState<
+    'landscape' | 'portrait'
+  >('landscape');
+
+  React.useEffect(() => {
+    const handleOrientationChange = () => {
+      setOrientation(
+        window.innerWidth > window.innerHeight ? 'landscape' : 'portrait'
+      );
+    };
+
+    window.addEventListener('resize', handleOrientationChange);
+    handleOrientationChange(); // Set initial value
+
+    return () => window.removeEventListener('resize', handleOrientationChange);
+  }, []);
+
+  return orientation;
+};
+
 // Additional helper for more precise detection
 export const useDeviceType = () => {
   const isMobile = useIsMobile();
@@ -122,6 +143,7 @@ export const useDeviceType = () => {
   const { windowHeight, windowWidth } = useWindowSize();
   const isLandscape = useIsLandscape();
   const isPortrait = useIsPortrait();
+  const orientation = useDeviceOrientation();
 
   return {
     isMobile,
@@ -139,6 +161,7 @@ export const useDeviceType = () => {
     windowWidth,
     isLandscape,
     isPortrait,
+    orientation,
   } as const;
 };
 

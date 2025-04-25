@@ -6,7 +6,11 @@ import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
 
 import { useAppTheme } from '../ThemeProvider';
 import { GridColumns, GridLayout } from './useLayouts';
-import { useIsMobile, useDeviceType } from '../hooks/useMediaQuery';
+import {
+  useIsMobile,
+  useDeviceType,
+  useDeviceOrientation,
+} from '../hooks/useMediaQuery';
 
 import backgroundImageOneLandscape from '../../assets/images/HomePageCover4kLandscape.jpg';
 import backgroundImageOnePortrait from '../../assets/images/HomePageCover4kPortrait.jpeg';
@@ -447,6 +451,9 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   // Single child mode - ignore layout preferences
   const isSingleChild = Boolean(leftChildren) !== Boolean(rightChildren);
 
+  // Determine device orientation for the background image to use
+  const orientation = useDeviceOrientation();
+
   // Determine if we should reverse the layout
   const shouldReverse = React.useMemo(() => {
     if (isMobile || isSingleChild) return false;
@@ -510,7 +517,15 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
       fullWidth={fullscreen}
       direction={readingDirection}
       style={{
-        backgroundImage: `url(${backgroundImage === 'one' ? backgroundImageOneLandscape : backgroundImageTwoLandscape})`,
+        backgroundImage: `url(${
+          backgroundImage === 'one'
+            ? orientation === 'landscape'
+              ? backgroundImageOneLandscape
+              : backgroundImageOnePortrait
+            : orientation === 'landscape'
+              ? backgroundImageTwoLandscape
+              : backgroundImageTwoPortrait
+        })`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
