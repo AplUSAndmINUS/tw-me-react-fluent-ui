@@ -230,7 +230,7 @@ const MenuContent: React.FC = () => {
                   fontWeight: isNavHovered(item.path) ? 600 : 200,
                   textShadow: 'none',
                   transform: `translateX(${isNavHovered(item.path) ? (isLeftHanded ? '6px' : '-6px') : '0'}) scale(${isNavHovered(item.path) ? 1.07 : 1})`,
-                  transition: `${theme.themeMode === 'high-contrast' ? 'none' : 'transform 0.3s ease-in-out'}`, 
+                  transition: `${theme.themeMode === 'high-contrast' ? 'none' : 'transform 0.3s ease-in-out'}`,
                 }}
               >
                 {item.label}
@@ -540,6 +540,7 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
             <FluentDropdown
               label='Colorblindness Mode'
               options={colorblindOptions}
+              disabledTooltip={'Colorblindness mode is only available in light mode at this time.'}
               defaultSelectedKey={
                 themeMode === 'light' || themeMode === 'dark'
                   ? 'none'
@@ -565,14 +566,31 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
               label='Enable Dark Mode'
               checked={theme.isInverted}
               onChange={handleThemeClick}
-              disabled={theme.themeMode === 'high-contrast'}
+              disabledTooltip={
+                'Dark mode is disabled when a colorblindness mode is enabled.'
+              }
+              disabled={[
+                'protanopia',
+                'deuteranopia',
+                'tritanopia',
+                'high-contrast',
+              ].includes(theme.themeMode)}
             />
           </div>
           <div style={settingsStyles.section}>
             <FluentToggle
               label='Enable High Contrast'
               checked={highContrast}
+              disabledTooltip={
+                'High contrast mode is disabled when colorblindness \nor dark mode are enabled.'
+              }
               onChange={handleHighContrastChange}
+              disabled={[
+                'protanopia',
+                'deuteranopia',
+                'tritanopia',
+                'dark',
+              ].includes(theme.themeMode)}
             />
           </div>
           <div style={settingsStyles.section}>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Toggle, IToggleStyles } from '@fluentui/react';
+import { Toggle, IToggleStyles, TooltipHost } from '@fluentui/react';
 
 import { useAppTheme } from '../../../ThemeProvider';
 import { useThemeColor } from '../../../hooks/useThemeColor';
@@ -9,6 +9,7 @@ interface ToggleProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
   disabled?: boolean;
+  disabledTooltip?: string;
   className?: string;
   style?: React.CSSProperties;
   variant?:
@@ -26,6 +27,7 @@ export const FluentToggle: React.FC<ToggleProps> = ({
   checked,
   onChange,
   disabled,
+  disabledTooltip,
   className,
   style,
   variant = 'default',
@@ -97,17 +99,23 @@ export const FluentToggle: React.FC<ToggleProps> = ({
           ? theme.palette.white
           : theme.isInverted
             ? theme.palette.white
-            : checked // Add checked condition for light mode
+            : checked
               ? theme.palette.white
               : theme.palette.black,
       selectors: {
+        '.ms-Toggle.is-disabled &': {
+          backgroundColor:
+            theme.themeMode === 'high-contrast'
+              ? theme.palette.black
+              : theme.palette.neutralSecondary,
+        },
         ':hover': {
           backgroundColor:
             theme.themeMode === 'high-contrast'
               ? theme.palette.white
               : theme.isInverted
                 ? theme.palette.white
-                : checked // Add checked condition for hover state
+                : checked
                   ? theme.palette.white
                   : theme.palette.black,
         },
@@ -117,15 +125,29 @@ export const FluentToggle: React.FC<ToggleProps> = ({
 
   return (
     <div style={{ display: 'flex', alignItems: 'center' }}>
-      <Toggle
-        label={label}
-        checked={checked}
-        onChange={(ev, checked) => onChange(checked!)}
-        disabled={disabled}
-        className={className}
-        color={getThemedTextColor()}
-        styles={{ ...toggleStyles, ...style }}
-      />
+      {disabled && disabledTooltip ? (
+        <TooltipHost content={disabledTooltip}>
+          <Toggle
+            label={label}
+            checked={checked}
+            onChange={(ev, checked) => onChange(checked!)}
+            disabled={disabled}
+            className={className}
+            color={getThemedTextColor()}
+            styles={{ ...toggleStyles, ...style }}
+          />
+        </TooltipHost>
+      ) : (
+        <Toggle
+          label={label}
+          checked={checked}
+          onChange={(ev, checked) => onChange(checked!)}
+          disabled={disabled}
+          className={className}
+          color={getThemedTextColor()}
+          styles={{ ...toggleStyles, ...style }}
+        />
+      )}
     </div>
   );
 };

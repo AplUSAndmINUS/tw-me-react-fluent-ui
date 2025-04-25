@@ -1,14 +1,20 @@
 import React from 'react';
-import { Dropdown, IDropdownOption, IDropdownStyles } from '@fluentui/react';
+import {
+  Dropdown,
+  IDropdownOption,
+  IDropdownStyles,
+} from '@fluentui/react';
 
 import { useAppTheme } from '../../../ThemeProvider';
 import { useThemeColor } from '../../../hooks/useThemeColor';
+import FluentTooltip from '../../form-elements/tooltip/tooltip';
 import './dropdown.module.scss';
 
 interface DropdownProps {
   label: string;
   options: IDropdownOption[];
   defaultSelectedKey: string;
+  disabledTooltip?: string;
   onChange: (
     event: React.FormEvent<HTMLDivElement>,
     option?: IDropdownOption
@@ -21,6 +27,7 @@ const FluentDropdown: React.FC<DropdownProps> = ({
   label,
   options,
   defaultSelectedKey,
+  disabledTooltip,
   onChange,
   styles,
   disabled,
@@ -174,7 +181,18 @@ const FluentDropdown: React.FC<DropdownProps> = ({
     },
   };
 
-  return (
+  return disabled && disabledTooltip ? (
+    <FluentTooltip content={disabledTooltip}>
+      <Dropdown
+        label={label}
+        options={options}
+        defaultSelectedKey={defaultSelectedKey}
+        onChange={onChange}
+        styles={{ ...dropdownStyles, ...styles }}
+        disabled={disabled}
+      />
+    </FluentTooltip>
+  ) : (
     <Dropdown
       label={label}
       options={options}
