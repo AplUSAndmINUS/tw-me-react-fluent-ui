@@ -3,6 +3,7 @@ import React, { Suspense } from 'react';
 import { useStore } from './store/store';
 import { ThemeProvider, useAppTheme } from './theme/ThemeProvider';
 import { Navigation } from './theme/components/navigation/navigation';
+import { FontScaleProvider } from './theme/components/font-scale/FontScaleProvider';
 import './styles/_app.scss';
 // Lazy load components
 const Home = React.lazy(() => import('./pages/home/home'));
@@ -84,7 +85,9 @@ const AppContent: React.FC = () => {
 const App: React.FC = () => {
   return (
     <ThemeProvider>
-      <AppContent />
+      <FontScaleProvider>
+        <AppContent />
+      </FontScaleProvider>
     </ThemeProvider>
   );
 };

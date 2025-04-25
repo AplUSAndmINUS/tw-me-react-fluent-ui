@@ -4,34 +4,57 @@ import { persist } from 'zustand/middleware';
 import { ThemeMode } from '../../theme/theme';
 
 interface UserPreferences {
-  fontSize: 'small' | 'medium' | 'large' | 'xLarge';
+  fontScale: number;
+  minFontScale: number;
+  maxFontScale: number;
   reducedMotion: boolean;
   highContrast: boolean;
   themeMode: ThemeMode;
   isOnboarded: boolean;
   layoutPreference: 'left-handed' | 'right-handed';
   readingDirection: 'ltr' | 'rtl';
-  // ... other preferences
 }
 
 interface UserPreferencesState {
   preferences: UserPreferences;
+  resetPreferences: () => void;
   setPreference: (key: keyof UserPreferences, value: any) => void;
   toggleTheme: () => void;
 }
 
+// Convert old fontSize string to scale number
+const getFontScaleFromSize = (size?: string): number => {
+  switch (size) {
+    case 'small':
+      return 0.8;
+    case 'large':
+      return 1.2;
+    case 'xLarge':
+      return 1.5;
+    case 'medium':
+    default:
+      return 1;
+  }
+};
+
+// Default preferences
+const defaultPreferences: UserPreferences = {
+  fontScale: 1,
+  minFontScale: 0.8,
+  maxFontScale: 1.5,
+  reducedMotion: false,
+  highContrast: false,
+  themeMode: 'light',
+  isOnboarded: false,
+  layoutPreference: 'left-handed',
+  readingDirection: 'ltr',
+};
+
 export const useUserPreferencesStore = create<UserPreferencesState>()(
   persist(
     (set) => ({
-      preferences: {
-        fontSize: 'medium',
-        reducedMotion: false,
-        highContrast: false,
-        themeMode: 'light',
-        isOnboarded: false,
-        layoutPreference: 'left-handed',
-        readingDirection: 'ltr',
-      },
+      preferences: defaultPreferences,
+      resetPreferences: () => set({ preferences: defaultPreferences }),
       setPreference: (key, value) =>
         set((state) => ({
           preferences: { ...state.preferences, [key]: value },
@@ -47,7 +70,36 @@ export const useUserPreferencesStore = create<UserPreferencesState>()(
     }),
     {
       name: 'user-preferences',
+      version: 1, // Add version control
+      migrate: (persistedState: any, version: number) => {
+        if (version === 0) {
+          // Handle migration from old format
+          const oldPrefs = persistedState?.preferences || {};
+
+          // Convert old fontSize to new fontScale
+          const fontScale = getFontScaleFromSize(oldPrefs.fontSize);
+
+          return {
+            preferences: {
+              ...defaultPreferences, // Start with defaults
+              ...oldPrefs, // Spread old preferences
+              // Override with new format values
+              fontScale,
+              minFontScale: defaultPreferences.minFontScale,
+              maxFontScale: defaultPreferences.maxFontScale,
+              // Remove old property
+              fontSize: undefined,
+            },
+          };
+        }
+        return persistedState;
+      },
       partialize: (state) => ({ preferences: state.preferences }),
     }
   )
 );
+
+// Helper function to clear persisted data (can be called from dev tools if needed)
+export const clearPersistedPreferences = () => {
+  localStorage.removeItem('user-preferences');
+};
