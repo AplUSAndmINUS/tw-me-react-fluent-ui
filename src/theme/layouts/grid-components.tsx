@@ -6,7 +6,7 @@ import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
 
 import { useAppTheme } from '../ThemeProvider';
 import { GridColumns, GridLayout } from './useLayouts';
-import { useIsMobile } from '../hooks/useMediaQuery';
+import { useIsMobile, useDeviceType } from '../hooks/useMediaQuery';
 
 dayjs.extend(weekday);
 dayjs.extend(weekOfYear);
@@ -411,6 +411,7 @@ interface ViewportGridProps {
   layout?: GridLayout;
   fullscreen?: boolean;
   nested?: boolean;
+  isHomePage?: boolean;
 }
 
 export const ViewportGrid: React.FC<ViewportGridProps> = ({
@@ -420,17 +421,18 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   reversed = false,
   imagePosition = 'left',
   respectLayoutPreference = true,
-  columns = {
-    left: leftChildren ? 4 : (0 as GridColumns),
-    right: rightChildren ? 8 : (12 as GridColumns),
-  },
+  columns,
   layout = 'standard',
   fullscreen = false,
   nested = false,
+  isHomePage = false,
 }) => {
   const { layoutPreference, readingDirection } = useAppTheme();
-  const isMobile = useIsMobile();
+  const { isMobile, isTablet } = useDeviceType();
   const [isEntering, setIsEntering] = React.useState(false);
+  const [backgroundImage, setBackgroundImage] = React.useState<
+    'one' | 'two' | null
+  >('one');
 
   // Handle route changes
   React.useEffect(() => {
@@ -461,12 +463,27 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
     readingDirection,
   ]);
 
+  // Get default columns based on page type
+  const defaultColumns = React.useMemo(() => {
+    if (isHomePage) {
+      return {
+        left: isMobile ? 12 : backgroundImage === 'one' ? 9 : 8,
+        right: isMobile ? 12 : backgroundImage === 'one' ? 3 : 4,
+      };
+    }
+    return {
+      left: isMobile ? 12 : isTablet ? 3 : 4,
+      right: isMobile ? 12 : isTablet ? 9 : 8,
+    };
+  }, [isMobile, isTablet, backgroundImage, isHomePage]);
+
   // Get grid template columns based on device and content
   const gridTemplateColumns = React.useMemo(() => {
     if (isMobile) return '1fr';
     if (isSingleChild) return '1fr';
-    return `${columns.left}fr ${columns.right}fr`;
-  }, [isMobile, isSingleChild, columns]);
+    const finalColumns = columns || defaultColumns;
+    return `${finalColumns.left}fr ${finalColumns.right}fr`;
+  }, [isMobile, isSingleChild, columns, defaultColumns]);
 
   // Build class names
   const classes = React.useMemo(() => {
@@ -479,8 +496,9 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
       baseClasses.push('flipped');
     if (fullscreen) baseClasses.push('fullscreen');
     if (nested) baseClasses.push('nested');
+    if (isHomePage) baseClasses.push('home-layout');
     return baseClasses.join(' ');
-  }, [className, shouldReverse, imagePosition, fullscreen, nested]);
+  }, [className, shouldReverse, imagePosition, fullscreen, nested, isHomePage]);
 
   return (
     <GridContainer
@@ -488,6 +506,14 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
       templateColumns={gridTemplateColumns}
       fullWidth={fullscreen}
       direction={readingDirection}
+      style={{
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-around',
+        padding: nested ? undefined : '2rem',
+        gap: '2rem',
+      }}
     >
       {leftChildren && (
         <div
@@ -503,9 +529,14 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
                   ? '2 / 3'
                   : '1 / 2',
             textAlign: readingDirection === 'rtl' ? 'right' : 'left',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            maxWidth: '100%',
+            height: '100%',
           }}
         >
-          {leftChildren}
+          <div style={{ maxWidth: '100%', height: 'auto' }}>{leftChildren}</div>
         </div>
       )}
       {rightChildren && (
@@ -522,6 +553,13 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
                   ? '1 / 2'
                   : '2 / 3',
             textAlign: readingDirection === 'rtl' ? 'right' : 'left',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            justifyContent: 'flex-start',
+            maxWidth: '100%',
+            height: '100%',
+            gap: '1rem',
           }}
         >
           {rightChildren}
