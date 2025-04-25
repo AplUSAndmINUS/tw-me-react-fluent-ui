@@ -81,13 +81,16 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const cardClass = mergeStyles({
     position: 'relative',
     overflow: 'hidden',
-    minHeight: isMobile ? '60vh' : '40vh',
-    maxHeight: isMobile ? '60vh' : '50vh',
+    minHeight: isMobile ? '60vh' : '500px',
+    maxHeight: isMobile ? '60vh' : '500px',
     width: '100%',
-    aspectRatio: isMobile ? '2/3' : '3/4',
+    maxWidth: '375px',
+    aspectRatio: '1/1',
     backgroundColor: theme.palette.neutralLighter,
     borderRadius: 0,
     boxShadow: isMobile ? 'none' : theme.effects.elevation4,
+    containerType: 'inline-size',
+    margin: 'auto',
   });
 
   const imageClass = mergeStyles({
@@ -103,12 +106,13 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     left: isMobile ? '1.5rem' : '2rem',
     zIndex: 100,
     color: isLight ? theme.palette.black : theme.palette.white,
-    fontSize: isMobile
-      ? theme.fonts.superLarge.fontSize
-      : theme.fonts.xxLargePlus.fontSize,
-    fontWeight: theme.fonts.xLarge.fontWeight,
-    textTransform: 'lowercase',
+    fontSize: isMobile ? 'clamp(2rem, 3vh, 3.5rem)' : 'clamp(2rem, 4cqi, 3rem)',
+    fontWeight: theme.typography.fontWeights.extraLight.toString(),
+    textTransform: 'lowercase' as const,
     textShadow: '0 2px 4px rgba(0,0,0,0.3)',
+    fontFamily: theme.typography.fonts.h2.fontFamily,
+    letterSpacing: theme.typography.fonts.h2.letterSpacing,
+    lineHeight: theme.typography.lineHeights.tight.toString(),
   });
 
   return isLoading ? (
