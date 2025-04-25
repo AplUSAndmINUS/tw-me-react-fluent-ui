@@ -441,7 +441,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
 }) => {
   const { layoutPreference, readingDirection, theme, themeMode } =
     useAppTheme();
-  const { isMobile, isTablet } = useDeviceType();
+  const { isMobile } = useDeviceType();
   const [isEntering, setIsEntering] = React.useState(false);
   const { currentView } = useNavigationStore();
   const orientation = useDeviceOrientation();
