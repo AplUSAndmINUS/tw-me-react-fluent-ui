@@ -16,13 +16,14 @@ export const useColorVisionFilter = (): ColorVisionFilter => {
     switch (mode) {
       case 'grayscale':
         // Enhanced grayscale with better contrast and brightness
-        return `grayscale(100%) contrast(100%) brightness(105%)`;
+        return `grayscale(100%) contrast(100%) ${darkModeBrightness}`;
       case 'protanopia':
         // Simulate red-colorblindness by:
-        // - Moderate saturation to maintain some color while muting reds
-        // - Shifting hue towards yellow-blue spectrum
-        // - Adjusting contrast and brightness for better visibility
-        return `saturate(85%) contrast(120%) hue-rotate(-30deg) sepia(20%) ${darkModeBrightness}`;
+        // - Lower saturation to reduce overall color intensity
+        // - Shifting hue further towards blue spectrum
+        // - Reduced sepia to minimize red/brown tints
+        // - Adjusted contrast for clarity
+        return `saturate(65%) contrast(110%) hue-rotate(-45deg) sepia(10%) ${darkModeBrightness}`;
       case 'deuteranopia':
         // Simulate green-colorblindness by:
         // - Heavy desaturation to remove green perception
@@ -31,7 +32,7 @@ export const useColorVisionFilter = (): ColorVisionFilter => {
         return `saturate(50%) contrast(105%) hue-rotate(165deg) sepia(10%) ${darkModeBrightness}`;
 
       case 'tritanopia':
-        return `saturate(150%) hue-rotate(90deg) ${darkModeBrightness}`;
+        return `saturate(105%) hue-rotate(90deg) ${darkModeBrightness}`;
       default:
         return theme.isInverted ? 'brightness(85%)' : 'none';
     }

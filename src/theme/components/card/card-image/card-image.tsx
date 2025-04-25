@@ -18,7 +18,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
 }) => {
   const [isLoading, setIsLoading] = React.useState(true);
   const [isLight, setIsColorLight] = React.useState(false);
-  const { fluentTheme } = useAppTheme();
+  const { theme } = useAppTheme();
   const isMobile = useIsMobile();
   // const isScrolledPast = useMobileScroll();
 
@@ -40,7 +40,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
 
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    if (image) img.src = image;
+    img.src = image;
 
     img.onload = () => {
       const canvas = document.createElement('canvas');
@@ -74,38 +74,41 @@ export const ImageCard: React.FC<ImageCardProps> = ({
 
     img.onerror = (error) => {
       console.error('Image failed to load', error);
+      setIsLoading(false);
     };
-  }, [image, isLight]);
+  }, [image]);
 
   const cardClass = mergeStyles({
     position: 'relative',
     overflow: 'hidden',
-    minHeight: '33vh',
-    backgroundColor: fluentTheme.palette.neutralLighter,
-    borderRadius: fluentTheme.effects.roundedCorner2,
-    boxShadow: fluentTheme.effects.elevation4,
+    minHeight: isMobile ? '60vh' : '40vh',
+    maxHeight: isMobile ? '60vh' : '50vh',
+    width: '100%',
+    aspectRatio: isMobile ? '2/3' : '3/4',
+    backgroundColor: theme.palette.neutralLighter,
+    borderRadius: 0,
+    boxShadow: isMobile ? 'none' : theme.effects.elevation4,
   });
 
   const imageClass = mergeStyles({
     width: '100%',
     height: '100%',
     objectFit: 'cover',
-    minHeight: '33vh',
+    objectPosition: 'center center',
   });
 
   const textClass = mergeStyles({
-    // position: isScrolledPast ? 'fixed' : 'absolute',
-    // padding: isScrolledPast ? '16px' : isMobile ? '8px' : '12px',
+    position: 'absolute',
+    bottom: isMobile ? '1.5rem' : '2rem',
+    left: isMobile ? '1.5rem' : '2rem',
     zIndex: 100,
-    // top: isScrolledPast ? 0 : 'auto',
-    // left: isScrolledPast ? 0 : 'auto',
-    // bottom: !isScrolledPast ? 0 : 'auto',
-    // right: !isScrolledPast ? 0 : 'auto',
-    color: '#fff',
-      // isLight || (isScrolledPast && !fluentTheme.isInverted) ? '#333' : '#fff',
-    fontSize: fluentTheme.fonts.xLarge.fontSize,
-    fontWeight: fluentTheme.fonts.xLarge.fontWeight,
+    color: isLight ? theme.palette.black : theme.palette.white,
+    fontSize: isMobile
+      ? theme.fonts.superLarge.fontSize
+      : theme.fonts.xxLargePlus.fontSize,
+    fontWeight: theme.fonts.xLarge.fontWeight,
     textTransform: 'lowercase',
+    textShadow: '0 2px 4px rgba(0,0,0,0.3)',
   });
 
   return isLoading ? (
