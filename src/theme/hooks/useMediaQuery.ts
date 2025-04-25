@@ -115,14 +115,22 @@ export const useIsPortrait = () => {
 
 export const useDeviceOrientation = () => {
   const [orientation, setOrientation] = React.useState<
-    'landscape' | 'portrait'
+    'landscape' | 'portrait' | 'square'
   >('landscape');
 
   React.useEffect(() => {
     const handleOrientationChange = () => {
-      setOrientation(
-        window.innerWidth > window.innerHeight ? 'landscape' : 'portrait'
-      );
+      const aspectRatio = window.innerWidth / window.innerHeight;
+      const LANDSCAPE_THRESHOLD = 1.5; // 3:2 ratio
+      const SQUARE_THRESHOLD = 1.25; // Slightly wider than square
+
+      if (aspectRatio >= LANDSCAPE_THRESHOLD) {
+        setOrientation('landscape');
+      } else if (aspectRatio <= 1 / SQUARE_THRESHOLD) {
+        setOrientation('portrait');
+      } else {
+        setOrientation('square');
+      }
     };
 
     window.addEventListener('resize', handleOrientationChange);

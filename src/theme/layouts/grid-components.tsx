@@ -440,7 +440,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   const { layoutPreference, readingDirection } = useAppTheme();
   const { isMobile, isTablet } = useDeviceType();
   const [isEntering, setIsEntering] = React.useState(false);
-
+  const { theme } = useAppTheme();
   // Handle route changes
   React.useEffect(() => {
     setIsEntering(true);
@@ -521,13 +521,22 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           backgroundImage === 'one'
             ? orientation === 'landscape'
               ? backgroundImageOneLandscape
-              : backgroundImageOnePortrait
+              : orientation === 'portrait'
+                ? backgroundImageOnePortrait
+                : backgroundImageOneLandscape // Use landscape for square
             : orientation === 'landscape'
               ? backgroundImageTwoLandscape
-              : backgroundImageTwoPortrait
+              : orientation === 'portrait'
+                ? backgroundImageTwoPortrait
+                : backgroundImageTwoLandscape // Use landscape for square
         })`,
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition:
+          orientation === 'square'
+            ? backgroundImage === 'one'
+              ? '80% center' // Focus on right side for background one
+              : '20% center' // Focus on left side for background two
+            : 'center',
         backgroundRepeat: 'no-repeat',
         minHeight: '100vh',
         minWidth: '100vw',
