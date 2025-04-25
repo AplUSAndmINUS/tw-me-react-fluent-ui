@@ -149,6 +149,7 @@ const MenuContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const { isHovered: isSocialHovered, getHoverProps: getSocialHoverProps } =
     useMultiHoverState();
   const navigateToView = useNavigationStore().navigateToView;
+  const { preferences, setBackgroundImage } = useUserPreferencesStore();
 
   const styles = {
     root: {
@@ -216,6 +217,14 @@ const MenuContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
   const handleNavigation = (view: View) => {
     console.log('handleNavigation called with:', view);
+
+    // If we're navigating away from home, swap the background image
+    if (useNavigationStore.getState().currentView === 'home') {
+      const newBackground =
+        preferences.backgroundImage === 'one' ? 'two' : 'one';
+      setBackgroundImage(newBackground);
+    }
+
     navigateToView(view);
     console.log('After navigateToView, about to close modal');
     onClose();
@@ -593,6 +602,7 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
                 'Dark mode is disabled when a colorblindness mode is enabled.'
               }
               disabled={[
+                'grayscale',
                 'protanopia',
                 'deuteranopia',
                 'tritanopia',
@@ -609,6 +619,7 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
               }
               onChange={handleHighContrastChange}
               disabled={[
+                'grayscale',
                 'protanopia',
                 'deuteranopia',
                 'tritanopia',

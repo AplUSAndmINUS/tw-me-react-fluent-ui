@@ -12,6 +12,7 @@ import {
   useDeviceOrientation,
 } from '../hooks/useMediaQuery';
 import { useColorVisionFilter } from '../hooks/useColorVisionFilter';
+import { useNavigationStore } from '../../store/store-specs/navigationStore';
 
 import backgroundImageOneLandscape from '../../assets/images/HomePageCover4kLandscape.jpg';
 import backgroundImageOnePortrait from '../../assets/images/HomePageCover4kPortrait.jpeg';
@@ -438,10 +439,11 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   isHomePage = false,
   backgroundImage = 'one',
 }) => {
-  const { layoutPreference, readingDirection } = useAppTheme();
+  const { layoutPreference, readingDirection, theme, themeMode } =
+    useAppTheme();
   const { isMobile, isTablet } = useDeviceType();
   const [isEntering, setIsEntering] = React.useState(false);
-  const { theme } = useAppTheme();
+  const { currentView } = useNavigationStore();
   const orientation = useDeviceOrientation();
   const { filter } = useColorVisionFilter();
 
@@ -499,28 +501,39 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
       fullWidth={fullscreen}
       direction={readingDirection}
       style={{
-        backgroundImage: `url(${
-          backgroundImage === 'one'
-            ? orientation === 'landscape'
-              ? backgroundImageOneLandscape
-              : orientation === 'portrait'
-                ? backgroundImageOnePortrait
-                : backgroundImageOneLandscape
-            : orientation === 'landscape'
-              ? backgroundImageTwoLandscape
-              : orientation === 'portrait'
-                ? backgroundImageTwoPortrait
-                : backgroundImageTwoLandscape
-        })`,
-        backgroundSize: 'cover',
-        backgroundPosition:
-          orientation === 'square'
-            ? backgroundImage === 'one'
-              ? '80% center'
-              : '20% center'
-            : 'center',
+        ...(currentView === 'home'
+          ? {
+              backgroundImage: `url(${
+                backgroundImage === 'one'
+                  ? orientation === 'landscape'
+                    ? backgroundImageOneLandscape
+                    : orientation === 'portrait'
+                      ? backgroundImageOnePortrait
+                      : backgroundImageOneLandscape
+                  : orientation === 'landscape'
+                    ? backgroundImageTwoLandscape
+                    : orientation === 'portrait'
+                      ? backgroundImageTwoPortrait
+                      : backgroundImageTwoLandscape
+              })`,
+              backgroundSize: 'cover',
+              backgroundPosition:
+                orientation === 'square'
+                  ? backgroundImage === 'one'
+                    ? '80% center'
+                    : '20% center'
+                  : 'center',
+              backgroundRepeat: 'no-repeat',
+            }
+          : {
+              background:
+                themeMode === 'high-contrast'
+                  ? theme.gradients.light.background // solid black for high contrast
+                  : themeMode === 'dark'
+                    ? theme.gradients.dark.background // dark mode gradient
+                    : theme.gradients.light.background, // light mode and colorblind gradients
+            }),
         filter,
-        backgroundRepeat: 'no-repeat',
         minHeight: '100vh',
         minWidth: '100vw',
         display: 'flex',
