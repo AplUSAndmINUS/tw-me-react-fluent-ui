@@ -11,6 +11,7 @@ import {
   useDeviceType,
   useDeviceOrientation,
 } from '../hooks/useMediaQuery';
+import { useColorVisionFilter } from '../hooks/useColorVisionFilter';
 
 import backgroundImageOneLandscape from '../../assets/images/HomePageCover4kLandscape.jpg';
 import backgroundImageOnePortrait from '../../assets/images/HomePageCover4kPortrait.jpeg';
@@ -441,6 +442,9 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   const { isMobile, isTablet } = useDeviceType();
   const [isEntering, setIsEntering] = React.useState(false);
   const { theme } = useAppTheme();
+  const orientation = useDeviceOrientation();
+  const { filter } = useColorVisionFilter();
+
   // Handle route changes
   React.useEffect(() => {
     setIsEntering(true);
@@ -450,28 +454,6 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
 
   // Single child mode - ignore layout preferences
   const isSingleChild = Boolean(leftChildren) !== Boolean(rightChildren);
-
-  // Determine device orientation for the background image to use
-  const orientation = useDeviceOrientation();
-
-  // Determine if we should reverse the layout
-  const shouldReverse = React.useMemo(() => {
-    if (isMobile || isSingleChild) return false;
-    if (reversed !== undefined) return reversed;
-    if (respectLayoutPreference) {
-      return readingDirection === 'rtl'
-        ? layoutPreference === 'right-handed'
-        : layoutPreference === 'left-handed';
-    }
-    return false;
-  }, [
-    isMobile,
-    isSingleChild,
-    reversed,
-    respectLayoutPreference,
-    layoutPreference,
-    readingDirection,
-  ]);
 
   // Get default columns based on page type
   const defaultColumns = React.useMemo(() => {
@@ -499,7 +481,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   const classes = React.useMemo(() => {
     const baseClasses = ['viewport-grid'];
     if (className) baseClasses.push(className);
-    if (shouldReverse) baseClasses.push('reversed');
+    if (reversed) baseClasses.push('reversed');
     if (imagePosition === 'top' || imagePosition === 'bottom')
       baseClasses.push('stacked');
     if (imagePosition === 'bottom' || imagePosition === 'right')
@@ -508,7 +490,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
     if (nested) baseClasses.push('nested');
     if (isHomePage) baseClasses.push('home-layout');
     return baseClasses.join(' ');
-  }, [className, shouldReverse, imagePosition, fullscreen, nested, isHomePage]);
+  }, [className, reversed, imagePosition, fullscreen, nested, isHomePage]);
 
   return (
     <GridContainer
@@ -523,20 +505,21 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
               ? backgroundImageOneLandscape
               : orientation === 'portrait'
                 ? backgroundImageOnePortrait
-                : backgroundImageOneLandscape // Use landscape for square
+                : backgroundImageOneLandscape
             : orientation === 'landscape'
               ? backgroundImageTwoLandscape
               : orientation === 'portrait'
                 ? backgroundImageTwoPortrait
-                : backgroundImageTwoLandscape // Use landscape for square
+                : backgroundImageTwoLandscape
         })`,
         backgroundSize: 'cover',
         backgroundPosition:
           orientation === 'square'
             ? backgroundImage === 'one'
-              ? '80% center' // Focus on right side for background one
-              : '20% center' // Focus on left side for background two
+              ? '80% center'
+              : '20% center'
             : 'center',
+        filter,
         backgroundRepeat: 'no-repeat',
         minHeight: '100vh',
         minWidth: '100vw',
@@ -557,7 +540,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
               ? '1 / -1'
               : isSingleChild
                 ? '1 / -1'
-                : shouldReverse
+                : reversed
                   ? '2 / 3'
                   : '1 / 2',
             textAlign: readingDirection === 'rtl' ? 'right' : 'left',
@@ -581,7 +564,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
               ? '1 / -1'
               : isSingleChild
                 ? '1 / -1'
-                : shouldReverse
+                : reversed
                   ? '1 / 2'
                   : '2 / 3',
             textAlign: readingDirection === 'rtl' ? 'right' : 'left',
