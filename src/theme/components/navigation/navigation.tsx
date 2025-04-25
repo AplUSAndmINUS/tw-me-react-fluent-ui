@@ -227,9 +227,10 @@ const MenuContent: React.FC = () => {
               <h2
                 style={{
                   ...styles.navTooltip,
+                  fontWeight: isNavHovered(item.path) ? 600 : 200,
                   textShadow: 'none',
-                  transform: `translateX(${isNavHovered(item.path) ? (isLeftHanded ? '6px' : '-6px') : '0'})`,
-                  transition: 'transform 0.3s ease-in-out',
+                  transform: `translateX(${isNavHovered(item.path) ? (isLeftHanded ? '6px' : '-6px') : '0'}) scale(${isNavHovered(item.path) ? 1.07 : 1})`,
+                  transition: `${theme.themeMode === 'high-contrast' ? 'none' : 'transform 0.3s ease-in-out'}`, 
                 }}
               >
                 {item.label}
@@ -250,7 +251,12 @@ const MenuContent: React.FC = () => {
               transition: 'transform 0.3s ease-in-out',
             }}
           >
-            <LinktreeLogo isDarkMode={theme.isInverted} />
+            <LinktreeLogo
+              isDarkMode={theme.isInverted}
+              isGrayscale={theme.themeMode === 'grayscale'}
+              isGreenColorBlind={theme.themeMode === 'protanopia'}
+              isRedColorBlind={theme.themeMode === 'deuteranopia'}
+            />
           </a>
         </GridContainer>
       </div>
@@ -363,6 +369,8 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
   const [highContrast, setHighContrast] = React.useState(
     themeMode === 'high-contrast'
   );
+  const [isSaving, setIsSaving] = React.useState(false);
+  const [showSuccess, setShowSuccess] = React.useState(false);
 
   // Convert scale factor to percentage for the UI
   const fontSizePercentage = Math.round((preferences.fontScale || 1) * 100);
@@ -427,6 +435,19 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
     }
   };
 
+  const handleSaveSettings = () => {
+    setIsSaving(true);
+    // Simulate saving delay
+    setTimeout(() => {
+      setIsSaving(false);
+      setShowSuccess(true);
+      // Reset success message after 3 seconds
+      setTimeout(() => {
+        setShowSuccess(false);
+      }, 3000);
+    }, 1000);
+  };
+
   const settingsStyles = {
     root: {
       display: 'flex',
@@ -455,6 +476,30 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
           : `1px solid ${theme.palette.themeSecondary}`,
       backgroundColor:
         theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
+    },
+    spinAnimation: {
+      animation: `1s ${theme.animations.easing.smooth} infinite spin`,
+    },
+    saveButton: {
+      position: 'relative' as const,
+      minWidth: '150px',
+      display: 'flex' as const,
+      alignItems: 'center' as const,
+      justifyContent: 'center' as const,
+      gap: '0.5rem',
+      transition: theme.animations.transitions.button,
+    },
+    saveButtonContent: {
+      display: 'flex' as const,
+      alignItems: 'center' as const,
+      gap: '0.5rem',
+      opacity: 1,
+      transform: 'scale(1)',
+      transition: `opacity ${theme.animations.durations.normal} ${theme.animations.easing.smooth}, transform ${theme.animations.durations.normal} ${theme.animations.easing.smooth}`,
+    },
+    '@keyframes spin': {
+      from: { transform: 'rotate(0deg)' },
+      to: { transform: 'rotate(360deg)' },
     },
     container: {
       display: 'flex',
@@ -549,21 +594,35 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
       <div style={settingsStyles.buttonsContainer}>
         <FluentButton
           variant='primary'
-          onClick={() => {
-            console.log('Save settings clicked');
-          }}
+          onClick={handleSaveSettings}
+          disabled={isSaving || showSuccess}
+          style={settingsStyles.saveButton}
         >
-          save settings
+          <div style={settingsStyles.saveButtonContent}>
+            {isSaving ? (
+              <>
+                <FluentIcon
+                  iconName='ProgressRingDots'
+                  style={settingsStyles.spinAnimation}
+                />
+                saving...
+              </>
+            ) : showSuccess ? (
+              <>
+                <FluentIcon iconName='CheckMark' />
+                saved!
+              </>
+            ) : (
+              'save settings'
+            )}
+          </div>
         </FluentButton>
         <FluentButton
           variant='error'
           isOutlined
           onClick={() => {
-            // Reset font scale to default
             resetPreferences();
-            // Reset high contrast state
             setHighContrast(false);
-            // Reset theme mode to light
             setThemeMode('light');
           }}
         >

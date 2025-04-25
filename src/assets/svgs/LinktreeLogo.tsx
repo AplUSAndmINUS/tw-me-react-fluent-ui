@@ -49,7 +49,7 @@ export const LinktreeLogo: React.FC<LinktreeLogoProps> = ({
             : isRedColorBlind
               ? '#43E660'
               : isGrayscale
-                ? '#CCC'
+                ? '#878787'
                 : isDarkMode
                   ? '#43E660'
                   : '#028A0F'
