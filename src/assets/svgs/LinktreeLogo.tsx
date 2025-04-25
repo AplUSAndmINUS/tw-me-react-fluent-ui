@@ -7,6 +7,7 @@ interface LinktreeLogoProps {
   isGreenColorBlind?: boolean;
   isGrayscale?: boolean;
   isRedColorBlind?: boolean;
+  isBlueColorBlind?: boolean;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -16,6 +17,7 @@ export const LinktreeLogo: React.FC<LinktreeLogoProps> = ({
   isGreenColorBlind = false,
   isGrayscale = false,
   isRedColorBlind = false,
+  isBlueColorBlind = false,
   className,
   style,
 }) => {
@@ -48,11 +50,13 @@ export const LinktreeLogo: React.FC<LinktreeLogoProps> = ({
             ? '#E4080A'
             : isRedColorBlind
               ? '#43E660'
-              : isGrayscale
-                ? '#878787'
-                : isDarkMode
-                  ? '#43E660'
-                  : '#028A0F'
+              : isBlueColorBlind
+                ? '#FF8C00'
+                : isGrayscale
+                  ? '#878787'
+                  : isDarkMode
+                    ? '#43E660'
+                    : '#028A0F'
         }
       />
     </svg>
