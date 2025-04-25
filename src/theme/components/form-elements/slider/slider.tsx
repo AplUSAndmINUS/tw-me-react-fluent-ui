@@ -29,7 +29,7 @@ export const FluentSlider: React.FC<SliderProps> = ({
 
   const getSliderBackgroundColor = () => {
     if (theme.themeMode === 'high-contrast') {
-      return theme.palette.white;
+      return theme.palette.themePrimary;
     }
 
     // Special handling for colorblind modes
@@ -90,7 +90,7 @@ export const FluentSlider: React.FC<SliderProps> = ({
           cursor: 'pointer',
         },
         '.ms-Slider-active': {
-          backgroundColor: `${activeBackgroundColor} !important`,
+          backgroundColor: `${theme.themeMode === 'high-contrast' ? theme.palette.themePrimary : activeBackgroundColor} !important`,
           '&:hover': {
             backgroundColor: `${getSliderBackgroundColor()} !important`,
           },
@@ -109,7 +109,7 @@ export const FluentSlider: React.FC<SliderProps> = ({
         },
         '.ms-Slider-thumb': {
           backgroundColor: `${getThemedBackgroundColor()} !important`,
-          borderColor: `${getThemedTextColor()} !important`,
+          borderColor: `${getThemedBackgroundColor()} !important`,
         },
       },
     },

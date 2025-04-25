@@ -358,7 +358,8 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
     setAccessibilityTheme,
   } = useAppTheme();
 
-  const { preferences, resetPreferences, setPreference } = useUserPreferencesStore();
+  const { preferences, resetPreferences, setPreference } =
+    useUserPreferencesStore();
   const [highContrast, setHighContrast] = React.useState(
     themeMode === 'high-contrast'
   );
@@ -560,7 +561,10 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
           onClick={() => {
             // Reset font scale to default
             resetPreferences();
-            console.log('Reset settings clicked');
+            // Reset high contrast state
+            setHighContrast(false);
+            // Reset theme mode to light
+            setThemeMode('light');
           }}
         >
           reset settings
