@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import axios from 'axios';
 
+import { useUserPreferencesStore } from './userPreferencesStore';
+
 type View =
   | 'home'
   | 'about'
@@ -21,7 +23,7 @@ interface Post {
   // ... other post fields
 }
 
-interface StoreState {
+export interface NavigationStoreState {
   // Navigation
   currentView: View;
   currentPostId: string | null;
@@ -35,13 +37,17 @@ interface StoreState {
   // Navigation Actions
   navigateTo: (view: View, postId?: string) => void;
   goBack: () => void;
+  goForward: () => void;
+  navigateToView: (view: View) => void;
 
   // API Actions
   fetchPost: (postId: string) => Promise<void>;
   fetchPosts: (page: number) => Promise<void>;
 }
 
-export const useStore = create<StoreState>((set, get) => ({
+const userPreferences = useUserPreferencesStore.getState();
+
+export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
   // Initial State
   currentView: 'onboarding',
   currentPostId: null,
@@ -51,14 +57,43 @@ export const useStore = create<StoreState>((set, get) => ({
   error: null,
 
   // Navigation Actions
-  navigateTo: (view, postId = undefined) =>
+  navigateTo: (view, postId = undefined) => {
+    // if the user navigates off the home page,
+    // we will swap the home view's background image
+    if (useNavigationStore.getState().currentView === 'home') {
+      if (userPreferences.preferences.backgroundImage === 'one') {
+        userPreferences.setBackgroundImage('two');
+      } else {
+        userPreferences.setBackgroundImage('one');
+      }
+    }
+
     set((state) => ({
       currentView: view,
       currentPostId: postId,
       viewHistory: [...state.viewHistory, view],
+    }));
+  },
+
+  navigateToView: (view) =>
+    set((state) => ({
+      currentView: view,
+      currentPostId: null,
+      viewHistory: [...state.viewHistory, view],
     })),
 
   goBack: () =>
+    set((state) => {
+      if (state.viewHistory.length <= 1) return state;
+      const newHistory = state.viewHistory.slice(0, -1);
+      return {
+        currentView: newHistory[newHistory.length - 1],
+        currentPostId: null,
+        viewHistory: newHistory,
+      };
+    }),
+
+  goForward: () =>
     set((state) => {
       if (state.viewHistory.length <= 1) return state;
       const newHistory = state.viewHistory.slice(0, -1);

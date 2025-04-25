@@ -8,6 +8,11 @@ import { useAppTheme } from '../ThemeProvider';
 import { GridColumns, GridLayout } from './useLayouts';
 import { useIsMobile, useDeviceType } from '../hooks/useMediaQuery';
 
+import backgroundImageOneLandscape from '../../assets/images/HomePageCover4kLandscape.jpg';
+import backgroundImageOnePortrait from '../../assets/images/HomePageCover4kPortrait.jpeg';
+import backgroundImageTwoLandscape from '../../assets/images/HomePageCover4kLandscape2.jpg';
+import backgroundImageTwoPortrait from '../../assets/images/HomePageCover4kPortrait2.jpg';
+
 dayjs.extend(weekday);
 dayjs.extend(weekOfYear);
 dayjs.extend(isSameOrBefore);
@@ -412,6 +417,7 @@ interface ViewportGridProps {
   fullscreen?: boolean;
   nested?: boolean;
   isHomePage?: boolean;
+  backgroundImage?: string;
 }
 
 export const ViewportGrid: React.FC<ViewportGridProps> = ({
@@ -422,17 +428,14 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   imagePosition = 'left',
   respectLayoutPreference = true,
   columns,
-  layout = 'standard',
   fullscreen = false,
   nested = false,
   isHomePage = false,
+  backgroundImage = 'one',
 }) => {
   const { layoutPreference, readingDirection } = useAppTheme();
   const { isMobile, isTablet } = useDeviceType();
   const [isEntering, setIsEntering] = React.useState(false);
-  const [backgroundImage, setBackgroundImage] = React.useState<
-    'one' | 'two' | null
-  >('one');
 
   // Handle route changes
   React.useEffect(() => {
@@ -507,7 +510,12 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
       fullWidth={fullscreen}
       direction={readingDirection}
       style={{
+        backgroundImage: `url(${backgroundImage === 'one' ? backgroundImageOneLandscape : backgroundImageTwoLandscape})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
         minHeight: '100vh',
+        minWidth: '100vw',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-around',

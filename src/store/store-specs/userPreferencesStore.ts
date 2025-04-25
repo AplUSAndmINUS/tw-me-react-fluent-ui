@@ -4,6 +4,7 @@ import { persist } from 'zustand/middleware';
 import { ThemeMode } from '../../theme/theme';
 
 interface UserPreferences {
+  backgroundImage: string;
   fontScale: number;
   minFontScale: number;
   maxFontScale: number;
@@ -17,6 +18,7 @@ interface UserPreferences {
 
 interface UserPreferencesState {
   preferences: UserPreferences;
+  setBackgroundImage: (image: string) => void;
   resetPreferences: () => void;
   setPreference: (key: keyof UserPreferences, value: any) => void;
   toggleTheme: () => void;
@@ -39,6 +41,7 @@ const getFontScaleFromSize = (size?: string): number => {
 
 // Default preferences
 const defaultPreferences: UserPreferences = {
+  backgroundImage: 'one',
   fontScale: 1,
   minFontScale: 0.8,
   maxFontScale: 1.5,
@@ -58,6 +61,10 @@ export const useUserPreferencesStore = create<UserPreferencesState>()(
       setPreference: (key, value) =>
         set((state) => ({
           preferences: { ...state.preferences, [key]: value },
+        })),
+      setBackgroundImage: (image) =>
+        set((state) => ({
+          preferences: { ...state.preferences, backgroundImage: image },
         })),
       toggleTheme: () =>
         set((state) => ({
