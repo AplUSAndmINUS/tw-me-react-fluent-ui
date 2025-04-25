@@ -284,8 +284,9 @@ const MenuContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             <LinktreeLogo
               isDarkMode={theme.isInverted}
               isGrayscale={theme.themeMode === 'grayscale'}
-              isGreenColorBlind={theme.themeMode === 'protanopia'}
-              isRedColorBlind={theme.themeMode === 'deuteranopia'}
+              isRedColorBlind={theme.themeMode === 'protanopia'}
+              isGreenColorBlind={theme.themeMode === 'deuteranopia'}
+              isBlueColorBlind={theme.themeMode === 'tritanopia'}
             />
           </a>
         </GridContainer>
@@ -365,7 +366,7 @@ const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
     menuTitle: {
       color: theme.palette.neutralPrimary,
       fontFamily: theme.typography.fonts.h2.fontFamily,
-      fontSize: 'clamp(2.5rem, 2vh, 4rem)',
+      fontSize: 'clamp(2rem, 3vh, 3.5rem)',
       fontWeight: theme.typography.fontWeights.thin,
       letterSpacing: theme.typography.fonts.h2.letterSpacing,
       lineHeight: theme.typography.lineHeights.tight,
