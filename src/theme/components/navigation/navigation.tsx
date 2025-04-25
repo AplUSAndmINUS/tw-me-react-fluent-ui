@@ -2,7 +2,10 @@ import React from 'react';
 import { IDropdownOption } from '@fluentui/react';
 
 // Stores
-import { useNavigationStore } from '../../../store/store-specs/navigationStore';
+import {
+  useNavigationStore,
+  View,
+} from '../../../store/store-specs/navigationStore';
 import { useUserPreferencesStore } from '../../../store/store-specs/userPreferencesStore';
 
 // Hooks & Theme
@@ -27,6 +30,7 @@ import { getSocialIcons } from '../../../services/constants/social-icons';
 interface NavItem {
   label: string;
   path: string;
+  view: View;
   icon: React.ReactElement<FluentIconProps>;
 }
 
@@ -34,31 +38,37 @@ const navItems: NavItem[] = [
   {
     label: 'home',
     path: '/',
+    view: 'home',
     icon: <FluentIcon iconName='HomeSolid' />,
   },
   {
     label: 'about',
     path: '/about',
+    view: 'about',
     icon: <FluentIcon iconName='TextDocumentShared' />,
   },
   {
     label: 'portfolio',
     path: '/portfolio',
+    view: 'portfolio',
     icon: <FluentIcon iconName='FolderQuery' />,
   },
   {
     label: 'blog',
     path: '/blog',
+    view: 'blog',
     icon: <FluentIcon iconName='TextDocumentShared' />,
   },
   {
     label: 'events',
     path: '/events',
+    view: 'events',
     icon: <FluentIcon iconName='Calendar' />,
   },
   {
     label: 'contact',
     path: '/contact',
+    view: 'contact',
     icon: <FluentIcon iconName='PublicContactCard' />,
   },
 ];
@@ -130,7 +140,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, title }) => {
   );
 };
 
-const MenuContent: React.FC = () => {
+const MenuContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const { theme, layoutPreference } = useAppTheme();
   const isMobile = useIsMobile();
   const isLeftHanded = layoutPreference === 'left-handed';
@@ -138,6 +148,7 @@ const MenuContent: React.FC = () => {
     useMultiHoverState();
   const { isHovered: isSocialHovered, getHoverProps: getSocialHoverProps } =
     useMultiHoverState();
+  const navigateToView = useNavigationStore().navigateToView;
 
   const styles = {
     root: {
@@ -175,6 +186,7 @@ const MenuContent: React.FC = () => {
       fontWeight: theme.typography.fonts.medium.fontWeight,
       letterSpacing: theme.typography.fonts.medium.letterSpacing,
       width: '95%',
+      cursor: 'pointer',
       maxWidth: isMobile ? '100%' : '400px',
       borderBottom: `1px solid ${theme.palette.themeSecondary}`,
       paddingBlock: 'clamp(0.5rem, 1.5vh, 1rem)',
@@ -202,6 +214,14 @@ const MenuContent: React.FC = () => {
     },
   };
 
+  const handleNavigation = (view: View) => {
+    console.log('handleNavigation called with:', view);
+    navigateToView(view);
+    console.log('After navigateToView, about to close modal');
+    onClose();
+    console.log('Modal closed');
+  };
+
   return (
     <div style={styles.root}>
       <ModalTitle title='Menu' />
@@ -216,9 +236,9 @@ const MenuContent: React.FC = () => {
           width='100%'
         >
           {navItems.map((item) => (
-            <a
+            <div
               key={item.path}
-              href={item.path}
+              onClick={() => handleNavigation(item.view)}
               {...getNavHoverProps(item.path)}
               style={{
                 ...styles.navItem,
@@ -236,7 +256,7 @@ const MenuContent: React.FC = () => {
               >
                 {item.label}
               </h2>
-            </a>
+            </div>
           ))}
           <a
             key={'Linktree'}
@@ -663,7 +683,7 @@ export const Navigation: React.FC = () => {
   const [isSettingsHovered, settingsHoverProps] = useHoverState();
   const [isMenuHovered, menuHoverProps] = useHoverState();
   const isMobile = useIsMobile();
-  const { currentView } = useNavigationStore();
+  const { currentView, navigateToView } = useNavigationStore();
 
   const { theme, readingDirection, layoutPreference, setThemeMode, themeMode } =
     useAppTheme();
@@ -671,14 +691,6 @@ export const Navigation: React.FC = () => {
   const {
     preferences: { isOnboarded },
   } = useUserPreferencesStore();
-  const navigate = useNavigationStore().navigateTo;
-
-  React.useEffect(() => {
-    // Only redirect if not onboarded and we're not already on the home page
-    if (!isOnboarded && currentView !== 'home') {
-      navigate('home');
-    }
-  }, [isOnboarded, currentView, navigate]); // Empty dependency array - only run once on mount
 
   const handleThemeClick = () => {
     // Don't allow theme toggle if in colorblindness or high-contrast mode
@@ -689,6 +701,7 @@ export const Navigation: React.FC = () => {
   };
 
   const handleModalClose = () => {
+    console.log('handleModalClose called');
     setActiveModal(null);
   };
 
@@ -760,6 +773,13 @@ export const Navigation: React.FC = () => {
       textTransform: 'lowercase' as const,
     },
   };
+
+  React.useEffect(() => {
+    // Only redirect if not onboarded
+    if (!isOnboarded) {
+      navigateToView('home');
+    }
+  }, [isOnboarded]); // Only depend on isOnboarded
 
   return (
     <>
@@ -980,7 +1000,7 @@ export const Navigation: React.FC = () => {
             direction: readingDirection,
           }}
         >
-          {activeModal === 'menu' && <MenuContent />}
+          {activeModal === 'menu' && <MenuContent onClose={handleModalClose} />}
           {activeModal === 'settings' && (
             <SettingsContent handleThemeClick={handleThemeClick} />
           )}
