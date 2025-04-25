@@ -466,10 +466,10 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
       };
     }
     return {
-      left: isMobile ? 12 : isTablet ? 3 : 4,
-      right: isMobile ? 12 : isTablet ? 9 : 8,
+      left: isMobile ? 12 : 3,
+      right: isMobile ? 12 : 9,
     };
-  }, [isMobile, isTablet, backgroundImage, isHomePage]);
+  }, [isMobile, backgroundImage, isHomePage]);
 
   // Get grid template columns based on device and content
   const gridTemplateColumns = React.useMemo(() => {
