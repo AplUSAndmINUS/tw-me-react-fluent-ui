@@ -2,6 +2,7 @@ import React from 'react';
 import { IDropdownOption } from '@fluentui/react';
 
 // Stores
+import { useNavigationStore } from '../../../store/store-specs/navigationStore';
 import { useUserPreferencesStore } from '../../../store/store-specs/userPreferencesStore';
 
 // Hooks & Theme
@@ -540,7 +541,9 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
             <FluentDropdown
               label='Colorblindness Mode'
               options={colorblindOptions}
-              disabledTooltip={'Colorblindness mode is only available in light mode at this time.'}
+              disabledTooltip={
+                'Colorblindness mode is only available in light mode at this time.'
+              }
               defaultSelectedKey={
                 themeMode === 'light' || themeMode === 'dark'
                   ? 'none'
@@ -660,10 +663,22 @@ export const Navigation: React.FC = () => {
   const [isSettingsHovered, settingsHoverProps] = useHoverState();
   const [isMenuHovered, menuHoverProps] = useHoverState();
   const isMobile = useIsMobile();
+  const { currentView } = useNavigationStore();
 
   const { theme, readingDirection, layoutPreference, setThemeMode, themeMode } =
     useAppTheme();
   const isLeftHanded = layoutPreference === 'left-handed';
+  const {
+    preferences: { isOnboarded },
+  } = useUserPreferencesStore();
+  const navigate = useNavigationStore().navigateTo;
+
+  React.useEffect(() => {
+    // Only redirect if not onboarded and we're not already on the home page
+    if (!isOnboarded && currentView !== 'home') {
+      navigate('home');
+    }
+  }, [isOnboarded, currentView, navigate]); // Empty dependency array - only run once on mount
 
   const handleThemeClick = () => {
     // Don't allow theme toggle if in colorblindness or high-contrast mode
@@ -719,7 +734,7 @@ export const Navigation: React.FC = () => {
       gap: '1rem',
       padding: theme.spacing.s,
       color:
-        theme.themeMode === 'high-contrast'
+        theme.themeMode === 'high-contrast' || currentView === 'home'
           ? theme.palette.white
           : theme.palette.neutralPrimary,
       margin: '0 4px',
@@ -739,7 +754,7 @@ export const Navigation: React.FC = () => {
       fontWeight: theme.typography.fontWeights.semiBold,
       margin: '0',
       color:
-        theme.themeMode === 'high-contrast'
+        theme.themeMode === 'high-contrast' || currentView === 'home'
           ? theme.palette.white
           : theme.palette.themePrimary,
       textTransform: 'lowercase' as const,
@@ -784,7 +799,11 @@ export const Navigation: React.FC = () => {
               <FluentIcon
                 iconName={theme.isInverted ? 'Contrast' : 'Light'}
                 size='large'
-                color={theme.palette.themePrimary}
+                color={
+                  currentView === 'home' && !activeModal
+                    ? theme.palette.white
+                    : theme.palette.themePrimary
+                }
                 style={{
                   ...menuStyles.menuIcon,
                   transform: `${theme.isInverted ? 'scale(1)' : 'scale(1.15)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
@@ -804,7 +823,10 @@ export const Navigation: React.FC = () => {
                   visibility: isThemeHovered ? 'visible' : 'hidden',
                   transition:
                     'opacity 0.3s ease-in-out, visibility 0.3s ease-in-out',
-                  color: theme.palette.themePrimary,
+                  color:
+                    currentView === 'home' && !activeModal
+                      ? theme.palette.white
+                      : theme.palette.themePrimary,
                   backgroundColor: 'transparent',
                   padding: '0',
                 }}
@@ -825,7 +847,8 @@ export const Navigation: React.FC = () => {
             iconName={activeModal === 'settings' ? 'ChromeClose' : 'Settings'}
             size='large'
             color={
-              theme.themeMode === 'high-contrast'
+              theme.themeMode === 'high-contrast' ||
+              (currentView === 'home' && !activeModal)
                 ? theme.palette.white
                 : theme.palette.themePrimary
             }
@@ -847,7 +870,8 @@ export const Navigation: React.FC = () => {
               transition:
                 'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
               color:
-                theme.themeMode === 'high-contrast'
+                theme.themeMode === 'high-contrast' ||
+                (currentView === 'home' && !activeModal)
                   ? theme.palette.white
                   : theme.palette.themePrimary,
               backgroundColor:
@@ -875,7 +899,8 @@ export const Navigation: React.FC = () => {
             }
             size='large'
             color={
-              theme.themeMode === 'high-contrast'
+              theme.themeMode === 'high-contrast' ||
+              (currentView === 'home' && !activeModal)
                 ? theme.palette.white
                 : theme.palette.themePrimary
             }
@@ -898,7 +923,8 @@ export const Navigation: React.FC = () => {
               transition:
                 'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
               color:
-                theme.themeMode === 'high-contrast'
+                theme.themeMode === 'high-contrast' ||
+                (currentView === 'home' && !activeModal)
                   ? theme.palette.white
                   : theme.palette.themePrimary,
               backgroundColor:
