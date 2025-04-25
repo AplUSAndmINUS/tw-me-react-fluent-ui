@@ -500,6 +500,8 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
       templateColumns={gridTemplateColumns}
       fullWidth={fullscreen}
       direction={readingDirection}
+      display={isMobile ? 'flex' : 'grid'}
+      flexDirection={isMobile ? 'column' : 'row'}
       style={{
         ...(currentView === 'home'
           ? {
@@ -528,19 +530,19 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           : {
               background:
                 themeMode === 'high-contrast'
-                  ? theme.gradients.light.background // solid black for high contrast
+                  ? theme.gradients.light.background
                   : themeMode === 'dark'
-                    ? theme.gradients.dark.background // dark mode gradient
-                    : theme.gradients.light.background, // light mode and colorblind gradients
+                    ? theme.gradients.dark.background
+                    : theme.gradients.light.background,
             }),
         filter,
         minHeight: '100vh',
         minWidth: '100vw',
-        display: 'flex',
+        display: isMobile ? 'grid' : 'flex',
         alignItems: 'center',
-        justifyContent: 'space-around',
-        padding: nested ? undefined : '2rem',
-        gap: '2rem',
+        justifyContent: isMobile ? 'flex-start' : 'space-around',
+        padding: nested ? undefined : isMobile ? '1rem' : '2rem',
+        gap: isMobile ? '1rem' : '2rem',
       }}
     >
       {leftChildren && (
@@ -583,7 +585,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
             textAlign: readingDirection === 'rtl' ? 'right' : 'left',
             display: 'flex',
             flexDirection: 'column',
-            alignItems: 'flex-start',
+            alignItems: 'center',
             justifyContent: 'flex-start',
             maxWidth: '100%',
             height: '100%',

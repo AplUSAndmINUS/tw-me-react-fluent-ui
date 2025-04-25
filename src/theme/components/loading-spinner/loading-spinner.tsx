@@ -1,14 +1,16 @@
-import { Spinner, Stack } from '@fluentui/react';
+import { Spinner } from '@fluentui/react';
 
-export const LineSpinner = () => {
+import { GridContainer } from '../../layouts/grid-components';
+
+const LineSpinner = () => {
   return (
-    <Stack
-      horizontalAlign='center'
-      verticalAlign='center'
-      styles={{ root: { width: '100%' } }}
+    <GridContainer
+      alignItems='center'
+      justifyContent='center'
+      width='100%'
     >
       <Spinner />
-    </Stack>
+    </GridContainer>
   );
 };
 
