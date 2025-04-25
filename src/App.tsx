@@ -2,9 +2,11 @@ import React, { Suspense } from 'react';
 
 import { useStore } from './store/store';
 import { ThemeProvider, useAppTheme } from './theme/ThemeProvider';
+import { useNavigationStore } from './store/store-specs/navigationStore';
 import { Navigation } from './theme/components/navigation/navigation';
 import { FontScaleProvider } from './theme/components/font-scale/FontScaleProvider';
 import './styles/_app.scss';
+
 // Lazy load components
 const Home = React.lazy(() => import('./pages/home/home'));
 const About = React.lazy(() => import('./pages/about/about'));
@@ -17,10 +19,11 @@ const ContentPost = React.lazy(
 const Events = React.lazy(() => import('./pages/events/events'));
 const GitHub = React.lazy(() => import('./pages/github/github'));
 const Music = React.lazy(() => import('./pages/music/music'));
+const Onboarding = React.lazy(() => import('./pages/onboarding/onboarding'));
 const Portfolio = React.lazy(() => import('./pages/portfolio/portfolio'));
 
 const AppContent: React.FC = () => {
-  const { currentView, currentPostId } = useStore();
+  const { currentView, currentPostId } = useNavigationStore();
   const { theme, themeMode } = useAppTheme();
 
   React.useEffect(() => {
@@ -33,7 +36,13 @@ const AppContent: React.FC = () => {
     document.body.style.transition = 'background 0.3s ease-in-out';
   }, [theme, themeMode]);
 
+  // Add this useEffect for debugging
+  React.useEffect(() => {
+    console.log('Current view changed to:', currentView);
+  }, [currentView]);
+
   const renderView = () => {
+    console.log('Rendering view:', currentView); // Add this debug log
     switch (currentView) {
       case 'home':
         return <Home />;
@@ -63,6 +72,8 @@ const AppContent: React.FC = () => {
         ) : (
           <Music />
         );
+      case 'onboarding':
+        return <Onboarding />;
       case 'portfolio':
         return currentPostId ? (
           <ContentPost postId={currentPostId} />

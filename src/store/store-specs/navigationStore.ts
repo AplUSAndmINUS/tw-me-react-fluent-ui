@@ -3,7 +3,7 @@ import axios from 'axios';
 
 import { useUserPreferencesStore } from './userPreferencesStore';
 
-type View =
+export type View =
   | 'home'
   | 'about'
   | 'blog'
@@ -12,9 +12,9 @@ type View =
   | 'events'
   | 'github'
   | 'music'
-  | 'onboarding'
   | 'portfolio'
-  | 'content';
+  | 'content'
+  | 'onboarding';
 
 interface Post {
   id: string;
@@ -75,12 +75,17 @@ export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
     }));
   },
 
-  navigateToView: (view) =>
-    set((state) => ({
-      currentView: view,
-      currentPostId: null,
-      viewHistory: [...state.viewHistory, view],
-    })),
+  navigateToView: (view) => {
+    console.log('NavigateToView called with:', view);
+    set((state) => {
+      console.log('Updating state to view:', view);
+      return {
+        currentView: view,
+        currentPostId: null,
+        viewHistory: [...state.viewHistory, view],
+      };
+    });
+  },
 
   goBack: () =>
     set((state) => {
