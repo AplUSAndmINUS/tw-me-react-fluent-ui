@@ -23,11 +23,38 @@ export const FluentSlider: React.FC<SliderProps> = ({
   onChange,
   styles,
 }) => {
-  const { theme } = useAppTheme();
+  const { theme, readingDirection } = useAppTheme();
   const { getThemedBackgroundColor, getThemedTextColor } = useThemeColor();
+  const isRTL = readingDirection === 'rtl';
+
+  const getSliderBackgroundColor = () => {
+    if (theme.themeMode === 'high-contrast') {
+      return theme.palette.white;
+    }
+
+    // Special handling for colorblind modes
+    if (
+      ['protanopia', 'deuteranopia', 'tritanopia'].includes(theme.themeMode)
+    ) {
+      return theme.palette.themePrimary;
+    }
+
+    return getThemedBackgroundColor();
+  };
+
+  const activeBackgroundColor =
+    theme.themeMode === 'grayscale'
+      ? theme.palette.neutralPrimary
+      : getSliderBackgroundColor();
+
+  const inactiveBackgroundColor =
+    theme.themeMode === 'high-contrast'
+      ? theme.palette.white
+      : theme.palette.neutralTertiaryAlt;
 
   const sliderStyles: Partial<ISliderStyles> = {
     root: {
+      backgroundColor: 'transparent',
       userSelect: 'none',
       fontFamily: theme.typography.fonts.body.fontFamily,
     },
@@ -48,42 +75,41 @@ export const FluentSlider: React.FC<SliderProps> = ({
     container: {
       backgroundColor: 'transparent',
       userSelect: 'none',
+      direction: isRTL ? 'rtl' : 'ltr',
     },
     slideBox: {
       userSelect: 'none',
       paddingLeft: 0,
       paddingRight: 0,
-      selectors: {
-        ':hover': {
-          cursor: 'pointer',
-          '.ms-Slider-active': {
-            backgroundColor:
-              theme.themeMode === 'grayscale'
-                ? theme.palette.neutralPrimary
-                : getThemedBackgroundColor(),
-          },
-          '.ms-Slider-inactive': {
-            backgroundColor:
-              theme.themeMode === 'grayscale'
-                ? 'rgb(200, 200, 200)'
-                : theme.palette.neutralTertiaryAlt,
-          },
-          '.ms-Slider-thumb': {
-            borderColor:
-              theme.themeMode === 'grayscale'
-                ? theme.palette.neutralPrimary
-                : getThemedTextColor(),
-          },
-        },
-      },
     },
     line: {
       height: 4,
       borderRadius: 4,
       selectors: {
-        ':hover': {
+        '&:hover': {
           cursor: 'pointer',
-          backgroundColor: getThemedBackgroundColor(),
+        },
+        '.ms-Slider-active': {
+          backgroundColor: `${activeBackgroundColor} !important`,
+          '&:hover': {
+            backgroundColor: `${getSliderBackgroundColor()} !important`,
+          },
+          '&:active': {
+            backgroundColor: `${getSliderBackgroundColor()} !important`,
+          },
+        },
+        '.ms-Slider-inactive': {
+          backgroundColor: `${inactiveBackgroundColor} !important`,
+          '&:hover': {
+            backgroundColor: `${theme.palette.neutralTertiaryAlt} !important`,
+          },
+          '&:active': {
+            backgroundColor: `${theme.palette.neutralTertiaryAlt} !important`,
+          },
+        },
+        '.ms-Slider-thumb': {
+          backgroundColor: `${getThemedBackgroundColor()} !important`,
+          borderColor: `${getThemedTextColor()} !important`,
         },
       },
     },
@@ -91,7 +117,9 @@ export const FluentSlider: React.FC<SliderProps> = ({
       borderWidth: 2,
       borderStyle: 'solid',
       borderColor: getThemedTextColor(),
-      backgroundColor: theme.palette.white,
+      backgroundColor: theme.isInverted
+        ? theme.palette.white
+        : theme.palette.black,
       width: 20,
       height: 20,
       zIndex: 4,
@@ -100,47 +128,41 @@ export const FluentSlider: React.FC<SliderProps> = ({
       transition: 'all 0.2s ease-in-out',
       selectors: {
         ':hover': {
-          borderColor:
-            theme.themeMode === 'grayscale'
-              ? theme.palette.neutralPrimary
-              : theme.palette.themePrimary,
-          backgroundColor:
-            theme.themeMode === 'grayscale'
-              ? theme.palette.white
-              : getThemedBackgroundColor(),
+          borderColor: getThemedTextColor(),
+          backgroundColor: theme.isInverted
+            ? theme.palette.white
+            : theme.palette.black,
         },
         ':active': {
           cursor: 'grabbing',
-          backgroundColor:
-            theme.themeMode === 'high-contrast'
-              ? theme.palette.white
-              : theme.palette.themeLight,
+          borderColor: getThemedTextColor(),
+          backgroundColor: theme.isInverted
+            ? theme.palette.white
+            : theme.palette.black,
         },
         ':focus': {
-          borderColor: theme.palette.themeDarker,
+          borderColor: getThemedTextColor(),
           boxShadow: `0 0 0 2px ${theme.palette.themeLighter}`,
           outline: 'none',
         },
       },
     },
     activeSection: {
-      backgroundColor:
-        theme.themeMode === 'grayscale'
-          ? theme.palette.neutralPrimary
-          : getThemedBackgroundColor(),
+      backgroundColor: `${isRTL ? inactiveBackgroundColor : activeBackgroundColor} !important`,
       transition: 'background-color 0.2s ease-in-out',
-      ':hover': {
-        backgroundColor: getThemedBackgroundColor(),
-      },
     },
     inactiveSection: {
-      backgroundColor:
-        theme.themeMode === 'high-contrast'
-          ? theme.palette.white
-          : theme.palette.neutralTertiaryAlt,
+      backgroundColor: `${isRTL ? activeBackgroundColor : inactiveBackgroundColor} !important`,
       transition: 'background-color 0.2s ease-in-out',
     },
   };
+
+  // Reverse the active and inactive sections for RTL
+  if (isRTL) {
+    const temp = sliderStyles.activeSection;
+    sliderStyles.activeSection = sliderStyles.inactiveSection;
+    sliderStyles.inactiveSection = temp;
+  }
 
   return (
     <Slider
@@ -148,8 +170,8 @@ export const FluentSlider: React.FC<SliderProps> = ({
       min={min}
       max={max}
       step={step}
-      value={value}
-      onChange={onChange}
+      value={isRTL ? max - value + min : value}
+      onChange={(newValue) => onChange(isRTL ? max - newValue + min : newValue)}
       styles={{ ...sliderStyles, ...styles }}
     />
   );

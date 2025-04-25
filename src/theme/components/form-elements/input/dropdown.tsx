@@ -25,7 +25,7 @@ const FluentDropdown: React.FC<DropdownProps> = ({
   styles,
   disabled,
 }) => {
-  const { theme } = useAppTheme();
+  const { theme, readingDirection } = useAppTheme();
   const { getThemedTextColor } = useThemeColor();
 
   const dropdownStyles: Partial<IDropdownStyles> = {
@@ -44,7 +44,14 @@ const FluentDropdown: React.FC<DropdownProps> = ({
           cursor: disabled ? 'not-allowed' : 'pointer',
         },
         '.ms-Dropdown-caretDownWrapper': {
-          right: theme.spacing.s,
+          left:
+            readingDirection === 'rtl'
+              ? '0.75rem !important'
+              : 'auto !important',
+          right:
+            readingDirection === 'rtl'
+              ? 'auto !important'
+              : '0.75rem !important',
           cursor: 'inherit',
         },
         '.ms-Dropdown': {

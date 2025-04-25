@@ -1,19 +1,27 @@
 import React from 'react';
 import { IDropdownOption } from '@fluentui/react';
 
+// Stores
+import { useUserPreferencesStore } from '../../../store/store-specs/userPreferencesStore';
+
+// Hooks & Theme
 import { useIsMobile } from '../../hooks/useMediaQuery';
+import { useHoverState, useMultiHoverState } from '../../hooks/useHoverState';
 import { useAppTheme } from '../../ThemeProvider';
+import { ThemeMode } from '../../theme';
+
+// Components
 import { GridContainer } from '../../layouts/grid-components';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { FluentIconProps } from '../fluent-icon/fluent-icon';
 import { FluentToggle } from '../form-elements/toggle/toggle';
-import LinktreeLogo from '../../../assets/svgs/LinktreeLogo';
-import { getSocialIcons } from '../../../services/constants/social-icons';
-import { useHoverState, useMultiHoverState } from '../../hooks/useHoverState';
 import FluentDropdown from '../form-elements/input/dropdown';
 import FluentSlider from '../form-elements/slider/slider';
 import FluentButton from '../button/button';
-import { ThemeMode } from '../../theme';
+
+// Icons
+import LinktreeLogo from '../../../assets/svgs/LinktreeLogo';
+import { getSocialIcons } from '../../../services/constants/social-icons';
 
 interface NavItem {
   label: string;
@@ -309,24 +317,22 @@ const MenuContent: React.FC = () => {
 };
 
 const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
-  const { theme, layoutPreference } = useAppTheme();
+  const { theme } = useAppTheme();
 
   const modalTitleStyles = {
     root: {
       padding:
         'clamp(1.5rem, 1vh, 2rem) clamp(2rem, 1vh, 2rem) 1rem clamp(2rem, 1vh, 2rem)',
-      marginBottom: 'clamp(1.5rem, 1vh, 2rem)',
+      marginTop: 'clamp(5rem, 1vh, 5rem)',
+      marginBottom: 'clamp(0.5rem, 1vh, 1rem)',
     },
     menuTitle: {
-      color: theme.palette.neutralSecondary,
+      color: theme.palette.neutralPrimary,
       fontFamily: theme.typography.fonts.h2.fontFamily,
-      fontSize: 'clamp(3.5rem, 3.5vh, 3rem)',
+      fontSize: 'clamp(2.5rem, 2vh, 4rem)',
       fontWeight: theme.typography.fontWeights.thin,
       letterSpacing: theme.typography.fonts.h2.letterSpacing,
       lineHeight: theme.typography.lineHeights.tight,
-      textAlign: (layoutPreference === 'left-handed' ? 'right' : 'left') as
-        | 'left'
-        | 'right',
       textTransform: 'lowercase' as const,
     },
   };
@@ -351,10 +357,46 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
     themeMode,
     setAccessibilityTheme,
   } = useAppTheme();
-  const [fontSize, setFontSize] = React.useState(100);
+
+  const { preferences, resetPreferences, setPreference } = useUserPreferencesStore();
   const [highContrast, setHighContrast] = React.useState(
     themeMode === 'high-contrast'
   );
+
+  // Convert scale factor to percentage for the UI
+  const fontSizePercentage = Math.round((preferences.fontScale || 1) * 100);
+  const minFontSizePercentage = Math.round(
+    (preferences.minFontScale || 0.8) * 100
+  );
+  const maxFontSizePercentage = Math.round(
+    (preferences.maxFontScale || 1.5) * 100
+  );
+
+  const handleFontSizeChange = (newPercentage: number) => {
+    // Ensure we have a valid number
+    if (typeof newPercentage !== 'number' || isNaN(newPercentage)) {
+      console.error('Invalid font size percentage:', newPercentage);
+      return;
+    }
+
+    // Convert percentage back to scale factor
+    const newScale = newPercentage / 100;
+
+    // Validate the scale is within bounds
+    if (newScale < 0.1 || newScale > 10) {
+      console.warn('Font scale is outside reasonable bounds:', newScale);
+      return;
+    }
+
+    // Clamp the value between min and max scale
+    const clampedScale = Math.min(
+      Math.max(newScale, preferences.minFontScale),
+      preferences.maxFontScale
+    );
+
+    // Update the store
+    setPreference('fontScale', clampedScale);
+  };
 
   const colorblindOptions: IDropdownOption[] = [
     { key: 'none', text: 'None' },
@@ -463,12 +505,12 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
           </div>
           <div style={settingsStyles.section}>
             <FluentSlider
-              label={`Font Size (${fontSize}%)`}
-              min={75}
-              max={150}
+              label={`Font Size (${fontSizePercentage}%)`}
+              min={minFontSizePercentage}
+              max={maxFontSizePercentage}
               step={5}
-              value={fontSize}
-              onChange={setFontSize}
+              value={fontSizePercentage}
+              onChange={handleFontSizeChange}
               styles={settingsStyles.slider}
             />
           </div>
@@ -516,6 +558,8 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
           variant='error'
           isOutlined
           onClick={() => {
+            // Reset font scale to default
+            resetPreferences();
             console.log('Reset settings clicked');
           }}
         >
@@ -625,8 +669,8 @@ export const Navigation: React.FC = () => {
     <>
       <GridContainer
         display='flex'
-        flexDirection='row'
-        justifyContent={isLeftHanded ? 'flex-start' : 'flex-end'}
+        flexDirection={isLeftHanded ? 'row-reverse' : 'row'}
+        justifyContent='flex-end'
         alignItems='center'
         position='fixed'
         gap='1rem'
@@ -638,6 +682,7 @@ export const Navigation: React.FC = () => {
           zIndex: theme.zIndices.menu + 1,
           backgroundColor: 'transparent',
           transition: 'all 0.3s ease-in-out',
+          direction: 'ltr',
         }}
       >
         {theme.themeMode !== 'high-contrast' &&
