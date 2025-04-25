@@ -83,7 +83,7 @@ export const GridContainer: React.FC<GridContainerProps> = ({
   display = 'grid',
   flexDirection = 'row',
   alignItems = 'stretch',
-  justifyContent = 'flex-start',
+  justifyContent = 'center',
   flexWrap = 'nowrap',
   flexGrow,
   flexShrink,
