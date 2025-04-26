@@ -60,6 +60,12 @@ interface GridContainerProps {
   onClick?: React.MouseEventHandler<HTMLDivElement>;
   onMouseEnter?: React.MouseEventHandler<HTMLDivElement>;
   onMouseLeave?: React.MouseEventHandler<HTMLDivElement>;
+  containerQuery?: {
+    minWidth?: string;
+    maxWidth?: string;
+    minHeight?: string;
+    maxHeight?: string;
+  };
 }
 
 export const GridContainer: React.FC<GridContainerProps> = ({
@@ -95,6 +101,7 @@ export const GridContainer: React.FC<GridContainerProps> = ({
   minHeight,
   maxHeight,
   size,
+  containerQuery,
   onClick,
   onMouseEnter,
   onMouseLeave,
@@ -105,10 +112,10 @@ export const GridContainer: React.FC<GridContainerProps> = ({
     direction,
     containerType,
     containerName,
-    minWidth,
-    maxWidth,
-    minHeight,
-    maxHeight,
+    minWidth: containerQuery?.minWidth || minWidth,
+    maxWidth: containerQuery?.maxWidth || maxWidth,
+    minHeight: containerQuery?.minHeight || minHeight,
+    maxHeight: containerQuery?.maxHeight || maxHeight,
     position: position as React.CSSProperties['position'],
     top,
     right,

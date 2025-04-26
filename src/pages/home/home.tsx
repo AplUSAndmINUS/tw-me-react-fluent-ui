@@ -2,7 +2,10 @@ import React from 'react';
 import { useAppTheme } from '../../theme/ThemeProvider';
 import { useIsMobile } from '../../theme/hooks/useMediaQuery';
 import { useUserPreferencesStore } from '../../store/store-specs/userPreferencesStore';
-import { ViewportGrid } from '../../theme/layouts/grid-components';
+import {
+  GridContainer,
+  ViewportGrid,
+} from '../../theme/layouts/grid-components';
 import { FluentButton } from '../../theme/components/button/button';
 
 const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
@@ -36,14 +39,25 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
   );
 
   return (
-    <div
+    <GridContainer
+      display='flex'
+      flexDirection='column'
+      alignItems='center'
+      justifyContent='center'
+      padding={isMobile ? theme.spacing.l : theme.spacing.xxl}
+      containerQuery={{
+        minWidth: '40cqi',
+        maxWidth: '50cqi',
+        minHeight: '10cqi',
+        maxHeight: '90cqi',
+      }}
+      containerType='inline-size'
+      containerName='home-container'
       style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: isMobile ? theme.spacing.l : theme.spacing.xxl,
         textAlign: 'center',
+        width: '100%',
+        height: '100vh',
+        justifyContent: 'center',
       }}
     >
       {showHeader && (
@@ -53,6 +67,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
               color: theme.palette.neutralLighterAlt,
               ...theme.typography.fonts.homeH3,
               marginBottom: theme.spacing.m,
+              fontSize: theme.typography.fonts.homeH3.fontSize,
             }}
           >
             hi! my name is
@@ -62,6 +77,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
               color: theme.palette.neutralLighterAlt,
               ...theme.typography.fonts.h1,
               marginBottom: theme.spacing.l,
+              fontSize: theme.typography.fonts.h1.fontSize,
               textShadow: theme.typography.textShadows.textBig,
             }}
           >
@@ -95,6 +111,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
                 ...theme.typography.fonts.homeH3,
                 lineHeight: theme.typography.lineHeights.tight,
                 fontWeight: theme.typography.fontWeights.extraLight,
+                fontSize: theme.typography.fonts.homeH3.fontSize,
               }}
             >
               <HighlightText text='ui/ux' /> designer,
@@ -113,7 +130,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
           </FluentButton>
         </>
       )}
-    </div>
+    </GridContainer>
   );
 };
 
