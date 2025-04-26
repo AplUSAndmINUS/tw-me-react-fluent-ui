@@ -448,7 +448,6 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
 }) => {
   const { layoutPreference, readingDirection, theme, themeMode } =
     useAppTheme();
-  const { isMobile } = useDeviceType();
   const [isEntering, setIsEntering] = React.useState(false);
   const { currentView } = useNavigationStore();
   const orientation = useDeviceOrientation();
@@ -467,24 +466,73 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   // Get default columns based on page type
   const defaultColumns = React.useMemo(() => {
     if (isHomePage) {
-      return {
-        left: isMobile ? 12 : backgroundImage === 'one' ? 9 : 8,
-        right: isMobile ? 12 : backgroundImage === 'one' ? 3 : 4,
-      };
+      switch (orientation) {
+        case 'portrait':
+          return {
+            left: 12,
+            right: 12,
+          };
+        case 'square':
+          return {
+            left: backgroundImage === 'one' ? 4 : 8,
+            right: backgroundImage === 'one' ? 8 : 4,
+          };
+        case 'landscape':
+          return {
+            left: backgroundImage === 'one' ? 9 : 4,
+            right: backgroundImage === 'one' ? 3 : 8,
+          };
+        default:
+          return {
+            left: 6,
+            right: 6,
+          };
+      }
     }
-    return {
-      left: isMobile ? 12 : 3,
-      right: isMobile ? 12 : 9,
-    };
-  }, [isMobile, backgroundImage, isHomePage]);
+    // Regular pages
+    switch (orientation) {
+      case 'portrait':
+        return {
+          left: 12,
+          right: 12,
+        };
+      case 'square':
+        return {
+          left: 4,
+          right: 8,
+        };
+      case 'landscape':
+        return {
+          left: 3,
+          right: 9,
+        };
+      default:
+        return {
+          left: 6,
+          right: 6,
+        };
+    }
+  }, [orientation, backgroundImage, isHomePage]);
 
   // Get grid template columns based on device and content
   const gridTemplateColumns = React.useMemo(() => {
-    if (isMobile) return '1fr';
-    if (isSingleChild) return '1fr';
+    if (orientation === 'portrait') return '1fr';
     const finalColumns = columns || defaultColumns;
     return `${finalColumns.left}fr ${finalColumns.right}fr`;
-  }, [isMobile, isSingleChild, columns, defaultColumns]);
+  }, [orientation, columns, defaultColumns]);
+
+  // Determine which children to show based on layout
+  const shouldShowLeftChildren = React.useMemo(() => {
+    if (!isHomePage) return true;
+    if (orientation === 'portrait') return false;
+    return backgroundImage === 'one';
+  }, [isHomePage, orientation, backgroundImage]);
+
+  const shouldShowRightChildren = React.useMemo(() => {
+    if (!isHomePage) return true;
+    if (orientation === 'portrait') return true;
+    return backgroundImage === 'two';
+  }, [isHomePage, orientation, backgroundImage]);
 
   // Build class names
   const classes = React.useMemo(() => {
@@ -497,9 +545,8 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
       baseClasses.push('flipped');
     if (fullscreen) baseClasses.push('fullscreen');
     if (nested) baseClasses.push('nested');
-    if (isHomePage) baseClasses.push('home-layout');
     return baseClasses.join(' ');
-  }, [className, reversed, imagePosition, fullscreen, nested, isHomePage]);
+  }, [className, reversed, imagePosition, fullscreen, nested]);
 
   return (
     <GridContainer
@@ -507,8 +554,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
       templateColumns={gridTemplateColumns}
       fullWidth={fullscreen}
       direction={readingDirection}
-      display={isMobile ? 'flex' : 'grid'}
-      flexDirection={isMobile ? 'column' : 'row'}
+      display='grid'
       style={{
         ...(currentView === 'home'
           ? {
@@ -531,7 +577,11 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
                   ? backgroundImage === 'one'
                     ? '80% center'
                     : '20% center'
-                  : 'center',
+                  : orientation === 'portrait'
+                    ? backgroundImage === 'one'
+                      ? 'center'
+                      : '33% center'
+                    : 'center',
               backgroundRepeat: 'no-repeat',
             }
           : {
@@ -545,58 +595,49 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
         filter,
         minHeight: '100vh',
         minWidth: '100vw',
-        display: isMobile ? 'grid' : 'flex',
-        alignItems: 'center',
-        justifyContent: isMobile ? 'flex-start' : 'space-around',
-        padding: nested ? undefined : isMobile ? '1rem' : '2rem',
-        gap: isMobile ? '1rem' : '2rem',
+        padding: nested
+          ? undefined
+          : orientation === 'portrait'
+            ? '1rem 0.5rem'
+            : '2rem',
+        gap: orientation === 'portrait' ? '0' : '2rem',
+        gridTemplateRows:
+          orientation === 'portrait' && !isHomePage ? '60% 40%' : 'auto',
+        overflow: orientation === 'portrait' && !isHomePage ? 'auto' : 'hidden',
       }}
     >
-      {leftChildren && (
+      {shouldShowLeftChildren && leftChildren && (
         <div
           className='viewport-left'
           style={{
             ...(nested ? { padding: 0 } : {}),
             ...(isEntering ? { animation: 'fadeIn 0.3s ease-in-out' } : {}),
-            gridColumn: isMobile
-              ? '1 / -1'
-              : isSingleChild
-                ? '1 / -1'
-                : reversed
-                  ? '2 / 3'
-                  : '1 / 2',
+            gridColumn: orientation === 'portrait' ? '1 / -1' : '1 / 2',
             textAlign: readingDirection === 'rtl' ? 'right' : 'left',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
             maxWidth: '100%',
             height: '100%',
+            display: 'grid',
+            placeItems: 'center',
           }}
         >
           <div style={{ maxWidth: '100%', height: 'auto' }}>{leftChildren}</div>
         </div>
       )}
-      {rightChildren && (
+      {shouldShowRightChildren && rightChildren && (
         <div
           className='viewport-right'
           style={{
             ...(nested ? { padding: 0 } : {}),
             ...(isEntering ? { animation: 'fadeIn 0.3s ease-in-out' } : {}),
-            gridColumn: isMobile
-              ? '1 / -1'
-              : isSingleChild
-                ? '1 / -1'
-                : reversed
-                  ? '1 / 2'
-                  : '2 / 3',
+            gridColumn: orientation === 'portrait' ? '1 / -1' : '2 / -1',
             textAlign: readingDirection === 'rtl' ? 'right' : 'left',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'flex-start',
+            display: 'grid',
+            placeItems: orientation === 'portrait' ? 'end center' : 'center',
             maxWidth: '100%',
+            width: '100%',
             height: '100%',
-            gap: '1rem',
+            alignSelf: orientation === 'portrait' ? 'end' : 'center',
+            paddingBottom: orientation === 'portrait' ? '2rem' : 0,
           }}
         >
           {rightChildren}
