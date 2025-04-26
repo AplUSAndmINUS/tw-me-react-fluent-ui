@@ -317,7 +317,7 @@ export const typography = {
       fontVariationSettings: '"wght" 700, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
       textShadow: 'var(--text-shadow-h1)',
-      textTransform: 'uppercase',
+      textTransform: 'uppercase' as const,
     },
     h2: {
       fontFamily:
@@ -327,7 +327,7 @@ export const typography = {
       fontVariationSettings: '"wght" 600, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
       textShadow: 'var(--text-shadow-h2)',
-      textTransform: 'lowercase',
+      textTransform: 'lowercase' as const,
     },
     h3: {
       fontFamily:
@@ -337,7 +337,7 @@ export const typography = {
       fontVariationSettings: '"wght" 500, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
       textShadow: 'var(--text-shadow-h3)',
-      textTransform: 'lowercase',
+      textTransform: 'lowercase' as const,
     },
     h4: {
       fontFamily:
@@ -347,7 +347,7 @@ export const typography = {
       fontVariationSettings: '"wght" 500, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
       textShadow: 'var(--text-shadow-h4)',
-      textTransform: 'lowercase',
+      textTransform: 'lowercase' as const,
     },
     h5: {
       fontFamily:
@@ -357,7 +357,7 @@ export const typography = {
       fontVariationSettings: '"wght" 500, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
       textShadow: 'var(--text-shadow-h5)',
-      textTransform: 'lowercase',
+      textTransform: 'lowercase' as const,
     },
     h6: {
       fontFamily: '"Roboto Flex", "Helvetica Neue", Arial, sans-serif',
@@ -366,7 +366,7 @@ export const typography = {
       fontVariationSettings: '"wght" 500, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
       textShadow: 'var(--text-shadow-h6)',
-      textTransform: 'uppercase',
+      textTransform: 'uppercase' as const,
     },
     body: {
       fontFamily:
@@ -385,6 +385,14 @@ export const typography = {
       fontVariationSettings: '"wght" 400, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
       lineHeight: '1.5',
+    },
+    homeH3: {
+      fontFamily:
+        '"Roboto Flex", "San Francisco", -apple-system, BlinkMacSystemFont, Helvetica, "Helvetica Neue", Arial, sans-serif',
+      fontSize: 'clamp(3rem, 2cqi, 4rem)',
+      fontWeight: '100' as '100',
+      fontVariationSettings: '"wght" 200, "wdth" 200, "slnt" 0',
+      textTransform: 'lowercase' as const,
     },
   },
   lineHeights: {
