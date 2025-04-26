@@ -696,6 +696,9 @@ export const Navigation: React.FC = () => {
   const [isMenuHovered, menuHoverProps] = useHoverState();
   const isMobile = useIsMobile();
   const { currentView, navigateToView } = useNavigationStore();
+  const {
+    preferences: { backgroundImage },
+  } = useUserPreferencesStore();
 
   const { theme, readingDirection, layoutPreference, setThemeMode, themeMode } =
     useAppTheme();
@@ -791,7 +794,7 @@ export const Navigation: React.FC = () => {
     if (!isOnboarded) {
       navigateToView('home');
     }
-  }, [isOnboarded]); // Only depend on isOnboarded
+  }, [isOnboarded, navigateToView]); // Only depend on isOnboarded
 
   return (
     <>
@@ -814,7 +817,8 @@ export const Navigation: React.FC = () => {
         }}
       >
         {theme.themeMode !== 'high-contrast' &&
-          (activeModal === null || !isMobile) && (
+          (activeModal === null || !isMobile) &&
+          !(currentView === 'home' && backgroundImage === 'two') && (
             <button
               type='button'
               style={{
