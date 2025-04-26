@@ -312,11 +312,11 @@ export const typography = {
     },
     h1: {
       fontFamily: 'proxima-nova, sans-serif',
-      fontSize: 'clamp(4rem, 8cqi, 4rem)',
+      fontSize: 'clamp(8cqi, min(10cqi, 10cqh), min(14cqi, 14cqh))',
       fontWeight: '700' as '700',
       fontVariationSettings: '"wght" 700, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
-      textShadow: 'var(--text-shadow-h1)',
+      textShadow: 'var(--text-shadow-textBig)',
       textTransform: 'uppercase' as const,
     },
     h2: {
@@ -389,9 +389,9 @@ export const typography = {
     homeH3: {
       fontFamily:
         '"Roboto Flex", "San Francisco", -apple-system, BlinkMacSystemFont, Helvetica, "Helvetica Neue", Arial, sans-serif',
-      fontSize: 'clamp(2cqi, min(3cqi, 3cqh), min(5cqi, 5cqh))',
-      fontWeight: '100' as '100',
-      fontVariationSettings: '"wght" 200, "wdth" 200, "slnt" 0',
+      fontSize: 'clamp(5cqi, min(6cqi, 6cqh), min(8cqi, 8cqh))',
+      fontWeight: '400' as '400',
+      fontVariationSettings: '"wght" 400, "wdth" 125, "slnt" 0',
       textTransform: 'lowercase' as const,
     },
   },
