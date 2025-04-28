@@ -75,67 +75,119 @@ export const FluentButton: React.FC<ButtonProps> = ({
     }
   };
 
+  const getLighterColor = (variant: string) => {
+    switch (variant) {
+      case 'primary':
+        return theme.themeMode === 'high-contrast'
+          ? theme.palette.themeLighter
+          : theme.isInverted
+            ? theme.palette.themeLighter
+            : theme.palette.themeLighter;
+      case 'secondary':
+        return theme.palette.themeLighterAlt;
+      case 'tertiary':
+        return theme.palette.themeLighter;
+      case 'success':
+        return theme.themeMode === 'protanopia'
+          ? theme.palette.neutralLight
+          : theme.palette.neutralLight;
+      case 'error':
+        return theme.themeMode === 'protanopia'
+          ? theme.palette.neutralLight
+          : theme.palette.neutralLight;
+      case 'warning':
+        return theme.palette.neutralLight;
+      case 'info':
+        return theme.palette.themeLighter;
+      default:
+        return theme.isInverted
+          ? theme.palette.themeLighter
+          : theme.palette.themeLighter;
+    }
+  };
+
+  const getBorderStyle = () => {
+    if (isOutlined) {
+      return `1px solid ${getColorFromVariant(variant)}`;
+    }
+    return theme.themeMode === 'high-contrast'
+      ? 'none'
+      : '1px solid transparent';
+  };
+
+  const getBackgroundColor = () => {
+    return isOutlined ? 'transparent' : getColorFromVariant(variant);
+  };
+
+  const getTextColor = () => {
+    return isOutlined ? getColorFromVariant(variant) : theme.palette.white;
+  };
+
+  const getFontSize = () => {
+    return size === 'large'
+      ? theme.typography.fontSizes.lg
+      : theme.typography.fonts.medium.fontSize;
+  };
+
+  const getPadding = () => {
+    switch (size) {
+      case 'small':
+        return '0.25rem 0.5rem';
+      case 'large':
+        return '10px 20px';
+      default:
+        return '8px 16px';
+    }
+  };
+
+  const getTransform = () => {
+    if (rotate !== 0) {
+      return `rotate(${rotate}deg)`;
+    }
+    return 'none';
+  };
+
+  const getActiveTransform = () => {
+    if (theme.themeMode === 'high-contrast') {
+      return rotate !== 0 ? `rotate(${rotate}deg)` : 'none';
+    }
+    return rotate !== 0 ? `rotate(${rotate}deg) scale(0.98)` : 'scale(0.98)';
+  };
+
+  const getDisabledStyles = () => ({
+    backgroundColor: isOutlined
+      ? 'transparent'
+      : theme.themeMode === 'high-contrast'
+        ? theme.palette.neutralTertiary
+        : theme.palette.neutralLight,
+    color:
+      theme.themeMode === 'high-contrast'
+        ? theme.palette.neutralTertiary
+        : theme.palette.neutralTertiary,
+    border: isOutlined
+      ? `1px solid ${theme.palette.neutralTertiary}`
+      : theme.themeMode === 'high-contrast'
+        ? 'none'
+        : 'none',
+    cursor: 'not-allowed',
+  });
+
   const buttonStyles: IButtonStyles = {
     root: {
-      backgroundColor: isOutlined
-        ? 'transparent'
-        : getColorFromVariant(variant),
-      color: isOutlined ? getColorFromVariant(variant) : theme.palette.white,
-      border: isOutlined
-        ? `1px solid ${getColorFromVariant(variant)}`
-        : theme.themeMode === 'high-contrast'
-          ? 'none'
-          : '1px solid transparent',
-      transition: theme.animations.transitions.button,
+      backgroundColor: getBackgroundColor(),
+      color: getTextColor(),
+      border: getBorderStyle(),
+      transition: 'all 0.2s ease-in-out',
       fontFamily: theme.typography.fonts.medium.fontFamily,
-      fontSize:
-        size === 'large'
-          ? theme.typography.fontSizes.lg
-          : theme.typography.fonts.medium.fontSize,
-      transform: rotate !== 0 ? `rotate(${rotate}deg)` : 'none',
-      padding:
-        size === 'small'
-          ? '0.25rem 0.5rem'
-          : size === 'large'
-            ? '10px 20px'
-            : '8px 16px',
+      fontSize: getFontSize(),
+      transform: getTransform(),
+      padding: getPadding(),
       textTransform: 'lowercase',
       selectors: {
-        '&.ms-Button.ms-Button--primary': {
-          backgroundColor: isOutlined
-            ? 'transparent'
-            : getColorFromVariant(variant),
-          border: isOutlined
-            ? `1px solid ${getColorFromVariant(variant)}`
-            : '1px solid transparent',
-          '&:hover': {
-            backgroundColor: theme.palette.themeDarker,
-            border: theme.palette.themeDarker,
-            '& .ms-Button-flexContainer': {
-              backgroundColor: 'inherit',
-            },
-          },
-          '&:active': {
-            backgroundColor: theme.palette.themeDarker,
-            border: theme.palette.themeDarker,
-            '& .ms-Button-flexContainer': {
-              backgroundColor: 'inherit',
-            },
-          },
-        },
         ':hover': {
-          backgroundColor:
-            theme.themeMode === 'high-contrast'
-              ? theme.palette.white
-              : getColorFromVariant(variant),
-          color:
-            theme.themeMode === 'high-contrast'
-              ? theme.palette.white
-              : theme.palette.white,
-          border:
-            theme.themeMode === 'high-contrast'
-              ? 'none'
-              : `1px solid ${getColorFromVariant(variant)}`,
+          backgroundColor: getLighterColor(variant),
+          color: theme.palette.black,
+          border: `1px solid ${getLighterColor(variant)}`,
         },
         ':active': {
           backgroundColor:
@@ -144,35 +196,32 @@ export const FluentButton: React.FC<ButtonProps> = ({
               : theme.isInverted
                 ? theme.palette.themeDark
                 : theme.palette.themeDarker,
-          transform:
-            theme.themeMode === 'high-contrast'
-              ? rotate !== 0
-                ? `rotate(${rotate}deg)`
-                : 'none'
-              : rotate !== 0
-                ? `rotate(${rotate}deg) scale(0.98)`
-                : 'scale(0.98)',
+          transform: getActiveTransform(),
           border:
             theme.themeMode === 'high-contrast'
               ? 'none'
               : `1px solid ${getColorFromVariant(variant)}`,
         },
-        ':disabled': {
-          backgroundColor: isOutlined
-            ? 'transparent'
-            : theme.themeMode === 'high-contrast'
-              ? theme.palette.neutralTertiary
-              : theme.palette.neutralLight,
-          color:
-            theme.themeMode === 'high-contrast'
-              ? theme.palette.neutralTertiary
-              : theme.palette.neutralTertiary,
-          border: isOutlined
-            ? `1px solid ${theme.palette.neutralTertiary}`
-            : theme.themeMode === 'high-contrast'
-              ? 'none'
-              : 'none',
-          cursor: 'not-allowed',
+        ':disabled': getDisabledStyles(),
+        '&.ms-Button--primary': {
+          backgroundColor: getBackgroundColor(),
+          border: getBorderStyle(),
+          selectors: {
+            ':hover': {
+              backgroundColor: `${getLighterColor(variant)} !important`,
+              color: `${theme.palette.black} !important`,
+              border: `1px solid ${getLighterColor(variant)} !important`,
+            },
+          },
+        },
+        '&.ms-Button': {
+          selectors: {
+            ':hover': {
+              backgroundColor: `${getLighterColor(variant)} !important`,
+              color: `${theme.palette.black} !important`,
+              border: `1px solid ${getLighterColor(variant)} !important`,
+            },
+          },
         },
       },
     },
