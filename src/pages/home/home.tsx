@@ -23,13 +23,14 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
     window.open(url, '_blank');
   };
 
-  // React.useEffect(() => {
-  //   setTimeout(() => {
-  //     setShowDivider(true);
-  //     setShowHeader(true);
-  //     setShowSubHeader(true);
-  //   }, 500);
-  // }, []);
+  // updating soon to set animation and fade in
+  React.useEffect(() => {
+    setTimeout(() => {
+      setShowDivider(true);
+      setShowHeader(true);
+      setShowSubHeader(true);
+    }, 500);
+  }, []);
 
   const HighlightText = ({ text }: { text: string }) => (
     <span
