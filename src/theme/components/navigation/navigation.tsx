@@ -193,7 +193,16 @@ const MenuContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       paddingBlock: 'clamp(0.5rem, 1.5vh, 1rem)',
       display: 'flex',
       justifyContent: isLeftHanded ? 'flex-start' : 'flex-end',
-      transition: 'border-width 0.1s ease-in-out',
+      selectors: {
+        ':hover': {
+          borderWidth: '2px',
+          '& h2': {
+            fontWeight: 600,
+            fontVariationSettings: '"wght" 600',
+            transform: `translateX(${isLeftHanded ? '6px' : '-6px'}) scale(1.07)`,
+          },
+        },
+      },
       '& > svg': {
         alignSelf: isLeftHanded ? 'flex-start' : 'flex-end',
         width: 'clamp(100px, 30%, 120px)',
@@ -258,9 +267,12 @@ const MenuContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                 style={{
                   ...styles.navTooltip,
                   fontWeight: isNavHovered(item.path) ? 600 : 200,
+                  fontVariationSettings: isNavHovered(item.path)
+                    ? '"wght" 600'
+                    : '"wght" 200',
                   textShadow: 'none',
                   transform: `translateX(${isNavHovered(item.path) ? (isLeftHanded ? '6px' : '-6px') : '0'}) scale(${isNavHovered(item.path) ? 1.07 : 1})`,
-                  transition: `${theme.themeMode === 'high-contrast' ? 'none' : 'transform 0.3s ease-in-out'}`,
+                  transition: `${theme.themeMode === 'high-contrast' ? 'none' : 'font-weight 0.1s ease-in-out, all 0.2s ease-in-out'}`,
                 }}
               >
                 {item.label}
