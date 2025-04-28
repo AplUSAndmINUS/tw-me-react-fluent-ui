@@ -630,6 +630,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
               layoutPreference === 'left-handed' && orientation !== 'portrait'
                 ? 'scaleX(-1)'
                 : 'none',
+            filter: filter,
             zIndex: -1,
           }}
         />

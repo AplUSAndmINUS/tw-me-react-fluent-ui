@@ -13,7 +13,7 @@ import {
 import { FluentButton } from '../../theme/components/button/button';
 
 const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
-  const { theme } = useAppTheme();
+  const { theme, themeMode } = useAppTheme();
   const orientation = useDeviceOrientation();
   const [animateDivider, setAnimateDivider] = React.useState(false);
   const [animateHeader, setAnimateHeader] = React.useState(false);
@@ -212,7 +212,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
       >
         <h2
           style={{
-            color: theme.palette.themeSecondary,
+            color: themeMode === 'grayscale' ? theme.palette.neutralTertiary : theme.palette.themeSecondary,
             ...theme.typography.fonts.homeH3,
             lineHeight: theme.typography.lineHeights.tight,
             fontWeight: theme.typography.fontWeights.extraLight,
