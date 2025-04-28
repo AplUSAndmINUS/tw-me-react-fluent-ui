@@ -525,14 +525,44 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   const shouldShowLeftChildren = React.useMemo(() => {
     if (!isHomePage) return true;
     if (orientation === 'portrait') return false;
+
+    // For home page, determine based on layout preference and background image
+    if (respectLayoutPreference) {
+      return layoutPreference === 'right-handed'
+        ? backgroundImage === 'one'
+        : backgroundImage === 'two';
+    }
+
+    // Default behavior if not respecting layout preference
     return backgroundImage === 'one';
-  }, [isHomePage, orientation, backgroundImage]);
+  }, [
+    isHomePage,
+    orientation,
+    backgroundImage,
+    layoutPreference,
+    respectLayoutPreference,
+  ]);
 
   const shouldShowRightChildren = React.useMemo(() => {
     if (!isHomePage) return true;
     if (orientation === 'portrait') return true;
+
+    // For home page, determine based on layout preference and background image
+    if (respectLayoutPreference) {
+      return layoutPreference === 'right-handed'
+        ? backgroundImage === 'two'
+        : backgroundImage === 'one';
+    }
+
+    // Default behavior if not respecting layout preference
     return backgroundImage === 'two';
-  }, [isHomePage, orientation, backgroundImage]);
+  }, [
+    isHomePage,
+    orientation,
+    backgroundImage,
+    layoutPreference,
+    respectLayoutPreference,
+  ]);
 
   // Build class names
   const classes = React.useMemo(() => {

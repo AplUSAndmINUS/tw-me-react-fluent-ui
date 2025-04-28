@@ -177,7 +177,6 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
 export const Home: React.FC = () => {
   const { preferences } = useUserPreferencesStore();
   const { theme, setThemeMode } = useAppTheme();
-  const orientation = useDeviceOrientation();
   const isMobile = useIsMobile();
   const [isLoading, setIsLoading] = React.useState(true);
 
@@ -198,24 +197,8 @@ export const Home: React.FC = () => {
 
   return (
     <ViewportGrid
-      leftChildren={
-        preferences.backgroundImage === 'one' ? (
-          orientation !== 'portrait' ? (
-            <HomeContent isMobile={isMobile} />
-          ) : (
-            ' '
-          )
-        ) : (
-          ' '
-        )
-      }
-      rightChildren={
-        preferences.backgroundImage === 'two' || orientation === 'portrait' ? (
-          <HomeContent isMobile={isMobile} />
-        ) : (
-          ' '
-        )
-      }
+      leftChildren={<HomeContent isMobile={isMobile} />}
+      rightChildren={<HomeContent isMobile={isMobile} />}
       isHomePage={true}
       respectLayoutPreference={true}
       backgroundImage={preferences.backgroundImage}
