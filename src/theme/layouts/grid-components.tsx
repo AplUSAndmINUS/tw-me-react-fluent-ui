@@ -6,11 +6,7 @@ import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
 
 import { useAppTheme } from '../ThemeProvider';
 import { GridColumns, GridLayout } from './useLayouts';
-import {
-  useIsMobile,
-  useDeviceType,
-  useDeviceOrientation,
-} from '../hooks/useMediaQuery';
+import { useIsMobile, useDeviceOrientation } from '../hooks/useMediaQuery';
 import { useColorVisionFilter } from '../hooks/useColorVisionFilter';
 import { useNavigationStore } from '../../store/store-specs/navigationStore';
 
@@ -460,9 +456,6 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
     return () => clearTimeout(timer);
   }, []);
 
-  // Single child mode - ignore layout preferences
-  const isSingleChild = Boolean(leftChildren) !== Boolean(rightChildren);
-
   // Get default columns based on page type
   const defaultColumns = React.useMemo(() => {
     if (isHomePage) {
@@ -586,43 +579,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
       direction={readingDirection}
       display='grid'
       style={{
-        ...(currentView === 'home'
-          ? {
-              backgroundImage: `url(${
-                backgroundImage === 'one'
-                  ? orientation === 'landscape'
-                    ? backgroundImageOneLandscape
-                    : orientation === 'portrait'
-                      ? backgroundImageOnePortrait
-                      : backgroundImageOneLandscape
-                  : orientation === 'landscape'
-                    ? backgroundImageTwoLandscape
-                    : orientation === 'portrait'
-                      ? backgroundImageTwoPortrait
-                      : backgroundImageTwoLandscape
-              })`,
-              backgroundSize: 'cover',
-              backgroundPosition:
-                orientation === 'square'
-                  ? backgroundImage === 'one'
-                    ? '80% center'
-                    : '20% center'
-                  : orientation === 'portrait'
-                    ? backgroundImage === 'one'
-                      ? 'center'
-                      : '33% center'
-                    : 'center',
-              backgroundRepeat: 'no-repeat',
-            }
-          : {
-              background:
-                themeMode === 'high-contrast'
-                  ? theme.gradients.light.background
-                  : themeMode === 'dark'
-                    ? theme.gradients.dark.background
-                    : theme.gradients.light.background,
-            }),
-        filter,
+        position: 'relative',
         minHeight: '100vh',
         minWidth: '100vw',
         padding: nested
@@ -636,6 +593,65 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
         overflow: orientation === 'portrait' && !isHomePage ? 'auto' : 'hidden',
       }}
     >
+      {currentView === 'home' && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundImage: `url(${
+              backgroundImage === 'one'
+                ? orientation === 'landscape'
+                  ? backgroundImageOneLandscape
+                  : orientation === 'portrait'
+                    ? backgroundImageOnePortrait
+                    : backgroundImageOneLandscape
+                : orientation === 'landscape'
+                  ? backgroundImageTwoLandscape
+                  : orientation === 'portrait'
+                    ? backgroundImageTwoPortrait
+                    : backgroundImageTwoLandscape
+            })`,
+            backgroundSize: 'cover',
+            backgroundPosition:
+              orientation === 'square'
+                ? backgroundImage === 'one'
+                  ? '80% center'
+                  : '20% center'
+                : orientation === 'portrait'
+                  ? backgroundImage === 'one'
+                    ? 'center'
+                    : '33% center'
+                  : 'center',
+            backgroundRepeat: 'no-repeat',
+            transform:
+              layoutPreference === 'left-handed' && orientation !== 'portrait'
+                ? 'scaleX(-1)'
+                : 'none',
+            zIndex: -1,
+          }}
+        />
+      )}
+      {currentView !== 'home' && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            background:
+              themeMode === 'high-contrast'
+                ? theme.gradients.light.background
+                : themeMode === 'dark'
+                  ? theme.gradients.dark.background
+                  : theme.gradients.light.background,
+            zIndex: -1,
+          }}
+        />
+      )}
       {shouldShowLeftChildren && leftChildren && (
         <div
           className='viewport-left'
