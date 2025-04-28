@@ -576,7 +576,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
       className={classes}
       templateColumns={gridTemplateColumns}
       fullWidth={fullscreen}
-      direction={readingDirection}
+      direction={isHomePage ? 'ltr' : readingDirection}
       display='grid'
       style={{
         position: 'relative',
@@ -659,7 +659,11 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
             ...(nested ? { padding: 0 } : {}),
             ...(isEntering ? { animation: 'fadeIn 0.3s ease-in-out' } : {}),
             gridColumn: orientation === 'portrait' ? '1 / -1' : '1 / 2',
-            textAlign: readingDirection === 'rtl' ? 'right' : 'left',
+            textAlign: isHomePage
+              ? 'center'
+              : readingDirection === 'rtl'
+                ? 'right'
+                : 'left',
             maxWidth: '100%',
             height: '100%',
             display: 'grid',
@@ -676,7 +680,11 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
             ...(nested ? { padding: 0 } : {}),
             ...(isEntering ? { animation: 'fadeIn 0.3s ease-in-out' } : {}),
             gridColumn: orientation === 'portrait' ? '1 / -1' : '2 / -1',
-            textAlign: readingDirection === 'rtl' ? 'right' : 'left',
+            textAlign: isHomePage
+              ? 'center'
+              : readingDirection === 'rtl'
+                ? 'right'
+                : 'left',
             display: 'grid',
             placeItems: orientation === 'portrait' ? 'end center' : 'center',
             maxWidth: '100%',

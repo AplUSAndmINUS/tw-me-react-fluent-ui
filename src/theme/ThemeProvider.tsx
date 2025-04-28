@@ -2,6 +2,7 @@ import React from 'react';
 import { initializeIcons } from '@fluentui/font-icons-mdl2';
 
 import { useUserPreferencesStore } from '../store/store-specs/userPreferencesStore';
+import { useNavigationStore } from '../store/store-specs/navigationStore';
 
 import {
   ThemeContextType,
@@ -45,8 +46,12 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const { preferences, setPreference, toggleTheme } = useUserPreferencesStore();
+  const { currentView } = useNavigationStore();
   const themeMode = preferences.themeMode;
   const [theme, setTheme] = React.useState(themeMap[themeMode]);
+  const [previousTheme, setPreviousTheme] = React.useState<ThemeMode | null>(
+    null
+  );
 
   // New state for reading direction and layout preferences
   const [readingDirection, setReadingDirection] =
@@ -59,6 +64,26 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     applyThemeToDocument(themeMode);
     setTheme(themeMap[themeMode]);
   }, [themeMode]);
+
+  // Handle background image two theme switching
+  React.useEffect(() => {
+    if (currentView === 'home' && preferences.backgroundImage === 'two') {
+      if (themeMode === 'light') {
+        setPreviousTheme('light');
+        setPreference('themeMode', 'dark');
+      }
+    } else if (previousTheme) {
+      // If we're leaving home page or background image two and we have a previous theme, restore it
+      setPreference('themeMode', previousTheme);
+      setPreviousTheme(null);
+    }
+  }, [
+    currentView,
+    preferences.backgroundImage,
+    themeMode,
+    setPreference,
+    previousTheme,
+  ]);
 
   // Handle system theme changes
   React.useEffect(() => {
