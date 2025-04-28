@@ -1,6 +1,6 @@
 import React from 'react';
+
 import { useAppTheme } from '../../theme/ThemeProvider';
-import { ThemeMode } from '../../theme/theme';
 import {
   useDeviceOrientation,
   useIsMobile,
@@ -15,22 +15,45 @@ import { FluentButton } from '../../theme/components/button/button';
 const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
   const { theme } = useAppTheme();
   const orientation = useDeviceOrientation();
-  const [showDivider, setShowDivider] = React.useState(true);
-  const [showHeader, setShowHeader] = React.useState(true);
-  const [showSubHeader, setShowSubHeader] = React.useState(true);
+  const [animateDivider, setAnimateDivider] = React.useState(false);
+  const [animateHeader, setAnimateHeader] = React.useState(false);
+  const [animateSubHeader, setAnimateSubHeader] = React.useState(false);
+  const [animateSubHeaderLines, setAnimateSubHeaderLines] = React.useState([
+    false,
+    false,
+    false,
+  ]);
 
   const tidycalButton = () => {
     const url = 'https://tidycal.com/terencewaters';
     window.open(url, '_blank');
   };
 
-  // updating soon to set animation and fade in
   React.useEffect(() => {
+    // First line animation
     setTimeout(() => {
-      setShowDivider(true);
-      setShowHeader(true);
-      setShowSubHeader(true);
-    }, 500);
+      setAnimateHeader(true);
+    }, 300);
+
+    // Name and HR animation
+    setTimeout(() => {
+      setAnimateHeader(true);
+      setAnimateDivider(true);
+    }, 800);
+
+    // Subheader lines animations
+    setTimeout(() => {
+      setAnimateSubHeader(true);
+      setAnimateSubHeaderLines([true, false, false]);
+    }, 2000);
+
+    setTimeout(() => {
+      setAnimateSubHeaderLines([true, true, false]);
+    }, 2500);
+
+    setTimeout(() => {
+      setAnimateSubHeaderLines([true, true, true]);
+    }, 3000);
   }, []);
 
   const HighlightText = ({ text }: { text: string }) => (
@@ -43,6 +66,26 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
       {text}
     </span>
   );
+
+  const animationStyles = {
+    fadeIn: {
+      animation: 'fadeIn 0.4s ease-in-out forwards',
+    },
+    slideInRight: {
+      animation: 'slideInRight 0.4s ease-in-out forwards',
+    },
+    slideInDown: {
+      animation: 'slideInDown 0.4s ease-in-out forwards',
+    },
+    slideInUp: {
+      animation: 'slideInUp 0.4s ease-in-out forwards',
+    },
+    drawLine: {
+      transform: 'scaleX(0)',
+      transformOrigin: 'left',
+      animation: 'drawLine 0.4s ease-in-out forwards',
+    },
+  };
 
   return (
     <GridContainer
@@ -73,105 +116,173 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
         }),
       }}
     >
-      {showHeader && (
-        <>
-          <h2
-            style={{
-              ...theme.typography.fonts.homeH3,
-              color: theme.palette.neutralLighterAlt,
-              marginBottom: 0,
-              ...(orientation === 'portrait' && {
-                fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
-              }),
-              ...(orientation === 'square' && {
-                fontSize: 'clamp(2rem, 6cqi, 3rem)',
-              }),
-              ...(orientation === 'landscape' && {
-                fontSize: 'clamp(2.5rem, 3cqi, 3.5rem)',
-              }),
-            }}
-          >
-            hi! my name is
-          </h2>
-          <h1
-            style={{
-              ...theme.typography.fonts.h1,
-              color: theme.palette.neutralLighterAlt,
-              marginBottom: theme.spacing.s,
-              fontSize: theme.typography.fonts.h1.fontSize,
-              textShadow: theme.typography.textShadows.textBig,
-              ...(orientation === 'portrait' && {
-                fontSize: 'clamp(2.5rem, 8cqi, 4rem)',
-              }),
-              ...(orientation === 'square' && {
-                fontSize: 'clamp(4rem, 12cqi, 6rem)',
-              }),
-              ...(orientation === 'landscape' && {
-                fontSize: 'clamp(4rem, 8cqi, 6rem)',
-              }),
-            }}
-          >
-            terence waters
-          </h1>
-        </>
-      )}
+      <style>
+        {`
+          @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+          }
+          @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+          }
+          @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          @keyframes drawLine {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+          }
+        `}
+      </style>
 
-      {showDivider && (
-        <hr
+      <h2
+        style={{
+          ...theme.typography.fonts.homeH3,
+          color: theme.palette.neutralLighterAlt,
+          marginBottom: 0,
+          opacity: 0,
+          transform: 'translateX(-20px)',
+          ...(animateHeader && animationStyles.slideInRight),
+          ...(orientation === 'portrait' && {
+            fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
+          }),
+          ...(orientation === 'square' && {
+            fontSize: 'clamp(2rem, 6cqi, 3rem)',
+          }),
+          ...(orientation === 'landscape' && {
+            fontSize: 'clamp(2.5rem, 3cqi, 3.5rem)',
+          }),
+        }}
+      >
+        hi! my name is
+      </h2>
+      <h1
+        style={{
+          ...theme.typography.fonts.h1,
+          color: theme.palette.neutralLighterAlt,
+          marginBottom: theme.spacing.s,
+          fontSize: theme.typography.fonts.h1.fontSize,
+          textShadow: theme.typography.textShadows.textBig,
+          opacity: 0,
+          transform: 'translateX(-20px)',
+          ...(animateHeader && {
+            ...animationStyles.slideInRight,
+            animationDelay: '0.5s',
+          }),
+          ...(orientation === 'portrait' && {
+            fontSize: 'clamp(2.5rem, 8cqi, 4rem)',
+          }),
+          ...(orientation === 'square' && {
+            fontSize: 'clamp(4rem, 12cqi, 6rem)',
+          }),
+          ...(orientation === 'landscape' && {
+            fontSize: 'clamp(4rem, 8cqi, 6rem)',
+          }),
+        }}
+      >
+        terence waters
+      </h1>
+
+      <hr
+        style={{
+          width: '95%',
+          height: orientation === 'portrait' ? '1px' : '2px',
+          color: theme.palette.themePrimary,
+          backgroundColor: theme.palette.themePrimary,
+          margin: 0,
+          opacity: 1,
+          boxShadow: `0 0 1px ${theme.palette.neutralPrimary}`,
+          transform: 'scaleX(0)',
+          transformOrigin: 'left',
+          ...(animateDivider && animationStyles.drawLine),
+        }}
+      />
+
+      <div
+        style={{
+          marginTop: theme.spacing.m,
+          marginBottom: theme.spacing.l,
+        }}
+      >
+        <h2
           style={{
-            width: '95%',
-            height: orientation === 'portrait' ? '1px' : '2px',
-            color: theme.palette.themePrimary,
-            backgroundColor: theme.palette.themePrimary,
-            margin: 0,
-            opacity: 1,
-            boxShadow: `0 0 1px ${theme.palette.neutralPrimary}`,
+            color: theme.palette.themeSecondary,
+            ...theme.typography.fonts.homeH3,
+            lineHeight: theme.typography.lineHeights.tight,
+            fontWeight: theme.typography.fontWeights.extraLight,
+            fontSize: theme.typography.fonts.homeH3.fontSize,
+            ...(orientation === 'portrait' && {
+              fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
+            }),
+            ...(orientation === 'square' && {
+              fontSize: 'clamp(2rem, 6cqi, 3rem)',
+            }),
+            ...(orientation === 'landscape' && {
+              fontSize: 'clamp(2.5rem, 3cqi, 3.5rem)',
+            }),
           }}
-        />
-      )}
-
-      {showSubHeader && (
-        <>
+        >
           <div
             style={{
-              marginTop: theme.spacing.m,
-              marginBottom: theme.spacing.l,
+              opacity: 0,
+              transform: 'translateY(-10px)',
+              ...(animateSubHeaderLines[0] && animationStyles.slideInDown),
             }}
           >
-            <h2
-              style={{
-                color: theme.palette.themeSecondary,
-                ...theme.typography.fonts.homeH3,
-                lineHeight: theme.typography.lineHeights.tight,
-                fontWeight: theme.typography.fontWeights.extraLight,
-                fontSize: theme.typography.fonts.homeH3.fontSize,
-                ...(orientation === 'portrait' && {
-                  fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
-                }),
-                ...(orientation === 'square' && {
-                  fontSize: 'clamp(2rem, 6cqi, 3rem)',
-                }),
-                ...(orientation === 'landscape' && {
-                  fontSize: 'clamp(2.5rem, 3cqi, 3.5rem)',
-                }),
-              }}
-            >
-              <HighlightText text='ui/ux' /> designer
-              <br />
-              <HighlightText text='web' /> developer <br />
-              <HighlightText text='personal' /> trainer &amp;{' '}
-              <HighlightText text='mentor' />
-            </h2>
+            <HighlightText text='ui/ux' /> designer
           </div>
-          <FluentButton
-            variant='primary'
-            onClick={tidycalButton}
-            style={{ width: '100%' }}
+          <div
+            style={{
+              opacity: 0,
+              transform: 'translateY(-10px)',
+              ...(animateSubHeaderLines[1] && animationStyles.slideInDown),
+            }}
           >
-            Hire me!
-          </FluentButton>
-        </>
-      )}
+            <HighlightText text='web' /> developer
+          </div>
+          <div
+            style={{
+              opacity: 0,
+              transform: 'translateY(-10px)',
+              ...(animateSubHeaderLines[2] && animationStyles.slideInDown),
+            }}
+          >
+            <HighlightText text='personal' /> trainer &amp;{' '}
+            <HighlightText text='mentor' />
+          </div>
+        </h2>
+      </div>
+      <FluentButton
+        variant='primary'
+        onClick={tidycalButton}
+        style={{
+          width: '100%',
+          opacity: 0,
+          transform: 'translateY(20px)',
+          fontSize: theme.typography.fonts.h3.fontSize,
+          ...(animateSubHeader && {
+            animation: 'slideInUp 0.4s ease-in-out forwards',
+            animationDelay: '1.5s',
+          }),
+          ...(orientation === 'portrait' && {
+            fontSize: 'clamp(1.2rem, 3.2cqi, 1.8rem)',
+          }),
+          ...(orientation === 'square' && {
+            fontSize: 'clamp(1.5rem, 3.7cqi, 2rem)',
+          }),
+          ...(orientation === 'landscape' && {
+            fontSize: 'clamp(1.8rem, 2.2cqi, 2.5rem)',
+          }),
+        }}
+      >
+        Hire me!
+      </FluentButton>
     </GridContainer>
   );
 };
