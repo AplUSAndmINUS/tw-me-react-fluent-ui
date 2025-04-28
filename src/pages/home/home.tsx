@@ -1,5 +1,6 @@
 import React from 'react';
 import { useAppTheme } from '../../theme/ThemeProvider';
+import { ThemeMode } from '../../theme/theme';
 import {
   useDeviceOrientation,
   useIsMobile,
@@ -177,20 +178,12 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
 
 export const Home: React.FC = () => {
   const { preferences } = useUserPreferencesStore();
-  const { theme, setThemeMode } = useAppTheme();
   const isMobile = useIsMobile();
   const [isLoading, setIsLoading] = React.useState(true);
 
   React.useEffect(() => {
     setIsLoading(false);
   }, []);
-
-  // Ensure dark theme when using background image two
-  React.useEffect(() => {
-    if (preferences.backgroundImage === 'two' && theme.themeMode === 'light') {
-      setThemeMode('dark');
-    }
-  }, [preferences.backgroundImage, theme.themeMode, setThemeMode]);
 
   if (isLoading) {
     return <div>Loading...</div>;
