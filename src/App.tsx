@@ -1,6 +1,5 @@
 import React, { Suspense } from 'react';
 
-import { useStore } from './store/store';
 import { ThemeProvider, useAppTheme } from './theme/ThemeProvider';
 import { useNavigationStore } from './store/store-specs/navigationStore';
 import { Navigation } from './theme/components/navigation/navigation';
