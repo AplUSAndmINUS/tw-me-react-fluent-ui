@@ -254,6 +254,6 @@ pre {
   @include typography.mono-text;
 }
 
-body {
+html, body {
   overflow: hidden;
 }
