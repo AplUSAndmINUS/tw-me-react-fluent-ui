@@ -606,7 +606,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
               : '2rem',
         gap: orientation === 'portrait' ? '0' : '2rem',
         gridTemplateRows:
-          orientation === 'portrait' && !isHomePage ? '60% 40%' : 'auto',
+          orientation === 'portrait' && !isHomePage ? '33% 67%' : 'auto',
         overflow: orientation === 'portrait' && !isHomePage ? 'auto' : 'hidden',
       }}
     >
