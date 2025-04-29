@@ -81,16 +81,18 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const cardClass = mergeStyles({
     position: 'relative',
     overflow: 'hidden',
-    height: isMobile ? '60vh' : '500px',
+    height: isMobile ? '60vh' : '425px',
     width: '100%',
-    maxWidth: '425px',
-    aspectRatio: '2/3',
+    maxWidth: '450px',
+    aspectRatio: '3/4',
     backgroundColor: theme.palette.neutralLighter,
     borderRadius: 0,
     containerType: 'inline-size',
     margin: 'auto',
     opacity: isLoading ? 0 : 1,
     transition: 'opacity 0.3s ease-in',
+    display: 'flex',
+    flexDirection: 'column',
   });
 
   const loadingClass = mergeStyles({
@@ -111,6 +113,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     height: '100%',
     objectFit: 'cover',
     objectPosition: 'center center',
+    display: 'block',
   });
 
   const textClass = mergeStyles({
