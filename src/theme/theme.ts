@@ -138,6 +138,7 @@ export const shadows = {
   modal: '0 32px 96px rgba(0, 0, 0, 0.4)',
   toast: '0 16px 48px rgba(0, 0, 0, 0.32)',
   menu: '0 0 20px rgba(0, 0, 0, 0.15)',
+  cardImage: '4px 4px 8px rgba(0,0,0,0.7',
 };
 
 // Base gradients definition
@@ -242,6 +243,7 @@ export const typography = {
     italic: -10,
   },
   fontFeatures: {
+    thin: { fontFeatureSettings: 'wght 200,wdth 100,slnt 0' },
     condensed: { fontFeatureSettings: 'wght 500,wdth 100,slnt 0' },
     expanded: { fontFeatureSettings: 'wght 500,wdth 125,slnt 0' },
     italic: { fontFeatureSettings: 'wght 500,wdth 100,slnt 10' },
@@ -420,6 +422,7 @@ export const typography = {
     text: '1px 2px 3px rgba(0, 0, 0, 0.9)',
     textBig: '2px 4px 4px rgba(0, 0, 0, 0.5)',
     card: '0px 3px 3px 0px rgba(0, 0, 0, 0.5)',
+    cardImage: '2px 2px rgba(0, 0, 0, 0.9)'
   },
   getFontVariationSettings: (
     weight: number = 400,

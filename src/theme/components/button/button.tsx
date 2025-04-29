@@ -8,6 +8,7 @@ import {
   IIconProps,
 } from '@fluentui/react';
 import { useAppTheme } from '../../ThemeProvider';
+import { useIsMobileLandscape } from '../../hooks/useMediaQuery';
 
 interface ButtonProps extends Omit<IButtonProps, 'size'> {
   variant?:
@@ -43,7 +44,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const { theme } = useAppTheme();
-
+  const isMobileLandscape = useIsMobileLandscape();
   const getColorFromVariant = (variant: string) => {
     switch (variant) {
       case 'primary':
@@ -125,7 +126,9 @@ export const FluentButton: React.FC<ButtonProps> = ({
 
   const getFontSize = () => {
     return size === 'large'
-      ? theme.typography.fontSizes.lg
+      ? isMobileLandscape
+        ? theme.typography.fontSizes.clamp4
+        : theme.typography.fontSizes.lg
       : theme.typography.fonts.medium.fontSize;
   };
 

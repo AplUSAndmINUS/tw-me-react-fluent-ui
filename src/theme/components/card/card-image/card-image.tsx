@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, mergeStyles } from '@fluentui/react';
+import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../ThemeProvider';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
 // import { useMobileScroll } from '../../../utils/hooks/useMobileScroll';
@@ -81,16 +81,29 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const cardClass = mergeStyles({
     position: 'relative',
     overflow: 'hidden',
-    minHeight: isMobile ? '60vh' : '500px',
-    maxHeight: isMobile ? '60vh' : '500px',
+    height: isMobile ? '60vh' : '500px',
     width: '100%',
-    maxWidth: '375px',
-    aspectRatio: '1/1',
+    maxWidth: '425px',
+    aspectRatio: '2/3',
     backgroundColor: theme.palette.neutralLighter,
     borderRadius: 0,
-    boxShadow: isMobile ? 'none' : theme.effects.elevation4,
     containerType: 'inline-size',
     margin: 'auto',
+    opacity: isLoading ? 0 : 1,
+    transition: 'opacity 0.3s ease-in',
+  });
+
+  const loadingClass = mergeStyles({
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
+    height: '100%',
+    backgroundColor: theme.palette.neutralLighter,
+    borderRadius: 0,
+    containerType: 'inline-size',
+    margin: 'auto',
+    border: `1px solid ${theme.palette.neutralLighter}`,
   });
 
   const imageClass = mergeStyles({
@@ -106,22 +119,30 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     left: isMobile ? '1.5rem' : '2rem',
     zIndex: 100,
     color: isLight ? theme.palette.black : theme.palette.white,
-    fontSize: isMobile ? 'clamp(2rem, 3vh, 3.5rem)' : 'clamp(2rem, 4cqi, 3rem)',
-    fontWeight: theme.typography.fontWeights.extraLight.toString(),
+    fontSize: isMobile ? 'clamp(2rem, 3vh, 3.5rem)' : 'clamp(3rem, 4cqi, 5rem)',
+    fontWeight: 200,
     textTransform: 'lowercase' as const,
-    textShadow: '0 2px 4px rgba(0,0,0,0.3)',
+    fontVariationSettings: theme.typography.fontFeatures.thin,
+    textShadow: theme.typography.textShadows.cardImage,
     fontFamily: theme.typography.fonts.h2.fontFamily,
     letterSpacing: theme.typography.fonts.h2.letterSpacing,
     lineHeight: theme.typography.lineHeights.tight.toString(),
   });
 
   return isLoading ? (
-    <div className={cardClass}>
+    <div className={loadingClass}>
       <LineSpinner />
     </div>
   ) : (
-    <div className={cardClass}>
-      <Text className={textClass}>{imageText || 'terence'}</Text>
+    <div
+      className={cardClass}
+      style={{
+        boxShadow: isMobile
+          ? theme.effects.elevation4
+          : theme.shadows.cardImage,
+      }}
+    >
+      <h3 className={textClass}>{imageText || 'terence'}</h3>
       <img
         src={
           image ||

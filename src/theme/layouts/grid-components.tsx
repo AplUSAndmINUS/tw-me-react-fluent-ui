@@ -480,6 +480,11 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
             left: backgroundImage === 'one' ? 8 : 4,
             right: backgroundImage === 'one' ? 4 : 8,
           };
+        case 'mobile-landscape':
+          return {
+            left: backgroundImage === 'one' ? 8 : 3,
+            right: backgroundImage === 'one' ? 4 : 9,
+          };
         default:
           return {
             left: 6,
@@ -503,6 +508,11 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
         return {
           left: isXLScreen ? 4 : 3,
           right: isXLScreen ? 8 : 9,
+        };
+      case 'mobile-landscape':
+        return {
+          left: 3,
+          right: 9,
         };
       default:
         return {
@@ -591,7 +601,9 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           ? undefined
           : orientation === 'portrait'
             ? '1rem 0.5rem'
-            : '2rem',
+            : orientation === 'mobile-landscape'
+              ? '1rem 0.5rem'
+              : '2rem',
         gap: orientation === 'portrait' ? '0' : '2rem',
         gridTemplateRows:
           orientation === 'portrait' && !isHomePage ? '60% 40%' : 'auto',
