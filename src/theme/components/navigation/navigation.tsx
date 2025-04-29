@@ -366,7 +366,7 @@ const MenuContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 };
 
 const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
-  const { theme } = useAppTheme();
+  const { theme, readingDirection } = useAppTheme();
 
   const modalTitleStyles = {
     root: {
@@ -378,12 +378,18 @@ const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
     menuTitle: {
       color: theme.palette.neutralPrimary,
       fontFamily: theme.typography.fonts.h2.fontFamily,
-      fontSize: 'clamp(2rem, 3vh, 3.5rem)',
+      fontSize: 'clamp(3rem, 3vh, 4.5rem)',
       fontWeight: theme.typography.fontWeights.thin,
       letterSpacing: theme.typography.fonts.h2.letterSpacing,
       lineHeight: theme.typography.lineHeights.tight,
       textTransform: 'lowercase' as const,
-    },
+      textAlign:
+        readingDirection === 'rtl'
+          ? title === 'Settings'
+            ? 'right'
+            : 'left'
+          : title === 'Settings' ? 'left' : 'right',
+    } as React.CSSProperties,
   };
 
   return (
