@@ -6,7 +6,11 @@ import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
 
 import { useAppTheme } from '../ThemeProvider';
 import { GridColumns, GridLayout } from './useLayouts';
-import { useIsMobile, useDeviceOrientation } from '../hooks/useMediaQuery';
+import {
+  useIsMobile,
+  useDeviceOrientation,
+  useIsLargeDesktop,
+} from '../hooks/useMediaQuery';
 import { useColorVisionFilter } from '../hooks/useColorVisionFilter';
 import { useNavigationStore } from '../../store/store-specs/navigationStore';
 
@@ -448,6 +452,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   const { currentView } = useNavigationStore();
   const orientation = useDeviceOrientation();
   const { filter } = useColorVisionFilter();
+  const isXLScreen = useIsLargeDesktop();
 
   // Handle route changes
   React.useEffect(() => {
@@ -467,13 +472,13 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           };
         case 'square':
           return {
-            left: backgroundImage === 'one' ? 4 : 8,
-            right: backgroundImage === 'one' ? 8 : 4,
+            left: backgroundImage === 'one' ? 4 : 7,
+            right: backgroundImage === 'one' ? 8 : 5,
           };
         case 'landscape':
           return {
-            left: backgroundImage === 'one' ? 9 : 4,
-            right: backgroundImage === 'one' ? 3 : 8,
+            left: backgroundImage === 'one' ? 8 : 4,
+            right: backgroundImage === 'one' ? 4 : 8,
           };
         default:
           return {
@@ -491,13 +496,13 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
         };
       case 'square':
         return {
-          left: 4,
-          right: 8,
+          left: 3,
+          right: 9,
         };
       case 'landscape':
         return {
-          left: 3,
-          right: 9,
+          left: isXLScreen ? 4 : 3,
+          right: isXLScreen ? 8 : 9,
         };
       default:
         return {
@@ -505,7 +510,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           right: 6,
         };
     }
-  }, [orientation, backgroundImage, isHomePage]);
+  }, [orientation, backgroundImage, isHomePage, isXLScreen]);
 
   // Get grid template columns based on device and content
   const gridTemplateColumns = React.useMemo(() => {
