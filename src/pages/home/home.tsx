@@ -107,9 +107,9 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
       style={{
         textAlign: 'center',
         width: '100%',
-        height: '100vh',
+        height: '95vh',
         justifyContent: 'center',
-        overflow: 'hidden',
+        transform: `${orientation !== 'square'} && translateY(-5vh)`,
         ...(orientation === 'portrait' && {
           maxWidth: '450px',
           margin: '0 auto',
