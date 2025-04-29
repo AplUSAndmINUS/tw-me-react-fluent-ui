@@ -92,7 +92,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
       display='flex'
       flexDirection='column'
       alignItems='center'
-      justifyContent={orientation === 'portrait' ? 'flex-end' : 'center'}
+      justifyContent='center'
       padding={
         orientation === 'portrait' ? theme.spacing.s : `0 ${theme.spacing.l}`
       }
@@ -218,7 +218,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
             fontWeight: theme.typography.fontWeights.extraLight,
             fontSize: theme.typography.fonts.homeH3.fontSize,
             ...(orientation === 'portrait' && {
-              fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
+              fontSize: 'clamp(2rem, 4cqi, 3rem)',
             }),
             ...(orientation === 'square' && {
               fontSize: 'clamp(2rem, 6cqi, 3rem)',

@@ -113,6 +113,12 @@ export const useIsPortrait = () => {
   return windowWidth < windowHeight;
 };
 
+export const useIsMobileLandscape = () => {
+  const isMobile = useIsMobile();
+  const isLandscape = useIsLandscape();
+  return isMobile && isLandscape;
+};
+
 export const useDeviceOrientation = () => {
   const [orientation, setOrientation] = React.useState<
     'landscape' | 'portrait' | 'square'
@@ -148,10 +154,12 @@ export const useDeviceType = () => {
   const isTablet = useIsTablet();
   const isDesktop = useIsDesktop();
   const isLargeDesktop = useIsLargeDesktop();
+  const isXLDesktop = useIsLargeDesktop();
   const { windowHeight, windowWidth } = useWindowSize();
   const isLandscape = useIsLandscape();
   const isPortrait = useIsPortrait();
   const orientation = useDeviceOrientation();
+  const isMobileLandscape = useIsMobileLandscape();
 
   return {
     isMobile,
@@ -170,6 +178,8 @@ export const useDeviceType = () => {
     isLandscape,
     isPortrait,
     orientation,
+    isMobileLandscape,
+    isXLDesktop,
   } as const;
 };
 

@@ -135,37 +135,3 @@ export const ImageCard: React.FC<ImageCardProps> = ({
 };
 
 export default ImageCard;
-
-// <Card
-//   id="imageCard"
-//   sx={{
-//     minWidth: {
-//       xs: '100%',
-//       lg: '200px',
-//     },
-//     minHeight: {
-//       xs: '33vh',
-//       sm: '45vh !important',
-//       md: '450px',
-//     },
-//     maxWidth: {
-//       xs: 'auto',
-//       sm: '360px',
-//       lg: '420px',
-//     },
-//     maxHeight: {
-//       lg: '650px',
-//     },
-//     overflow: 'hidden',
-//     background: {
-//       xs: 'linear-gradient(45deg, black, transparent)',
-//       md: 'none',
-//     },
-//     boxShadow: {
-//       xs: isDarkMode ? '1px 2px 3px rgba(0,0,0,0.25)' : 'none',
-//       md: '2px 4px 4px rgba(0,0,0,0.5)',
-//     },
-//     position: 'relative',
-//     borderRadius: 0,
-//   }}
-// >
