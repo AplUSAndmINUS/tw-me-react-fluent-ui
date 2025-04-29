@@ -97,10 +97,10 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
         orientation === 'portrait' ? theme.spacing.s : `0 ${theme.spacing.l}`
       }
       containerQuery={{
-        minWidth: `${orientation === 'portrait' ? 90 : 40}cqi`,
-        maxWidth: `${orientation === 'portrait' ? 95 : 50}cqi`,
+        minWidth: `${orientation === 'portrait' ? 90 : orientation === 'mobile-landscape' ? 80 : 40}cqi`,
+        maxWidth: `${orientation === 'portrait' ? 95 : orientation === 'mobile-landscape' ? 85 : 50}cqi`,
         minHeight: '10cqi',
-        maxHeight: '90cqi',
+        maxHeight: `${orientation === 'mobile-landscape' ? '80cqi' : '90cqi'}`,
       }}
       containerType='inline-size'
       containerName='home-container'
@@ -155,6 +155,9 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
           ...(orientation === 'square' && {
             fontSize: 'clamp(2rem, 6cqi, 3rem)',
           }),
+          ...(orientation === 'mobile-landscape' && {
+            fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
+          }),
           ...(orientation === 'landscape' && {
             fontSize: 'clamp(2.5rem, 3cqi, 3.5rem)',
           }),
@@ -166,7 +169,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
         style={{
           ...theme.typography.fonts.h1,
           color: theme.palette.neutralLighterAlt,
-          marginBottom: theme.spacing.s,
+          marginBottom: `${orientation === 'mobile-landscape' ? theme.spacing.xxs : theme.spacing.s}`,
           fontSize: theme.typography.fonts.h1.fontSize,
           textShadow: theme.typography.textShadows.textBig,
           opacity: 0,
@@ -181,6 +184,9 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
           ...(orientation === 'square' && {
             fontSize: 'clamp(4rem, 12cqi, 6rem)',
           }),
+          ...(orientation === 'mobile-landscape' && {
+            fontSize: 'clamp(2.5rem, 8cqi, 4rem)',
+          }),
           ...(orientation === 'landscape' && {
             fontSize: 'clamp(4rem, 8cqi, 6rem)',
           }),
@@ -192,7 +198,10 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
       <hr
         style={{
           width: '95%',
-          height: orientation === 'portrait' ? '1px' : '2px',
+          height:
+            orientation === 'portrait' || orientation === 'mobile-landscape'
+              ? '1px'
+              : '2px',
           color: theme.palette.themePrimary,
           backgroundColor: theme.palette.themePrimary,
           margin: 0,
@@ -206,13 +215,16 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
 
       <div
         style={{
-          marginTop: theme.spacing.m,
-          marginBottom: theme.spacing.l,
+          marginTop: `${orientation === 'mobile-landscape' ? theme.spacing.xxs : theme.spacing.m}`,
+          marginBottom: `${orientation === 'mobile-landscape' ? theme.spacing.xxs : theme.spacing.l}`,
         }}
       >
         <h2
           style={{
-            color: themeMode === 'grayscale' ? theme.palette.neutralTertiary : theme.palette.themeSecondary,
+            color:
+              themeMode === 'grayscale'
+                ? theme.palette.neutralTertiary
+                : theme.palette.themeSecondary,
             ...theme.typography.fonts.homeH3,
             lineHeight: theme.typography.lineHeights.tight,
             fontWeight: theme.typography.fontWeights.extraLight,
@@ -222,6 +234,9 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
             }),
             ...(orientation === 'square' && {
               fontSize: 'clamp(2rem, 6cqi, 3rem)',
+            }),
+            ...(orientation === 'mobile-landscape' && {
+              fontSize: 'clamp(2rem, 4cqi, 3rem)',
             }),
             ...(orientation === 'landscape' && {
               fontSize: 'clamp(2.5rem, 3cqi, 3.5rem)',
@@ -253,8 +268,8 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
               ...(animateSubHeaderLines[2] && animationStyles.slideInDown),
             }}
           >
-            <HighlightText text='personal' /> trainer &amp;{' '}
-            <HighlightText text='mentor' />
+            <HighlightText text='personal' /> trainer
+            <HighlightText text=' & ' /> mentor
           </div>
         </h2>
       </div>
@@ -265,7 +280,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
           width: '100%',
           opacity: 0,
           transform: 'translateY(20px)',
-          fontSize: theme.typography.fonts.h3.fontSize,
+          fontSize: `${orientation === 'mobile-landscape'} ? theme.typography.fonts.h6.fontSize : theme.typography.fonts.h3.fontSize}`,
           ...(animateSubHeader && {
             animation: 'slideInUp 0.4s ease-in-out forwards',
             animationDelay: '1.5s',
@@ -278,6 +293,9 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
           }),
           ...(orientation === 'landscape' && {
             fontSize: 'clamp(1.8rem, 2.2cqi, 2.5rem)',
+          }),
+          ...(orientation === 'mobile-landscape' && {
+            fontSize: 'clamp(1.2rem, 3.2cqi, 1.8rem)',
           }),
         }}
       >

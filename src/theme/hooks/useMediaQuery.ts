@@ -121,7 +121,7 @@ export const useIsMobileLandscape = () => {
 
 export const useDeviceOrientation = () => {
   const [orientation, setOrientation] = React.useState<
-    'landscape' | 'portrait' | 'square'
+    'landscape' | 'portrait' | 'square' | 'mobile-landscape'
   >('landscape');
 
   React.useEffect(() => {
@@ -131,7 +131,14 @@ export const useDeviceOrientation = () => {
       const SQUARE_THRESHOLD = 1.25; // Slightly wider than square
 
       if (aspectRatio >= LANDSCAPE_THRESHOLD) {
-        setOrientation('landscape');
+        if (
+          window.innerWidth <= 1024 &&
+          window.innerHeight < window.innerWidth
+        ) {
+          setOrientation('mobile-landscape');
+        } else {
+          setOrientation('landscape');
+        }
       } else if (aspectRatio <= 1 / SQUARE_THRESHOLD) {
         setOrientation('portrait');
       } else {
@@ -154,7 +161,6 @@ export const useDeviceType = () => {
   const isTablet = useIsTablet();
   const isDesktop = useIsDesktop();
   const isLargeDesktop = useIsLargeDesktop();
-  const isXLDesktop = useIsLargeDesktop();
   const { windowHeight, windowWidth } = useWindowSize();
   const isLandscape = useIsLandscape();
   const isPortrait = useIsPortrait();
@@ -179,7 +185,6 @@ export const useDeviceType = () => {
     isPortrait,
     orientation,
     isMobileLandscape,
-    isXLDesktop,
   } as const;
 };
 
