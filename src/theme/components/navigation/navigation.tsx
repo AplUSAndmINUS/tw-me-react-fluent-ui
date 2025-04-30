@@ -27,6 +27,10 @@ import FluentButton from '../button/button';
 import LinktreeLogo from '../../../assets/svgs/LinktreeLogo';
 import { getSocialIcons } from '../../../services/constants/social-icons';
 
+// Styles
+import { createTypographyStyles } from '../../styles/typography-styles';
+import { useMobileScroll } from '../../hooks/useMobileScroll';
+
 interface NavItem {
   label: string;
   path: string;
@@ -358,6 +362,7 @@ const MenuContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
 const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
   const { theme, readingDirection } = useAppTheme();
+  const typographyStyles = createTypographyStyles(theme);
 
   const modalTitleStyles = {
     root: {
@@ -367,13 +372,7 @@ const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
       marginBottom: 'clamp(0.5rem, 1vh, 1rem)',
     },
     menuTitle: {
-      color: theme.palette.neutralPrimary,
-      fontFamily: theme.typography.fonts.h2.fontFamily,
-      fontSize: 'clamp(3rem, 3vh, 4.5rem)',
-      fontWeight: theme.typography.fontWeights.thin,
-      letterSpacing: theme.typography.fonts.h2.letterSpacing,
-      lineHeight: theme.typography.lineHeights.tight,
-      textTransform: 'lowercase' as const,
+      ...typographyStyles.modalTitle,
       textAlign:
         readingDirection === 'rtl'
           ? title === 'Settings'
@@ -759,6 +758,8 @@ export const Navigation: React.FC = () => {
     }
   };
 
+  const typographyStyles = createTypographyStyles(theme);
+
   const menuStyles = {
     menuButtonWithText: {
       backgroundColor: 'transparent',
@@ -788,15 +789,11 @@ export const Navigation: React.FC = () => {
       transition: theme.animations.transitions.button,
     },
     menuText: {
-      fontSize: '14px',
-      letterSpacing: theme.typography.letterSpacing.tight,
-      fontWeight: theme.typography.fontWeights.semiBold,
-      margin: '0',
+      ...typographyStyles.menuText,
       color:
         theme.themeMode === 'high-contrast' || currentView === 'home'
           ? theme.palette.white
           : theme.palette.themePrimary,
-      textTransform: 'lowercase' as const,
     },
   };
 
@@ -806,13 +803,23 @@ export const Navigation: React.FC = () => {
       navigateToView('home');
     }
   }, [isOnboarded, navigateToView]); // Only depend on isOnboarded
+  const isScrolledPast = useMobileScroll();
+
+  const pageTitleStyles = {
+    ...typographyStyles.pageTitle,
+    textAlign: readingDirection === 'rtl' ? 'right' : 'left',
+    transform: `translateY(${isScrolledPast ? '0' : '20px'})`,
+    opacity: isScrolledPast ? 1 : 0,
+    transition: 'transform 0.3s ease-in-out, opacity 0.3s ease-in-out',
+    visibility: isScrolledPast ? 'visible' : 'hidden',
+  } as React.CSSProperties;
 
   return (
     <>
       <GridContainer
         display='flex'
         flexDirection={isLeftHanded ? 'row-reverse' : 'row'}
-        justifyContent='flex-end'
+        justifyContent={isScrolledPast ? 'space-between' : 'flex-end'}
         alignItems='center'
         position='fixed'
         gap='1rem'
@@ -822,199 +829,209 @@ export const Navigation: React.FC = () => {
         padding='2.5rem 1.5rem 1.5rem 1.5rem'
         style={{
           zIndex: theme.zIndices.menu + 1,
-          backgroundColor: 'transparent',
+          backgroundColor: isScrolledPast
+            ? 'rgba(255, 255, 255, 0.9)'
+            : 'transparent',
+          backdropFilter: isScrolledPast ? 'blur(10px)' : 'none',
           transition: 'all 0.3s ease-in-out',
           direction: 'ltr',
         }}
       >
-        {theme.themeMode !== 'high-contrast' &&
-          (activeModal === null || !isMobile) &&
-          !(currentView === 'home' && backgroundImage === 'two') && (
-            <button
-              type='button'
-              style={{
-                ...menuStyles.menuButtonWithText,
-                cursor:
-                  themeMode !== 'light' && themeMode !== 'dark'
-                    ? 'not-allowed'
-                    : 'pointer',
-              }}
-              onClick={handleThemeClick}
-              {...themeHoverProps}
-              disabled={themeMode !== 'light' && themeMode !== 'dark'}
-            >
-              <FluentIcon
-                iconName={theme.isInverted ? 'Contrast' : 'Light'}
-                size='large'
-                color={
-                  currentView === 'home' && !activeModal
-                    ? theme.palette.white
-                    : theme.palette.themePrimary
-                }
+        <h2 style={pageTitleStyles}>terence</h2>
+        <div style={{ display: 'flex', flexDirection: 'row', gap: '1rem' }}>
+          {theme.themeMode !== 'high-contrast' &&
+            (activeModal === null || !isMobile) &&
+            !(currentView === 'home' && backgroundImage === 'two') && (
+              <button
+                type='button'
                 style={{
-                  ...menuStyles.menuIcon,
-                  transform: `${theme.isInverted ? 'scale(1)' : 'scale(1.15)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
-                  transition: 'transform 0.3s ease-in-out',
-                  opacity:
-                    themeMode !== 'light' && themeMode !== 'dark' ? 0.5 : 1,
+                  ...menuStyles.menuButtonWithText,
+                  cursor:
+                    themeMode !== 'light' && themeMode !== 'dark'
+                      ? 'not-allowed'
+                      : 'pointer',
                 }}
-              />
-              <span
-                style={{
-                  ...menuStyles.menuText,
-                  position: 'absolute',
-                  top: '100%',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  opacity: isThemeHovered ? 1 : 0,
-                  visibility: isThemeHovered ? 'visible' : 'hidden',
-                  transition:
-                    'opacity 0.3s ease-in-out, visibility 0.3s ease-in-out',
-                  color:
+                onClick={handleThemeClick}
+                {...themeHoverProps}
+                disabled={themeMode !== 'light' && themeMode !== 'dark'}
+              >
+                <FluentIcon
+                  iconName={theme.isInverted ? 'Contrast' : 'Light'}
+                  size='large'
+                  color={
                     currentView === 'home' && !activeModal
                       ? theme.palette.white
-                      : theme.palette.themePrimary,
-                  backgroundColor: 'transparent',
-                  padding: '0',
-                }}
-              >
-                {themeMode !== 'light' && themeMode !== 'dark'
-                  ? 'Theme Locked'
-                  : 'Toggle Theme'}
-              </span>
-            </button>
-          )}
-        <button
-          type='button'
-          style={menuStyles.menuButtonWithText}
-          {...settingsHoverProps}
-          onClick={handleSettingsClick}
-        >
-          <FluentIcon
-            iconName={activeModal === 'settings' ? 'ChromeClose' : 'Settings'}
-            size='large'
-            color={
-              theme.themeMode === 'high-contrast' ||
-              (currentView === 'home' && !activeModal)
-                ? theme.palette.white
-                : theme.palette.themePrimary
-            }
-            style={{
-              ...menuStyles.menuIcon,
-              transform: `${isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)'} ${activeModal === 'settings' ? 'rotate(180deg)' : 'rotate(0)'}`,
-              transition: 'transform 0.3s ease-in-out',
-            }}
-          />
-          <span
-            style={{
-              ...menuStyles.menuText,
-              position: 'absolute',
-              top: '100%',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              opacity: isSettingsHovered ? 1 : 0,
-              visibility: isSettingsHovered ? 'visible' : 'hidden',
-              transition:
-                'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-              color:
+                      : theme.palette.themePrimary
+                  }
+                  style={{
+                    ...menuStyles.menuIcon,
+                    transform: `${theme.isInverted ? 'scale(1)' : 'scale(1.15)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
+                    transition: 'transform 0.3s ease-in-out',
+                    opacity:
+                      themeMode !== 'light' && themeMode !== 'dark' ? 0.5 : 1,
+                  }}
+                />
+                <span
+                  style={{
+                    ...menuStyles.menuText,
+                    position: 'absolute',
+                    top: '100%',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    opacity: isThemeHovered ? 1 : 0,
+                    visibility: isThemeHovered ? 'visible' : 'hidden',
+                    transition:
+                      'opacity 0.3s ease-in-out, visibility 0.3s ease-in-out',
+                    color:
+                      currentView === 'home' && !activeModal
+                        ? theme.palette.white
+                        : theme.palette.themePrimary,
+                    backgroundColor: 'transparent',
+                    padding: '0',
+                  }}
+                >
+                  {themeMode !== 'light' && themeMode !== 'dark'
+                    ? 'Theme Locked'
+                    : 'Toggle Theme'}
+                </span>
+              </button>
+            )}
+          <button
+            type='button'
+            style={menuStyles.menuButtonWithText}
+            {...settingsHoverProps}
+            onClick={handleSettingsClick}
+          >
+            <FluentIcon
+              iconName={activeModal === 'settings' ? 'ChromeClose' : 'Settings'}
+              size='large'
+              color={
                 theme.themeMode === 'high-contrast' ||
                 (currentView === 'home' && !activeModal)
                   ? theme.palette.white
-                  : theme.palette.themePrimary,
-              backgroundColor:
-                theme.themeMode === 'high-contrast' && isSettingsHovered
-                  ? theme.palette.black
-                  : 'transparent',
-              padding:
-                theme.themeMode === 'high-contrast' && isSettingsHovered
-                  ? '4px 8px'
-                  : '0',
-            }}
+                  : theme.palette.themePrimary
+              }
+              style={{
+                ...menuStyles.menuIcon,
+                transform: `${isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)'} ${activeModal === 'settings' ? 'rotate(180deg)' : 'rotate(0)'}`,
+                transition: 'transform 0.3s ease-in-out',
+              }}
+            />
+            <span
+              style={{
+                ...menuStyles.menuText,
+                position: 'absolute',
+                top: '100%',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                opacity: isSettingsHovered ? 1 : 0,
+                visibility: isSettingsHovered ? 'visible' : 'hidden',
+                transition:
+                  'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+                color:
+                  theme.themeMode === 'high-contrast' ||
+                  (currentView === 'home' && !activeModal)
+                    ? theme.palette.white
+                    : theme.palette.themePrimary,
+                backgroundColor:
+                  theme.themeMode === 'high-contrast' && isSettingsHovered
+                    ? theme.palette.black
+                    : 'transparent',
+                padding:
+                  theme.themeMode === 'high-contrast' && isSettingsHovered
+                    ? '4px 8px'
+                    : '0',
+              }}
+            >
+              Settings
+            </span>
+          </button>
+          <button
+            type='button'
+            onClick={handleMenuClick}
+            style={menuStyles.menuButtonWithText}
+            {...menuHoverProps}
           >
-            Settings
-          </span>
-        </button>
-        <button
-          type='button'
-          onClick={handleMenuClick}
-          style={menuStyles.menuButtonWithText}
-          {...menuHoverProps}
-        >
-          <FluentIcon
-            iconName={
-              activeModal === 'menu' ? 'ChromeClose' : 'GlobalNavButton'
-            }
-            size='large'
-            color={
-              theme.themeMode === 'high-contrast' ||
-              (currentView === 'home' && !activeModal)
-                ? theme.palette.white
-                : theme.palette.themePrimary
-            }
-            style={{
-              ...menuStyles.menuIcon,
-              transform: `${isMenuHovered ? 'scale(1.3)' : 'scale(1.15)'} ${activeModal === 'menu' ? 'rotate(180deg)' : 'rotate(0)'}`,
-              transition: 'transform 0.3s ease-in-out',
-            }}
-          />
-          <span
-            style={{
-              ...menuStyles.menuText,
-              position: 'absolute',
-              top: '100%',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              opacity: isMenuHovered && activeModal !== 'menu' ? 1 : 0,
-              visibility:
-                isMenuHovered && activeModal !== 'menu' ? 'visible' : 'hidden',
-              transition:
-                'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-              color:
+            <FluentIcon
+              iconName={
+                activeModal === 'menu' ? 'ChromeClose' : 'GlobalNavButton'
+              }
+              size='large'
+              color={
                 theme.themeMode === 'high-contrast' ||
                 (currentView === 'home' && !activeModal)
                   ? theme.palette.white
-                  : theme.palette.themePrimary,
-              backgroundColor:
-                theme.themeMode === 'high-contrast' && isMenuHovered
-                  ? theme.palette.black
-                  : 'transparent',
-              padding:
-                theme.themeMode === 'high-contrast' && isMenuHovered
-                  ? '4px 8px'
-                  : '0',
-            }}
-          >
-            Menu
-          </span>
-          <span
-            style={{
-              ...menuStyles.menuText,
-              position: 'absolute',
-              top: '100%',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              opacity: isMenuHovered && activeModal === 'menu' ? 1 : 0,
-              visibility:
-                isMenuHovered && activeModal === 'menu' ? 'visible' : 'hidden',
-              transition:
-                'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-              color:
-                theme.themeMode === 'high-contrast'
-                  ? theme.palette.white
-                  : theme.palette.themePrimary,
-              backgroundColor:
-                theme.themeMode === 'high-contrast' && isMenuHovered
-                  ? theme.palette.black
-                  : 'transparent',
-              padding:
-                theme.themeMode === 'high-contrast' && isMenuHovered
-                  ? '4px 8px'
-                  : '0',
-            }}
-          >
-            Close
-          </span>
-        </button>
+                  : theme.palette.themePrimary
+              }
+              style={{
+                ...menuStyles.menuIcon,
+                transform: `${isMenuHovered ? 'scale(1.3)' : 'scale(1.15)'} ${activeModal === 'menu' ? 'rotate(180deg)' : 'rotate(0)'}`,
+                transition: 'transform 0.3s ease-in-out',
+              }}
+            />
+            <span
+              style={{
+                ...menuStyles.menuText,
+                position: 'absolute',
+                top: '100%',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                opacity: isMenuHovered && activeModal !== 'menu' ? 1 : 0,
+                visibility:
+                  isMenuHovered && activeModal !== 'menu'
+                    ? 'visible'
+                    : 'hidden',
+                transition:
+                  'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+                color:
+                  theme.themeMode === 'high-contrast' ||
+                  (currentView === 'home' && !activeModal)
+                    ? theme.palette.white
+                    : theme.palette.themePrimary,
+                backgroundColor:
+                  theme.themeMode === 'high-contrast' && isMenuHovered
+                    ? theme.palette.black
+                    : 'transparent',
+                padding:
+                  theme.themeMode === 'high-contrast' && isMenuHovered
+                    ? '4px 8px'
+                    : '0',
+              }}
+            >
+              Menu
+            </span>
+            <span
+              style={{
+                ...menuStyles.menuText,
+                position: 'absolute',
+                top: '100%',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                opacity: isMenuHovered && activeModal === 'menu' ? 1 : 0,
+                visibility:
+                  isMenuHovered && activeModal === 'menu'
+                    ? 'visible'
+                    : 'hidden',
+                transition:
+                  'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+                color:
+                  theme.themeMode === 'high-contrast'
+                    ? theme.palette.white
+                    : theme.palette.themePrimary,
+                backgroundColor:
+                  theme.themeMode === 'high-contrast' && isMenuHovered
+                    ? theme.palette.black
+                    : 'transparent',
+                padding:
+                  theme.themeMode === 'high-contrast' && isMenuHovered
+                    ? '4px 8px'
+                    : '0',
+              }}
+            >
+              Close
+            </span>
+          </button>
+        </div>
       </GridContainer>
 
       <Modal isOpen={activeModal !== null} onClose={handleModalClose}>

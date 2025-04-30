@@ -5,6 +5,7 @@ import { useIsMobile } from '../../../hooks/useMediaQuery';
 import { useMobileScroll } from '../../../hooks/useMobileScroll';
 import useIsTextColorLight from '../../../hooks/useIsTextColorLight';
 import LineSpinner from '../../loading-spinner/loading-spinner';
+import { createTypographyStyles } from '../../../styles/typography-styles';
 
 interface ImageCardProps {
   altText?: string;
@@ -24,6 +25,8 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     image ||
       'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
   );
+
+  const typographyStyles = createTypographyStyles(theme);
 
   const cardClass = mergeStyles({
     position: 'relative',
@@ -65,20 +68,13 @@ export const ImageCard: React.FC<ImageCardProps> = ({
 
   const textStyles = {
     root: {
+      ...typographyStyles.cardImageText,
       position: 'absolute' as const,
       bottom: isMobile ? '1.5rem' : '2rem',
       left: isMobile ? '1.5rem' : '2rem',
       zIndex: theme.zIndices.above,
       color: isLight ? theme.palette.black : theme.palette.white,
-      fontSize: 'clamp(4rem, 4cqi, 6rem)',
-      fontWeight: theme.typography.fontWeights.thin,
-      textTransform: 'lowercase' as const,
-      fontVariationSettings: "'wght' 200, 'wdth' 100, 'slnt' 0",
-      textShadow: theme.typography.textShadows.cardImage,
-      fontFamily: theme.typography.fonts.h2.fontFamily,
-      letterSpacing: theme.typography.fonts.h2.letterSpacing,
-      lineHeight: theme.typography.lineHeights.tight,
-    } as React.CSSProperties,
+    },
   };
 
   return isLoading ? (
@@ -87,6 +83,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     </div>
   ) : (
     <div
+      id='imageCard'
       className={cardClass}
       style={{
         boxShadow: theme.shadows.cardImage,
