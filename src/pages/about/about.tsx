@@ -6,49 +6,38 @@ import { useAppTheme } from '../../theme/ThemeProvider';
 import { IExtendedTheme } from '../../theme/theme';
 
 const AboutContent = (theme: IExtendedTheme) => {
-  // adding lots of lines so it can scroll
   return (
-    <>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-      <p style={{ color: theme.palette.neutralPrimary }}>This is my About Page!</p>
-    </>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: '1fr 1fr',
+        gap: '16px',
+        padding: '16px',
+      }}
+    >
+      {Array.from({ length: 20 }).map((_, index) => (
+        <React.Fragment key={index}>
+          <div
+            style={{
+              color: theme.palette.neutralPrimary,
+              padding: '8px',
+              borderBottom: `1px solid ${theme.palette.neutralLight}`,
+            }}
+          >
+            This is my About Page! (Column 1)
+          </div>
+          <div
+            style={{
+              color: theme.palette.neutralPrimary,
+              padding: '8px',
+              borderBottom: `1px solid ${theme.palette.neutralLight}`,
+            }}
+          >
+            This is my About Page! (Column 2)
+          </div>
+        </React.Fragment>
+      ))}
+    </div>
   );
 };
 
