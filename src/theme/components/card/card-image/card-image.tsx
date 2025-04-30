@@ -1,8 +1,8 @@
 import React from 'react';
 import { mergeStyles } from '@fluentui/react';
+
 import { useAppTheme } from '../../../ThemeProvider';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
-import { useMobileScroll } from '../../../hooks/useMobileScroll';
 import useIsTextColorLight from '../../../hooks/useIsTextColorLight';
 import LineSpinner from '../../loading-spinner/loading-spinner';
 import { createTypographyStyles } from '../../../styles/typography-styles';
@@ -20,7 +20,6 @@ export const ImageCard: React.FC<ImageCardProps> = ({
 }) => {
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
-  const isScrolledPast = useMobileScroll();
   const { isLoading, isLight } = useIsTextColorLight(
     image ||
       'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
