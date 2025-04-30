@@ -7,23 +7,29 @@ export function useMobileScroll() {
 
   React.useEffect(() => {
     const handleScroll = () => {
-      if (!isMobile) return false;
-      const imageCardElement = document.getElementById('imageCard') || null;
-      if (!imageCardElement) return false;
+      if (!isMobile) return;
 
-      const imageBottom = imageCardElement
-        ? imageCardElement.getBoundingClientRect().bottom
-        : 0;
-      const scrolledPast = window.scrollY > imageBottom;
-      setIsScrolledPast(scrolledPast);
+      const imageCardElement = document.getElementById('imageCard');
+      if (!imageCardElement) return;
+
+      const rect = imageCardElement.getBoundingClientRect();
+      const isPassedImage = rect.bottom <= 0;
+
+      setIsScrolledPast(isPassedImage);
     };
 
-    window.addEventListener('touchmove', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    // Also listen for touchmove for smoother mobile experience
+    window.addEventListener('touchmove', handleScroll, { passive: true });
+
+    // Initial check
+    handleScroll();
 
     return () => {
+      window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('touchmove', handleScroll);
     };
-  }, [isScrolledPast, isMobile]);
+  }, [isMobile]);
 
   return isScrolledPast;
 }
