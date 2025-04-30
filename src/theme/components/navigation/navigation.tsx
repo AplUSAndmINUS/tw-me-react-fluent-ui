@@ -9,7 +9,7 @@ import {
 import { useUserPreferencesStore } from '../../../store/store-specs/userPreferencesStore';
 
 // Hooks & Theme
-import { useIsMobile, useIsPortrait } from '../../hooks/useMediaQuery';
+import { useIsMobile, useIsSmallMobile } from '../../hooks/useMediaQuery';
 import { useHoverState, useMultiHoverState } from '../../hooks/useHoverState';
 import { useAppTheme } from '../../ThemeProvider';
 import { ThemeMode } from '../../theme';
@@ -363,8 +363,8 @@ const MenuContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
 const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
   const { theme, readingDirection } = useAppTheme();
-  const typographyStyles = createTypographyStyles(theme);
-
+  const isSmallMobile = useIsSmallMobile();
+  const typographyStyles = createTypographyStyles(theme, isSmallMobile);
   const modalTitleStyles = {
     root: {
       padding:
@@ -710,7 +710,8 @@ export const Navigation: React.FC = () => {
   const {
     preferences: { backgroundImage },
   } = useUserPreferencesStore();
-  const isPortrait = useIsPortrait();
+  const isSmallMobile = useIsSmallMobile();
+
 
   const { theme, readingDirection, layoutPreference, setThemeMode, themeMode } =
     useAppTheme();
@@ -760,7 +761,7 @@ export const Navigation: React.FC = () => {
     }
   };
 
-  const typographyStyles = createTypographyStyles(theme);
+  const typographyStyles = createTypographyStyles(theme, isSmallMobile);
 
   const menuStyles = {
     menuButtonWithText: {

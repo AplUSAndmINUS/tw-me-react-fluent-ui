@@ -26,7 +26,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
       'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
   );
 
-  const typographyStyles = createTypographyStyles(theme);
+  const typographyStyles = createTypographyStyles(theme, isSmallMobile);
 
   const cardClass = mergeStyles({
     position: 'relative',
