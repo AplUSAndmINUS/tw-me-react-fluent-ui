@@ -607,7 +607,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
         gap: orientation === 'portrait' ? '0' : '2rem',
         gridTemplateRows:
           orientation === 'portrait' && !isHomePage ? '33% 67%' : 'auto',
-        overflow: orientation === 'portrait' && !isHomePage ? 'auto' : 'hidden',
+        overflow: orientation === 'portrait' && !isHomePage ? 'scroll' : 'hidden',
       }}
     >
       {currentView === 'home' && (
@@ -706,10 +706,13 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
             display: 'grid',
             placeItems: orientation === 'portrait' ? 'end center' : 'center',
             maxWidth: '100%',
+            maxHeight: orientation === 'landscape' && !isHomePage ? '80vh' : '100%',
             width: '100%',
             height: '100%',
-            alignSelf: orientation === 'portrait' ? 'end' : 'center',
-            paddingBottom: orientation === 'portrait' ? '2rem' : 0,
+            overflowX: 'hidden', // this is only on desktop landscape where it works correctly
+            overflowY: 'scroll', // this is only on desktop landscape where it works correctly
+            alignSelf: orientation === 'portrait' ? 'start' : 'center',
+            paddingBottom: (orientation === 'portrait') || (orientation === 'landscape' && !isHomePage) ? '2rem' : 0,
           }}
         >
           {rightChildren}

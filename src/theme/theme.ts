@@ -638,6 +638,8 @@ export const lightTheme: IExtendedTheme = createExtendedTheme(
       neutralDark: '#201F1E', // Very dark gray
       neutralLight: '#FFFFFF', // White
       accent: '#6B89A8',
+      black: '#000000',
+      white: '#FFFFFF',
     },
     semanticColors: {
       bodyText: '#323130',
@@ -681,6 +683,8 @@ export const darkTheme: IExtendedTheme = createExtendedTheme(
       neutralDark: '#201F1E',
       neutralLight: '#292827',
       accent: '#CAD9F2',
+      black: '#000000',
+      white: '#FFFFFF',
     },
     semanticColors: {
       bodyText: '#FFFFFF',
@@ -804,6 +808,8 @@ export const protanopiaTheme: IExtendedTheme = createExtendedTheme(
       neutralDark: '#004578',
       neutralLight: '#f3f2f1',
       accent: '#A5C0E1',
+      black: '#000000',
+      white: '#FFFFFF',
     },
     semanticColors: {
       bodyText: '#333333',
@@ -847,6 +853,8 @@ export const deuteranopiaTheme: IExtendedTheme = createExtendedTheme(
       neutralDark: '#004578',
       neutralLight: '#f3f2f1',
       accent: '#4894FE',
+      black: '#000000',
+      white: '#FFFFFF',
     },
     semanticColors: {
       bodyText: '#333333',
@@ -890,6 +898,8 @@ export const tritanopiaTheme: IExtendedTheme = createExtendedTheme(
       neutralDark: '#A4262C',
       neutralLight: '#f3f2f1',
       accent: '#107C10',
+      black: '#000000',
+      white: '#FFFFFF',
     },
     semanticColors: {
       bodyText: '#333333',
@@ -933,6 +943,8 @@ export const grayscaleTheme: IExtendedTheme = createExtendedTheme(
       neutralDark: '#1A1A1A', // Dark text
       neutralLight: '#FFFFFF', // Light text
       accent: '#808080', // Accent elements
+      black: '#000000',
+      white: '#FFFFFF',
     },
     semanticColors: {
       bodyText: '#000000',
