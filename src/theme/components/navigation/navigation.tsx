@@ -87,10 +87,14 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, title }) => {
 
   const modalStyles = {
     root: {
+      position: 'fixed' as const,
+      top: 0,
+      right: isLeftHanded ? 'auto' : 0,
+      left: isLeftHanded ? 0 : 'auto',
       transform: isOpen
         ? 'translateX(0)'
         : `translateX(${isLeftHanded ? '-100%' : '100%'})`,
-      transition: 'all 0.3s ease-in-out',
+      transition: 'transform 0.3s ease-in-out',
       background: theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
       zIndex: theme.zIndices.menu,
       boxShadow: theme.shadows.menu,
@@ -99,6 +103,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, title }) => {
       display: 'flex',
       flexDirection: 'column' as const,
       direction: readingDirection,
+      pointerEvents: isOpen ? ('auto' as const) : ('none' as const),
     },
     backdrop: {
       position: 'fixed' as const,
@@ -121,21 +126,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children, title }) => {
   return (
     <>
       <div style={modalStyles.backdrop} onClick={onClose} />
-      <GridContainer
-        display='flex'
-        flexDirection='column'
-        position='fixed'
-        top={0}
-        right={isLeftHanded ? 'auto' : 0}
-        left={isLeftHanded ? 0 : 'auto'}
-        height='100vh'
-        style={{
-          ...modalStyles.root,
-          transition: 'all 0.3s ease-in-out, transform 0.3s ease-in-out',
-        }}
-      >
-        {children}
-      </GridContainer>
+      <div style={modalStyles.root}>{children}</div>
     </>
   );
 };
@@ -388,7 +379,9 @@ const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
           ? title === 'Settings'
             ? 'right'
             : 'left'
-          : title === 'Settings' ? 'left' : 'right',
+          : title === 'Settings'
+            ? 'left'
+            : 'right',
     } as React.CSSProperties,
   };
 
