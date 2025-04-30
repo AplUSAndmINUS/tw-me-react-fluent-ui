@@ -829,15 +829,27 @@ export const Navigation: React.FC = () => {
         padding='2.5rem 1.5rem 1.5rem 1.5rem'
         style={{
           zIndex: theme.zIndices.menu + 1,
-          backgroundColor: isScrolledPast
-            ? 'rgba(255, 255, 255, 0.9)'
-            : 'transparent',
-          backdropFilter: isScrolledPast ? 'blur(10px)' : 'none',
-          transition: 'all 0.3s ease-in-out',
+          backgroundColor:
+            isScrolledPast && !activeModal
+              ? theme.isInverted
+                ? 'rgba(37, 37, 37, 0.9)'
+                : 'rgba(255, 255, 255, 0.8)'
+              : 'transparent',
+          backdropFilter:
+            isScrolledPast && !activeModal ? 'blur(10px)' : 'none',
+          transition: 'all 0.2s ease-in-out',
           direction: 'ltr',
         }}
       >
-        <h2 style={pageTitleStyles}>terence</h2>
+        <h2
+          style={{
+            ...pageTitleStyles,
+            opacity: isScrolledPast && !activeModal ? 1 : 0,
+            visibility: isScrolledPast && !activeModal ? 'visible' : 'hidden',
+          }}
+        >
+          terence
+        </h2>
         <div style={{ display: 'flex', flexDirection: 'row', gap: '1rem' }}>
           {theme.themeMode !== 'high-contrast' &&
             (activeModal === null || !isMobile) &&
@@ -859,7 +871,8 @@ export const Navigation: React.FC = () => {
                   iconName={theme.isInverted ? 'Contrast' : 'Light'}
                   size='large'
                   color={
-                    currentView === 'home' && !activeModal
+                    (currentView === 'home' && !activeModal) ||
+                    (!isScrolledPast && currentView !== 'home')
                       ? theme.palette.white
                       : theme.palette.themePrimary
                   }
@@ -885,7 +898,9 @@ export const Navigation: React.FC = () => {
                     color:
                       currentView === 'home' && !activeModal
                         ? theme.palette.white
-                        : theme.palette.themePrimary,
+                        : !isScrolledPast && currentView !== 'home'
+                          ? theme.palette.white
+                          : theme.palette.themePrimary,
                     backgroundColor: 'transparent',
                     padding: '0',
                   }}
@@ -907,7 +922,8 @@ export const Navigation: React.FC = () => {
               size='large'
               color={
                 theme.themeMode === 'high-contrast' ||
-                (currentView === 'home' && !activeModal)
+                (currentView === 'home' && !activeModal) ||
+                (!isScrolledPast && currentView !== 'home')
                   ? theme.palette.white
                   : theme.palette.themePrimary
               }
@@ -930,7 +946,8 @@ export const Navigation: React.FC = () => {
                   'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
                 color:
                   theme.themeMode === 'high-contrast' ||
-                  (currentView === 'home' && !activeModal)
+                  (currentView === 'home' && !activeModal) ||
+                  (!isScrolledPast && currentView !== 'home')
                     ? theme.palette.white
                     : theme.palette.themePrimary,
                 backgroundColor:
@@ -959,7 +976,8 @@ export const Navigation: React.FC = () => {
               size='large'
               color={
                 theme.themeMode === 'high-contrast' ||
-                (currentView === 'home' && !activeModal)
+                (currentView === 'home' && !activeModal) ||
+                (!isScrolledPast && currentView !== 'home')
                   ? theme.palette.white
                   : theme.palette.themePrimary
               }
@@ -985,7 +1003,8 @@ export const Navigation: React.FC = () => {
                   'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
                 color:
                   theme.themeMode === 'high-contrast' ||
-                  (currentView === 'home' && !activeModal)
+                  (currentView === 'home' && !activeModal) ||
+                  (!isScrolledPast && currentView !== 'home')
                     ? theme.palette.white
                     : theme.palette.themePrimary,
                 backgroundColor:
@@ -1015,7 +1034,8 @@ export const Navigation: React.FC = () => {
                 transition:
                   'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
                 color:
-                  theme.themeMode === 'high-contrast'
+                  theme.themeMode === 'high-contrast' ||
+                  (!isScrolledPast && currentView !== 'home')
                     ? theme.palette.white
                     : theme.palette.themePrimary,
                 backgroundColor:
