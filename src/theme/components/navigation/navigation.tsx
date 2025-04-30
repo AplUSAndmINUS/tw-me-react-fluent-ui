@@ -13,6 +13,7 @@ import { useIsMobile, useIsPortrait } from '../../hooks/useMediaQuery';
 import { useHoverState, useMultiHoverState } from '../../hooks/useHoverState';
 import { useAppTheme } from '../../ThemeProvider';
 import { ThemeMode } from '../../theme';
+import { useNavigationColor } from '../../hooks/useNavigationColor';
 
 // Components
 import { GridContainer } from '../../layouts/grid-components';
@@ -815,6 +816,26 @@ export const Navigation: React.FC = () => {
     visibility: isScrolledPast ? 'visible' : 'hidden',
   } as React.CSSProperties;
 
+  const themeColors = useNavigationColor({
+    isActiveModal: activeModal !== null,
+  });
+  const themeHoverColors = useNavigationColor({
+    isActiveModal: activeModal !== null,
+    isHovered: isThemeHovered,
+  });
+  const settingsColors = useNavigationColor({
+    isActiveModal: activeModal !== null,
+    isHovered: isSettingsHovered,
+  });
+  const menuColors = useNavigationColor({
+    isActiveModal: activeModal !== null,
+    isHovered: isMenuHovered,
+  });
+  const menuCloseColors = useNavigationColor({
+    isActiveModal: activeModal === 'menu',
+    isHovered: isMenuHovered,
+  });
+
   return (
     <>
       <GridContainer
@@ -871,12 +892,7 @@ export const Navigation: React.FC = () => {
                 <FluentIcon
                   iconName={theme.isInverted ? 'Contrast' : 'Light'}
                   size='large'
-                  color={
-                    (currentView === 'home' && !activeModal) ||
-                    (!isScrolledPast && currentView !== 'home' && isPortrait)
-                      ? theme.palette.white
-                      : theme.palette.themePrimary
-                  }
+                  color={themeColors.iconColor}
                   style={{
                     ...menuStyles.menuIcon,
                     transform: `${theme.isInverted ? 'scale(1)' : 'scale(1.15)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
@@ -896,14 +912,9 @@ export const Navigation: React.FC = () => {
                     visibility: isThemeHovered ? 'visible' : 'hidden',
                     transition:
                       'opacity 0.3s ease-in-out, visibility 0.3s ease-in-out',
-                    color:
-                      currentView === 'home' && !activeModal
-                        ? theme.palette.white
-                        : !isScrolledPast && currentView !== 'home' && isPortrait
-                          ? theme.palette.white
-                          : theme.palette.themePrimary,
-                    backgroundColor: 'transparent',
-                    padding: '0',
+                    color: themeHoverColors.textColor,
+                    backgroundColor: themeHoverColors.backgroundColor,
+                    padding: themeHoverColors.padding,
                   }}
                 >
                   {themeMode !== 'light' && themeMode !== 'dark'
@@ -921,13 +932,7 @@ export const Navigation: React.FC = () => {
             <FluentIcon
               iconName={activeModal === 'settings' ? 'ChromeClose' : 'Settings'}
               size='large'
-              color={
-                theme.themeMode === 'high-contrast' ||
-                (currentView === 'home' && !activeModal) ||
-                (!isScrolledPast && currentView !== 'home' && isPortrait)
-                  ? theme.palette.white
-                  : theme.palette.themePrimary
-              }
+              color={settingsColors.iconColor}
               style={{
                 ...menuStyles.menuIcon,
                 transform: `${isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)'} ${activeModal === 'settings' ? 'rotate(180deg)' : 'rotate(0)'}`,
@@ -945,20 +950,9 @@ export const Navigation: React.FC = () => {
                 visibility: isSettingsHovered ? 'visible' : 'hidden',
                 transition:
                   'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-                color:
-                  theme.themeMode === 'high-contrast' ||
-                  (currentView === 'home' && !activeModal) ||
-                  (!isScrolledPast && currentView !== 'home' && isPortrait)
-                    ? theme.palette.white
-                    : theme.palette.themePrimary,
-                backgroundColor:
-                  theme.themeMode === 'high-contrast' && isSettingsHovered
-                    ? theme.palette.black
-                    : 'transparent',
-                padding:
-                  theme.themeMode === 'high-contrast' && isSettingsHovered
-                    ? '4px 8px'
-                    : '0',
+                color: settingsColors.textColor,
+                backgroundColor: settingsColors.backgroundColor,
+                padding: settingsColors.padding,
               }}
             >
               Settings
@@ -975,13 +969,7 @@ export const Navigation: React.FC = () => {
                 activeModal === 'menu' ? 'ChromeClose' : 'GlobalNavButton'
               }
               size='large'
-              color={
-                theme.themeMode === 'high-contrast' ||
-                (currentView === 'home' && !activeModal) ||
-                (!isScrolledPast && currentView !== 'home' && isPortrait)
-                  ? theme.palette.white
-                  : theme.palette.themePrimary
-              }
+              color={menuColors.iconColor}
               style={{
                 ...menuStyles.menuIcon,
                 transform: `${isMenuHovered ? 'scale(1.3)' : 'scale(1.15)'} ${activeModal === 'menu' ? 'rotate(180deg)' : 'rotate(0)'}`,
@@ -1002,20 +990,9 @@ export const Navigation: React.FC = () => {
                     : 'hidden',
                 transition:
                   'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-                color:
-                  theme.themeMode === 'high-contrast' ||
-                  (currentView === 'home' && !activeModal) ||
-                  (!isScrolledPast && currentView !== 'home' && isPortrait)
-                    ? theme.palette.white
-                    : theme.palette.themePrimary,
-                backgroundColor:
-                  theme.themeMode === 'high-contrast' && isMenuHovered
-                    ? theme.palette.black
-                    : 'transparent',
-                padding:
-                  theme.themeMode === 'high-contrast' && isMenuHovered
-                    ? '4px 8px'
-                    : '0',
+                color: menuColors.textColor,
+                backgroundColor: menuColors.backgroundColor,
+                padding: menuColors.padding,
               }}
             >
               Menu
@@ -1034,19 +1011,9 @@ export const Navigation: React.FC = () => {
                     : 'hidden',
                 transition:
                   'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-                color:
-                  theme.themeMode === 'high-contrast' ||
-                  (!isScrolledPast && currentView !== 'home' && isPortrait)
-                    ? theme.palette.white
-                    : theme.palette.themePrimary,
-                backgroundColor:
-                  theme.themeMode === 'high-contrast' && isMenuHovered
-                    ? theme.palette.black
-                    : 'transparent',
-                padding:
-                  theme.themeMode === 'high-contrast' && isMenuHovered
-                    ? '4px 8px'
-                    : '0',
+                color: menuCloseColors.textColor,
+                backgroundColor: menuCloseColors.backgroundColor,
+                padding: menuCloseColors.padding,
               }}
             >
               Close
