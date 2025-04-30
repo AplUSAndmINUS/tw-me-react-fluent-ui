@@ -8,7 +8,7 @@ type MediaQueryComparison =
   | 'greater-than-or-equal'
   | 'less-than-or-equal'
   | 'equal';
-type ScreenSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
+type ScreenSize = 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 
 const getMediaQuery = (
   screen: ScreenSize,
@@ -26,8 +26,8 @@ const getMediaQuery = (
     case 'less-than-or-equal':
       return `(max-width: ${breakpoint}px)`;
     case 'equal':
-      if (screen === 'xs') {
-        return `(max-width: ${breakpoints.sm - 1}px)`;
+      if (screen === 'xxs') {
+        return `(max-width: ${breakpoints.xs - 1}px)`;
       }
       const nextBreakpoint = Object.entries(breakpoints).find(
         ([key]) => key === screen
@@ -87,6 +87,10 @@ export const useWindowSize = () => {
 
 export const useIsMobile = () => {
   return useMediaQuery(`(max-width: ${breakpoints.sm - 1}px)`);
+};
+
+export const useIsSmallMobile = () => {
+  return useMediaQuery(`(max-width: ${breakpoints.xs - 1}px)`);
 };
 
 export const useIsTablet = () => {

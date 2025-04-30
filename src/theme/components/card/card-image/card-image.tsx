@@ -2,7 +2,7 @@ import React from 'react';
 import { mergeStyles } from '@fluentui/react';
 
 import { useAppTheme } from '../../../ThemeProvider';
-import { useIsMobile } from '../../../hooks/useMediaQuery';
+import { useIsMobile, useIsSmallMobile } from '../../../hooks/useMediaQuery';
 import useIsTextColorLight from '../../../hooks/useIsTextColorLight';
 import LineSpinner from '../../loading-spinner/loading-spinner';
 import { createTypographyStyles } from '../../../styles/typography-styles';
@@ -20,6 +20,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
 }) => {
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
+  const isSmallMobile = useIsSmallMobile();
   const { isLoading, isLight } = useIsTextColorLight(
     image ||
       'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
@@ -30,10 +31,10 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const cardClass = mergeStyles({
     position: 'relative',
     overflow: 'hidden',
-    height: isMobile ? '50vh' : '425px',
-    width: '100%',
+    height: isSmallMobile ? '60vh' : isMobile ? '50vh' : '425px',
+    width: isSmallMobile ? '95%' : '100%',
     maxWidth: '450px',
-    aspectRatio: isMobile ? '4/5' : '3/4',
+    aspectRatio: isSmallMobile ? '5/6' : isMobile ? '4/5' : '3/4',
     backgroundColor: theme.palette.neutralLighter,
     borderRadius: 0,
     containerType: 'inline-size',
@@ -69,8 +70,8 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     root: {
       ...typographyStyles.cardImageText,
       position: 'absolute' as const,
-      bottom: isMobile ? '1.5rem' : '2rem',
-      left: isMobile ? '1.5rem' : '2rem',
+      bottom: isSmallMobile ? '1rem' : isMobile ? '1.5rem' : '2rem',
+      left: isSmallMobile ? '1rem' : isMobile ? '1.5rem' : '2rem',
       zIndex: theme.zIndices.above,
       color: isLight ? theme.palette.black : theme.palette.white,
     },

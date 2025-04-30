@@ -31,7 +31,8 @@ export const BASE_FONT_SIZE = 16;
 
 // Breakpoints in pixels
 export const breakpoints = {
-  xs: 0, // mobile
+  xxs: 0, // small mobile
+  xs: 400, // mobile
   sm: 576, // small tablet
   md: 768, // tablet
   lg: 1024, // small desktop / iPad Pro
@@ -41,6 +42,7 @@ export const breakpoints = {
 
 // Media queries
 export const mediaQueries = {
+  xxs: `(min-width: ${breakpoints.xxs}px) and (max-width: ${breakpoints.xs - 1}px)`,
   xs: `(min-width: ${breakpoints.xs}px) and (max-width: ${breakpoints.sm - 1}px)`,
   sm: `(min-width: ${breakpoints.sm}px) and (max-width: ${breakpoints.md - 1}px)`,
   md: `(min-width: ${breakpoints.md}px) and (max-width: ${breakpoints.lg - 1}px)`,
@@ -422,7 +424,7 @@ export const typography = {
     text: '1px 2px 3px rgba(0, 0, 0, 0.9)',
     textBig: '2px 4px 4px rgba(0, 0, 0, 0.5)',
     card: '0px 3px 3px 0px rgba(0, 0, 0, 0.5)',
-    cardImage: '2px 2px rgba(0, 0, 0, 0.9)'
+    cardImage: '2px 2px rgba(0, 0, 0, 0.9)',
   },
   getFontVariationSettings: (
     weight: number = 400,
@@ -541,6 +543,7 @@ export const useSpacing = (size: keyof typeof spacing) => spacing[size];
 export const responsiveValue = (
   theme: IExtendedTheme,
   values: {
+    xxs?: keyof typeof spacing;
     xs?: keyof typeof spacing;
     sm?: keyof typeof spacing;
     md?: keyof typeof spacing;
@@ -551,6 +554,7 @@ export const responsiveValue = (
 ) => {
   const styles: any = {};
 
+  if (values.xxs) styles.xxs = theme.spacing[values.xxs];
   if (values.xs) styles.xs = theme.spacing[values.xs];
   if (values.sm) styles.sm = theme.spacing[values.sm];
   if (values.md) styles.md = theme.spacing[values.md];
@@ -1167,6 +1171,15 @@ export const applyThemeToDocument = (themeMode: ThemeMode) => {
 };
 
 export type ResponsiveTypographyProps = {
+  xxs?:
+    | 'clamp'
+    | 'clamp2'
+    | 'clamp3'
+    | 'clamp4'
+    | 'clamp5'
+    | 'clamp6'
+    | 'clamp7'
+    | 'clamp8';
   xs?:
     | 'clamp'
     | 'clamp2'
@@ -1224,6 +1237,7 @@ export type ResponsiveTypographyProps = {
 };
 
 export const getResponsiveTypography = ({
+  xxs,
   xs,
   sm,
   md,
@@ -1233,8 +1247,13 @@ export const getResponsiveTypography = ({
 }: ResponsiveTypographyProps) => {
   const styles: { [key: string]: any } = {};
 
-  if (xs) {
+  if (xxs) {
     styles['@media (min-width: 0)'] = {
+      fontSize: typography.fontSizes[xxs],
+    };
+  }
+  if (xs) {
+    styles['@media (min-width: 400px)'] = {
       fontSize: typography.fontSizes[xs],
     };
   }
