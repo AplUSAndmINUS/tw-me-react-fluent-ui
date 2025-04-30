@@ -20,6 +20,11 @@ export const useNavigationColor = ({
   const orientation = useDeviceOrientation();
 
   const shouldUseWhiteColor = () => {
+    // If modal is active, never use white
+    if (isActiveModal) {
+      return false;
+    }
+
     // High contrast mode always uses white
     if (theme.themeMode === 'high-contrast') {
       return true;
