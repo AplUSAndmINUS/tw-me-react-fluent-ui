@@ -1,3 +1,5 @@
+@use 'sass:map';
+
 // Breakpoints
 $breakpoints: (
   'xs': 0,
@@ -22,9 +24,18 @@ $component-sizes: (
   xxl: clamp(60cqi, 70cqi, 80cqi),
 );
 
-// Media query mixins
-@use 'sass:map';
+// Scrolling behavior
+html,
+body {
+  height: 100%;
 
+  &.allow-vertical-scroll {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+// Media query mixins
 @mixin media-up($breakpoint) {
   @media (min-width: map.get($breakpoints, $breakpoint)) {
     @content;
@@ -415,7 +426,7 @@ $component-sizes: (
   // Desktop (1x2 with max-width)
   @include media-up('lg') {
     gap: 2rem;
-    max-width: map.get($breakpoints, 'xl');
+    max-width: map.get($breakpoints, 'xxl');
     margin: 0 auto;
     padding: 2rem;
 

@@ -454,6 +454,25 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   const { filter } = useColorVisionFilter();
   const isXLScreen = useIsLargeDesktop();
 
+  // Handle body scrolling class for mobile portrait scrolling
+  React.useEffect(() => {
+    const body = document.body;
+    const html = document.documentElement;
+
+    if (orientation === 'portrait' && !isHomePage) {
+      body.classList.add('allow-vertical-scroll');
+      html.classList.add('allow-vertical-scroll');
+    } else {
+      body.classList.remove('allow-vertical-scroll');
+      html.classList.remove('allow-vertical-scroll');
+    }
+
+    return () => {
+      body.classList.remove('allow-vertical-scroll');
+      html.classList.remove('allow-vertical-scroll');
+    };
+  }, [orientation, isHomePage]);
+
   // Handle route changes
   React.useEffect(() => {
     setIsEntering(true);
@@ -596,7 +615,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
       style={{
         position: 'relative',
         minHeight: '100vh',
-        minWidth: '100vw',
+        width: '100%',
         padding: nested
           ? undefined
           : orientation === 'portrait'
@@ -606,8 +625,8 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
               : '2rem',
         gap: orientation === 'portrait' ? '0' : '2rem',
         gridTemplateRows:
-          orientation === 'portrait' && !isHomePage ? '33% 67%' : 'auto',
-        overflow: orientation === 'portrait' && !isHomePage ? 'scroll' : 'hidden',
+          orientation === 'portrait' && !isHomePage ? 'auto auto' : 'auto',
+        overflow: 'hidden',
       }}
     >
       {currentView === 'home' && (
@@ -683,9 +702,10 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
                 ? 'right'
                 : 'left',
             maxWidth: '100%',
-            height: '100%',
+            height: 'auto',
             display: 'grid',
             placeItems: 'center',
+            paddingBottom: orientation === 'portrait' ? '2rem' : 0,
           }}
         >
           <div style={{ maxWidth: '100%', height: 'auto' }}>{leftChildren}</div>
@@ -704,15 +724,18 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
                 ? 'right'
                 : 'left',
             display: 'grid',
-            placeItems: orientation === 'portrait' ? 'end center' : 'center',
+            placeItems:
+              orientation === 'portrait'
+                ? isHomePage
+                  ? 'end center'
+                  : 'start center'
+                : 'center',
             maxWidth: '100%',
-            maxHeight: orientation === 'landscape' && !isHomePage ? '80vh' : '100%',
             width: '100%',
-            height: '100%',
-            overflowX: 'hidden', // this is only on desktop landscape where it works correctly
-            overflowY: 'scroll', // this is only on desktop landscape where it works correctly
-            alignSelf: orientation === 'portrait' ? 'start' : 'center',
-            paddingBottom: (orientation === 'portrait') || (orientation === 'landscape' && !isHomePage) ? '2rem' : 0,
+            height: orientation === 'portrait' ? 'auto' : '100vh',
+            overflowY: orientation === 'portrait' ? 'visible' : 'auto',
+            overflowX: 'hidden',
+            paddingBottom: orientation === 'portrait' ? '2rem' : 0,
           }}
         >
           {rightChildren}
