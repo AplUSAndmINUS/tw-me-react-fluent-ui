@@ -4,6 +4,7 @@ import { useAppTheme } from '../../theme/ThemeProvider';
 import {
   useDeviceOrientation,
   useIsMobile,
+  useIsSmallMobile,
 } from '../../theme/hooks/useMediaQuery';
 import { useUserPreferencesStore } from '../../store/store-specs/userPreferencesStore';
 import {
@@ -23,6 +24,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
     false,
     false,
   ]);
+  const isSmallMobile = useIsSmallMobile();
 
   const tidycalButton = () => {
     const url = 'https://tidycal.com/terencewaters';
@@ -150,7 +152,12 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
           transform: 'translateX(-20px)',
           ...(animateHeader && animationStyles.slideInRight),
           ...(orientation === 'portrait' && {
-            fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
+            ...(isSmallMobile && {
+              fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
+            }),
+            ...(!isSmallMobile && {
+              fontSize: 'clamp(2rem, 4cqi, 3rem)',
+            }),
           }),
           ...(orientation === 'square' && {
             fontSize: 'clamp(2rem, 6cqi, 3rem)',
@@ -169,7 +176,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
         style={{
           ...theme.typography.fonts.h1,
           color: theme.palette.neutralLighterAlt,
-          marginBottom: `${orientation === 'mobile-landscape' ? theme.spacing.xxs : theme.spacing.s}`,
+          marginBottom: `${orientation === 'mobile-landscape' || isSmallMobile ? theme.spacing.xxs : theme.spacing.s}`,
           fontSize: theme.typography.fonts.h1.fontSize,
           textShadow: theme.typography.textShadows.textBig,
           opacity: 0,
@@ -215,8 +222,8 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
 
       <div
         style={{
-          marginTop: `${orientation === 'mobile-landscape' ? theme.spacing.xxs : theme.spacing.m}`,
-          marginBottom: `${orientation === 'mobile-landscape' ? theme.spacing.xxs : theme.spacing.l}`,
+          marginTop: `${orientation === 'mobile-landscape' || isSmallMobile ? theme.spacing.xxs : theme.spacing.m}`,
+          marginBottom: `${orientation === 'mobile-landscape' || isSmallMobile ? theme.spacing.xxs : theme.spacing.l}`,
         }}
       >
         <h2
@@ -230,7 +237,12 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
             fontWeight: theme.typography.fontWeights.extraLight,
             fontSize: theme.typography.fonts.homeH3.fontSize,
             ...(orientation === 'portrait' && {
-              fontSize: 'clamp(2rem, 4cqi, 3rem)',
+              ...(isSmallMobile && {
+                fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
+              }),
+              ...(!isSmallMobile && {
+                fontSize: 'clamp(2rem, 4cqi, 3rem)',
+              }),
             }),
             ...(orientation === 'square' && {
               fontSize: 'clamp(2rem, 6cqi, 3rem)',
@@ -286,7 +298,12 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
             animationDelay: '1.5s',
           }),
           ...(orientation === 'portrait' && {
-            fontSize: 'clamp(1.2rem, 3.2cqi, 1.8rem)',
+            ...(isSmallMobile && {
+              fontSize: 'clamp(1rem, 3cqi, 1.5rem)',
+            }),
+            ...(!isSmallMobile && {
+              fontSize: 'clamp(1.2rem, 3.2cqi, 1.8rem)',
+            }),
           }),
           ...(orientation === 'square' && {
             fontSize: 'clamp(1.5rem, 3.7cqi, 2rem)',

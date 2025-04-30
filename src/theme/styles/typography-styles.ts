@@ -8,7 +8,7 @@ export const createTypographyStyles = (theme: IExtendedTheme) => ({
       ? theme.palette.white
       : theme.palette.black,
     fontFamily: theme.typography.fonts.h2.fontFamily,
-    fontSize: 'clamp(4rem, 3vh, 5rem)',
+    fontSize: window.innerWidth < theme.breakpoints.xxs ? 'clamp(2rem, 3vh, 3rem)' : 'clamp(4rem, 3vh, 5rem)',
     fontWeight: theme.typography.fontWeights.thin,
     fontVariationSettings: "'wght' 300, 'wdth' 100, 'slnt' 0",
     letterSpacing: theme.typography.fonts.h2.letterSpacing,
@@ -22,7 +22,7 @@ export const createTypographyStyles = (theme: IExtendedTheme) => ({
   modalTitle: {
     color: theme.palette.neutralPrimary,
     fontFamily: theme.typography.fonts.h2.fontFamily,
-    fontSize: 'clamp(3rem, 3vh, 4.5rem)',
+    fontSize: window.innerWidth < theme.breakpoints.xxs ? 'clamp(2rem, 3vh, 3rem)' : 'clamp(3rem, 3vh, 4.5rem)',
     fontWeight: theme.typography.fontWeights.thin,
     letterSpacing: theme.typography.fonts.h2.letterSpacing,
     lineHeight: theme.typography.lineHeights.tight,
@@ -30,7 +30,7 @@ export const createTypographyStyles = (theme: IExtendedTheme) => ({
   } as CSSProperties,
 
   cardImageText: {
-    fontSize: 'clamp(4rem, 4cqi, 6rem)',
+    fontSize: window.innerWidth < theme.breakpoints.xxs ? 'clamp(2rem, 4cqi, 3rem)' : 'clamp(4rem, 4cqi, 6rem)',
     fontWeight: theme.typography.fontWeights.thin,
     textTransform: 'lowercase' as const,
     fontVariationSettings: "'wght' 200, 'wdth' 100, 'slnt' 0",
