@@ -9,7 +9,7 @@ import {
 import { useUserPreferencesStore } from '../../../store/store-specs/userPreferencesStore';
 
 // Hooks & Theme
-import { useIsMobile } from '../../hooks/useMediaQuery';
+import { useIsMobile, useIsPortrait } from '../../hooks/useMediaQuery';
 import { useHoverState, useMultiHoverState } from '../../hooks/useHoverState';
 import { useAppTheme } from '../../ThemeProvider';
 import { ThemeMode } from '../../theme';
@@ -709,6 +709,7 @@ export const Navigation: React.FC = () => {
   const {
     preferences: { backgroundImage },
   } = useUserPreferencesStore();
+  const isPortrait = useIsPortrait();
 
   const { theme, readingDirection, layoutPreference, setThemeMode, themeMode } =
     useAppTheme();
@@ -872,7 +873,7 @@ export const Navigation: React.FC = () => {
                   size='large'
                   color={
                     (currentView === 'home' && !activeModal) ||
-                    (!isScrolledPast && currentView !== 'home')
+                    (!isScrolledPast && currentView !== 'home' && isPortrait)
                       ? theme.palette.white
                       : theme.palette.themePrimary
                   }
@@ -898,7 +899,7 @@ export const Navigation: React.FC = () => {
                     color:
                       currentView === 'home' && !activeModal
                         ? theme.palette.white
-                        : !isScrolledPast && currentView !== 'home'
+                        : !isScrolledPast && currentView !== 'home' && isPortrait
                           ? theme.palette.white
                           : theme.palette.themePrimary,
                     backgroundColor: 'transparent',
@@ -923,7 +924,7 @@ export const Navigation: React.FC = () => {
               color={
                 theme.themeMode === 'high-contrast' ||
                 (currentView === 'home' && !activeModal) ||
-                (!isScrolledPast && currentView !== 'home')
+                (!isScrolledPast && currentView !== 'home' && isPortrait)
                   ? theme.palette.white
                   : theme.palette.themePrimary
               }
@@ -947,7 +948,7 @@ export const Navigation: React.FC = () => {
                 color:
                   theme.themeMode === 'high-contrast' ||
                   (currentView === 'home' && !activeModal) ||
-                  (!isScrolledPast && currentView !== 'home')
+                  (!isScrolledPast && currentView !== 'home' && isPortrait)
                     ? theme.palette.white
                     : theme.palette.themePrimary,
                 backgroundColor:
@@ -977,7 +978,7 @@ export const Navigation: React.FC = () => {
               color={
                 theme.themeMode === 'high-contrast' ||
                 (currentView === 'home' && !activeModal) ||
-                (!isScrolledPast && currentView !== 'home')
+                (!isScrolledPast && currentView !== 'home' && isPortrait)
                   ? theme.palette.white
                   : theme.palette.themePrimary
               }
@@ -1004,7 +1005,7 @@ export const Navigation: React.FC = () => {
                 color:
                   theme.themeMode === 'high-contrast' ||
                   (currentView === 'home' && !activeModal) ||
-                  (!isScrolledPast && currentView !== 'home')
+                  (!isScrolledPast && currentView !== 'home' && isPortrait)
                     ? theme.palette.white
                     : theme.palette.themePrimary,
                 backgroundColor:
@@ -1035,7 +1036,7 @@ export const Navigation: React.FC = () => {
                   'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
                 color:
                   theme.themeMode === 'high-contrast' ||
-                  (!isScrolledPast && currentView !== 'home')
+                  (!isScrolledPast && currentView !== 'home' && isPortrait)
                     ? theme.palette.white
                     : theme.palette.themePrimary,
                 backgroundColor:
