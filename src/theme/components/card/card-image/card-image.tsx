@@ -6,7 +6,7 @@ import { useIsMobile, useIsSmallMobile } from '../../../hooks/useMediaQuery';
 import useIsTextColorLight from '../../../hooks/useIsTextColorLight';
 import LineSpinner from '../../loading-spinner/loading-spinner';
 import { createTypographyStyles } from '../../../styles/typography-styles';
-
+import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
 interface ImageCardProps {
   altText?: string;
   image?: string;
@@ -21,6 +21,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
   const isSmallMobile = useIsSmallMobile();
+  const { filter } = useColorVisionFilter();
   const { isLoading, isLight } = useIsTextColorLight(
     image ||
       'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
@@ -31,7 +32,11 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const cardClass = mergeStyles({
     position: 'relative',
     overflow: 'hidden',
-    height: isSmallMobile ? '60vh' : isMobile ? '50vh' : '425px',
+    height: isSmallMobile
+      ? 'min(60vh, 425px)'
+      : isMobile
+        ? 'min(50vh, 425px)'
+        : '425px',
     width: isSmallMobile ? '95%' : '100%',
     maxWidth: '450px',
     aspectRatio: isSmallMobile ? '5/6' : isMobile ? '4/5' : '3/4',
@@ -64,6 +69,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     objectFit: 'cover',
     objectPosition: 'center center',
     display: 'block',
+    filter: filter,
   });
 
   const textStyles = {

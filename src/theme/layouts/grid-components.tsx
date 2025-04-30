@@ -614,7 +614,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
       display='grid'
       style={{
         position: 'relative',
-        minHeight: '100vh',
+        minHeight: orientation === 'landscape' ? 'min(100vh, 800px)' : '100vh',
         width: '100%',
         padding: nested
           ? undefined
@@ -732,10 +732,10 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
                 : 'center',
             maxWidth: '100%',
             width: '100%',
-            height: orientation === 'portrait' ? 'auto' : '100vh',
+            height: orientation === 'portrait' ? 'auto' : 'min(100vh, 800px)',
             overflowY: orientation === 'portrait' ? 'visible' : 'auto',
             overflowX: 'hidden',
-            paddingBottom: orientation === 'portrait' ? '2rem' : 0,
+            paddingBottom: orientation === 'portrait' ? '1rem' : 0,
           }}
         >
           {rightChildren}

@@ -348,6 +348,24 @@ body {
         }
       }
     }
+
+    .viewport-left {
+      width: 100%;
+      padding: 1rem;
+
+      &.fullscreen {
+        min-height: 50vh;
+      }
+    }
+
+    .viewport-right {
+      width: 100%;
+      padding: 0 !important;
+
+      &.fullscreen {
+        min-height: 50vh;
+      }
+    }
   }
 
   &.fullscreen {

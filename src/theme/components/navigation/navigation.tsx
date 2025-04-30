@@ -9,7 +9,7 @@ import {
 import { useUserPreferencesStore } from '../../../store/store-specs/userPreferencesStore';
 
 // Hooks & Theme
-import { useIsMobile, useIsSmallMobile } from '../../hooks/useMediaQuery';
+import { useIsLandscape, useIsMobile, useIsSmallMobile } from '../../hooks/useMediaQuery';
 import { useHoverState, useMultiHoverState } from '../../hooks/useHoverState';
 import { useAppTheme } from '../../ThemeProvider';
 import { ThemeMode } from '../../theme';
@@ -705,12 +705,13 @@ export const Navigation: React.FC = () => {
   const [isThemeHovered, themeHoverProps] = useHoverState();
   const [isSettingsHovered, settingsHoverProps] = useHoverState();
   const [isMenuHovered, menuHoverProps] = useHoverState();
+  const isLandscape = useIsLandscape();
   const isMobile = useIsMobile();
+  const isSmallMobile = useIsSmallMobile();
   const { currentView, navigateToView } = useNavigationStore();
   const {
     preferences: { backgroundImage },
   } = useUserPreferencesStore();
-  const isSmallMobile = useIsSmallMobile();
 
 
   const { theme, readingDirection, layoutPreference, setThemeMode, themeMode } =
@@ -849,7 +850,7 @@ export const Navigation: React.FC = () => {
         top={0}
         right={isLeftHanded ? 'auto' : 0}
         left={isLeftHanded ? 0 : 'auto'}
-        padding='2.5rem 1.5rem 1.5rem 1.5rem'
+        padding={isMobile && !isLandscape ? '2rem 2rem 1rem 1rem' : '2.5rem 1.5rem 1.5rem 1.5rem'}
         style={{
           zIndex: theme.zIndices.menu + 1,
           backgroundColor:
