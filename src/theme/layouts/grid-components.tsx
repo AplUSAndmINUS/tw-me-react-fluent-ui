@@ -623,7 +623,12 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
             : orientation === 'mobile-landscape'
               ? '1rem 0.5rem'
               : '2rem',
-        gap: orientation === 'portrait' ? '0' : '2rem',
+        gap:
+          orientation === 'portrait'
+            ? '0'
+            : orientation === 'mobile-landscape'
+              ? '0'
+              : '2rem',
         gridTemplateRows:
           orientation === 'portrait' && !isHomePage ? 'auto auto' : 'auto',
         overflow: 'hidden',
@@ -735,7 +740,9 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
             height: orientation === 'portrait' ? 'auto' : 'min(100vh, 800px)',
             overflowY: orientation === 'portrait' ? 'visible' : 'auto',
             overflowX: 'hidden',
-            paddingBottom: orientation === 'portrait' ? '1rem' : 0,
+            paddingTop:
+              orientation === 'mobile-landscape' && !isHomePage ? '5rem' : 0, // high padding to allow room for menu buttons
+            paddingBottom: orientation === 'portrait' ? '1rem' : orientation === 'mobile-landscape' ? '2rem' : 0,
           }}
         >
           {rightChildren}

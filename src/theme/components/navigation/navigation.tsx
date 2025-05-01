@@ -9,7 +9,12 @@ import {
 import { useUserPreferencesStore } from '../../../store/store-specs/userPreferencesStore';
 
 // Hooks & Theme
-import { useIsLandscape, useIsMobile, useIsSmallMobile } from '../../hooks/useMediaQuery';
+import {
+  useDeviceOrientation,
+  useIsLandscape,
+  useIsMobile,
+  useIsSmallMobile,
+} from '../../hooks/useMediaQuery';
 import { useHoverState, useMultiHoverState } from '../../hooks/useHoverState';
 import { useAppTheme } from '../../ThemeProvider';
 import { ThemeMode } from '../../theme';
@@ -413,6 +418,32 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
   );
   const [isSaving, setIsSaving] = React.useState(false);
   const [showSuccess, setShowSuccess] = React.useState(false);
+  const [isScrolledToBottom, setIsScrolledToBottom] = React.useState(false);
+  const scrollContainerRef = React.useRef<HTMLDivElement>(null);
+  const orientation = useDeviceOrientation();
+
+  // Add scroll detection
+  React.useEffect(() => {
+    const handleScroll = () => {
+      if (!scrollContainerRef.current) return;
+
+      const { scrollTop, scrollHeight, clientHeight } =
+        scrollContainerRef.current;
+      const isBottom = Math.abs(scrollHeight - clientHeight - scrollTop) < 10;
+      setIsScrolledToBottom(isBottom);
+    };
+
+    const scrollContainer = scrollContainerRef.current;
+    if (scrollContainer) {
+      scrollContainer.addEventListener('scroll', handleScroll);
+    }
+
+    return () => {
+      if (scrollContainer) {
+        scrollContainer.removeEventListener('scroll', handleScroll);
+      }
+    };
+  }, []);
 
   // Convert scale factor to percentage for the UI
   const fontSizePercentage = Math.round((preferences.fontScale || 1) * 100);
@@ -500,12 +531,13 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
         theme.themeMode === 'high-contrast'
           ? `2px solid ${theme.palette.white}`
           : 'none',
+      marginTop: orientation === 'mobile-landscape' && theme.breakpoints.md ? '-0.25rem' : '0', // moves the content up on mobile landscape
     },
     scrollContainer: {
       flex: '1 1 auto',
       overflowY: 'auto' as const,
       paddingInline: '2rem',
-      paddingBottom: '2rem',
+      paddingBottom: orientation === 'mobile-landscape' ? '4rem' : '2rem',
     },
     buttonsContainer: {
       display: 'flex',
@@ -518,6 +550,20 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
           : `1px solid ${theme.palette.themeSecondary}`,
       backgroundColor:
         theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
+      position:
+        orientation === 'mobile-landscape'
+          ? ('fixed' as const)
+          : ('relative' as const),
+      bottom: 0,
+      left: 0,
+      right: 0,
+      transform:
+        orientation === 'mobile-landscape'
+          ? `translateY(${isScrolledToBottom ? '0' : '100%'})`
+          : 'none',
+      transition: 'transform 0.3s ease-in-out',
+      opacity:
+        orientation === 'mobile-landscape' ? (isScrolledToBottom ? 1 : 0) : 1,
     },
     spinAnimation: {
       animation: `1s ${theme.animations.easing.smooth} infinite spin`,
@@ -571,7 +617,7 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
   return (
     <div style={settingsStyles.root}>
       <ModalTitle title='Settings' />
-      <div style={settingsStyles.scrollContainer}>
+      <div style={settingsStyles.scrollContainer} ref={scrollContainerRef}>
         <div style={settingsStyles.container}>
           <div style={settingsStyles.section}>
             <p style={settingsStyles.paragraph}>
@@ -705,6 +751,7 @@ export const Navigation: React.FC = () => {
   const [isThemeHovered, themeHoverProps] = useHoverState();
   const [isSettingsHovered, settingsHoverProps] = useHoverState();
   const [isMenuHovered, menuHoverProps] = useHoverState();
+  const orientation = useDeviceOrientation();
   const isLandscape = useIsLandscape();
   const isMobile = useIsMobile();
   const isSmallMobile = useIsSmallMobile();
@@ -712,7 +759,6 @@ export const Navigation: React.FC = () => {
   const {
     preferences: { backgroundImage },
   } = useUserPreferencesStore();
-
 
   const { theme, readingDirection, layoutPreference, setThemeMode, themeMode } =
     useAppTheme();
@@ -850,7 +896,13 @@ export const Navigation: React.FC = () => {
         top={0}
         right={isLeftHanded ? 'auto' : 0}
         left={isLeftHanded ? 0 : 'auto'}
-        padding={isMobile && !isLandscape ? '2rem 2rem 1rem 1rem' : '2.5rem 1.5rem 1.5rem 1.5rem'}
+        padding={
+          isMobile && !isLandscape
+            ? '2rem 2rem 1rem 1rem'
+            : orientation === 'mobile-landscape'
+              ? '1rem'
+              : '2.5rem 1.5rem 1.5rem 1.5rem'
+        }
         style={{
           zIndex: theme.zIndices.menu + 1,
           backgroundColor:
