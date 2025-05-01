@@ -41,7 +41,7 @@ export const NavigationSettings: React.FC<NavigationSettingsProps> = ({
     container: {
       display: 'flex',
       flexDirection: 'column' as const,
-      gap: '1rem',
+      gap: '2rem',
     },
   };
 

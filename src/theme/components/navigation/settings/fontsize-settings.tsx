@@ -64,6 +64,7 @@ export const createTypographyStyles = (theme: IExtendedTheme) => ({
     fontWeight: theme.typography.fontWeights.semiBold,
     letterSpacing: theme.typography.fonts.h3.letterSpacing,
     lineHeight: theme.typography.lineHeights.tight,
+    textShadow: 'none',
   } as CSSProperties,
 });
 
