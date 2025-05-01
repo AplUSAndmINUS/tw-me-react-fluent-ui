@@ -1,4 +1,5 @@
 import React from 'react';
+
 import { useColorVisionFilter } from '../hooks/useColorVisionFilter';
 import { IExtendedTheme, ThemeMode } from '../theme';
 import backgroundImageOneLandscape from '../../assets/images/HomePageCover4kLandscape.jpg';

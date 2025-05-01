@@ -1,0 +1,29 @@
+// src/theme/components/navigation/settings/LayoutSettings.tsx
+import React from 'react';
+
+import { useAppTheme } from '../../../ThemeProvider';
+import { FluentToggle } from '../../form-elements/toggle/toggle';
+
+export const LayoutSettings: React.FC = () => {
+  const {
+    layoutPreference,
+    readingDirection,
+    toggleLayoutPreference,
+    toggleReadingDirection,
+  } = useAppTheme();
+
+  return (
+    <>
+      <FluentToggle
+        label='Display content for left-handed people'
+        checked={layoutPreference === 'left-handed'}
+        onChange={toggleLayoutPreference}
+      />
+      <FluentToggle
+        label='Show content read right-to-left'
+        checked={readingDirection === 'rtl'}
+        onChange={toggleReadingDirection}
+      />
+    </>
+  );
+};

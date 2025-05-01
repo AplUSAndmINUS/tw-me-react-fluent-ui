@@ -1,4 +1,5 @@
 import React from 'react';
+
 import { useAppTheme } from '../ThemeProvider';
 import { useDeviceOrientation } from '../hooks/useMediaQuery';
 import { GridContainer } from './grid-components';

@@ -1,0 +1,37 @@
+import React from 'react';
+
+import { useAppTheme } from '../../ThemeProvider';
+import { createTypographyStyles } from './settings/fontsize-settings';
+
+const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
+  const { theme, readingDirection } = useAppTheme();
+  const typographyStyles = createTypographyStyles(theme);
+
+  const modalTitleStyles = {
+    root: {
+      padding:
+        'clamp(1.5rem, 1vh, 2rem) clamp(2rem, 1vh, 2rem) 1rem clamp(2rem, 1vh, 2rem)',
+      marginTop: 'clamp(5rem, 1vh, 5rem)',
+      marginBottom: 'clamp(0.5rem, 1vh, 1rem)',
+    },
+    menuTitle: {
+      ...typographyStyles.modalTitle,
+      textAlign:
+        readingDirection === 'rtl'
+          ? title === 'Settings'
+            ? 'right'
+            : 'left'
+          : title === 'Settings'
+            ? 'left'
+            : 'right',
+    } as React.CSSProperties,
+  };
+
+  return (
+    <div style={modalTitleStyles.root}>
+      <h2 style={modalTitleStyles.menuTitle}>{title}</h2>
+    </div>
+  );
+};
+
+export default ModalTitle;
