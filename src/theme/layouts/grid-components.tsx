@@ -544,9 +544,15 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   // Get grid template columns based on device and content
   const gridTemplateColumns = React.useMemo(() => {
     if (orientation === 'portrait') return '1fr';
+
+    // Special handling for home page in mobile landscape
+    if (isHomePage && orientation === 'mobile-landscape') {
+      return backgroundImage === 'one' ? '2fr 1fr' : '1fr 2fr';
+    }
+
     const finalColumns = columns || defaultColumns;
     return `${finalColumns.left}fr ${finalColumns.right}fr`;
-  }, [orientation, columns, defaultColumns]);
+  }, [orientation, columns, defaultColumns, isHomePage, backgroundImage]);
 
   // Determine which children to show based on layout
   const shouldShowLeftChildren = React.useMemo(() => {
@@ -631,7 +637,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
               : '2rem',
         gridTemplateRows:
           orientation === 'portrait' && !isHomePage ? 'auto auto' : 'auto',
-        overflow: 'hidden',
+        overflow: isHomePage && orientation === 'portrait' ? 'clip' : 'hidden',
       }}
     >
       {currentView === 'home' && (
@@ -709,8 +715,15 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
             maxWidth: '100%',
             height: 'auto',
             display: 'grid',
-            placeItems: 'center',
+            placeItems:
+              orientation === 'mobile-landscape' && isHomePage
+                ? 'center'
+                : 'center',
             paddingBottom: orientation === 'portrait' ? '2rem' : 0,
+            transform:
+              orientation === 'mobile-landscape' && isHomePage
+                ? 'scale(0.9)'
+                : 'none',
           }}
         >
           <div style={{ maxWidth: '100%', height: 'auto' }}>{leftChildren}</div>
@@ -721,7 +734,12 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           className='viewport-right'
           style={{
             ...(nested ? { padding: 0 } : {}),
-            ...(isEntering ? { animation: 'fadeIn 0.3s ease-in-out' } : {}),
+            ...(isEntering
+              ? {
+                  animation: 'fadeIn 0.3s ease-in-out',
+                  animationFillMode: 'forwards',
+                }
+              : {}),
             gridColumn: orientation === 'portrait' ? '1 / -1' : '2 / -1',
             textAlign: isHomePage
               ? 'center'
@@ -734,15 +752,30 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
                 ? isHomePage
                   ? 'end center'
                   : 'start center'
-                : 'center',
+                : orientation === 'mobile-landscape' && isHomePage
+                  ? 'center'
+                  : 'center',
             maxWidth: '100%',
             width: '100%',
             height: orientation === 'portrait' ? 'auto' : 'min(100vh, 800px)',
-            overflowY: orientation === 'portrait' ? 'visible' : 'auto',
-            overflowX: 'hidden',
+            overflowY:
+              orientation === 'portrait' ||
+              (orientation === 'mobile-landscape' && isHomePage)
+                ? 'clip'
+                : 'auto',
+            overflowX: 'clip',
             paddingTop:
-              orientation === 'mobile-landscape' && !isHomePage ? '5rem' : 0, // high padding to allow room for menu buttons
-            paddingBottom: orientation === 'portrait' ? '1rem' : orientation === 'mobile-landscape' ? '2rem' : 0,
+              orientation === 'mobile-landscape' && !isHomePage ? '5rem' : 0,
+            paddingBottom:
+              orientation === 'portrait'
+                ? '1rem'
+                : orientation === 'mobile-landscape'
+                  ? '2rem'
+                  : 0,
+            transform:
+              orientation === 'mobile-landscape' && isHomePage
+                ? 'scale(0.85)'
+                : 'none',
           }}
         >
           {rightChildren}

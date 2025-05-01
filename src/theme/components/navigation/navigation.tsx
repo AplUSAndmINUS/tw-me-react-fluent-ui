@@ -369,12 +369,13 @@ const MenuContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
   const { theme, readingDirection } = useAppTheme();
   const isSmallMobile = useIsSmallMobile();
+  const orientation = useDeviceOrientation();
   const typographyStyles = createTypographyStyles(theme, isSmallMobile);
   const modalTitleStyles = {
     root: {
       padding:
         'clamp(1.5rem, 1vh, 2rem) clamp(2rem, 1vh, 2rem) 1rem clamp(2rem, 1vh, 2rem)',
-      marginTop: 'clamp(5rem, 1vh, 5rem)',
+      marginTop: orientation === 'mobile-landscape' && title === 'Settings' ? '-0.25rem' : 'clamp(5rem, 1vh, 5rem)',
       marginBottom: 'clamp(0.5rem, 1vh, 1rem)',
     },
     menuTitle: {
@@ -531,7 +532,6 @@ const SettingsContent: React.FC<{ handleThemeClick: () => void }> = ({
         theme.themeMode === 'high-contrast'
           ? `2px solid ${theme.palette.white}`
           : 'none',
-      marginTop: orientation === 'mobile-landscape' && theme.breakpoints.md ? '-0.25rem' : '0', // moves the content up on mobile landscape
     },
     scrollContainer: {
       flex: '1 1 auto',
