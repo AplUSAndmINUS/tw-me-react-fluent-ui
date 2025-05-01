@@ -1,0 +1,103 @@
+import { useMemo } from 'react';
+
+import { IExtendedTheme } from '../theme';
+
+interface LayoutConfig {
+  gridTemplateColumns: string;
+  defaultColumns: {
+    left: number;
+    right: number;
+  };
+  containerStyle: React.CSSProperties;
+}
+
+export const useLayoutConfig = (
+  orientation: 'portrait' | 'landscape' | 'square' | 'mobile-landscape',
+  isHomePage: boolean,
+  backgroundImage: 'one' | 'two',
+  isXLScreen: boolean,
+  nested: boolean,
+  theme: IExtendedTheme
+): LayoutConfig => {
+  const defaultColumns = useMemo(() => {
+    if (isHomePage) {
+      switch (orientation) {
+        case 'portrait':
+          return { left: 12, right: 12 };
+        case 'square':
+          return {
+            left: backgroundImage === 'one' ? 4 : 7,
+            right: backgroundImage === 'one' ? 8 : 5,
+          };
+        case 'landscape':
+          return {
+            left: backgroundImage === 'one' ? 8 : 4,
+            right: backgroundImage === 'one' ? 4 : 8,
+          };
+        case 'mobile-landscape':
+          return {
+            left: backgroundImage === 'one' ? 8 : 3,
+            right: backgroundImage === 'one' ? 4 : 9,
+          };
+        default:
+          return { left: 6, right: 6 };
+      }
+    }
+
+    // Regular pages
+    switch (orientation) {
+      case 'portrait':
+        return { left: 12, right: 12 };
+      case 'square':
+        return { left: 3, right: 9 };
+      case 'landscape':
+        return {
+          left: isXLScreen ? 4 : 3,
+          right: isXLScreen ? 8 : 9,
+        };
+      case 'mobile-landscape':
+        return { left: 3, right: 9 };
+      default:
+        return { left: 6, right: 6 };
+    }
+  }, [orientation, backgroundImage, isHomePage, isXLScreen]);
+
+  const gridTemplateColumns = useMemo(() => {
+    if (orientation === 'portrait') return '1fr';
+
+    // Special handling for home page in mobile landscape
+    if (isHomePage && orientation === 'mobile-landscape') {
+      return backgroundImage === 'one' ? '2fr 1fr' : '1fr 2fr';
+    }
+
+    return `${defaultColumns.left}fr ${defaultColumns.right}fr`;
+  }, [orientation, defaultColumns, isHomePage, backgroundImage]);
+
+  const containerStyle: React.CSSProperties = {
+    position: 'relative',
+    minHeight: orientation === 'landscape' ? 'min(100vh, 800px)' : '100vh',
+    width: '100%',
+    padding: nested
+      ? undefined
+      : orientation === 'portrait'
+        ? theme.spacing.m
+        : orientation === 'mobile-landscape'
+          ? theme.spacing.m
+          : theme.spacing.l,
+    gap:
+      orientation === 'portrait'
+        ? '0'
+        : orientation === 'mobile-landscape'
+          ? '0'
+          : theme.spacing.l,
+    gridTemplateRows:
+      orientation === 'portrait' && !isHomePage ? 'auto auto' : 'auto',
+    overflow: isHomePage && orientation === 'portrait' ? 'clip' : 'hidden',
+  };
+
+  return {
+    gridTemplateColumns,
+    defaultColumns,
+    containerStyle,
+  };
+};

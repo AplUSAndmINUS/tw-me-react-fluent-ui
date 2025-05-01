@@ -1,0 +1,164 @@
+import React from 'react';
+import { useAppTheme } from '../ThemeProvider';
+import {
+  useDeviceOrientation,
+  useIsLargeDesktop,
+} from '../hooks/useMediaQuery';
+import { useLayoutConfig } from '../hooks/useLayoutConfig';
+import { BackgroundLayer } from './BackgroundLayer';
+import { ContentArea } from './ContentArea';
+import { GridContainer } from './grid-components';
+
+interface ViewportGridProps {
+  leftChildren?: React.ReactNode;
+  rightChildren?: React.ReactNode;
+  className?: string;
+  reversed?: boolean;
+  imagePosition?: 'left' | 'right' | 'top' | 'bottom';
+  respectLayoutPreference?: boolean;
+  columns?: {
+    left?: number;
+    right?: number;
+  };
+  layout?: string;
+  fullscreen?: boolean;
+  nested?: boolean;
+  isHomePage?: boolean;
+  backgroundImage?: 'one' | 'two';
+}
+
+export const ViewportGrid: React.FC<ViewportGridProps> = ({
+  leftChildren,
+  rightChildren,
+  className = '',
+  reversed = false,
+  imagePosition = 'left',
+  respectLayoutPreference = true,
+  columns,
+  fullscreen = false,
+  nested = false,
+  isHomePage = false,
+  backgroundImage = 'one',
+}) => {
+  const { layoutPreference, readingDirection, theme, themeMode } =
+    useAppTheme();
+  const [isEntering, setIsEntering] = React.useState(false);
+  const orientation = useDeviceOrientation();
+  const isXLScreen = useIsLargeDesktop();
+
+  // Handle route changes
+  React.useEffect(() => {
+    setIsEntering(true);
+    const timer = setTimeout(() => setIsEntering(false), 200);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Get layout configuration
+  const { gridTemplateColumns, containerStyle } = useLayoutConfig(
+    orientation,
+    isHomePage,
+    backgroundImage,
+    isXLScreen,
+    nested,
+    theme
+  );
+
+  // Determine which children to show based on layout
+  const shouldShowLeftChildren = React.useMemo(() => {
+    if (!isHomePage) return true;
+    if (orientation === 'portrait') return false;
+
+    if (respectLayoutPreference) {
+      return layoutPreference === 'right-handed'
+        ? backgroundImage === 'one'
+        : backgroundImage === 'two';
+    }
+
+    return backgroundImage === 'one';
+  }, [
+    isHomePage,
+    orientation,
+    backgroundImage,
+    layoutPreference,
+    respectLayoutPreference,
+  ]);
+
+  const shouldShowRightChildren = React.useMemo(() => {
+    if (!isHomePage) return true;
+    if (orientation === 'portrait') return true;
+
+    if (respectLayoutPreference) {
+      return layoutPreference === 'right-handed'
+        ? backgroundImage === 'two'
+        : backgroundImage === 'one';
+    }
+
+    return backgroundImage === 'two';
+  }, [
+    isHomePage,
+    orientation,
+    backgroundImage,
+    layoutPreference,
+    respectLayoutPreference,
+  ]);
+
+  // Build class names
+  const classes = React.useMemo(() => {
+    const baseClasses = ['viewport-grid'];
+    if (className) baseClasses.push(className);
+    if (reversed) baseClasses.push('reversed');
+    if (imagePosition === 'top' || imagePosition === 'bottom')
+      baseClasses.push('stacked');
+    if (imagePosition === 'bottom' || imagePosition === 'right')
+      baseClasses.push('flipped');
+    if (fullscreen) baseClasses.push('fullscreen');
+    if (nested) baseClasses.push('nested');
+    return baseClasses.join(' ');
+  }, [className, reversed, imagePosition, fullscreen, nested]);
+
+  return (
+    <GridContainer
+      className={classes}
+      templateColumns={gridTemplateColumns}
+      fullWidth={fullscreen}
+      direction={isHomePage ? 'ltr' : readingDirection}
+      display='grid'
+      style={containerStyle}
+    >
+      <BackgroundLayer
+        isHomePage={isHomePage}
+        backgroundImage={backgroundImage}
+        orientation={orientation}
+        themeMode={themeMode}
+        theme={theme}
+        layoutPreference={layoutPreference}
+      />
+
+      {shouldShowLeftChildren && leftChildren && (
+        <ContentArea
+          position='left'
+          orientation={orientation}
+          isHomePage={isHomePage}
+          readingDirection={readingDirection}
+          isEntering={isEntering}
+          nested={nested}
+        >
+          {leftChildren}
+        </ContentArea>
+      )}
+
+      {shouldShowRightChildren && rightChildren && (
+        <ContentArea
+          position='right'
+          orientation={orientation}
+          isHomePage={isHomePage}
+          readingDirection={readingDirection}
+          isEntering={isEntering}
+          nested={nested}
+        >
+          {rightChildren}
+        </ContentArea>
+      )}
+    </GridContainer>
+  );
+};
