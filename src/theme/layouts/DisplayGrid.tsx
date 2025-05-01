@@ -2,7 +2,7 @@ import React from 'react';
 
 import { useAppTheme } from '../ThemeProvider';
 import { useDeviceOrientation } from '../hooks/useMediaQuery';
-import { GridContainer } from './grid-components';
+import { LayoutGrid } from './LayoutGrid';
 
 interface DisplayGridProps {
   children: React.ReactNode;
@@ -111,14 +111,14 @@ export const DisplayGrid: React.FC<DisplayGridProps> = ({
   }, [className, orientation, nested]);
 
   return (
-    <GridContainer
+    <LayoutGrid
       className={classes}
       style={gridConfig}
       containerType='inline-size'
       containerName='display-grid'
     >
       {children}
-    </GridContainer>
+    </LayoutGrid>
   );
 };
 

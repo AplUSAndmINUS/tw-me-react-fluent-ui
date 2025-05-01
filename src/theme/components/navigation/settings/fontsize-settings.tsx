@@ -30,6 +30,15 @@ export const createTypographyStyles = (theme: IExtendedTheme) => ({
     textTransform: 'lowercase' as const,
   } as CSSProperties,
 
+  menuTitle: {
+    fontSize: 'clamp(2rem, 3vh, 3rem)',
+    fontWeight: theme.typography.fontWeights.thin,
+    letterSpacing: theme.typography.fonts.h2.letterSpacing,
+    lineHeight: theme.typography.lineHeights.tight,
+    textTransform: 'lowercase' as const,
+    textShadow: 'none',
+  },
+
   cardImageText: {
     fontSize: 'clamp(4rem, 4cqi, 6rem)',
     fontWeight: theme.typography.fontWeights.thin,

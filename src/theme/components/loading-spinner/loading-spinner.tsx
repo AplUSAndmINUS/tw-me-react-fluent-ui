@@ -1,6 +1,6 @@
 import { Spinner, SpinnerSize } from '@fluentui/react/lib/Spinner';
 
-import { GridContainer } from '../../layouts/grid-components';
+import { LayoutGrid } from '../../layouts/LayoutGrid';
 import { useAppTheme } from '../../ThemeProvider';
 
 const LineSpinner = () => {
@@ -12,14 +12,14 @@ const LineSpinner = () => {
   };
 
   return (
-    <GridContainer
+    <LayoutGrid
       display='flex'
       alignItems='center'
       justifyContent='center'
       width='100%'
     >
       <Spinner size={SpinnerSize.large} style={spinnerStyles} />
-    </GridContainer>
+    </LayoutGrid>
   );
 };
 

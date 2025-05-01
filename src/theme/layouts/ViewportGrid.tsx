@@ -8,7 +8,7 @@ import {
 import { useLayoutConfig } from '../hooks/useLayoutConfig';
 import { BackgroundLayer } from './BackgroundLayer';
 import { ContentArea } from './ContentArea';
-import { GridContainer } from './grid-components';
+import { LayoutGrid } from './LayoutGrid';
 
 interface ViewportGridProps {
   leftChildren?: React.ReactNode;
@@ -118,7 +118,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   }, [className, reversed, imagePosition, fullscreen, nested]);
 
   return (
-    <GridContainer
+    <LayoutGrid
       className={classes}
       templateColumns={gridTemplateColumns}
       fullWidth={fullscreen}
@@ -160,6 +160,6 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           {rightChildren}
         </ContentArea>
       )}
-    </GridContainer>
+    </LayoutGrid>
   );
 };

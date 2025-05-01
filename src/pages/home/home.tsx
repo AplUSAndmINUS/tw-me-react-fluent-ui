@@ -6,10 +6,8 @@ import {
   useIsMobile,
 } from '../../theme/hooks/useMediaQuery';
 import { useUserPreferencesStore } from '../../store/store-specs/userPreferencesStore';
-import {
-  GridContainer,
-  ViewportGrid,
-} from '../../theme/layouts/grid-components';
+import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
+import { LayoutGrid } from '../../theme/layouts/LayoutGrid';
 import { FluentButton } from '../../theme/components/button/button';
 
 const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
@@ -88,7 +86,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
   };
 
   return (
-    <GridContainer
+    <LayoutGrid
       display='flex'
       flexDirection='column'
       alignItems='center'
@@ -301,7 +299,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
       >
         Hire me!
       </FluentButton>
-    </GridContainer>
+    </LayoutGrid>
   );
 };
 
@@ -324,7 +322,7 @@ export const Home: React.FC = () => {
       rightChildren={<HomeContent isMobile={isMobile} />}
       isHomePage={true}
       respectLayoutPreference={true}
-      backgroundImage={preferences.backgroundImage}
+      backgroundImage={preferences.backgroundImage as 'one' | 'two'}
     />
   );
 };

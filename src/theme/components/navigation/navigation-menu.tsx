@@ -6,7 +6,7 @@ import {
   View,
 } from '../../../store/store-specs/navigationStore';
 import { useMultiHoverState } from '../../hooks/useHoverState';
-import { GridContainer } from '../../layouts/grid-components';
+import { LayoutGrid } from '../../layouts/LayoutGrid';
 import { NavigationItem } from './navigation-item';
 import { SocialLinks } from './social-links';
 import ModalTitle from './navigation-modal-title';
@@ -48,7 +48,7 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ onClose }) => {
     <div style={styles.root}>
       <ModalTitle title='Menu' />
       <div style={styles.contentContainer}>
-        <GridContainer
+        <LayoutGrid
           display='flex'
           flexDirection='column'
           alignItems={isLeftHanded ? 'flex-start' : 'flex-end'}
@@ -66,7 +66,7 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ onClose }) => {
               onClick={() => handleNavigation(item.view)}
             />
           ))}
-        </GridContainer>
+        </LayoutGrid>
       </div>
       <SocialLinks />
     </div>

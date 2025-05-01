@@ -11,12 +11,16 @@ interface NavigationButtonsProps {
   onSettingsClick: () => void;
   onMenuClick: () => void;
   onThemeClick: () => void;
+  isMenuOpen?: boolean;
+  isSettingsOpen?: boolean;
 }
 
 export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
   onSettingsClick,
   onMenuClick,
   onThemeClick,
+  isMenuOpen = false,
+  isSettingsOpen = false,
 }) => {
   const { theme, themeMode } = useAppTheme();
   const { currentView } = useNavigationStore();
@@ -51,7 +55,14 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
     },
     menuIcon: {
       fontSize: '24px',
-      transition: theme.animations.transitions.button,
+      transition: 'all 0.3s ease-in-out',
+      position: 'absolute' as const,
+      opacity: 0,
+      transform: 'scale(0.8)',
+    },
+    menuIconVisible: {
+      opacity: 1,
+      transform: 'scale(1)',
     },
     menuText: {
       ...typographyStyles.menuText,
@@ -102,6 +113,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
             }
             style={{
               ...menuStyles.menuIcon,
+              ...menuStyles.menuIconVisible,
               transform: `${theme.isInverted ? 'scale(1)' : 'scale(1.15)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
               opacity: themeMode !== 'light' && themeMode !== 'dark' ? 0.5 : 1,
             }}
@@ -137,7 +149,24 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
           }
           style={{
             ...menuStyles.menuIcon,
-            transform: `${isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
+            ...menuStyles.menuIconVisible,
+            transform: `${isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)'} ${isSettingsOpen ? 'rotate(180deg)' : 'rotate(0)'}`,
+            opacity: isSettingsOpen ? 0 : 1,
+          }}
+        />
+        <FluentIcon
+          iconName='ChromeClose'
+          size='large'
+          color={
+            currentView === 'home'
+              ? theme.palette.white
+              : theme.palette.themePrimary
+          }
+          style={{
+            ...menuStyles.menuIcon,
+            ...menuStyles.menuIconVisible,
+            transform: `${isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)'} ${isSettingsOpen ? 'rotate(0)' : 'rotate(-180deg)'}`,
+            opacity: isSettingsOpen ? 1 : 0,
           }}
         />
         <span
@@ -147,7 +176,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
             visibility: isSettingsHovered ? 'visible' : 'hidden',
           }}
         >
-          Settings
+          {isSettingsOpen ? 'Close' : 'Settings'}
         </span>
       </button>
 
@@ -168,7 +197,24 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
           }
           style={{
             ...menuStyles.menuIcon,
-            transform: `${isMenuHovered ? 'scale(1.3)' : 'scale(1.15)'}`,
+            ...menuStyles.menuIconVisible,
+            transform: `${isMenuHovered ? 'scale(1.3)' : 'scale(1.15)'} ${isMenuOpen ? 'rotate(180deg)' : 'rotate(0)'}`,
+            opacity: isMenuOpen ? 0 : 1,
+          }}
+        />
+        <FluentIcon
+          iconName='ChromeClose'
+          size='large'
+          color={
+            currentView === 'home'
+              ? theme.palette.white
+              : theme.palette.themePrimary
+          }
+          style={{
+            ...menuStyles.menuIcon,
+            ...menuStyles.menuIconVisible,
+            transform: `${isMenuHovered ? 'scale(1.15)' : 'scale(1)'} ${isMenuOpen ? 'rotate(0)' : 'rotate(-180deg)'}`,
+            opacity: isMenuOpen ? 1 : 0,
           }}
         />
         <span
@@ -178,7 +224,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
             visibility: isMenuHovered ? 'visible' : 'hidden',
           }}
         >
-          Menu
+          {isMenuOpen ? 'Close' : 'Menu'}
         </span>
       </button>
     </div>
