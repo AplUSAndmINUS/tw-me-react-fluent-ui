@@ -134,11 +134,15 @@ export const useDeviceOrientation = () => {
       const LANDSCAPE_THRESHOLD = 1.5; // 3:2 ratio
       const SQUARE_THRESHOLD = 1.25; // Slightly wider than square
 
-      if (aspectRatio >= LANDSCAPE_THRESHOLD) {
-        if (
-          window.innerWidth <= 1024 &&
-          window.innerHeight < window.innerWidth
-        ) {
+      // this returns mobile landscape OR tablet portrait 
+      // depending on the window size and device orientation
+      if (
+        aspectRatio >= LANDSCAPE_THRESHOLD ||
+        (window.innerWidth >= breakpoints.sm &&
+          window.innerWidth < breakpoints.lg &&
+          window.innerHeight > window.innerWidth)
+      ) {
+        if (window.innerWidth <= breakpoints.lg - 1) {
           setOrientation('mobile-landscape');
         } else {
           setOrientation('landscape');
