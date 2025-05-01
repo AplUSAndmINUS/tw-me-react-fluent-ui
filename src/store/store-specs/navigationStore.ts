@@ -76,20 +76,36 @@ export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
   },
 
   navigateToView: (view) => {
-    // If we're navigating away from home, swap the background image
-    if (useNavigationStore.getState().currentView === 'home') {
-      if (userPreferences.preferences.backgroundImage === 'one') {
-        userPreferences.setBackgroundImage('two');
-      } else {
-        userPreferences.setBackgroundImage('one');
-      }
-    }
+    set((state) => {
+      // Get the current preferences directly from the store
+      const preferences = useUserPreferencesStore.getState().preferences;
+      const currentBackground = preferences.backgroundImage;
 
-    set((state) => ({
-      currentView: view,
-      currentPostId: null,
-      viewHistory: [...state.viewHistory, view],
-    }));
+      console.log('Navigation Debug:', {
+        currentView: state.currentView,
+        newView: view,
+        currentBackground,
+        shouldChange: state.currentView === 'home' || view === 'home',
+      });
+
+      // Swap the background image when navigating to/from home page
+      if (state.currentView === 'home' || view === 'home') {
+        const newBackground = currentBackground === 'one' ? 'two' : 'one';
+        console.log(
+          'Changing background from',
+          currentBackground,
+          'to',
+          newBackground
+        );
+        useUserPreferencesStore.getState().setBackgroundImage(newBackground);
+      }
+
+      return {
+        currentView: view,
+        currentPostId: null,
+        viewHistory: [...state.viewHistory, view],
+      };
+    });
   },
 
   goBack: () =>
