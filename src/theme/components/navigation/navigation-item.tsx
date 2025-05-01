@@ -37,8 +37,10 @@ export const NavigationItem: React.FC<NavigationItemProps> = ({
         ? 'left'
         : ('right' as React.CSSProperties['textAlign']),
       fontFamily: theme.typography.fonts.medium.fontFamily,
-      fontSize: theme.typography.fonts.medium.fontSize,
-      fontWeight: theme.typography.fonts.medium.fontWeight,
+      fontSize: theme.typography.fonts.homeH3.fontSize,
+      fontWeight: isHovered ? 600 : 200,
+      fontVariationSettings:
+        theme.typography.fonts.medium.fontVariationSettings,
       letterSpacing: theme.typography.fonts.medium.letterSpacing,
       width: '95%',
       cursor: 'pointer',
@@ -51,10 +53,11 @@ export const NavigationItem: React.FC<NavigationItemProps> = ({
       transition: 'all 0.2s ease-in-out',
     },
     navTooltip: {
-      ...typographyStyles.modalTitle,
+      ...typographyStyles.menuTitle,
       color: theme.palette.themePrimary,
+      fontVariationSettings: isHovered ? '"wght" 600' : '"wght" 200',
       transform: `translateX(${isHovered ? (isLeftHanded ? '6px' : '-6px') : '0'}) scale(${isHovered ? 1.07 : 1})`,
-      transition: `${theme.themeMode === 'high-contrast' ? 'none' : 'font-weight 0.1s ease-in-out, all 0.2s ease-in-out'}`,
+      transition: `${theme.themeMode === 'high-contrast' ? 'none' : 'font-variation-settings 0.2s ease-in-out, all 0.2s ease-in-out'}`,
     },
   };
 

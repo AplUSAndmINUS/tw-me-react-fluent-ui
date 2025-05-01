@@ -5,18 +5,22 @@ import { useAppTheme } from '../../ThemeProvider';
 import { useMobileScroll } from '../../hooks/useMobileScroll';
 import { NavigationButtons } from './navigation-buttons';
 import { createTypographyStyles } from '../../styles/typography-styles';
-import { GridContainer } from '../../layouts/grid-components';
+import { LayoutGrid } from '../../layouts/LayoutGrid';
 
 interface NavigationBarProps {
   onSettingsClick: () => void;
   onMenuClick: () => void;
   onThemeClick: () => void;
+  isMenuOpen?: boolean;
+  isSettingsOpen?: boolean;
 }
 
 export const NavigationBar: React.FC<NavigationBarProps> = ({
   onSettingsClick,
   onMenuClick,
   onThemeClick,
+  isMenuOpen = false,
+  isSettingsOpen = false,
 }) => {
   const { theme, readingDirection, layoutPreference } = useAppTheme();
   const isLeftHanded = layoutPreference === 'left-handed';
@@ -33,7 +37,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
   } as React.CSSProperties;
 
   return (
-    <GridContainer
+    <LayoutGrid
       display='flex'
       flexDirection={isLeftHanded ? 'row-reverse' : 'row'}
       justifyContent={isScrolledPast ? 'space-between' : 'flex-end'}
@@ -61,7 +65,9 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
         onSettingsClick={onSettingsClick}
         onMenuClick={onMenuClick}
         onThemeClick={onThemeClick}
+        isMenuOpen={isMenuOpen}
+        isSettingsOpen={isSettingsOpen}
       />
-    </GridContainer>
+    </LayoutGrid>
   );
 };

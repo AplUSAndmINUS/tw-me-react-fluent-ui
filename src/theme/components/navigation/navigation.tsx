@@ -56,6 +56,8 @@ export const Navigation: React.FC = () => {
         onSettingsClick={handleSettingsClick}
         onMenuClick={handleMenuClick}
         onThemeClick={handleThemeClick}
+        isMenuOpen={activeModal === 'menu'}
+        isSettingsOpen={activeModal === 'settings'}
       />
       <NavigationModal isOpen={activeModal !== null} onClose={handleModalClose}>
         <div
