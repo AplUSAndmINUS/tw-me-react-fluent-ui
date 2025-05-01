@@ -76,15 +76,20 @@ export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
   },
 
   navigateToView: (view) => {
-    console.log('NavigateToView called with:', view);
-    set((state) => {
-      console.log('Updating state to view:', view);
-      return {
-        currentView: view,
-        currentPostId: null,
-        viewHistory: [...state.viewHistory, view],
-      };
-    });
+    // If we're navigating away from home, swap the background image
+    if (useNavigationStore.getState().currentView === 'home') {
+      if (userPreferences.preferences.backgroundImage === 'one') {
+        userPreferences.setBackgroundImage('two');
+      } else {
+        userPreferences.setBackgroundImage('one');
+      }
+    }
+
+    set((state) => ({
+      currentView: view,
+      currentPostId: null,
+      viewHistory: [...state.viewHistory, view],
+    }));
   },
 
   goBack: () =>
