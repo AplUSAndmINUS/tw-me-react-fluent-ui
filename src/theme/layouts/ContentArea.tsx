@@ -38,7 +38,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
 
   const getPadding = () => {
     if (orientation === 'portrait') {
-      return { paddingBottom: '2rem' };
+      return isHomePage ? { padding: 0 } : { paddingBottom: '2rem' };
     }
     if (orientation === 'mobile-landscape') {
       return {
