@@ -11,7 +11,7 @@ const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
     root: {
       padding:
         'clamp(1.5rem, 1vh, 2rem) clamp(2rem, 1vh, 2rem) 1rem clamp(2rem, 1vh, 2rem)',
-      marginTop: 'clamp(5rem, 1vh, 5rem)',
+      marginTop: 'clamp(6rem, 1vh, 5rem)',
       marginBottom: 'clamp(0.5rem, 1vh, 1rem)',
     },
     menuTitle: {
