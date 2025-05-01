@@ -63,6 +63,32 @@ export const SocialLinks: React.FC = () => {
               })
             )}
             {/* Social link tooltip */}
+            <span
+              style={{
+                position: 'absolute',
+                top: '100%',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                opacity: isSocialHovered(item.url) ? 1 : 0,
+                visibility: isSocialHovered(item.url) ? 'visible' : 'hidden',
+                transition:
+                  'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+                fontSize: theme.typography.fontSizes.clamp3,
+                letterSpacing: theme.typography.letterSpacing.tight,
+                fontWeight: theme.typography.fontWeights.semiBold,
+                color: theme.palette.themePrimary,
+                textTransform: 'lowercase',
+                backgroundColor:
+                  theme.themeMode === 'high-contrast'
+                    ? theme.palette.black
+                    : 'transparent',
+                padding: theme.themeMode === 'high-contrast' ? '4px 8px' : '0',
+                marginTop: '4px',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {item.tooltip}
+            </span>
           </a>
         </div>
       ))}
