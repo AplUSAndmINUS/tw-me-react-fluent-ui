@@ -10,11 +10,13 @@ import { GridContainer } from '../../layouts/grid-components';
 interface NavigationBarProps {
   onSettingsClick: () => void;
   onMenuClick: () => void;
+  onThemeClick: () => void;
 }
 
 export const NavigationBar: React.FC<NavigationBarProps> = ({
   onSettingsClick,
   onMenuClick,
+  onThemeClick,
 }) => {
   const { theme, readingDirection, layoutPreference } = useAppTheme();
   const isLeftHanded = layoutPreference === 'left-handed';
@@ -55,7 +57,11 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
       }}
     >
       <h2 style={pageTitleStyles}>terence</h2>
-      <NavigationButtons />
+      <NavigationButtons
+        onSettingsClick={onSettingsClick}
+        onMenuClick={onMenuClick}
+        onThemeClick={onThemeClick}
+      />
     </GridContainer>
   );
 };

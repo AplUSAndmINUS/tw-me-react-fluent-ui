@@ -2,7 +2,7 @@ import React, { Suspense } from 'react';
 
 import { ThemeProvider, useAppTheme } from './theme/ThemeProvider';
 import { useNavigationStore } from './store/store-specs/navigationStore';
-import { Navigation } from './theme/components/navigation/navigationOLD';
+import { Navigation } from './theme/components/navigation/navigation';
 import { FontScaleProvider } from './theme/components/font-scale/FontScaleProvider';
 import './styles/_app.scss';
 

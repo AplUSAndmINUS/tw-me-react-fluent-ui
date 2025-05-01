@@ -10,7 +10,7 @@ import { GridContainer } from '../../layouts/grid-components';
 import { NavigationItem } from './navigation-item';
 import { SocialLinks } from './social-links';
 import ModalTitle from './navigation-modal-title';
-import { navItems } from './navigation-config';
+import { navItems } from './navigation.config';
 
 interface NavigationMenuProps {
   onClose: () => void;
