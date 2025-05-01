@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { ImageCard } from '../../theme/components/card/card-image/card-image';
-import { ViewportGrid } from '../../theme/layouts/grid-components';
+import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import { useAppTheme } from '../../theme/ThemeProvider';
 import { IExtendedTheme } from '../../theme/theme';
 
@@ -11,8 +11,8 @@ const AboutContent = (theme: IExtendedTheme) => {
       style={{
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
-        gap: '16px',
-        padding: '16px',
+        gap: '1rem',
+        padding: '1rem',
       }}
     >
       {Array.from({ length: 20 }).map((_, index) => (
