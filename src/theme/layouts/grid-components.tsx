@@ -5,7 +5,7 @@ import weekOfYear from 'dayjs/plugin/weekOfYear';
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
 
 import { useAppTheme } from '../ThemeProvider';
-import { GridColumns, GridLayout } from './useLayouts';
+import { GridColumns, GridLayout } from '../hooks/useLayouts';
 import {
   useIsMobile,
   useDeviceOrientation,

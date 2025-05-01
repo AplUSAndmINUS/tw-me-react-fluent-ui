@@ -3,6 +3,7 @@ import { createTheme, ITheme, ISpacing } from '@fluentui/react';
 export interface IExtendedTheme extends ITheme {
   spacing: IExtendedSpacing;
   animations: typeof animations;
+  borderRadius: typeof borderRadius;
   zIndices: typeof zIndices;
   shadows: typeof shadows;
   gradients: typeof baseGradients;
@@ -609,6 +610,7 @@ const baseExtendedProps = {
   zIndices,
   shadows,
   gradients: baseGradients,
+  borderRadius: borderRadius,
   breakpoints,
   mediaQueries,
   typography,
