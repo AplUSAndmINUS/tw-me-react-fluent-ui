@@ -16,53 +16,6 @@ interface BackgroundLayerProps {
   layoutPreference: 'left-handed' | 'right-handed';
 }
 
-const getBackgroundImage = (
-  backgroundImage: 'one' | 'two',
-  orientation: string
-) => {
-  if (backgroundImage === 'one') {
-    return orientation === 'landscape'
-      ? backgroundImageOneLandscape
-      : orientation === 'portrait'
-        ? backgroundImageOnePortrait
-        : backgroundImageOneLandscape;
-  }
-  return orientation === 'landscape'
-    ? backgroundImageTwoLandscape
-    : orientation === 'portrait'
-      ? backgroundImageTwoPortrait
-      : backgroundImageTwoLandscape;
-};
-
-const getBackgroundPosition = (
-  orientation: string,
-  backgroundImage: 'one' | 'two'
-) => {
-  if (orientation === 'square') {
-    return backgroundImage === 'one' ? '80% center' : '20% center';
-  }
-  if (orientation === 'portrait') {
-    return backgroundImage === 'one' ? 'center' : '33% center';
-  }
-  return 'center';
-};
-
-const getBackgroundGradient = (themeMode: ThemeMode, theme: IExtendedTheme) => {
-  switch (themeMode) {
-    case 'high-contrast':
-      return theme.gradients.light.background;
-    case 'dark':
-      return theme.gradients.dark.background;
-    case 'protanopia':
-    case 'deuteranopia':
-    case 'tritanopia':
-    case 'grayscale':
-      return theme.gradients.light.background;
-    default:
-      return theme.gradients.light.background;
-  }
-};
-
 export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
   isHomePage,
   backgroundImage,
@@ -72,6 +25,57 @@ export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
   layoutPreference,
 }) => {
   const { filter } = useColorVisionFilter();
+
+  const getBackgroundImage = (
+    backgroundImage: 'one' | 'two',
+    orientation: string
+  ) => {
+    const image =
+      backgroundImage === 'one'
+        ? orientation === 'landscape'
+          ? backgroundImageOneLandscape
+          : orientation === 'portrait'
+            ? backgroundImageOnePortrait
+            : backgroundImageOneLandscape
+        : orientation === 'landscape'
+          ? backgroundImageTwoLandscape
+          : orientation === 'portrait'
+            ? backgroundImageTwoPortrait
+            : backgroundImageTwoLandscape;
+    return image;
+  };
+
+  const getBackgroundPosition = (
+    orientation: string,
+    backgroundImage: 'one' | 'two'
+  ) => {
+    if (orientation === 'square') {
+      return backgroundImage === 'one' ? '80% center' : '20% center';
+    }
+    if (orientation === 'portrait') {
+      return backgroundImage === 'one' ? 'center' : '33% center';
+    }
+    return 'center';
+  };
+
+  const getBackgroundGradient = (
+    themeMode: ThemeMode,
+    theme: IExtendedTheme
+  ) => {
+    switch (themeMode) {
+      case 'high-contrast':
+        return theme.gradients.light.background;
+      case 'dark':
+        return theme.gradients.dark.background;
+      case 'protanopia':
+      case 'deuteranopia':
+      case 'tritanopia':
+      case 'grayscale':
+        return theme.gradients.light.background;
+      default:
+        return theme.gradients.light.background;
+    }
+  };
 
   if (!isHomePage) {
     return (
@@ -89,15 +93,18 @@ export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
     );
   }
 
+  const image = getBackgroundImage(backgroundImage, orientation);
+
   return (
     <div
+      key={`${backgroundImage}-${orientation}`}
       style={{
         position: 'absolute',
         top: 0,
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundImage: `url(${getBackgroundImage(backgroundImage, orientation)})`,
+        backgroundImage: `url(${image})`,
         backgroundSize: 'cover',
         backgroundPosition: getBackgroundPosition(orientation, backgroundImage),
         backgroundRepeat: 'no-repeat',
@@ -107,6 +114,9 @@ export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
             : 'none',
         filter: filter,
         zIndex: -1,
+        transition: 'all 0.5s ease-in-out',
+        opacity: 1,
+        willChange: 'background-image, opacity',
       }}
     />
   );
