@@ -1,6 +1,6 @@
 // src/theme/components/navigation/Navigation.tsx
 import React from 'react';
-
+import { useAppTheme } from '../../ThemeProvider';
 import { NavigationBar } from './navigation-bar';
 import { NavigationModal } from './navigation-modal';
 import { NavigationMenu } from './navigation-menu';
@@ -11,6 +11,7 @@ export const Navigation: React.FC = () => {
     'menu' | 'settings' | null
   >(null);
   const [isViewTransitioning, setIsViewTransitioning] = React.useState(false);
+  const { themeMode, setThemeMode } = useAppTheme();
 
   const handleModalClose = () => {
     setActiveModal(null);
@@ -44,11 +45,17 @@ export const Navigation: React.FC = () => {
     }
   };
 
+  const handleThemeClick = () => {
+    if (themeMode !== 'light' && themeMode !== 'dark') return;
+    setThemeMode(themeMode === 'light' ? 'dark' : 'light');
+  };
+
   return (
     <>
       <NavigationBar
         onSettingsClick={handleSettingsClick}
         onMenuClick={handleMenuClick}
+        onThemeClick={handleThemeClick}
       />
       <NavigationModal isOpen={activeModal !== null} onClose={handleModalClose}>
         <div
