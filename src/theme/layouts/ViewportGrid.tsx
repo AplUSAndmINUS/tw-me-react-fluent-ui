@@ -189,9 +189,9 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
             gridColumn:
               orientation === 'portrait'
                 ? '1 / -1'
-                : orientation === 'mobile-landscape' &&
-                    layoutPreference === 'left-handed'
-                  ? '2 / -1' // Move to right side in mobile landscape + left-handed
+                // : orientation === 'mobile-landscape' &&
+                //     layoutPreference === 'left-handed'
+                //   ? '2 / -1' // Move to right side in mobile landscape + left-handed
                   : '1 / 2', // Default position
           }}
         >
@@ -212,9 +212,9 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
             gridColumn:
               orientation === 'portrait'
                 ? '1 / -1'
-                : orientation === 'mobile-landscape' &&
-                    layoutPreference === 'left-handed'
-                  ? '1 / 2' // Move to left side in mobile landscape + left-handed
+                // : orientation === 'mobile-landscape' &&
+                //     layoutPreference === 'left-handed'
+                //   ? '1 / 2' // Move to left side in mobile landscape + left-handed
                   : '2 / -1', // Default position
           }}
         >

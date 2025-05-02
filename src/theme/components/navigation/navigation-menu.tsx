@@ -11,6 +11,7 @@ import { NavigationItem } from './navigation-item';
 import { SocialLinks } from './social-links';
 import ModalTitle from './navigation-modal-title';
 import { navItems } from './navigation.config';
+import LinktreeLogo from '../../../assets/svgs/LinktreeLogo';
 
 interface NavigationMenuProps {
   onClose: () => void;
@@ -66,6 +67,16 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ onClose }) => {
               onClick={() => handleNavigation(item.view)}
             />
           ))}
+          <a
+            href='https://linktr.ee/aplusandminus'
+            rel='noreferrer noopener'
+            target='_blank'
+            style={{
+              margin: '1rem 0',
+            }}
+          >
+            <LinktreeLogo />
+          </a>
         </LayoutGrid>
       </div>
       <SocialLinks />

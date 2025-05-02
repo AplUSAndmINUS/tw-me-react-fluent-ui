@@ -69,6 +69,7 @@ export const useLayoutConfig = (
       case 'portrait':
         return { left: 12, right: 12 };
       case 'square':
+        return { left: 4, right: 8 };
       case 'large-portrait':
         return { left: 3, right: 9 };
       case 'landscape':
@@ -79,10 +80,10 @@ export const useLayoutConfig = (
       case 'mobile-landscape':
       case 'tablet-portrait':
         // Swap columns if in left-handed mode for regular pages
-        if (layoutPreference === 'left-handed') {
-          return { left: 7, right: 5 };
-        }
-        return { left: 5, right: 7 };
+        // if (layoutPreference === 'left-handed') {
+        //   return { left: 8, right: 4 };
+        // }
+        return { left: 4, right: 8 };
       default:
         return { left: 6, right: 6 };
     }
