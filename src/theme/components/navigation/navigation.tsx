@@ -5,13 +5,14 @@ import { NavigationBar } from './navigation-bar';
 import { NavigationModal } from './navigation-modal';
 import { NavigationMenu } from './navigation-menu';
 import { NavigationSettings } from './settings/navigation-settings';
-
+import { useDeviceOrientation } from '../../hooks/useMediaQuery';
 export const Navigation: React.FC = () => {
   const [activeModal, setActiveModal] = React.useState<
     'menu' | 'settings' | null
   >(null);
   const [isViewTransitioning, setIsViewTransitioning] = React.useState(false);
   const { themeMode, setThemeMode } = useAppTheme();
+  const isMobileLandscape = useDeviceOrientation() === 'mobile-landscape';
 
   const handleModalClose = () => {
     setActiveModal(null);
@@ -59,7 +60,7 @@ export const Navigation: React.FC = () => {
         isMenuOpen={activeModal === 'menu'}
         isSettingsOpen={activeModal === 'settings'}
       />
-      <NavigationModal isOpen={activeModal !== null} onClose={handleModalClose}>
+      <NavigationModal isMobileLandscape={isMobileLandscape} isOpen={activeModal !== null} onClose={handleModalClose}>
         <div
           style={{
             opacity: isViewTransitioning ? 0 : 1,

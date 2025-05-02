@@ -13,6 +13,7 @@ interface NavigationButtonsProps {
   onThemeClick: () => void;
   isMenuOpen?: boolean;
   isSettingsOpen?: boolean;
+  isMobileLandscape?: boolean;
   style?: React.CSSProperties;
 }
 
@@ -22,6 +23,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
   onThemeClick,
   isMenuOpen = false,
   isSettingsOpen = false,
+  isMobileLandscape = false,
   style,
 }) => {
   const { theme, themeMode } = useAppTheme();
@@ -45,7 +47,9 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       gap: '1rem',
       padding: theme.spacing.s,
       color:
-        theme.themeMode === 'high-contrast' || currentView === 'home'
+        theme.themeMode === 'high-contrast' ||
+        currentView === 'home' ||
+        isMobileLandscape
           ? theme.palette.white
           : theme.palette.neutralPrimary,
       margin: '0 4px',
@@ -69,7 +73,9 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
     menuText: {
       ...typographyStyles.menuText,
       color:
-        theme.themeMode === 'high-contrast' || currentView === 'home'
+        theme.themeMode === 'high-contrast' ||
+        currentView === 'home' ||
+        (isMobileLandscape && !isMenuOpen && !isSettingsOpen)
           ? theme.palette.white
           : theme.palette.themePrimary,
     },
@@ -85,7 +91,9 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       letterSpacing: theme.typography.letterSpacing.tight,
       fontWeight: theme.typography.fontWeights.semiBold,
       color:
-        currentView === 'home' && !isMenuOpen && !isSettingsOpen
+        (currentView === 'home' || isMobileLandscape) &&
+        !isMenuOpen &&
+        !isSettingsOpen
           ? theme.palette.white
           : theme.palette.themePrimary,
       textTransform: 'lowercase' as const,
@@ -99,7 +107,12 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
 
   return (
     <div
-      style={{ display: 'flex', flexDirection: 'row', gap: '1rem', ...style }}
+      style={{
+        display: 'flex',
+        flexDirection: isMobileLandscape ? 'row-reverse' : 'row',
+        gap: '1rem',
+        ...style,
+      }}
     >
       {/* Theme Button */}
       {themeMode !== 'high-contrast' && (
@@ -114,7 +127,9 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
             iconName={theme.isInverted ? 'Contrast' : 'Light'}
             size='large'
             color={
-              currentView === 'home' && !isMenuOpen && !isSettingsOpen
+              (currentView === 'home' || isMobileLandscape) &&
+              !isMenuOpen &&
+              !isSettingsOpen
                 ? theme.palette.white
                 : theme.palette.themePrimary
             }
@@ -150,7 +165,9 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
           iconName='Settings'
           size='large'
           color={
-            currentView === 'home' && !isMenuOpen && !isSettingsOpen
+            (currentView === 'home' || isMobileLandscape) &&
+            !isMenuOpen &&
+            !isSettingsOpen
               ? theme.palette.white
               : theme.palette.themePrimary
           }
@@ -165,7 +182,9 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
           iconName='ChromeClose'
           size='large'
           color={
-            currentView === 'home' && !isMenuOpen && !isSettingsOpen
+            (currentView === 'home' || isMobileLandscape) &&
+            !isMenuOpen &&
+            !isSettingsOpen
               ? theme.palette.white
               : theme.palette.themePrimary
           }
@@ -198,7 +217,9 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
           iconName='GlobalNavButton'
           size='large'
           color={
-            currentView === 'home' && !isMenuOpen && !isSettingsOpen
+            (currentView === 'home' || isMobileLandscape) &&
+            !isMenuOpen &&
+            !isSettingsOpen
               ? theme.palette.white
               : theme.palette.themePrimary
           }
@@ -213,7 +234,9 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
           iconName='ChromeClose'
           size='large'
           color={
-            currentView === 'home' && !isMenuOpen && !isSettingsOpen
+            (currentView === 'home' || isMobileLandscape) &&
+            !isMenuOpen &&
+            !isSettingsOpen
               ? theme.palette.white
               : theme.palette.themePrimary
           }
