@@ -30,12 +30,16 @@ export const useLayoutConfig = (
     if (isHomePage) {
       switch (orientation) {
         case 'portrait':
-        case 'tablet-portrait':
           return { left: 12, right: 12 };
         case 'square':
           return {
             left: backgroundImage === 'one' ? 7 : 5,
             right: backgroundImage === 'one' ? 5 : 7,
+          };
+        case 'tablet-portrait':
+          return {
+            left: backgroundImage === 'one' ? 9 : 3,
+            right: backgroundImage === 'one' ? 3 : 9,
           };
         case 'landscape':
         case 'large-portrait':
