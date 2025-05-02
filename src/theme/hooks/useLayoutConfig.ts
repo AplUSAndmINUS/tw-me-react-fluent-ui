@@ -105,16 +105,15 @@ export const useLayoutConfig = (
   ]);
 
   const containerStyle: React.CSSProperties = {
-    alignItems: 'anchor-center',
+    alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
-    minHeight:
-      orientation === 'landscape'
-        ? '100vh'
-        : orientation === 'mobile-landscape'
-          ? 'min(100vh, 800px)'
-          : '100vh',
-    maxHeight: orientation === 'landscape' ? '100vh' : undefined,
+    minHeight: isHomePage
+      ? '100vh' // Home page should always be full height
+      : orientation === 'mobile-landscape'
+        ? 'min(100vh, 800px)'
+        : '100vh',
+    maxHeight: orientation === 'landscape' && !isHomePage ? '100vh' : undefined,
     width: '100%',
     padding: nested
       ? undefined
