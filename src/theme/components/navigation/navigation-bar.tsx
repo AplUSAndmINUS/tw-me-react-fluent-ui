@@ -4,7 +4,7 @@ import React from 'react';
 import { useAppTheme } from '../../ThemeProvider';
 import { useMobileScroll } from '../../hooks/useMobileScroll';
 import { NavigationButtons } from './navigation-buttons';
-import { createTypographyStyles } from '../../styles/typography-styles';
+import { createTypographyStyles } from './settings/fontsize-settings';
 import { LayoutGrid } from '../../layouts/LayoutGrid';
 
 interface NavigationBarProps {

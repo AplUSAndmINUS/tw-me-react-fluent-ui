@@ -106,8 +106,15 @@ export const useLayoutConfig = (
 
   const containerStyle: React.CSSProperties = {
     alignItems: 'anchor-center',
+    justifyContent: 'center',
     position: 'relative',
-    minHeight: orientation === 'landscape' ? 'min(100vh, 800px)' : '100vh',
+    minHeight:
+      orientation === 'landscape'
+        ? '100vh'
+        : orientation === 'mobile-landscape'
+          ? 'min(100vh, 800px)'
+          : '100vh',
+    maxHeight: orientation === 'landscape' ? '100vh' : undefined,
     width: '100%',
     padding: nested
       ? undefined
@@ -123,8 +130,9 @@ export const useLayoutConfig = (
         ? '0'
         : theme.spacing.l,
     gridTemplateRows:
-      orientation === 'portrait' && !isHomePage ? 'auto auto' : 'auto',
+      orientation === 'portrait' && !isHomePage ? 'auto auto' : '1fr',
     overflow: isHomePage && orientation === 'portrait' ? 'clip' : 'hidden',
+    display: 'grid',
   };
 
   return {

@@ -5,13 +5,19 @@ import { useAppTheme } from '../../../ThemeProvider';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
 import useIsTextColorLight from '../../../hooks/useIsTextColorLight';
 import LineSpinner from '../../loading-spinner/loading-spinner';
-import { createTypographyStyles } from '../../../styles/typography-styles';
+import { createTypographyStyles } from '../../../components/navigation/settings/fontsize-settings';
 
 interface ImageCardProps {
   altText?: string;
   image?: string;
   imageText?: string;
-  orientation: 'portrait' | 'landscape' | 'square' | 'mobile-landscape' | 'tablet-portrait' | 'large-portrait';
+  orientation:
+    | 'portrait'
+    | 'landscape'
+    | 'square'
+    | 'mobile-landscape'
+    | 'tablet-portrait'
+    | 'large-portrait';
 }
 
 export const ImageCard: React.FC<ImageCardProps> = ({
@@ -32,10 +38,17 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const cardClass = mergeStyles({
     position: 'relative',
     overflow: 'hidden',
-    height: isMobile ? '50vh' : orientation === 'mobile-landscape' ? '350px' : '425px',
+    height: isMobile
+      ? '50vh'
+      : orientation === 'mobile-landscape'
+        ? '350px'
+        : orientation === 'landscape'
+          ? '500px'
+          : '425px',
     width: '100%',
-    maxWidth: '450px',
-    aspectRatio: isMobile ? '4/5' : '3/4',
+    minWidth: '200px',
+    maxWidth: orientation === 'landscape' ? '400px' : '450px',
+    aspectRatio: isMobile ? '4/5' : '4/3',
     backgroundColor: theme.palette.neutralLighter,
     borderRadius: 0,
     containerType: 'inline-size',
