@@ -134,12 +134,12 @@ export const useDeviceOrientation = () => {
   React.useEffect(() => {
     const handleOrientationChange = () => {
       const aspectRatio = window.innerWidth / window.innerHeight;
-      const LANDSCAPE_THRESHOLD = 1.5; // 3:2 ratio
-      const SQUARE_THRESHOLD = 1.25; // Slightly wider than square
+      const LANDSCAPE_THRESHOLD = 1.25; // More common 5:4 ratio
+      const SQUARE_THRESHOLD = 1.15; // Slightly wider than square
 
       if (aspectRatio >= LANDSCAPE_THRESHOLD) {
         if (
-          window.innerWidth <= 1024 &&
+          window.innerWidth <= breakpoints.lg &&
           window.innerHeight < window.innerWidth
         ) {
           setOrientation('mobile-landscape');
@@ -147,10 +147,10 @@ export const useDeviceOrientation = () => {
           setOrientation('landscape');
         }
       } else if (aspectRatio <= 1 / SQUARE_THRESHOLD) {
-        if (window.innerWidth >= breakpoints.sm) {
-          setOrientation('tablet-portrait');
-        } else if (window.innerWidth >= breakpoints.lg) {
+        if (window.innerWidth >= breakpoints.lg) {
           setOrientation('large-portrait');
+        } else if (window.innerWidth >= breakpoints.sm) {
+          setOrientation('tablet-portrait');
         } else {
           setOrientation('portrait');
         }
