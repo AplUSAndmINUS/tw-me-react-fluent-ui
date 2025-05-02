@@ -7,7 +7,9 @@ interface ContentAreaProps {
   isHomePage: boolean;
   readingDirection: 'ltr' | 'rtl';
   isEntering: boolean;
+  layoutPreference: 'left-handed' | 'right-handed';
   nested?: boolean;
+  style?: React.CSSProperties;
 }
 
 export const ContentArea: React.FC<ContentAreaProps> = ({
@@ -17,7 +19,9 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
   isHomePage,
   readingDirection,
   isEntering,
+  layoutPreference,
   nested,
+  style,
 }) => {
   const getPlaceItems = () => {
     if (orientation === 'portrait') {
@@ -45,8 +49,23 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
           : { padding: '0 0 2rem 0' };
     }
     if (orientation === 'mobile-landscape') {
+      const shouldAddTopPadding =
+        !isHomePage &&
+        ((layoutPreference === 'right-handed' &&
+          readingDirection === 'ltr' &&
+          position === 'right') ||
+          (layoutPreference === 'left-handed' &&
+            readingDirection === 'ltr' &&
+            position === 'right') ||
+          (layoutPreference === 'right-handed' &&
+            readingDirection === 'rtl' &&
+            position === 'right') ||
+          (layoutPreference === 'left-handed' &&
+            readingDirection === 'rtl' &&
+            position === 'right'));
+
       return {
-        paddingTop: !isHomePage ? '5rem' : 0,
+        paddingTop: shouldAddTopPadding ? '5rem' : 0,
         paddingBottom: '2rem',
       };
     }
@@ -88,6 +107,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
         overflowX: 'clip',
         transform: getTransform(),
         ...getPadding(),
+        ...style,
       }}
     >
       {children}

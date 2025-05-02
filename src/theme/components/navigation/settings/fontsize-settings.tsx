@@ -23,7 +23,7 @@ export const createTypographyStyles = (theme: IExtendedTheme) => ({
   modalTitle: {
     color: theme.palette.neutralPrimary,
     fontFamily: theme.typography.fonts.h2.fontFamily,
-    fontSize: 'clamp(3rem, 3vh, 4.5rem)',
+    fontSize: 'clamp(2rem, 3vh, 4.5rem)',
     fontWeight: theme.typography.fontWeights.thin,
     letterSpacing: theme.typography.fonts.h2.letterSpacing,
     lineHeight: theme.typography.lineHeights.tight,
@@ -40,7 +40,7 @@ export const createTypographyStyles = (theme: IExtendedTheme) => ({
   },
 
   cardImageText: {
-    fontSize: 'clamp(4rem, 4cqi, 6rem)',
+    fontSize: 'clamp(3rem, 4cqi, 6rem)',
     fontWeight: theme.typography.fontWeights.thin,
     textTransform: 'lowercase' as const,
     fontVariationSettings: "'wght' 200, 'wdth' 100, 'slnt' 0",
