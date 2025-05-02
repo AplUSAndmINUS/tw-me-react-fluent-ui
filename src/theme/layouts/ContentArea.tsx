@@ -23,6 +23,12 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
   nested,
   style,
 }) => {
+  // Check if children contain ImageCard component by ID
+  const hasCardImage = React.Children.toArray(children).some(
+    (child) =>
+      React.isValidElement(child) && (child.props as any)?.id === 'imageCard'
+  );
+
   const getPlaceItems = () => {
     if (orientation === 'portrait') {
       return isHomePage ? 'end center' : 'start center';
@@ -83,12 +89,6 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
               animationFillMode: 'forwards',
             }
           : {}),
-        gridColumn:
-          orientation === 'portrait'
-            ? '1 / -1'
-            : position === 'left'
-              ? '1 / 2'
-              : '2 / -1',
         textAlign: isHomePage
           ? 'center'
           : readingDirection === 'rtl'
@@ -99,9 +99,10 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
         maxWidth: '100%',
         width: '100%',
         height: orientation === 'portrait' ? 'auto' : 'min(100vh, 800px)',
-        overflowY:
-          orientation === 'portrait' ||
-          (orientation === 'mobile-landscape' && isHomePage)
+        overflowY: hasCardImage
+          ? 'clip'
+          : orientation === 'portrait' ||
+              (orientation === 'mobile-landscape' && isHomePage)
             ? 'clip'
             : 'auto',
         overflowX: 'clip',

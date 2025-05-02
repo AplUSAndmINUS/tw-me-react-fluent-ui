@@ -66,9 +66,9 @@ export const useLayoutConfig = (
       case 'mobile-landscape':
         // Swap columns if in left-handed mode for regular pages
         if (layoutPreference === 'left-handed') {
-          return { left: 9, right: 3 };
+          return { left: 7, right: 5 };
         }
-        return { left: 3, right: 9 };
+        return { left: 5, right: 7 };
       default:
         return { left: 6, right: 6 };
     }

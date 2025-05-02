@@ -4,6 +4,7 @@ import { ImageCard } from '../../theme/components/card/card-image/card-image';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import { useAppTheme } from '../../theme/ThemeProvider';
 import { IExtendedTheme } from '../../theme/theme';
+import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 
 const AboutContent = (theme: IExtendedTheme) => {
   return (
@@ -43,10 +44,11 @@ const AboutContent = (theme: IExtendedTheme) => {
 
 export const About: React.FC = () => {
   const { theme } = useAppTheme();
+  const orientation = useDeviceOrientation();
 
   return (
     <ViewportGrid
-      leftChildren={<ImageCard />}
+      leftChildren={<ImageCard orientation={orientation} />}
       rightChildren={<AboutContent {...theme} />}
       respectLayoutPreference={true}
     />

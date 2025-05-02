@@ -1,8 +1,8 @@
 import React from 'react';
 import { mergeStyles } from '@fluentui/react';
+
 import { useAppTheme } from '../../../ThemeProvider';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
-import { useMobileScroll } from '../../../hooks/useMobileScroll';
 import useIsTextColorLight from '../../../hooks/useIsTextColorLight';
 import LineSpinner from '../../loading-spinner/loading-spinner';
 import { createTypographyStyles } from '../../../styles/typography-styles';
@@ -11,16 +11,17 @@ interface ImageCardProps {
   altText?: string;
   image?: string;
   imageText?: string;
+  orientation: 'portrait' | 'landscape' | 'square' | 'mobile-landscape';
 }
 
 export const ImageCard: React.FC<ImageCardProps> = ({
   altText,
   image,
   imageText,
+  orientation,
 }) => {
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
-  const isScrolledPast = useMobileScroll();
   const { isLoading, isLight } = useIsTextColorLight(
     image ||
       'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
@@ -31,7 +32,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const cardClass = mergeStyles({
     position: 'relative',
     overflow: 'hidden',
-    height: isMobile ? '50vh' : '425px',
+    height: isMobile ? '50vh' : orientation === 'mobile-landscape' ? '350px' : '425px',
     width: '100%',
     maxWidth: '450px',
     aspectRatio: isMobile ? '4/5' : '3/4',
