@@ -34,6 +34,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
     opacity: isScrolledPast ? 1 : 0,
     transition: 'transform 0.3s ease-in-out, opacity 0.3s ease-in-out',
     visibility: isScrolledPast ? 'visible' : 'hidden',
+    pointerEvents: 'auto',
   } as React.CSSProperties;
 
   return (
@@ -48,16 +49,22 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
       right={isLeftHanded ? 'auto' : 0}
       left={isLeftHanded ? 0 : 'auto'}
       padding='2.5rem 1.5rem 1.5rem 1.5rem'
+      width='100%'
       style={{
         zIndex: theme.zIndices.menu + 1,
-        backgroundColor: isScrolledPast
-          ? theme.isInverted
-            ? 'rgba(37, 37, 37, 0.9)'
-            : 'rgba(255, 255, 255, 0.8)'
-          : 'transparent',
-        backdropFilter: isScrolledPast ? 'blur(10px)' : 'none',
+        backgroundColor:
+          isScrolledPast && !isMenuOpen && !isSettingsOpen
+            ? theme.isInverted
+              ? 'rgba(37, 37, 37, 0.9)'
+              : 'rgba(255, 255, 255, 0.8)'
+            : 'transparent',
+        backdropFilter:
+          isScrolledPast && !isMenuOpen && !isSettingsOpen
+            ? 'blur(10px)'
+            : 'none',
         transition: 'all 0.2s ease-in-out',
-        direction: 'ltr',
+        boxSizing: 'border-box',
+        pointerEvents: 'none',
       }}
     >
       <h2 style={pageTitleStyles}>terence</h2>
@@ -67,6 +74,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
         onThemeClick={onThemeClick}
         isMenuOpen={isMenuOpen}
         isSettingsOpen={isSettingsOpen}
+        style={{ pointerEvents: 'auto' }}
       />
     </LayoutGrid>
   );
