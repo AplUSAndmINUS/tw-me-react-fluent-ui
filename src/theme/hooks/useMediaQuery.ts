@@ -147,10 +147,10 @@ export const useDeviceOrientation = () => {
           setOrientation('landscape');
         }
       } else if (aspectRatio <= 1 / SQUARE_THRESHOLD) {
-        if (window.innerWidth >= breakpoints.lg) {
-          setOrientation('large-portrait');
-        } else if (window.innerWidth >= breakpoints.sm) {
+        if (window.innerWidth >= breakpoints.sm) {
           setOrientation('tablet-portrait');
+        } else if (window.innerWidth >= breakpoints.lg) {
+          setOrientation('large-portrait');
         } else {
           setOrientation('portrait');
         }
