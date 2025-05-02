@@ -17,7 +17,8 @@ export const useLayoutConfig = (
   backgroundImage: 'one' | 'two',
   isXLScreen: boolean,
   nested: boolean,
-  theme: IExtendedTheme
+  theme: IExtendedTheme,
+  layoutPreference: 'left-handed' | 'right-handed'
 ): LayoutConfig => {
   const defaultColumns = useMemo(() => {
     if (isHomePage) {
@@ -35,6 +36,13 @@ export const useLayoutConfig = (
             right: backgroundImage === 'one' ? 4 : 8,
           };
         case 'mobile-landscape':
+          // Swap columns if in left-handed mode
+          if (layoutPreference === 'left-handed') {
+            return {
+              left: backgroundImage === 'one' ? 4 : 9,
+              right: backgroundImage === 'one' ? 8 : 3,
+            };
+          }
           return {
             left: backgroundImage === 'one' ? 8 : 3,
             right: backgroundImage === 'one' ? 4 : 9,
@@ -56,22 +64,35 @@ export const useLayoutConfig = (
           right: isXLScreen ? 8 : 9,
         };
       case 'mobile-landscape':
+        // Swap columns if in left-handed mode for regular pages
+        if (layoutPreference === 'left-handed') {
+          return { left: 9, right: 3 };
+        }
         return { left: 3, right: 9 };
       default:
         return { left: 6, right: 6 };
     }
-  }, [orientation, backgroundImage, isHomePage, isXLScreen]);
+  }, [orientation, backgroundImage, isHomePage, isXLScreen, layoutPreference]);
 
   const gridTemplateColumns = useMemo(() => {
     if (orientation === 'portrait') return '1fr';
 
     // Special handling for home page in mobile landscape
     if (isHomePage && orientation === 'mobile-landscape') {
+      if (layoutPreference === 'left-handed') {
+        return backgroundImage === 'one' ? '1fr 2fr' : '2fr 1fr';
+      }
       return backgroundImage === 'one' ? '2fr 1fr' : '1fr 2fr';
     }
 
     return `${defaultColumns.left}fr ${defaultColumns.right}fr`;
-  }, [orientation, defaultColumns, isHomePage, backgroundImage]);
+  }, [
+    orientation,
+    defaultColumns,
+    isHomePage,
+    backgroundImage,
+    layoutPreference,
+  ]);
 
   const containerStyle: React.CSSProperties = {
     position: 'relative',

@@ -2,16 +2,21 @@ import React from 'react';
 
 import { useAppTheme } from '../../ThemeProvider';
 import { createTypographyStyles } from './settings/fontsize-settings';
+import { useDeviceOrientation } from '../../hooks/useMediaQuery';
 
 const ModalTitle: React.FC<{ title: string }> = ({ title }) => {
   const { theme, readingDirection } = useAppTheme();
+  const orientation = useDeviceOrientation();
   const typographyStyles = createTypographyStyles(theme);
 
   const modalTitleStyles = {
     root: {
       padding:
         'clamp(1.5rem, 1vh, 2rem) clamp(2rem, 1vh, 2rem) 1rem clamp(2rem, 1vh, 2rem)',
-      marginTop: 'clamp(6rem, 1vh, 5rem)',
+      marginTop:
+        orientation === 'mobile-landscape' && title === 'Settings'
+          ? '0.55rem'
+          : 'clamp(6rem, 1vh, 5rem)',
       marginBottom: 'clamp(0.5rem, 1vh, 1rem)',
     },
     menuTitle: {

@@ -392,7 +392,7 @@ export const typography = {
     homeH3: {
       fontFamily:
         '"Roboto Flex", "San Francisco", -apple-system, BlinkMacSystemFont, Helvetica, "Helvetica Neue", Arial, sans-serif',
-      fontSize: 'clamp(5cqi, min(6cqi, 6cqh), min(8cqi, 8cqh))',
+      fontSize: 'clamp(3cqi, min(6cqi, 6cqh), min(8cqi, 8cqh))',
       fontWeight: '400' as '400',
       fontVariationSettings: '"wght" 400, "wdth" 125, "slnt" 0',
       textTransform: 'lowercase' as const,

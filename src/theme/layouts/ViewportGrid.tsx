@@ -89,7 +89,8 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
     backgroundImage,
     isXLScreen,
     nested,
-    theme
+    theme,
+    layoutPreference
   );
 
   console.log('Layout Config:', {
@@ -181,8 +182,18 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           orientation={orientation}
           isHomePage={isHomePage}
           readingDirection={readingDirection}
+          layoutPreference={layoutPreference}
           isEntering={isEntering}
           nested={nested}
+          style={{
+            gridColumn:
+              orientation === 'portrait'
+                ? '1 / -1'
+                : orientation === 'mobile-landscape' &&
+                    layoutPreference === 'left-handed'
+                  ? '2 / -1' // Move to right side in mobile landscape + left-handed
+                  : '1 / 2', // Default position
+          }}
         >
           {leftChildren}
         </ContentArea>
@@ -194,8 +205,18 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           orientation={orientation}
           isHomePage={isHomePage}
           readingDirection={readingDirection}
+          layoutPreference={layoutPreference}
           isEntering={isEntering}
           nested={nested}
+          style={{
+            gridColumn:
+              orientation === 'portrait'
+                ? '1 / -1'
+                : orientation === 'mobile-landscape' &&
+                    layoutPreference === 'left-handed'
+                  ? '1 / 2' // Move to left side in mobile landscape + left-handed
+                  : '2 / -1', // Default position
+          }}
         >
           {rightChildren}
         </ContentArea>
