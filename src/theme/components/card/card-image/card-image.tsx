@@ -11,7 +11,7 @@ interface ImageCardProps {
   altText?: string;
   image?: string;
   imageText?: string;
-  orientation: 'portrait' | 'landscape' | 'square' | 'mobile-landscape';
+  orientation: 'portrait' | 'landscape' | 'square' | 'mobile-landscape' | 'tablet-portrait' | 'large-portrait';
 }
 
 export const ImageCard: React.FC<ImageCardProps> = ({

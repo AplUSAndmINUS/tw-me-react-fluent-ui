@@ -12,7 +12,13 @@ interface LayoutConfig {
 }
 
 export const useLayoutConfig = (
-  orientation: 'portrait' | 'landscape' | 'square' | 'mobile-landscape',
+  orientation:
+    | 'portrait'
+    | 'landscape'
+    | 'square'
+    | 'mobile-landscape'
+    | 'tablet-portrait'
+    | 'large-portrait',
   isHomePage: boolean,
   backgroundImage: 'one' | 'two',
   isXLScreen: boolean,
@@ -24,6 +30,7 @@ export const useLayoutConfig = (
     if (isHomePage) {
       switch (orientation) {
         case 'portrait':
+        case 'tablet-portrait':
           return { left: 12, right: 12 };
         case 'square':
           return {
@@ -31,6 +38,7 @@ export const useLayoutConfig = (
             right: backgroundImage === 'one' ? 8 : 5,
           };
         case 'landscape':
+        case 'large-portrait':
           return {
             left: backgroundImage === 'one' ? 8 : 4,
             right: backgroundImage === 'one' ? 4 : 8,
@@ -57,6 +65,7 @@ export const useLayoutConfig = (
       case 'portrait':
         return { left: 12, right: 12 };
       case 'square':
+      case 'large-portrait':
         return { left: 3, right: 9 };
       case 'landscape':
         return {
@@ -64,6 +73,7 @@ export const useLayoutConfig = (
           right: isXLScreen ? 8 : 9,
         };
       case 'mobile-landscape':
+      case 'tablet-portrait':
         // Swap columns if in left-handed mode for regular pages
         if (layoutPreference === 'left-handed') {
           return { left: 7, right: 5 };
@@ -95,6 +105,7 @@ export const useLayoutConfig = (
   ]);
 
   const containerStyle: React.CSSProperties = {
+    alignItems: 'anchor-center',
     position: 'relative',
     minHeight: orientation === 'landscape' ? 'min(100vh, 800px)' : '100vh',
     width: '100%',
@@ -106,11 +117,11 @@ export const useLayoutConfig = (
           ? theme.spacing.m
           : theme.spacing.l,
     gap:
-      orientation === 'portrait'
+      orientation === 'portrait' ||
+      orientation === 'mobile-landscape' ||
+      orientation === 'tablet-portrait'
         ? '0'
-        : orientation === 'mobile-landscape'
-          ? '0'
-          : theme.spacing.l,
+        : theme.spacing.l,
     gridTemplateRows:
       orientation === 'portrait' && !isHomePage ? 'auto auto' : 'auto',
     overflow: isHomePage && orientation === 'portrait' ? 'clip' : 'hidden',

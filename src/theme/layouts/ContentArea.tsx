@@ -3,7 +3,7 @@ import React from 'react';
 interface ContentAreaProps {
   children: React.ReactNode;
   position: 'left' | 'right';
-  orientation: 'portrait' | 'landscape' | 'square' | 'mobile-landscape';
+  orientation: 'portrait' | 'landscape' | 'square' | 'mobile-landscape' | 'tablet-portrait' | 'large-portrait';
   isHomePage: boolean;
   readingDirection: 'ltr' | 'rtl';
   isEntering: boolean;
