@@ -13,6 +13,7 @@ interface NavigationButtonsProps {
   onThemeClick: () => void;
   isMenuOpen?: boolean;
   isSettingsOpen?: boolean;
+  style?: React.CSSProperties;
 }
 
 export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
@@ -21,6 +22,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
   onThemeClick,
   isMenuOpen = false,
   isSettingsOpen = false,
+  style,
 }) => {
   const { theme, themeMode } = useAppTheme();
   const { currentView } = useNavigationStore();
@@ -93,7 +95,9 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'row', gap: '1rem' }}>
+    <div
+      style={{ display: 'flex', flexDirection: 'row', gap: '1rem', ...style }}
+    >
       {/* Theme Button */}
       {themeMode !== 'high-contrast' && (
         <button

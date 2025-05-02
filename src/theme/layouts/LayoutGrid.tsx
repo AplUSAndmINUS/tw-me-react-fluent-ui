@@ -125,6 +125,12 @@ export const LayoutGrid: React.FC<LayoutGridProps> = ({
     flexGrow,
     flexShrink,
     flexBasis,
+    ...(position === 'fixed' && {
+      overflow: 'hidden',
+      maxHeight: '100vh',
+      maxWidth: '100vw',
+      boxSizing: 'border-box',
+    }),
     ...style,
   };
 

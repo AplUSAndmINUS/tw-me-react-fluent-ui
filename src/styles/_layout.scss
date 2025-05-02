@@ -29,9 +29,15 @@ html,
 body {
   height: 100%;
 
-  &.allow-vertical-scroll {
+  &:not(.allow-scroll) {
+    overflow: hidden;
+  }
+
+  &.allow-scroll {
     overflow-y: auto;
     overflow-x: hidden;
+    height: auto;
+    min-height: 100vh;
   }
 }
 

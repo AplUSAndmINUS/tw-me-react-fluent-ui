@@ -67,6 +67,21 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
     return () => clearTimeout(timer);
   }, [isHomePage, backgroundImage, orientation]);
 
+  // Handle scroll behavior
+  React.useEffect(() => {
+    const shouldAllowScroll = orientation === 'portrait' && !isHomePage;
+    document.documentElement.classList.toggle(
+      'allow-scroll',
+      shouldAllowScroll
+    );
+    document.body.classList.toggle('allow-scroll', shouldAllowScroll);
+
+    return () => {
+      document.documentElement.classList.remove('allow-scroll');
+      document.body.classList.remove('allow-scroll');
+    };
+  }, [orientation, isHomePage]);
+
   // Get layout configuration
   const { gridTemplateColumns, containerStyle } = useLayoutConfig(
     orientation,
@@ -145,7 +160,11 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
       fullWidth={fullscreen}
       direction={isHomePage ? 'ltr' : readingDirection}
       display='grid'
-      style={containerStyle}
+      style={{
+        ...containerStyle,
+        overflow: nested ? 'hidden' : 'visible',
+        height: nested ? '100%' : 'auto',
+      }}
     >
       <BackgroundLayer
         isHomePage={isHomePage}
