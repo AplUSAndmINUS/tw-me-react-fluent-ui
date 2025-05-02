@@ -5,7 +5,6 @@ import { useAppTheme } from '../../ThemeProvider';
 import { useNavigationStore } from '../../../store/store-specs/navigationStore';
 import { useHoverState } from '../../hooks/useHoverState';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
-import { createTypographyStyles } from './settings/fontsize-settings';
 
 interface NavigationButtonsProps {
   onSettingsClick: () => void;
@@ -28,10 +27,28 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
 }) => {
   const { theme, themeMode } = useAppTheme();
   const { currentView } = useNavigationStore();
-  const typographyStyles = createTypographyStyles(theme);
   const [isThemeHovered, themeHoverProps] = useHoverState();
   const [isSettingsHovered, settingsHoverProps] = useHoverState();
   const [isMenuHovered, menuHoverProps] = useHoverState();
+
+  const getButtonColor = () => {
+    if (
+      (currentView === 'home' ||
+        (isMobileLandscape && currentView !== 'onboarding')) &&
+      !isMenuOpen &&
+      !isSettingsOpen
+    ) {
+      return theme.palette.white;
+    }
+    return theme.palette.themePrimary;
+  };
+
+  const getThemeButtonColor = () => {
+    if (themeMode !== 'light' && themeMode !== 'dark') {
+      return theme.palette.themePrimary;
+    }
+    return getButtonColor();
+  };
 
   const menuStyles = {
     menuButtonWithText: {
@@ -70,15 +87,6 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       opacity: 1,
       transform: 'scale(1)',
     },
-    menuText: {
-      ...typographyStyles.menuText,
-      color:
-        theme.themeMode === 'high-contrast' ||
-        currentView === 'home' ||
-        (isMobileLandscape && !isMenuOpen && !isSettingsOpen)
-          ? theme.palette.white
-          : theme.palette.themePrimary,
-    },
     tooltip: {
       position: 'absolute' as const,
       top: '100%',
@@ -91,7 +99,8 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       letterSpacing: theme.typography.letterSpacing.tight,
       fontWeight: theme.typography.fontWeights.semiBold,
       color:
-        (currentView === 'home' || isMobileLandscape) &&
+        (currentView === 'home' ||
+          (isMobileLandscape && currentView !== 'onboarding')) &&
         !isMenuOpen &&
         !isSettingsOpen
           ? theme.palette.white
@@ -126,13 +135,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
           <FluentIcon
             iconName={theme.isInverted ? 'Contrast' : 'Light'}
             size='large'
-            color={
-              (currentView === 'home' || isMobileLandscape) &&
-              !isMenuOpen &&
-              !isSettingsOpen
-                ? theme.palette.white
-                : theme.palette.themePrimary
-            }
+            color={getThemeButtonColor()}
             style={{
               ...menuStyles.menuIcon,
               ...menuStyles.menuIconVisible,
@@ -164,13 +167,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
         <FluentIcon
           iconName='Settings'
           size='large'
-          color={
-            (currentView === 'home' || isMobileLandscape) &&
-            !isMenuOpen &&
-            !isSettingsOpen
-              ? theme.palette.white
-              : theme.palette.themePrimary
-          }
+          color={getButtonColor()}
           style={{
             ...menuStyles.menuIcon,
             ...menuStyles.menuIconVisible,
@@ -181,13 +178,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
         <FluentIcon
           iconName='ChromeClose'
           size='large'
-          color={
-            (currentView === 'home' || isMobileLandscape) &&
-            !isMenuOpen &&
-            !isSettingsOpen
-              ? theme.palette.white
-              : theme.palette.themePrimary
-          }
+          color={getButtonColor()}
           style={{
             ...menuStyles.menuIcon,
             ...menuStyles.menuIconVisible,
@@ -216,13 +207,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
         <FluentIcon
           iconName='GlobalNavButton'
           size='large'
-          color={
-            (currentView === 'home' || isMobileLandscape) &&
-            !isMenuOpen &&
-            !isSettingsOpen
-              ? theme.palette.white
-              : theme.palette.themePrimary
-          }
+          color={getButtonColor()}
           style={{
             ...menuStyles.menuIcon,
             ...menuStyles.menuIconVisible,
@@ -233,13 +218,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
         <FluentIcon
           iconName='ChromeClose'
           size='large'
-          color={
-            (currentView === 'home' || isMobileLandscape) &&
-            !isMenuOpen &&
-            !isSettingsOpen
-              ? theme.palette.white
-              : theme.palette.themePrimary
-          }
+          color={getButtonColor()}
           style={{
             ...menuStyles.menuIcon,
             ...menuStyles.menuIconVisible,

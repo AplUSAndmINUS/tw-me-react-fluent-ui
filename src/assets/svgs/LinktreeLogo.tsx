@@ -21,6 +21,10 @@ export const LinktreeLogo: React.FC<LinktreeLogoProps> = ({
       height: windowHeight < 700 ? '32px' : '40px',
       display: 'block',
       overflow: 'hidden',
+      transition: 'transform 0.2s ease-in-out',
+      '&:hover': {
+        transform: 'scale(1.1)',
+      },
     },
     className
   );

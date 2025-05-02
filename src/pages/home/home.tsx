@@ -9,6 +9,7 @@ import { useUserPreferencesStore } from '../../store/store-specs/userPreferences
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import { LayoutGrid } from '../../theme/layouts/LayoutGrid';
 import { FluentButton } from '../../theme/components/button/button';
+import { Typography } from '../../theme/components/typography/typography';
 
 const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
   const { theme, themeMode } = useAppTheme();
@@ -138,7 +139,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
         `}
       </style>
 
-      <h2
+      <Typography variant='h2'
         style={{
           ...theme.typography.fonts.homeH3,
           color: theme.palette.neutralLighterAlt,
@@ -161,8 +162,8 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
         }}
       >
         hi! my name is
-      </h2>
-      <h1
+      </Typography>
+      <Typography variant='h1'
         style={{
           ...theme.typography.fonts.h1,
           color: theme.palette.neutralLighterAlt,
@@ -190,7 +191,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
         }}
       >
         terence waters
-      </h1>
+      </Typography>
 
       <hr
         style={{
@@ -216,7 +217,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
           marginBottom: `${orientation === 'mobile-landscape' ? theme.spacing.xxs : theme.spacing.l}`,
         }}
       >
-        <h2
+        <Typography variant='h3'
           style={{
             color:
               themeMode === 'grayscale'
@@ -268,7 +269,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
             <HighlightText text='personal' /> trainer
             <HighlightText text=' & ' /> mentor
           </div>
-        </h2>
+        </Typography>
       </div>
       <FluentButton
         variant='primary'
