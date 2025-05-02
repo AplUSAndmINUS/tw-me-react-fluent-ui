@@ -40,14 +40,14 @@ export const createTypographyStyles = (theme: IExtendedTheme) => ({
   },
 
   cardImageText: {
-    fontSize: 'clamp(3rem, 4cqi, 6rem)',
+    fontSize: 'clamp(4rem, 10cqw, 6rem)',
     fontWeight: theme.typography.fontWeights.thin,
     textTransform: 'lowercase' as const,
     fontVariationSettings: "'wght' 200, 'wdth' 100, 'slnt' 0",
-    textShadow: theme.typography.textShadows.cardImage,
     fontFamily: theme.typography.fonts.h2.fontFamily,
     letterSpacing: theme.typography.fonts.h2.letterSpacing,
     lineHeight: theme.typography.lineHeights.tight,
+    textShadow: theme.typography.textShadows.cardImage,
   } as CSSProperties,
 
   menuText: {

@@ -32,7 +32,6 @@ const AppContent: React.FC = () => {
     document.body.style.margin = '0';
     document.body.style.padding = '0';
     document.body.style.minHeight = '100vh';
-    document.body.style.transition = 'background 0.3s ease-in-out';
   }, [theme, themeMode]);
 
   // Add this useEffect for debugging

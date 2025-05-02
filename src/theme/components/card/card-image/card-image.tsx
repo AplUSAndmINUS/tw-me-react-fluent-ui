@@ -55,6 +55,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
       : theme.gradients.components.card.light,
     borderRadius: 0,
     containerType: 'inline-size',
+    containerName: 'card-image',
     margin: 'auto',
     opacity: isLoading ? 0 : 1,
     transition: 'opacity 0.3s ease-in',
