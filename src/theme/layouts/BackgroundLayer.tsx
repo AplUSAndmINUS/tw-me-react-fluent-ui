@@ -10,7 +10,7 @@ import backgroundImageTwoPortrait from '../../assets/images/HomePageCover4kPortr
 interface BackgroundLayerProps {
   isHomePage: boolean;
   backgroundImage: 'one' | 'two';
-  orientation: 'portrait' | 'landscape' | 'square' | 'mobile-landscape';
+  orientation: 'portrait' | 'landscape' | 'square' | 'mobile-landscape' | 'tablet-portrait' | 'large-portrait';
   themeMode: ThemeMode;
   theme: IExtendedTheme;
   layoutPreference: 'left-handed' | 'right-handed';
