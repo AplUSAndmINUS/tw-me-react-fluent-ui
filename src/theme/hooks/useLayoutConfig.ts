@@ -34,8 +34,8 @@ export const useLayoutConfig = (
           return { left: 12, right: 12 };
         case 'square':
           return {
-            left: backgroundImage === 'one' ? 4 : 7,
-            right: backgroundImage === 'one' ? 8 : 5,
+            left: backgroundImage === 'one' ? 7 : 5,
+            right: backgroundImage === 'one' ? 5 : 7,
           };
         case 'landscape':
         case 'large-portrait':
@@ -134,9 +134,11 @@ export const useLayoutConfig = (
       orientation === 'portrait' && !isHomePage ? 'auto auto' : '1fr',
     overflow: isHomePage && orientation === 'portrait' ? 'clip' : 'hidden',
     display: 'grid',
-    placeItems: 'center',
+    placeItems:
+      isHomePage && orientation === 'portrait' ? 'end center' : 'center',
     placeSelf: 'center',
-    placeContent: 'center',
+    placeContent:
+      isHomePage && orientation === 'portrait' ? 'end center' : 'center',
     backgroundColor: theme.semanticColors.bodyBackground,
     backdropFilter: 'blur(8px)',
     zIndex: 1,
