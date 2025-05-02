@@ -84,7 +84,10 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       fontSize: theme.typography.fontSizes.clamp3,
       letterSpacing: theme.typography.letterSpacing.tight,
       fontWeight: theme.typography.fontWeights.semiBold,
-      color: theme.palette.themePrimary,
+      color:
+        currentView === 'home' && !isMenuOpen && !isSettingsOpen
+          ? theme.palette.white
+          : theme.palette.themePrimary,
       textTransform: 'lowercase' as const,
       backgroundColor:
         theme.themeMode === 'high-contrast'
@@ -111,7 +114,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
             iconName={theme.isInverted ? 'Contrast' : 'Light'}
             size='large'
             color={
-              currentView === 'home'
+              currentView === 'home' && !isMenuOpen && !isSettingsOpen
                 ? theme.palette.white
                 : theme.palette.themePrimary
             }
@@ -147,7 +150,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
           iconName='Settings'
           size='large'
           color={
-            currentView === 'home'
+            currentView === 'home' && !isMenuOpen && !isSettingsOpen
               ? theme.palette.white
               : theme.palette.themePrimary
           }
@@ -162,7 +165,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
           iconName='ChromeClose'
           size='large'
           color={
-            currentView === 'home'
+            currentView === 'home' && !isMenuOpen && !isSettingsOpen
               ? theme.palette.white
               : theme.palette.themePrimary
           }
@@ -195,7 +198,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
           iconName='GlobalNavButton'
           size='large'
           color={
-            currentView === 'home'
+            currentView === 'home' && !isMenuOpen && !isSettingsOpen
               ? theme.palette.white
               : theme.palette.themePrimary
           }
@@ -210,7 +213,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
           iconName='ChromeClose'
           size='large'
           color={
-            currentView === 'home'
+            currentView === 'home' && !isMenuOpen && !isSettingsOpen
               ? theme.palette.white
               : theme.palette.themePrimary
           }

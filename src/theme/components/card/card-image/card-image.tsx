@@ -79,7 +79,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   };
 
   return isLoading ? (
-    <div className={loadingClass}>
+    <div id='imageCard' className={loadingClass}>
       <LineSpinner />
     </div>
   ) : (
