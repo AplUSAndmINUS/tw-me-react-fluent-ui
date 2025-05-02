@@ -105,11 +105,13 @@ export const useLayoutConfig = (
   ]);
 
   const containerStyle: React.CSSProperties = {
-    alignItems: 'center',
+    alignItems: 'anchor-center',
+    WebkitAlignItems: 'center',
     justifyContent: 'center',
+    WebkitJustifyContent: 'center',
     position: 'relative',
     minHeight: isHomePage
-      ? '100vh' // Home page should always be full height
+      ? '100vh'
       : orientation === 'mobile-landscape'
         ? 'min(100vh, 800px)'
         : '100vh',
@@ -132,7 +134,17 @@ export const useLayoutConfig = (
       orientation === 'portrait' && !isHomePage ? 'auto auto' : '1fr',
     overflow: isHomePage && orientation === 'portrait' ? 'clip' : 'hidden',
     display: 'grid',
-  };
+    placeItems: 'center',
+    placeSelf: 'center',
+    placeContent: 'center',
+    backgroundColor: theme.semanticColors.bodyBackground,
+    backdropFilter: 'blur(8px)',
+    zIndex: 1,
+    isolation: 'isolate',
+    boxShadow: nested
+      ? 'none'
+      : `0 0 0 1px ${theme.semanticColors.bodyDivider}`,
+  } as React.CSSProperties;
 
   return {
     gridTemplateColumns,
