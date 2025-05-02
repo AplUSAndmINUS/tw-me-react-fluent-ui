@@ -3,7 +3,13 @@ import React from 'react';
 interface ContentAreaProps {
   children: React.ReactNode;
   position: 'left' | 'right';
-  orientation: 'portrait' | 'landscape' | 'square' | 'mobile-landscape' | 'tablet-portrait' | 'large-portrait';
+  orientation:
+    | 'portrait'
+    | 'landscape'
+    | 'square'
+    | 'mobile-landscape'
+    | 'tablet-portrait'
+    | 'large-portrait';
   isHomePage: boolean;
   readingDirection: 'ltr' | 'rtl';
   isEntering: boolean;
@@ -55,23 +61,8 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
           : { padding: '0 0 2rem 0' };
     }
     if (orientation === 'mobile-landscape') {
-      const shouldAddTopPadding =
-        !isHomePage &&
-        ((layoutPreference === 'right-handed' &&
-          readingDirection === 'ltr' &&
-          position === 'right') ||
-          (layoutPreference === 'left-handed' &&
-            readingDirection === 'ltr' &&
-            position === 'right') ||
-          (layoutPreference === 'right-handed' &&
-            readingDirection === 'rtl' &&
-            position === 'right') ||
-          (layoutPreference === 'left-handed' &&
-            readingDirection === 'rtl' &&
-            position === 'right'));
-
       return {
-        paddingTop: shouldAddTopPadding ? '5rem' : 0,
+        paddingTop: 0,
         paddingBottom: '2rem',
       };
     }
@@ -98,7 +89,12 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
         placeItems: getPlaceItems(),
         maxWidth: '100%',
         width: '100%',
-        height: orientation === 'portrait' ? 'auto' : 'min(100vh, 800px)',
+        height:
+          orientation === 'portrait'
+            ? 'auto'
+            : orientation === 'mobile-landscape'
+              ? 'max(400px, 60vh)'
+              : 'min(100vh, 850px)',
         overflowY: hasCardImage
           ? 'clip'
           : orientation === 'portrait' ||

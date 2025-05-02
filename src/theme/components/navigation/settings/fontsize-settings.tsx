@@ -9,7 +9,7 @@ export const createTypographyStyles = (theme: IExtendedTheme) => ({
   pageTitle: {
     color: theme.isInverted ? theme.palette.white : theme.palette.black,
     fontFamily: theme.typography.fonts.h2.fontFamily,
-    fontSize: 'clamp(4rem, 3vh, 5rem)',
+    fontSize: 'clamp(3rem, 3vh, 5rem)',
     fontWeight: theme.typography.fontWeights.thin,
     fontVariationSettings: "'wght' 300, 'wdth' 100, 'slnt' 0",
     letterSpacing: theme.typography.fonts.h2.letterSpacing,
