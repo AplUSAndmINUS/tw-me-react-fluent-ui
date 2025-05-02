@@ -46,7 +46,7 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
       left: 0,
       right: 0,
       bottom: 0,
-      opacity: isOpen ? (theme.isInverted ? 0.3 : 0.8) : 0,
+      opacity: isOpen ? (theme.isInverted ? 0.9 : 0.8) : 0,
       backgroundColor: theme.isInverted
         ? theme.palette.themeDark
         : theme.palette.themePrimary,

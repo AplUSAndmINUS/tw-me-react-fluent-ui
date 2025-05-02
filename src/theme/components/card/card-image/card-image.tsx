@@ -6,6 +6,7 @@ import { useIsMobile } from '../../../hooks/useMediaQuery';
 import useIsTextColorLight from '../../../hooks/useIsTextColorLight';
 import LineSpinner from '../../loading-spinner/loading-spinner';
 import { createTypographyStyles } from '../../../components/navigation/settings/fontsize-settings';
+import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
 
 interface ImageCardProps {
   altText?: string;
@@ -32,7 +33,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     image ||
       'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
   );
-
+  const { filter } = useColorVisionFilter();
   const typographyStyles = createTypographyStyles(theme);
 
   const cardClass = mergeStyles({
@@ -49,7 +50,9 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     minWidth: '200px',
     maxWidth: orientation === 'landscape' ? '400px' : '450px',
     aspectRatio: isMobile ? '4/5' : '4/3',
-    backgroundColor: theme.palette.neutralLighter,
+    backgroundColor: theme.isInverted
+      ? theme.gradients.components.card.dark
+      : theme.gradients.components.card.light,
     borderRadius: 0,
     containerType: 'inline-size',
     margin: 'auto',
@@ -78,6 +81,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     objectFit: 'cover',
     objectPosition: 'center center',
     display: 'block',
+    filter: filter,
   });
 
   const textStyles = {

@@ -27,10 +27,16 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
       color: theme.palette.themePrimary,
       marginBottom: '0.5rem',
     },
+    divider: {
+      color: theme.palette.themeSecondary,
+      marginTop: '1rem',
+      marginBottom: '0',
+    },
   };
 
   return (
     <div style={styles.section}>
+      <hr style={styles.divider} />
       <h3 style={styles.title}>{title}</h3>
       {children}
     </div>
