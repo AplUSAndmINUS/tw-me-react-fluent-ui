@@ -6,7 +6,7 @@ import { useMobileScroll } from '../../hooks/useMobileScroll';
 import { NavigationButtons } from './navigation-buttons';
 import { createTypographyStyles } from './settings/fontsize-settings';
 import { LayoutGrid } from '../../layouts/LayoutGrid';
-
+import { useDeviceOrientation } from '../../hooks/useMediaQuery';
 interface NavigationBarProps {
   onSettingsClick: () => void;
   onMenuClick: () => void;
@@ -24,6 +24,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
 }) => {
   const { theme, readingDirection, layoutPreference } = useAppTheme();
   const isLeftHanded = layoutPreference === 'left-handed';
+  const isMobileLandscape = useDeviceOrientation() === 'mobile-landscape';
   const isScrolledPast = useMobileScroll();
   const typographyStyles = createTypographyStyles(theme);
 
@@ -40,15 +41,19 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
   return (
     <LayoutGrid
       display='flex'
-      flexDirection={isLeftHanded ? 'row-reverse' : 'row'}
+      flexDirection={isLeftHanded || isMobileLandscape ? 'row-reverse' : 'row'}
       justifyContent={isScrolledPast ? 'space-between' : 'flex-end'}
       alignItems='center'
       position='fixed'
       gap='1rem'
       top={0}
-      right={isLeftHanded ? 'auto' : 0}
-      left={isLeftHanded ? 0 : 'auto'}
-      padding='2.5rem 1.5rem 1.5rem 1.5rem'
+      right={isLeftHanded || isMobileLandscape ? 'auto' : 0}
+      left={isLeftHanded || isMobileLandscape ? 0 : 'auto'}
+      padding={
+        isMobileLandscape
+          ? '3rem 1.5rem 1.5rem 3rem'
+          : '2.5rem 1.5rem 1.5rem 1.5rem'
+      }
       width='100%'
       style={{
         zIndex: theme.zIndices.menu + 1,
@@ -73,6 +78,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
         onMenuClick={onMenuClick}
         onThemeClick={onThemeClick}
         isMenuOpen={isMenuOpen}
+        isMobileLandscape={isMobileLandscape}
         isSettingsOpen={isSettingsOpen}
         style={{ pointerEvents: 'auto' }}
       />

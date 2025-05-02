@@ -1,5 +1,6 @@
 // src/theme/components/navigation/NavigationSettings.tsx
 import React, { useRef, CSSProperties } from 'react';
+
 import { useDeviceOrientation } from '../../../hooks/useMediaQuery';
 import { useScrollToBottom } from '../../../hooks/useScrollToBottom';
 import { useAppTheme } from '../../../ThemeProvider';
@@ -24,7 +25,7 @@ export const NavigationSettings: React.FC<NavigationSettingsProps> = ({
   const isAtBottom = useScrollToBottom<HTMLDivElement>(scrollContainerRef);
   const [isSaving, setIsSaving] = React.useState(false);
   const [showSuccess, setShowSuccess] = React.useState(false);
-
+  
   const styles = {
     root: {
       display: 'flex',
@@ -90,7 +91,7 @@ export const NavigationSettings: React.FC<NavigationSettingsProps> = ({
 
   return (
     <div style={styles.root}>
-      <ModalTitle title='Settings' />
+      <ModalTitle title='Settings' isMobileLandscape={orientation === 'mobile-landscape'} />
       <div ref={scrollContainerRef} style={styles.scrollContainer}>
         <div style={styles.container}>
           <SettingsSection title='Accessibility'>

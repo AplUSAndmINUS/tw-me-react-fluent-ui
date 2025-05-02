@@ -9,6 +9,7 @@ interface NavigationModalProps {
   onClose: () => void;
   children: React.ReactNode;
   title?: string;
+  isMobileLandscape?: boolean;
 }
 
 export const NavigationModal: React.FC<NavigationModalProps> = ({
@@ -16,6 +17,7 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
   onClose,
   children,
   title,
+  isMobileLandscape,
 }) => {
   const { theme, layoutPreference } = useAppTheme();
   const isMobile = useIsMobile();
@@ -25,11 +27,11 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
     root: {
       position: 'fixed' as const,
       top: 0,
-      right: isLeftHanded ? 'auto' : 0,
-      left: isLeftHanded ? 0 : 'auto',
+      right: isLeftHanded || isMobileLandscape ? 'auto' : 0,
+      left: isLeftHanded || isMobileLandscape ? 0 : 'auto',
       transform: isOpen
         ? 'translateX(0)'
-        : `translateX(${isLeftHanded ? '-100%' : '100%'})`,
+        : `translateX(${isLeftHanded || isMobileLandscape ? '-100%' : '100%'})`,
       transition: 'transform 0.3s ease-in-out',
       background: theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
       zIndex: theme.zIndices.menu,
