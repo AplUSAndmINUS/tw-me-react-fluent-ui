@@ -187,7 +187,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           nested={nested}
           style={{
             gridColumn:
-              orientation === 'portrait'
+              !rightChildren ? '1 / -1' : orientation === 'portrait'
                 ? '1 / -1'
                 // : orientation === 'mobile-landscape' &&
                 //     layoutPreference === 'left-handed'

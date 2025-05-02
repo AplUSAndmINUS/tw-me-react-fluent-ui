@@ -425,7 +425,9 @@ export const typography = {
     card: '0px 3px 3px 0px rgba(0, 0, 0, 0.5)',
     cardImage: '2px 2px rgba(0, 0, 0, 0.9)'
   },
-  getFontVariationSettings: (
+};
+
+export const getFontVariationSettings = (
     weight: number = 400,
     width: number = 125,
     slant: number = 0
@@ -433,7 +435,6 @@ export const typography = {
     return {
       fontVariationSettings: `'wght' ${weight}, 'wdth' ${width}, 'slnt' ${slant}`,
     };
-  },
 };
 
 // Font widths
