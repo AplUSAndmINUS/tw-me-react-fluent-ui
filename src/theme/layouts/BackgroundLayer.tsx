@@ -88,6 +88,8 @@ export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
           bottom: 0,
           background: getBackgroundGradient(themeMode, theme),
           zIndex: -1,
+          width: '100%',
+          height: '100%',
         }}
       />
     );

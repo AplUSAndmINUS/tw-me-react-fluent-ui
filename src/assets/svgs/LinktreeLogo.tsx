@@ -1,26 +1,19 @@
 import React from 'react';
 import { mergeStyles } from '@fluentui/react';
+
 import { useWindowSize } from '../../theme/hooks/useMediaQuery';
+import { useAppTheme } from '../../theme/ThemeProvider';
 
 interface LinktreeLogoProps {
-  isDarkMode?: boolean;
-  isGreenColorBlind?: boolean;
-  isGrayscale?: boolean;
-  isRedColorBlind?: boolean;
-  isBlueColorBlind?: boolean;
   className?: string;
   style?: React.CSSProperties;
 }
 
 export const LinktreeLogo: React.FC<LinktreeLogoProps> = ({
-  isDarkMode = false,
-  isGreenColorBlind = false,
-  isGrayscale = false,
-  isRedColorBlind = false,
-  isBlueColorBlind = false,
   className,
   style,
 }) => {
+  const { theme } = useAppTheme();
   const { windowHeight } = useWindowSize();
   const rootClass = mergeStyles(
     {
@@ -31,6 +24,11 @@ export const LinktreeLogo: React.FC<LinktreeLogoProps> = ({
     },
     className
   );
+  const isRedColorBlind = theme.themeMode === 'protanopia';
+  const isGreenColorBlind = theme.themeMode === 'deuteranopia';
+  const isBlueColorBlind = theme.themeMode === 'tritanopia';
+  const isGrayscale = theme.themeMode === 'grayscale';
+  const isDarkMode = theme.themeMode === 'high-contrast' || theme.isInverted;
 
   return (
     <svg
