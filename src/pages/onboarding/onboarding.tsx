@@ -1,24 +1,54 @@
 import React from 'react';
 
 import { FluentButton } from '../../theme/components/button/button';
+import { Container } from '../../theme/layouts/Container';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
+import FluentStepper from '../../theme/components/stepper/stepper';
 import { Typography } from '../../theme/components/typography/typography';
 import { useAppTheme } from '../../theme/ThemeProvider';
+import { IExtendedTheme } from '../../theme/theme';
 
-const OnboardingContentScreenOne = () => {
-  const { theme } = useAppTheme();
+const handleShowView = (view: string) => {
+  switch (view) {
+    case 'screenOne':
+      return (theme: IExtendedTheme) => (
+        <OnboardingContentScreenOne theme={theme} />
+      );
+    case 'screenTwo':
+      return (theme: IExtendedTheme) => (
+        <OnboardingContentScreenTwo theme={theme} />
+      );
+    case 'screenThree':
+      return (theme: IExtendedTheme) => (
+        <OnboardingContentScreenThree theme={theme} />
+      );
+    case 'screenFour':
+      return (theme: IExtendedTheme) => (
+        <OnboardingContentScreenFour theme={theme} />
+      );
+    case 'screenFive':
+      return (theme: IExtendedTheme) => (
+        <OnboardingContentScreenFive theme={theme} />
+      );
+    default:
+      return () => null;
+  }
+};
 
+export const OnboardingContentScreenOne = ({ theme }: { theme: IExtendedTheme }) => {
   return (
-    <div>
+    <Container display='flex' flexDirection='column' alignItems='center'>
       <Typography
         variant='h1'
         textAlign='center'
         fontSize='clamp(4rem, 4cqi, 6rem)'
-        color={theme.isInverted ? theme.palette.white : theme.palette.themePrimary}
+        color={
+          theme.isInverted ? theme.palette.white : theme.palette.themePrimary
+        }
         textShadow={theme.typography.fonts.h1.textShadow}
         marginBottom='clamp(0.5rem, 1cqi, 1rem)'
       >
-        well hi there!
+        welcome in!
       </Typography>
       <Typography
         variant='h3'
@@ -27,35 +57,77 @@ const OnboardingContentScreenOne = () => {
         fontVariationSettings='"wght" 300, "wdth" 200, "slnt" 0'
         fontSize='clamp(1.5rem, 3cqi, 3.5rem)'
         color={theme.palette.neutralPrimary}
+        marginBottom='clamp(1rem, 2cqi, 2rem)'
       >
-        I'm glad you're here
+        I'm glad you're here :)
       </Typography>
-      <FluentButton>Start</FluentButton>
-    </div>
+      <FluentButton size='large' variant='primary'>
+        Start
+      </FluentButton>
+    </Container>
   );
 };
 
-const OnboardingContentScreenTwo = () => {
+const OnboardingContentScreenTwo = ({ theme }: { theme: IExtendedTheme }) => {
   return <div>Screen Two</div>;
 };
 
-const OnboardingContentScreenThree = () => {
+const OnboardingContentScreenThree = ({ theme }: { theme: IExtendedTheme }) => {
   return <div>Screen Three</div>;
 };
 
-const OnboardingContentScreenFour = () => {
+const OnboardingContentScreenFour = ({ theme }: { theme: IExtendedTheme }) => {
   return <div>Screen Four</div>;
 };
 
-const OnboardingContentScreenFive = () => {
+const OnboardingContentScreenFive = ({ theme }: { theme: IExtendedTheme }) => {
   return <div>Screen Five</div>;
 };
 
 export const Onboarding: React.FC = () => {
+  const [view, setView] = React.useState('screenOne');
+  const { theme } = useAppTheme();
+
+  const renderView = handleShowView(view);
+
   return (
     <ViewportGrid
       fullscreen
-      leftChildren={<OnboardingContentScreenOne />}
+      placeItemsLeft='normal' // brings content to the center of the screen
+      leftChildren={
+        <React.Fragment>
+          <FluentStepper
+            steps={[
+              {
+                label: 'Screen One',
+                description: 'Screen One',
+                completed: false,
+              },
+              {
+                label: 'Screen Two',
+                description: 'Screen Two',
+                completed: false,
+              },
+              {
+                label: 'Screen Three',
+                description: 'Screen Three',
+                completed: false,
+              },
+              {
+                label: 'Screen Four',
+                description: 'Screen Four',
+                completed: false,
+              },
+              {
+                label: 'Screen Five',
+                description: 'Screen Five',
+                completed: false,
+              },
+            ]}
+          />
+          {renderView(theme)}
+        </React.Fragment>
+      }
       rightChildren={null}
     />
   );

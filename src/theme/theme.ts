@@ -364,9 +364,9 @@ export const typography = {
     },
     h6: {
       fontFamily: '"Roboto Flex", "Helvetica Neue", Arial, sans-serif',
-      fontSize: 'clamp(1rem, 2cqi, 1rem)',
-      fontWeight: '500' as '500',
-      fontVariationSettings: '"wght" 500, "wdth" 100, "slnt" 0',
+      fontSize: 'clamp(1rem, 1cqi, 1.5rem)',
+      fontWeight: '800' as '800',
+      fontVariationSettings: '"wght" 800, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
       textShadow: 'var(--text-shadow-h6)',
       textTransform: 'uppercase' as const,
