@@ -17,6 +17,8 @@ interface ViewportGridProps {
   reversed?: boolean;
   imagePosition?: 'left' | 'right' | 'top' | 'bottom';
   respectLayoutPreference?: boolean;
+  placeItemsLeft?: 'start' | 'center' | 'end' | 'normal';
+  placeItemsRight?: 'start' | 'center' | 'end' | 'normal';
   columns?: {
     left?: number;
     right?: number;
@@ -35,6 +37,8 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   reversed = false,
   imagePosition = 'left',
   respectLayoutPreference = true,
+  placeItemsLeft = 'center',
+  placeItemsRight = 'center',
   columns,
   fullscreen = false,
   nested = false,
@@ -165,6 +169,8 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
         ...containerStyle,
         overflow: nested ? 'hidden' : 'visible',
         height: nested ? '100%' : 'auto',
+        paddingTop:
+          fullscreen && orientation === 'mobile-landscape' ? '3rem' : '0px',
       }}
     >
       <BackgroundLayer
@@ -186,13 +192,15 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           isEntering={isEntering}
           nested={nested}
           style={{
-            gridColumn:
-              !rightChildren ? '1 / -1' : orientation === 'portrait'
+            gridColumn: !rightChildren
+              ? '1 / -1'
+              : orientation === 'portrait'
                 ? '1 / -1'
-                // : orientation === 'mobile-landscape' &&
-                //     layoutPreference === 'left-handed'
-                //   ? '2 / -1' // Move to right side in mobile landscape + left-handed
-                  : '1 / 2', // Default position
+                : // : orientation === 'mobile-landscape' &&
+                  //     layoutPreference === 'left-handed'
+                  //   ? '2 / -1' // Move to right side in mobile landscape + left-handed
+                  '1 / 2', // Default position
+            placeItems: placeItemsLeft,
           }}
         >
           {leftChildren}
@@ -212,10 +220,11 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
             gridColumn:
               orientation === 'portrait'
                 ? '1 / -1'
-                // : orientation === 'mobile-landscape' &&
-                //     layoutPreference === 'left-handed'
-                //   ? '1 / 2' // Move to left side in mobile landscape + left-handed
-                  : '2 / -1', // Default position
+                : // : orientation === 'mobile-landscape' &&
+                  //     layoutPreference === 'left-handed'
+                  //   ? '1 / 2' // Move to left side in mobile landscape + left-handed
+                  '2 / -1', // Default position
+            placeItems: placeItemsRight,
           }}
         >
           {rightChildren}

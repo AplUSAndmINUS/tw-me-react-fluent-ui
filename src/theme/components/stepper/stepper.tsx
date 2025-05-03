@@ -14,25 +14,43 @@ interface StepperProps {
   currentStep?: number;
 }
 
-export const FluentStepper: React.FC<StepperProps> = ({
-  steps,
-  currentStep,
-}) => {
+const FluentStepper: React.FC<StepperProps> = ({ steps, currentStep }) => {
   const { theme } = useAppTheme();
 
   return (
-    <Container>
+    <Container
+      display='flex'
+      flexDirection='row'
+      alignItems='center'
+      justifyContent='space-around'
+    >
       {steps.map((step, idx) => (
-        <Container key={step.label + idx}>
-          <FluentIcon iconName={step.completed ? 'CheckMark' : 'CircleRing'} />
-          <Typography variant='p'>{step.label}</Typography>
-          {idx < steps.length - 1 && (
+        <Container
+          display='flex'
+          flexDirection='column'
+          alignItems='center'
+          justifyContent='center'
+          key={step.label + idx}
+        >
+          <FluentIcon
+            color={theme.palette.themeSecondary}
+            iconName={step.completed ? 'CheckMark' : 'CircleRing'}
+          />
+          <Typography
+            textAlign='center'
+            marginTop='0.5rem'
+            color={theme.palette.themePrimary}
+            variant='h6'
+          >
+            {step.label}
+          </Typography>
+          {idx < steps.length && (
             <div
               style={{
-                width: 40,
+                width: '90%',
                 height: 2,
-                background: '#ccc',
-                margin: '0 8px',
+                background: theme.palette.themeSecondary,
+                marginTop: '0.5rem',
               }}
             />
           )}

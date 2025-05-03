@@ -7,6 +7,8 @@ import { NavigationButtons } from './navigation-buttons';
 import { createTypographyStyles } from './settings/fontsize-settings';
 import { LayoutGrid } from '../../layouts/LayoutGrid';
 import { useDeviceOrientation } from '../../hooks/useMediaQuery';
+import { useNavigationStore } from '../../../store/store-specs/navigationStore';
+
 interface NavigationBarProps {
   onSettingsClick: () => void;
   onMenuClick: () => void;
@@ -27,6 +29,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
   const isMobileLandscape = useDeviceOrientation() === 'mobile-landscape';
   const isScrolledPast = useMobileScroll();
   const typographyStyles = createTypographyStyles(theme);
+  const currentView = useNavigationStore((state) => state.currentView);
 
   const pageTitleStyles = {
     ...typographyStyles.pageTitle,
@@ -73,15 +76,17 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
       }}
     >
       <h2 style={pageTitleStyles}>terence</h2>
-      <NavigationButtons
-        onSettingsClick={onSettingsClick}
-        onMenuClick={onMenuClick}
-        onThemeClick={onThemeClick}
-        isMenuOpen={isMenuOpen}
-        isMobileLandscape={isMobileLandscape}
-        isSettingsOpen={isSettingsOpen}
-        style={{ pointerEvents: 'auto' }}
-      />
+      {!(currentView === 'onboarding' && isMobileLandscape) && (
+        <NavigationButtons
+          onSettingsClick={onSettingsClick}
+          onMenuClick={onMenuClick}
+          onThemeClick={onThemeClick}
+          isMenuOpen={isMenuOpen}
+          isMobileLandscape={isMobileLandscape}
+          isSettingsOpen={isSettingsOpen}
+          style={{ pointerEvents: 'auto' }}
+        />
+      )}
     </LayoutGrid>
   );
 };

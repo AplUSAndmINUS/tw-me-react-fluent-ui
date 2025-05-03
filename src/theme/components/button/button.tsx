@@ -20,6 +20,9 @@ interface ButtonProps extends Omit<IButtonProps, 'size'> {
     | 'warning'
     | 'info';
   isOutlined?: boolean;
+  isAnimated?: boolean;
+  isDisabled?: boolean;
+  isLoading?: boolean;
   size?: 'small' | 'medium' | 'large';
   children?: React.ReactNode;
   className?: string;
@@ -28,6 +31,7 @@ interface ButtonProps extends Omit<IButtonProps, 'size'> {
   showIconOnly?: boolean;
   rotate?: number;
   text?: string;
+  nudged?: boolean;
 }
 
 export const FluentButton: React.FC<ButtonProps> = ({
@@ -41,6 +45,10 @@ export const FluentButton: React.FC<ButtonProps> = ({
   showIconOnly = false,
   rotate = 0,
   text,
+  isAnimated = false,
+  isDisabled = false,
+  isLoading = false,
+  nudged = false,
   ...props
 }) => {
   const { theme } = useAppTheme();
@@ -175,6 +183,20 @@ export const FluentButton: React.FC<ButtonProps> = ({
     cursor: 'not-allowed',
   });
 
+  const nudgeInKeyframes = {
+    '0%': { transform: 'scale(0.95) rotate(0deg)' },
+    '10%': { transform: 'scale(1.05) rotate(-8deg)' },
+    '20%': { transform: 'scale(1.1) rotate(8deg)' },
+    '30%': { transform: 'scale(1.1) rotate(-8deg)' },
+    '40%': { transform: 'scale(1.1) rotate(8deg)' },
+    '50%': { transform: 'scale(1.1) rotate(-8deg)' },
+    '60%': { transform: 'scale(1.1) rotate(8deg)' },
+    '70%': { transform: 'scale(1.1) rotate(-8deg)' },
+    '80%': { transform: 'scale(1.05) rotate(8deg)' },
+    '90%': { transform: 'scale(1.02) rotate(0deg)' },
+    '100%': { transform: 'scale(1) rotate(0deg)' },
+  };
+
   const buttonStyles: IButtonStyles = {
     root: {
       backgroundColor: getBackgroundColor(),
@@ -185,6 +207,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
       fontSize: getFontSize(),
       transform: getTransform(),
       padding: getPadding(),
+      animation: nudged ? 'nudgeInKeyframes 0.5s ease-in-out' : 'none',
       textTransform: 'lowercase',
       selectors: {
         ':hover': {
