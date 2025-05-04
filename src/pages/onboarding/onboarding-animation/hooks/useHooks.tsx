@@ -13,6 +13,8 @@ import {
   fullTextTwo,
   fullTextOne,
 } from '../constants';
+import { AnimationOneJSX, AnimationTwoJSX, AnimatedButton } from '../onboarding-animation';
+
 
 const getCurrentH1Props = (step: number) => {
   return h1StyleSteps
