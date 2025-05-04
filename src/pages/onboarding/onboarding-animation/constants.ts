@@ -21,7 +21,7 @@ const HTMLCodeThree = `
 `;
 
 const CSSCodeOne = [
-  '.css-H1heading { ',  
+  '.css-H1heading { ',
   'color: #0078d4;',
   'font-size: clamp(4rem, 4cqi, 6rem);',
   'text-shadow: 2px 4px 4px rgba(0,0,0,0.2);',
@@ -50,6 +50,32 @@ const CSSCodeThree = [
   '}',
 ];
 
+const h1StyleSteps = [
+  { color: '#0078d4' },
+  { fontFamily: 'proxima-nova, "Roboto Flex", Arial, Helvetica, sans-serif' },
+  { fontSize: 'clamp(4rem, 4cqi, 6rem)' },
+  { textShadow: '2px 4px 4px rgba(0,0,0,0.2)' },
+  { marginBottom: 'clamp(0.5rem, 1cqi, 1rem)' },
+];
+
+const h3StyleSteps = [
+  { color: '#333' },
+  { fontFamily: '"Roboto Flex", Arial, Helvetica,sans-serif' },
+  { fontSize: 'clamp(1.5rem, 3cqi, 3.5rem)' },
+  { fontWeight: '200' },
+  { fontVariationSettings: '"wght" 300, "wdth" 200, "slnt" 0' },
+  { marginBottom: 'clamp(1rem, 2cqi, 2rem)' },
+];
+
+const buttonStyleSteps = [
+  { background: '#0078d4' },
+  { fontFamily: '"Roboto Flex", Arial, Helvetica, sans-serif' },
+  { fontSize: '1.25rem' },
+  { padding: '1rem 2rem' },
+  { borderRadius: '0.5rem' },
+  { border: 'none' },
+];
+
 export {
   fullTextOne,
   fullTextTwo,
@@ -60,4 +86,7 @@ export {
   CSSCodeOne,
   CSSCodeTwo,
   CSSCodeThree,
+  h1StyleSteps,
+  h3StyleSteps,
+  buttonStyleSteps,
 };

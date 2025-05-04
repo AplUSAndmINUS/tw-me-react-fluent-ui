@@ -1,32 +1,32 @@
 import React from 'react';
 
-import onboarding, { OnboardingContentScreenOne } from '../onboarding';
+// Components
+import { OnboardingContentScreenOne } from '../onboarding';
 import { useAppTheme } from '../../../theme/ThemeProvider';
-import { FluentButton } from '@/theme/components/button/button';
-import { Typography } from '@/theme/components/typography/typography';
-import './onboarding-animation.module.scss';
-import { IExtendedTheme } from '@/theme/theme';
+import { FluentButton } from '../../../theme/components/button/button';
+import { Typography } from '../../../theme/components/typography/typography';
+import { IExtendedTheme } from '../../../theme/theme';
+
+// Hooks
 import {
-  fullTextOne,
-  fullTextTwo,
-  fullTextThree,
-  HTMLCodeOne,
-  HTMLCodeTwo,
-  HTMLCodeThree,
-  CSSCodeOne,
-  CSSCodeTwo,
-  CSSCodeThree,
-} from './constants';
+  getCurrentH1Props,
+  getCurrentH3Props,
+  getCurrentButtonProps,
+  getCurrentMarkup,
+  getStyleStepLength,
+  getCurrentText,
+  getCurrentCSS,
+  getVariant,
+} from './hooks/useHooks';
+
+// Constants
+import { h1StyleSteps, h3StyleSteps } from './constants';
+
+// Styles
+import './onboarding-animation.module.scss';
 
 const AnimationOneJSX = (theme: IExtendedTheme) => (
-  <Typography
-    variant='h1'
-    textAlign='center'
-    fontSize='clamp(4rem, 4cqi, 6rem)'
-    color={theme.isInverted ? theme.palette.white : theme.palette.themePrimary}
-    textShadow={theme.typography.fonts.h1.textShadow}
-    marginBottom='clamp(0.5rem, 1cqi, 1rem)'
-  >
+  <Typography variant='h1' {...getCurrentH1Props(h1StyleSteps.length - 1)}>
     welcome in!
   </Typography>
 );
@@ -35,46 +35,39 @@ const AnimationTwoJSX = (theme: IExtendedTheme) => (
   <Typography
     variant='h3'
     textAlign='center'
-    fontWeight='200'
-    fontVariationSettings='"wght" 300, "wdth" 200, "slnt" 0'
-    fontSize='clamp(1.5rem, 3cqi, 3.5rem)'
-    color={theme.palette.neutralPrimary}
-    marginBottom='clamp(1rem, 2cqi, 2rem)'
+    {...getCurrentH3Props(h3StyleSteps.length - 1)}
   >
     I'm glad you're here :)
   </Typography>
 );
 
-const AnimationThreeJSX = (theme: IExtendedTheme) => (
+const AnimatedButton = (step: number) => (
+  <button {...getCurrentButtonProps(step)}>Start</button>
+);
+
+const FinalFluentButton = () => (
   <FluentButton size='large' variant='primary'>
     Start
   </FluentButton>
 );
 
-const getCurrentText = (stage: string) => {
-  if (stage.startsWith('typing-one') || stage.startsWith('styling-one'))
-    return fullTextOne;
-  if (stage.startsWith('typing-two') || stage.startsWith('styling-two'))
-    return fullTextTwo;
-  if (stage.startsWith('typing-three') || stage.startsWith('styling-three'))
-    return fullTextThree;
-  return '';
-};
-
 export const OnboardingAnimation: React.FC = () => {
   const [typed, setTyped] = React.useState('');
   const [stage, setStage] = React.useState<
     | 'typing-one'
-    | 'styling-one'
-    | 'fadeout-one'
-    | 'final-one'
     | 'typing-two'
-    | 'styling-two'
-    | 'fadeout-two'
-    | 'final-two'
     | 'typing-three'
+    | 'markup-one'
+    | 'markup-two'
+    | 'markup-three'
+    | 'styling-one'
+    | 'styling-two'
     | 'styling-three'
+    | 'fadeout-one'
+    | 'fadeout-two'
     | 'fadeout-three'
+    | 'final-one'
+    | 'final-two'
     | 'final-three'
     | 'completed'
   >('typing-one');
@@ -98,11 +91,11 @@ export const OnboardingAnimation: React.FC = () => {
 
   // Progressive styling
   React.useEffect(() => {
-    if (stage.includes('styling') && styleStep < 3) {
+    if (stage.includes('styling') && styleStep < getStyleStepLength(stage)) {
       const timeout = setTimeout(() => setStyleStep(styleStep + 1), 400);
       return () => clearTimeout(timeout);
     }
-    if (stage.includes('styling') && styleStep === 3) {
+    if (stage.includes('styling') && styleStep === getStyleStepLength(stage)) {
       let nextStage = stage.replace('styling', 'fadeout') as typeof stage;
       setTimeout(() => setStage(nextStage), 600);
     }
@@ -123,18 +116,69 @@ export const OnboardingAnimation: React.FC = () => {
     }
   }, [stage]);
 
+  React.useEffect(() => {
+    if (
+      stage === 'styling-one' ||
+      stage === 'styling-two' ||
+      stage === 'styling-three'
+    ) {
+      setStyleStep(0);
+    }
+  }, [stage]);
+
   return (
     <div className='main-container'>
+      {/* Typing animation (code being typed) */}
       <div className='onboarding-typed-animation-container'>
-        {stage.includes('typing') && (
+        {(stage.includes('typing') || stage.includes('markup')) && (
           <Typography variant='code'>{typed}</Typography>
         )}
       </div>
-      <div className='onboarding-css-animation-container'>
-        {stage.includes('final') && AnimationOneJSX(theme)}
-        {(stage === 'final-two' || stage === 'final-three') &&
-          AnimationTwoJSX(theme)}
-        {stage === 'final-three' && AnimationThreeJSX(theme)}
+
+      {/* Markup code being typed */}
+      {stage.includes('markup') && (
+        <Typography variant='code'>{getCurrentMarkup(stage)}</Typography>
+      )}
+
+      {/* CSS code being typed and added line by line */}
+      {stage.includes('styling') && (
+        <Typography variant='code'>
+          {getCurrentCSS(stage)
+            .slice(0, styleStep + 1)
+            .join('\n')}
+        </Typography>
+      )}
+
+      {/* Result/output (styled JSX, markup, final) */}
+      <div
+        className={`onboarding-css-animation-container ${
+          stage.includes('fadeout')
+            ? 'fade-out'
+            : stage.includes('final')
+              ? 'fade-in'
+              : ''
+        }`}
+      >
+        {stage.includes('markup') && getVariant(stage)}
+        {stage.includes('styling') && getVariant(stage)}
+        {stage.includes('final') && (
+          <>
+            {stage.includes('final-one') && AnimationOneJSX(theme)}
+            {stage.includes('final-two') && (
+              <>
+                {AnimationOneJSX(theme)}
+                {AnimationTwoJSX(theme)}
+              </>
+            )}
+            {stage.includes('final-three') && (
+              <>
+                {AnimationOneJSX(theme)}
+                {AnimationTwoJSX(theme)}
+                <FinalFluentButton />
+              </>
+            )}
+          </>
+        )}
         {stage === 'completed' && <OnboardingContentScreenOne theme={theme} />}
       </div>
     </div>
