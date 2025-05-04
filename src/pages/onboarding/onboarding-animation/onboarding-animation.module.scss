@@ -1,30 +1,9 @@
 @use '../../../styles/_layout.scss' as *;
 
 .main-container {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  min-height: 200px;
-  font-family: sans-serif;
-  background-color: var(--neutralLighter);
-  border-radius: 1.25rem;
-  padding: 1.25rem;
-  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
-  
-  @include media-down(sm) {
-    flex-direction: column;
-    min-height: 100px;
-  }
 
   .onboarding-typed-animation-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    min-height: 200px;
     font-family: 'Monaco', 'Courier New', Courier, monospace;
-    padding: 1rem;
   }
 
   .onboarding-css-animation-container {
