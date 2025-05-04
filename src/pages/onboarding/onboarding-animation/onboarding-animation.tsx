@@ -1,55 +1,14 @@
 import React from 'react';
 
-// Components
-import { OnboardingContentScreenOne } from '../onboarding';
-import { useAppTheme } from '../../../theme/ThemeProvider';
-import { FluentButton } from '../../../theme/components/button/button';
-import { Typography } from '../../../theme/components/typography/typography';
-import { IExtendedTheme } from '../../../theme/theme';
+// Layouts and Hooks
+import { ViewportGrid } from '../../../theme/layouts/ViewportGrid';
+import { getStyleStepLength, getCurrentText, getCurrentMarkup } from './hooks/useHooks';
 
-// Hooks
-import {
-  getCurrentH1Props,
-  getCurrentH3Props,
-  getCurrentButtonProps,
-  getCurrentMarkup,
-  getStyleStepLength,
-  getCurrentText,
-  getCurrentCSS,
-  getVariant,
-} from './hooks/useHooks';
-
-// Constants
-import { h1StyleSteps, h3StyleSteps } from './constants';
+// JSX
+import { CSSAnimation, TypingAnimation } from './animation-JSX/animations-jsx';
 
 // Styles
 import './onboarding-animation.module.scss';
-
-export const AnimationOneJSX = (theme: IExtendedTheme) => (
-  <Typography variant='h1' {...getCurrentH1Props(h1StyleSteps.length - 1)}>
-    welcome in!
-  </Typography>
-);
-
-export const AnimationTwoJSX = (theme: IExtendedTheme) => (
-  <Typography
-    variant='h3'
-    textAlign='center'
-    {...getCurrentH3Props(h3StyleSteps.length - 1)}
-  >
-    I'm glad you're here :)
-  </Typography>
-);
-
-export const AnimatedButton = (step: number) => (
-  <button {...getCurrentButtonProps(step)}>Start</button>
-);
-
-const FinalFluentButton = () => (
-  <FluentButton size='large' variant='primary'>
-    Start
-  </FluentButton>
-);
 
 export const OnboardingAnimation: React.FC = () => {
   const [typed, setTyped] = React.useState('');
@@ -72,7 +31,6 @@ export const OnboardingAnimation: React.FC = () => {
     | 'completed'
   >('typing-one');
   const [styleStep, setStyleStep] = React.useState(0);
-  const { theme } = useAppTheme();
 
   // Typewriter effect
   React.useEffect(() => {
@@ -84,7 +42,26 @@ export const OnboardingAnimation: React.FC = () => {
       return () => clearTimeout(timeout);
     }
     if (stage.includes('typing') && typed.length === fullText.length) {
-      let nextStage = stage.replace('typing', 'styling') as typeof stage;
+      let nextStage = stage.replace('typing', 'markup') as typeof stage;
+      setTimeout(() => setStage(nextStage), 500);
+    }
+    if (stage.includes('markup') && typed.length === fullText.length) {
+      let nextStage = stage.replace('markup', 'styling') as typeof stage;
+      setTimeout(() => setStage(nextStage), 500);
+    }
+  }, [typed, stage]);
+
+  // Markup typing
+  React.useEffect(() => {
+    const fullText = getCurrentMarkup(stage);
+    if (stage.includes('markup') && typed.length < fullText.length) {
+      const timeout = setTimeout(() => {
+        setTyped(fullText.slice(0, typed.length + 1));
+      }, 80);
+      return () => clearTimeout(timeout);
+    }
+    if (stage.includes('markup') && typed.length === fullText.length) {
+      let nextStage = stage.replace('markup', 'styling') as typeof stage;
       setTimeout(() => setStage(nextStage), 500);
     }
   }, [typed, stage]);
@@ -127,69 +104,12 @@ export const OnboardingAnimation: React.FC = () => {
   }, [stage]);
 
   return (
-    <div className='main-container'>
-      {/* Typing animation (code being typed) */}
-      <div className='onboarding-typed-animation-container'>
-        {(stage.includes('typing') || stage.includes('markup')) && (
-          <Typography variant='code'>{typed}</Typography>
-        )}
-      </div>
-
-      {/* Markup code being typed */}
-      {stage.includes('markup') && (
-        <Typography variant='code'>{getCurrentMarkup(stage)}</Typography>
-      )}
-
-      {/* CSS code being typed and added line by line */}
-      {stage.includes('styling') && (
-        <Typography variant='code'>
-          {getCurrentCSS(stage)
-            .slice(0, styleStep + 1)
-            .join('\n')}
-        </Typography>
-      )}
-
-      {/* Result/output (styled JSX, markup, final) */}
-      <div
-        className={`onboarding-css-animation-container ${
-          stage.includes('fadeout')
-            ? 'fade-out'
-            : stage.includes('final')
-              ? 'fade-in'
-              : ''
-        }`}
-      >
-        {stage.includes('markup') && getVariant(stage)}
-
-        {stage.includes('styling') && (
-          <>
-            {stage.includes('styling-one') && AnimationOneJSX(theme)}
-            {stage.includes('styling-two') && AnimationTwoJSX(theme)}
-            {stage.includes('styling-three') && AnimatedButton(styleStep)}
-          </>
-        )}
-
-        {stage.includes('final') && (
-          <>
-            {stage.includes('final-one') && AnimationOneJSX(theme)}
-            {stage.includes('final-two') && (
-              <>
-                {AnimationOneJSX(theme)}
-                {AnimationTwoJSX(theme)}
-              </>
-            )}
-            {stage.includes('final-three') && (
-              <>
-                {AnimationOneJSX(theme)}
-                {AnimationTwoJSX(theme)}
-                <FinalFluentButton />
-              </>
-            )}
-          </>
-        )}
-        {stage === 'completed' && <OnboardingContentScreenOne theme={theme} />}
-      </div>
-    </div>
+    <ViewportGrid
+      leftChildren={
+        <TypingAnimation stage={stage} typed={typed} styleStep={styleStep} />
+      }
+      rightChildren={<CSSAnimation stage={stage} styleStep={styleStep} />}
+    />
   );
 };
 

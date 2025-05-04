@@ -13,8 +13,6 @@ import {
   fullTextTwo,
   fullTextOne,
 } from '../constants';
-import { AnimationOneJSX, AnimationTwoJSX, AnimatedButton } from '../onboarding-animation';
-
 
 const getCurrentH1Props = (step: number) => {
   return h1StyleSteps
@@ -68,7 +66,7 @@ const getVariant = (stage: string) => {
   if (stage.startsWith('markup-three')) return <button>Start</button>;
   return null;
 };
-  
+
 const getCurrentMarkup = (stage: string) => {
   if (stage.includes('markup-one')) return HTMLCodeOne;
   if (stage.includes('markup-two')) return HTMLCodeTwo;
