@@ -45,10 +45,6 @@ export const OnboardingAnimation: React.FC = () => {
       let nextStage = stage.replace('typing', 'markup') as typeof stage;
       setTimeout(() => setStage(nextStage), 500);
     }
-    if (stage.includes('markup') && typed.length === fullText.length) {
-      let nextStage = stage.replace('markup', 'styling') as typeof stage;
-      setTimeout(() => setStage(nextStage), 500);
-    }
   }, [typed, stage]);
 
   // Markup typing

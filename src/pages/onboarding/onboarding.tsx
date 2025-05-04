@@ -96,7 +96,9 @@ export const Onboarding: React.FC = () => {
 
   const renderView = handleShowView(view);
 
-  return (
+  return view === 'animation' ? (
+    <OnboardingAnimation />
+  ) : (
     <ViewportGrid
       fullscreen
       placeItemsLeft='normal' // brings content to the center of the screen
