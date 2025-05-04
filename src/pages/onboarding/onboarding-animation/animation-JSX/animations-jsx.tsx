@@ -52,28 +52,34 @@ const TypingAnimation: React.FC<{
   typed: string;
   styleStep: number;
 }> = ({ stage, typed, styleStep }) => {
+  const { theme } = useAppTheme();
+
+  const typingStyles = {
+    fontSize: '2rem',
+    color: theme.palette.neutralPrimary
+  }
   // For "typing" stages, show the typewriter text
   if (stage.includes('typing')) {
     return (
       <div className='onboarding-typed-animation-container'>
-        <Typography variant='code'>{typed}</Typography>
+        <code style={typingStyles}>{typed}</code>
       </div>
     );
   }
 
   // For "markup" stages, show the HTML markup being typed
   if (stage.includes('markup')) {
-    return <Typography variant='code'>{getCurrentMarkup(stage)}</Typography>;
+    return <code style={typingStyles}>{getCurrentMarkup(stage)}</code>;
   }
 
   // For "styling" stages, show the CSS code being typed
   if (stage.includes('styling')) {
     return (
-      <Typography variant='code'>
+      <code style={typingStyles}>
         {getCurrentCSS(stage)
           .slice(0, styleStep + 1)
           .join('\n')}
-      </Typography>
+      </code>
     );
   }
 
