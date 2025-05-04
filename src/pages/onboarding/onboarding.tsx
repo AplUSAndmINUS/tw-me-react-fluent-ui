@@ -91,7 +91,7 @@ const OnboardingContentScreenFive = ({ theme }: { theme: IExtendedTheme }) => {
 };
 
 export const Onboarding: React.FC = () => {
-  const [view, setView] = React.useState('screenOne');
+  const [view, setView] = React.useState('animation');
   const { theme } = useAppTheme();
 
   const renderView = handleShowView(view);

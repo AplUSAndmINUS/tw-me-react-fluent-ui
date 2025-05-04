@@ -2,10 +2,16 @@
 
 .main-container {
   display: flex;
+  flex-direction: row;
   justify-content: center;
   align-items: center;
   min-height: 200px;
   font-family: sans-serif;
+  background-color: var(--neutralLighter);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  
   @include media-down(sm) {
     flex-direction: column;
     min-height: 100px;
@@ -13,17 +19,16 @@
 
   .onboarding-typed-animation-container {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     min-height: 200px;
-    font-family: sans-serif;
+    font-family: 'Monaco', 'Courier New', Courier, monospace;
+    padding: 1rem;
   }
 
   .onboarding-css-animation-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 200px;
+    @extend .onboarding-typed-animation-container;
     font-family: sans-serif;
   }
 }
@@ -46,39 +51,3 @@
     opacity: 1;
   }
 }
-
-// TODO: remove this
-//
-// @use '../../../styles/_colors.scss' as *;
-// @use '../../../styles/_typography.scss' as *;
-// .typewriter-text {
-//   transition:
-//     color 0.3s,
-//     font-size 0.3s,
-//     text-shadow 0.3s,
-//     opacity 0.7s;
-//   opacity: 1;
-//   font-size: 2rem;
-//   color: var(--neutralPrimary);
-//   font-family: 'Courier New', Courier, monospace; // simulate a real typewriter
-// }
-
-// .css-color {
-//   color: var(--themePrimary);
-// }
-
-// .css-fontsize {
-//   font-size: 1rem;
-// }
-
-// .css-shadow {
-//   text-shadow: $text-shadow-h1;
-// }
-
-// .final-text {
-//   color: var(--themePrimary);
-//   font-size: $font-size-clamp8;
-//   text-shadow: $text-shadow-h1;
-//   opacity: 0;
-//   transition: opacity 0.7s;
-// }

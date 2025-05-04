@@ -25,13 +25,13 @@ import { h1StyleSteps, h3StyleSteps } from './constants';
 // Styles
 import './onboarding-animation.module.scss';
 
-const AnimationOneJSX = (theme: IExtendedTheme) => (
+export const AnimationOneJSX = (theme: IExtendedTheme) => (
   <Typography variant='h1' {...getCurrentH1Props(h1StyleSteps.length - 1)}>
     welcome in!
   </Typography>
 );
 
-const AnimationTwoJSX = (theme: IExtendedTheme) => (
+export const AnimationTwoJSX = (theme: IExtendedTheme) => (
   <Typography
     variant='h3'
     textAlign='center'
@@ -41,7 +41,7 @@ const AnimationTwoJSX = (theme: IExtendedTheme) => (
   </Typography>
 );
 
-const AnimatedButton = (step: number) => (
+export const AnimatedButton = (step: number) => (
   <button {...getCurrentButtonProps(step)}>Start</button>
 );
 
@@ -160,7 +160,15 @@ export const OnboardingAnimation: React.FC = () => {
         }`}
       >
         {stage.includes('markup') && getVariant(stage)}
-        {stage.includes('styling') && getVariant(stage)}
+
+        {stage.includes('styling') && (
+          <>
+            {stage.includes('styling-one') && AnimationOneJSX(theme)}
+            {stage.includes('styling-two') && AnimationTwoJSX(theme)}
+            {stage.includes('styling-three') && AnimatedButton(styleStep)}
+          </>
+        )}
+
         {stage.includes('final') && (
           <>
             {stage.includes('final-one') && AnimationOneJSX(theme)}
