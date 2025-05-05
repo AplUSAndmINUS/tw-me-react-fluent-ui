@@ -2,10 +2,33 @@ import React from 'react';
 
 import { Typography } from '../../../theme/components/typography/typography';
 import { FluentButton } from '../../../theme/components/button/button';
-import { h1StyleSteps, h3StyleSteps } from './constants';
+import { buttonStyleSteps, h1StyleSteps, h3StyleSteps } from './constants';
 import { useAppTheme } from '../../../theme/ThemeProvider';
 import useOnboardingAnimation from './hooks/useOnboardingAnimation';
 import { ViewportGrid } from '../../../theme/layouts/ViewportGrid';
+
+const NonStyledTypography = ({ children }: { children: React.ReactNode }) => (
+  <p style={{ fontSize: '2rem' }}>{children}</p>
+);
+
+const FinalH1Typography = () => (
+  <Typography
+    variant='h1'
+    style={getMergedStyle(h1StyleSteps, h1StyleSteps.length - 1)}
+  >
+    welcome in!
+  </Typography>
+);
+
+const FinalH3Typography = () => (
+  <Typography
+    variant='h3'
+    textAlign='center'
+    style={getMergedStyle(h3StyleSteps, h3StyleSteps.length - 1)}
+  >
+    I'm glad you're here :)
+  </Typography>
+);
 
 const FinalFluentButton = () => (
   <FluentButton size='large' variant='primary'>
@@ -94,85 +117,95 @@ const CSSAnimation: React.FC<{
   stage: string;
   styleStep: number;
   currentStep?: any;
-}> = ({ stage, styleStep, currentStep }) => {
-  // Markup output (unstyled)
+  prevMarkup?: string;
+}> = ({ stage, styleStep, currentStep, prevMarkup }) => {
+  let content: React.ReactNode = null;
+
+  if (stage === 'typing' && currentStep?.text) {
+    content = <NonStyledTypography>{currentStep?.text}</NonStyledTypography>;
+  }
+
+  if (stage === 'backspace' && currentStep?.text) {
+    content = <NonStyledTypography>{currentStep?.text}</NonStyledTypography>;
+  }
+
   if (stage === 'markup' && currentStep?.markup) {
-    return (
-      <div className='onboarding-css-animation-container'>
-        <Typography variant='code'>{currentStep.markup}</Typography>
-      </div>
-    );
+    if (currentStep.markup === '<h1>welcome in!</h1>') {
+      content = <h1>welcome in!</h1>;
+    }
+
+    if (currentStep.markup === "<h3>I'm glad you're here :)</h3>") {
+      content = <h3>I'm glad you're here :)</h3>;
+    }
+
+    if (currentStep.markup === '<button>Start</button>') {
+      content = <button>Start</button>;
+    }
+  }
+
+  // needs to be incrementally styled on each step within the styling phase
+  // for now, just return the markup
+  if (stage === 'pre-style' && prevMarkup) {
+    content = <div dangerouslySetInnerHTML={{ __html: prevMarkup }} />;
   }
 
   // Styling output (progressively styled JSX)
   if (stage === 'styling' && currentStep?.styleKey) {
-    let jsx = null;
-    if (currentStep.styleKey === 'styling-one') {
-      const style = getMergedStyle(h1StyleSteps, styleStep);
-      jsx = (
-        <Typography variant='h1' style={style}>
-          welcome in!
-        </Typography>
-      );
-    } else if (currentStep.styleKey === 'styling-two') {
-      const style = getMergedStyle(h3StyleSteps, styleStep);
-      jsx = (
-        <Typography variant='h3' textAlign='center' style={style}>
-          I'm glad you're here :)
-        </Typography>
-      );
-    } else if (currentStep.styleKey === 'styling-three') {
-      // You can create a similar array for button styles if needed
-      // For now, just show a progressively styled button
-      // Replace with your button style steps if you have them
-      jsx = (
-        <button
-          style={getMergedStyle(
-            require('../constants').buttonStyleSteps,
-            styleStep
-          )}
-        >
-          Start
-        </button>
-      );
-
-      if (currentStep.styleKey === currentStep.styleKey.length - 1) {
-        jsx = <FinalFluentButton />;
+    if (currentStep.styleKey === h1StyleSteps) {
+      if (styleStep === h1StyleSteps.length - 1) {
+        content = <FinalH1Typography />;
+      } else {
+        content = (
+          <h1 style={getMergedStyle(h1StyleSteps, styleStep)}>welcome in!</h1>
+        );
+      }
+    } else if (currentStep.styleKey === h3StyleSteps) {
+      if (styleStep === h3StyleSteps.length - 1) {
+        content = <FinalH3Typography />;
+      } else {
+        content = (
+          <h3 style={getMergedStyle(h3StyleSteps, styleStep)}>
+            I'm glad you're here :)
+          </h3>
+        );
+      }
+    } else if (currentStep.styleKey === buttonStyleSteps) {
+      if (styleStep === buttonStyleSteps.length - 1) {
+        content = <FinalFluentButton />;
+      } else {
+        content = (
+          <button
+            type='button'
+            style={getMergedStyle(buttonStyleSteps, styleStep)}
+          >
+            Start
+          </button>
+        );
       }
     }
-    return <div className='onboarding-css-animation-container'>{jsx}</div>;
   }
 
   // Final output (fully styled)
   if (stage === 'completed') {
-    return (
-      <div className='onboarding-css-animation-container'>
-        <Typography
-          variant='h1'
-          style={getMergedStyle(h1StyleSteps, h1StyleSteps.length - 1)}
-        >
-          welcome in!
-        </Typography>
-        <Typography
-          variant='h3'
-          textAlign='center'
-          style={getMergedStyle(h3StyleSteps, h3StyleSteps.length - 1)}
-        >
-          I'm glad you're here :)
-        </Typography>
-        <FluentButton size='large' variant='primary'>
-          Start
-        </FluentButton>
-      </div>
+    content = (
+      <>
+        <FinalH1Typography />
+        <FinalH3Typography />
+        <FinalFluentButton />
+      </>
     );
   }
 
   // Default fallback
-  return <div className='onboarding-css-animation-container' />;
+  if (!content) {
+    content = <>&nbsp;</>;
+  }
+
+  return <div className='onboarding-css-animation-container'>{content}</div>;
 };
 
 const OnboardingAnimation: React.FC = () => {
-  const { phase, styleStep, displayedText, currentStep } =
+  const { phase, styleStep, displayedText, currentStep, prevMarkup } =
     useOnboardingAnimation();
 
   return (
@@ -189,6 +222,7 @@ const OnboardingAnimation: React.FC = () => {
           stage={phase}
           styleStep={styleStep}
           currentStep={currentStep}
+          prevMarkup={prevMarkup}
         />
       }
     />
