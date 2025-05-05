@@ -1,45 +1,9 @@
-import {
-  getCurrentH1Props,
-  getCurrentH3Props,
-  getCurrentButtonProps,
-  getCurrentMarkup,
-  getCurrentCSS,
-  getVariant,
-} from '../hooks/useHooks';
+import React from 'react';
 
 import { Typography } from '../../../../theme/components/typography/typography';
 import { FluentButton } from '../../../../theme/components/button/button';
 import { h1StyleSteps, h3StyleSteps } from '../constants';
-import { OnboardingContentScreenOne } from '../../onboarding';
 import { useAppTheme } from '../../../../theme/ThemeProvider';
-
-const AnimationOneJSX = () => (
-  <Typography
-    variant='h1'
-    fontFamily='Times New Roman'
-    {...getCurrentH1Props(h1StyleSteps.length - 1)}
-  >
-    welcome in!
-  </Typography>
-);
-
-const AnimationTwoJSX = () => (
-  <Typography
-    variant='h3'
-    textAlign='center'
-    {...getCurrentH3Props(h3StyleSteps.length - 1)}
-  >
-    I'm glad you're here :)
-  </Typography>
-);
-
-export const AnimationThreeJSX = () => {
-  return <div>AnimationThreeJSX</div>;
-};
-
-const AnimatedButton = (step: number) => (
-  <button {...getCurrentButtonProps(step)}>Start</button>
-);
 
 const FinalFluentButton = () => (
   <FluentButton size='large' variant='primary'>
@@ -47,19 +11,23 @@ const FinalFluentButton = () => (
   </FluentButton>
 );
 
-const TypingAnimation: React.FC<{
+type TypingAnimationProps = {
   stage: string;
   typed: string;
   styleStep: number;
-}> = ({ stage, typed, styleStep }) => {
+  currentStep?: any;
+};
+
+const TypingAnimation: React.FC<TypingAnimationProps> = ({ stage, typed }) => {
   const { theme } = useAppTheme();
 
   const typingStyles = {
     fontSize: '2rem',
-    color: theme.palette.neutralPrimary
-  }
-  // For "typing" stages, show the typewriter text
-  if (stage.includes('typing')) {
+    fontFamily: 'Monaco, monospace',
+    color: theme.palette.neutralPrimary,
+  };
+
+  if (stage === 'typing') {
     return (
       <div className='onboarding-typed-animation-container'>
         <code style={typingStyles}>{typed}</code>
@@ -67,76 +35,114 @@ const TypingAnimation: React.FC<{
     );
   }
 
-  // For "markup" stages, show the HTML markup being typed
-  if (stage.includes('markup')) {
-    return <code style={typingStyles}>{getCurrentMarkup(stage)}</code>;
+  if (stage === 'markup') {
+    return (
+      <div className='onboarding-typed-animation-container'>
+        <code style={typingStyles}>{typed}</code>
+      </div>
+    );
   }
 
-  // For "styling" stages, show the CSS code being typed
-  if (stage.includes('styling')) {
+  if (stage === 'styling') {
     return (
-      <code style={typingStyles}>
-        {getCurrentCSS(stage)
-          .slice(0, styleStep + 1)
-          .join('\n')}
-      </code>
+      <div className='onboarding-typed-animation-container'>
+        <code style={typingStyles}>{/* ... */}</code>
+      </div>
+    );
+  }
+
+  if (stage === 'completed') {
+    return <code style={typingStyles}>We're done! :)</code>;
+  }
+  return null;
+};
+
+// Helper: progressively merge style steps
+const getMergedStyle = (steps: any[], styleStep: number) =>
+  steps
+    .slice(0, styleStep + 1)
+    .reduce((acc, curr) => ({ ...acc, ...curr }), {});
+
+const CSSAnimation: React.FC<{
+  stage: string;
+  styleStep: number;
+  currentStep?: any;
+}> = ({ stage, styleStep, currentStep }) => {
+  // Markup output (unstyled)
+  if (stage === 'markup' && currentStep?.markup) {
+    // Optionally, you could render the actual JSX here if you want
+    return (
+      <div className='onboarding-css-animation-container'>
+        <Typography variant='code'>{currentStep.markup}</Typography>
+      </div>
+    );
+  }
+
+  // Styling output (progressively styled JSX)
+  if (stage === 'styling' && currentStep?.styleKey) {
+    let jsx = null;
+    if (currentStep.styleKey === 'styling-one') {
+      const style = getMergedStyle(h1StyleSteps, styleStep);
+      jsx = (
+        <Typography variant='h1' style={style}>
+          welcome in!
+        </Typography>
+      );
+    } else if (currentStep.styleKey === 'styling-two') {
+      const style = getMergedStyle(h3StyleSteps, styleStep);
+      jsx = (
+        <Typography variant='h3' textAlign='center' style={style}>
+          I'm glad you're here :)
+        </Typography>
+      );
+    } else if (currentStep.styleKey === 'styling-three') {
+      // You can create a similar array for button styles if needed
+      // For now, just show a progressively styled button
+      // Replace with your button style steps if you have them
+      jsx = (
+        <button
+          style={getMergedStyle(
+            require('../constants').buttonStyleSteps,
+            styleStep
+          )}
+        >
+          Start
+        </button>
+      );
+
+      if (currentStep.styleKey === currentStep.styleKey.length - 1) {
+        jsx = <FinalFluentButton />;
+      }
+    }
+    return <div className='onboarding-css-animation-container'>{jsx}</div>;
+  }
+
+  // Final output (fully styled)
+  if (stage === 'final') {
+    return (
+      <div className='onboarding-css-animation-container'>
+        <Typography
+          variant='h1'
+          style={getMergedStyle(h1StyleSteps, h1StyleSteps.length - 1)}
+        >
+          welcome in!
+        </Typography>
+        <Typography
+          variant='h3'
+          textAlign='center'
+          style={getMergedStyle(h3StyleSteps, h3StyleSteps.length - 1)}
+        >
+          I'm glad you're here :)
+        </Typography>
+        <FluentButton size='large' variant='primary'>
+          Start
+        </FluentButton>
+      </div>
     );
   }
 
   // Default fallback
-  return <div className='onboarding-typed-animation-container' />;
-};
-
-const CSSAnimation: React.FC<{ stage: string; styleStep: number }> = ({
-  stage,
-  styleStep,
-}) => {
-  const { theme } = useAppTheme();
-
-  return (
-    <div className='onboarding-css-animation-container'>
-      {/* Result/output (styled JSX, markup, final) */}
-      <div
-        className={`onboarding-css-animation-container ${
-          stage.includes('fadeout')
-            ? 'fade-out'
-            : stage.includes('final')
-              ? 'fade-in'
-              : ''
-        }`}
-      >
-        {stage.includes('markup') && getVariant(stage)}
-
-        {stage.includes('styling') && (
-          <>
-            {stage.includes('styling-one') && <AnimationOneJSX />}
-            {stage.includes('styling-two') && <AnimationTwoJSX />}
-            {stage.includes('styling-three') && AnimatedButton(styleStep)}
-          </>
-        )}
-
-        {stage.includes('final') && (
-          <>
-            {stage.includes('final-one') && <AnimationOneJSX />}
-            {stage.includes('final-two') && (
-              <>
-                <AnimationOneJSX />
-                <AnimationTwoJSX />
-              </>
-            )}
-            {stage.includes('final-three') && (
-              <>
-                <AnimationOneJSX />
-                <AnimationTwoJSX />
-                <FinalFluentButton />
-              </>
-            )}
-          </>
-        )}
-        {stage === 'completed' && <OnboardingContentScreenOne theme={theme} />}
-      </div>
-    </div>
-  );
+  return <div className='onboarding-css-animation-container' />;
 };
 
 export { CSSAnimation, TypingAnimation };
