@@ -1,177 +1,188 @@
 import React from 'react';
 
-// Layout
+import { Typography } from '../../../theme/components/typography/typography';
+import { FluentButton } from '../../../theme/components/button/button';
+import { h1StyleSteps, h3StyleSteps } from './constants';
+import { useAppTheme } from '../../../theme/ThemeProvider';
+import useOnboardingAnimation from './hooks/useOnboardingAnimation';
 import { ViewportGrid } from '../../../theme/layouts/ViewportGrid';
 
-// Hooks
-// Initial text, markup, and styling content
-import {
-  getStyleStepLength,
-  getCurrentText,
-  getCurrentMarkup,
-} from './hooks/useTextHooks';
+const FinalFluentButton = () => (
+  <FluentButton size='large' variant='primary'>
+    Start
+  </FluentButton>
+);
 
-// Styling hooks for rendering markup and styling
-import {
-  useRenderMarkup,
-  useRenderCSSLineByLine,
-  useRenderFinalCSS,
-} from './hooks/useStylingHooks';
+type TypingAnimationProps = {
+  stage: string;
+  typed: string;
+  styleStep: number;
+  currentStep?: any;
+};
 
-// Typing hooks for typing and backspacing
-import {
-  useLineByLineTyping,
-  useTypewriter,
-  useBackspace,
-} from './hooks/useTypingHooks';
+const TypingAnimation: React.FC<TypingAnimationProps> = ({ stage, typed }) => {
+  const { theme } = useAppTheme();
 
-// JSX
-import { CSSAnimation, TypingAnimation } from './animation-JSX/animations-jsx';
+  const typingStyles = {
+    fontSize: 'clamp(1rem, 2cqi, 2rem)',
+    color: theme.palette.neutralPrimary,
+  };
 
-// Styles
-import './onboarding-animation.module.scss';
-import {
-  fullTextOne,
-  fullTextThree,
-  fullTextTwo,
-  h1StyleSteps,
-  h3StyleSteps,
-  buttonStyleSteps,
-  mistakeTextOne,
-  mistakeTextTwo,
-  mistakeTextThree,
-  successTextOne,
-  successTextTwo,
-  successTextThree,
-  stylingTextOne,
-  stylingTextTwo,
-  stylingTextThree,
-  finalText,
-  completedText,
-} from './constants';
+  if (stage === 'typing') {
+    return (
+      <div className='onboarding-typed-animation-container'>
+        <code style={typingStyles}>{typed}</code>
+      </div>
+    );
+  }
 
-// Animation steps array
-type AnimationStep =
-  | { type: 'typing'; text: string }
-  | { type: 'mistake'; text: string }
-  | { type: 'markup'; markup: string }
-  | { type: 'pre-style'; text: string }
-  | { type: 'styling'; styleKey: typeof h1StyleSteps | typeof h3StyleSteps | typeof buttonStyleSteps }
-  | { type: 'success'; text: string }
-  | { type: 'final'; text: string }
-  | { type: 'completed'; text: string };
+  if (stage === 'mistake') {
+    return (
+      <div className='onboarding-typed-animation-container'>
+        <code className='mistake-text' style={typingStyles}>
+          {typed}{' '}
+          <span role='img' aria-label='angry'>
+            😠
+          </span>
+        </code>
+      </div>
+    );
+  }
 
-const animationSteps: AnimationStep[] = [
-  // first step heading h1
-  { type: 'typing', text: fullTextOne },
-  { type: 'mistake', text: mistakeTextOne },
-  { type: 'markup', markup: '<h1>welcome in!</h1>' },
-  { type: 'pre-style', text: stylingTextOne },
-  { type: 'styling', styleKey: h1StyleSteps },
-  { type: 'success', text: successTextOne },
+  if (stage === 'markup') {
+    return (
+      <div className='onboarding-typed-animation-container'>
+        <code style={typingStyles}>{typed}</code>
+      </div>
+    );
+  }
 
-  // second step heading h3
-  { type: 'typing', text: fullTextTwo },
-  { type: 'mistake', text: mistakeTextTwo },
-  { type: 'markup', markup: "<h3>I'm glad you're here :)</h3>" },
-  { type: 'pre-style', text: stylingTextTwo },
-  { type: 'styling', styleKey: h3StyleSteps },
-  { type: 'success', text: successTextTwo },
+  if (stage === 'styling') {
+    return (
+      <div className='onboarding-typed-animation-container'>
+        <code style={typingStyles}>{/* ... */}</code>
+      </div>
+    );
+  }
 
-  // third step button
-  { type: 'typing', text: fullTextThree },
-  { type: 'mistake', text: mistakeTextThree },
-  { type: 'markup', markup: '<button>Start</button>' },
-  { type: 'pre-style', text: stylingTextThree },
-  { type: 'styling', styleKey: buttonStyleSteps },
-  { type: 'success', text: successTextThree },
+  if (stage === 'success' || stage === 'completed') {
+    return (
+      <div className='onboarding-typed-animation-container'>
+        <code className='success-text' style={typingStyles}>
+          {typed}{' '}
+          <span role='img' aria-label='smile'>
+            😄
+          </span>
+          <span role='img' aria-label='confetti'>
+            🎉
+          </span>
+        </code>
+      </div>
+    );
+  }
 
-  // final step and completion
-  { type: 'final', text: finalText },
-  { type: 'completed', text: completedText },
-];
+  return null;
+};
 
-export const OnboardingAnimation: React.FC = () => {
-  const [phase, setPhase] = React.useState<
-    'typing' | 'mistake' | 'markup' | 'styling' | 'completed'
-  >('typing');
-  const [stepIndex, setStepIndex] = React.useState(0);
-  const [typed, setTyped] = React.useState('');
-  const [styleStep, setStyleStep] = React.useState(0);
+// Helper: progressively merge style steps
+const getMergedStyle = (steps: any[], styleStep: number) =>
+  steps
+    .slice(0, styleStep + 1)
+    .reduce((acc, curr) => ({ ...acc, ...curr }), {});
 
-  const currentStep = animationSteps[stepIndex];
+const CSSAnimation: React.FC<{
+  stage: string;
+  styleStep: number;
+  currentStep?: any;
+}> = ({ stage, styleStep, currentStep }) => {
+  // Markup output (unstyled)
+  if (stage === 'markup' && currentStep?.markup) {
+    return (
+      <div className='onboarding-css-animation-container'>
+        <Typography variant='code'>{currentStep.markup}</Typography>
+      </div>
+    );
+  }
 
-  // Effect to handle phase transitions
-  React.useEffect(() => {
-    if (!currentStep) return;
-    if (phase === 'completed') return;
+  // Styling output (progressively styled JSX)
+  if (stage === 'styling' && currentStep?.styleKey) {
+    let jsx = null;
+    if (currentStep.styleKey === 'styling-one') {
+      const style = getMergedStyle(h1StyleSteps, styleStep);
+      jsx = (
+        <Typography variant='h1' style={style}>
+          welcome in!
+        </Typography>
+      );
+    } else if (currentStep.styleKey === 'styling-two') {
+      const style = getMergedStyle(h3StyleSteps, styleStep);
+      jsx = (
+        <Typography variant='h3' textAlign='center' style={style}>
+          I'm glad you're here :)
+        </Typography>
+      );
+    } else if (currentStep.styleKey === 'styling-three') {
+      // You can create a similar array for button styles if needed
+      // For now, just show a progressively styled button
+      // Replace with your button style steps if you have them
+      jsx = (
+        <button
+          style={getMergedStyle(
+            require('../constants').buttonStyleSteps,
+            styleStep
+          )}
+        >
+          Start
+        </button>
+      );
 
-    if (currentStep.type === 'typing') {
-      setTyped('');
-      setStyleStep(0);
-      const fullText = currentStep.text;
-      if (typed.length < fullText.length) {
-        const timeout = setTimeout(() => {
-          setTyped(fullText.slice(0, typed.length + 1));
-        }, 80);
-        return () => clearTimeout(timeout);
-      } else {
-        // Advance to next step
-        setTimeout(() => {
-          setStepIndex((idx) => idx + 1);
-          setPhase(animationSteps[stepIndex + 1]?.type || 'completed');
-        }, 500);
+      if (currentStep.styleKey === currentStep.styleKey.length - 1) {
+        jsx = <FinalFluentButton />;
       }
-    } else if (currentStep.type === 'markup') {
-      setTyped('');
-      setStyleStep(0);
-      const fullText = currentStep.markup;
-      if (typed.length < fullText.length) {
-        const timeout = setTimeout(() => {
-          setTyped(fullText.slice(0, typed.length + 1));
-        }, 80);
-        return () => clearTimeout(timeout);
-      } else {
-        setTimeout(() => {
-          setStepIndex((idx) => idx + 1);
-          setPhase(animationSteps[stepIndex + 1]?.type || 'completed');
-        }, 500);
-      }
-    } else if (currentStep.type === 'styling') {
-      setTyped('');
-      // Get the number of style steps for this styleKey
-      const totalSteps = getStyleStepLength(currentStep.styleKey);
-      if (styleStep < totalSteps) {
-        const timeout = setTimeout(() => setStyleStep((s) => s + 1), 400);
-        return () => clearTimeout(timeout);
-      } else {
-        setTimeout(() => {
-          setStepIndex((idx) => idx + 1);
-          setPhase(animationSteps[stepIndex + 1]?.type || 'completed');
-        }, 600);
-      }
-    } else if (currentStep.type === 'final') {
-      setTyped('');
-      setStyleStep(0);
-      setTimeout(() => {
-        setPhase('completed');
-      }, 1000);
     }
-  }, [phase, stepIndex, typed, styleStep, currentStep]);
+    return <div className='onboarding-css-animation-container'>{jsx}</div>;
+  }
 
-  // Reset typed and styleStep when stepIndex changes
-  React.useEffect(() => {
-    setTyped('');
-    setStyleStep(0);
-  }, [stepIndex]);
+  // Final output (fully styled)
+  if (stage === 'completed') {
+    return (
+      <div className='onboarding-css-animation-container'>
+        <Typography
+          variant='h1'
+          style={getMergedStyle(h1StyleSteps, h1StyleSteps.length - 1)}
+        >
+          welcome in!
+        </Typography>
+        <Typography
+          variant='h3'
+          textAlign='center'
+          style={getMergedStyle(h3StyleSteps, h3StyleSteps.length - 1)}
+        >
+          I'm glad you're here :)
+        </Typography>
+        <FluentButton size='large' variant='primary'>
+          Start
+        </FluentButton>
+      </div>
+    );
+  }
 
-  // Pass the correct props to TypingAnimation based on phase
-  let typingProps = { phase, typed, styleStep, currentStep };
+  // Default fallback
+  return <div className='onboarding-css-animation-container' />;
+};
+
+const OnboardingAnimation: React.FC = () => {
+  const { phase, styleStep, displayedText, currentStep } =
+    useOnboardingAnimation();
 
   return (
     <ViewportGrid
       leftChildren={
-        <TypingAnimation stage={phase} typed={typed} styleStep={styleStep} />
+        <TypingAnimation
+          stage={phase}
+          typed={displayedText}
+          styleStep={styleStep}
+        />
       }
       rightChildren={
         <CSSAnimation
