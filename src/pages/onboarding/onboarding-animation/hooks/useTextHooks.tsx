@@ -3,15 +3,15 @@ import {
   h1StyleSteps,
   h3StyleSteps,
   buttonStyleSteps,
-  HTMLCodeThree,
-  HTMLCodeTwo,
   HTMLCodeOne,
-  CSSCodeThree,
-  CSSCodeTwo,
+  HTMLCodeTwo,
+  HTMLCodeThree,
   CSSCodeOne,
-  fullTextThree,
-  fullTextTwo,
+  CSSCodeTwo,
+  CSSCodeThree,
   fullTextOne,
+  fullTextTwo,
+  fullTextThree,
 } from '../constants';
 
 const getCurrentH1Props = (step: number) => {
