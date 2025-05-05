@@ -33,7 +33,7 @@ const getCurrentButtonProps = (step: number) => {
 };
 
 const getCurrentText = (stage: string) => {
-  if (stage.startsWith('typing-one') || stage.startsWith('styling-one'))
+  if (stage.startsWith('typing') || stage.startsWith('styling-one'))
     return fullTextOne;
   if (stage.startsWith('typing-two') || stage.startsWith('styling-two'))
     return fullTextTwo;
