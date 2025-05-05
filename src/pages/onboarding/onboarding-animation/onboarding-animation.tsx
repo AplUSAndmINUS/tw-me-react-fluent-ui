@@ -30,30 +30,70 @@ import { CSSAnimation, TypingAnimation } from './animation-JSX/animations-jsx';
 
 // Styles
 import './onboarding-animation.module.scss';
+import {
+  fullTextOne,
+  fullTextThree,
+  fullTextTwo,
+  h1StyleSteps,
+  h3StyleSteps,
+  buttonStyleSteps,
+  mistakeTextOne,
+  mistakeTextTwo,
+  mistakeTextThree,
+  successTextOne,
+  successTextTwo,
+  successTextThree,
+  stylingTextOne,
+  stylingTextTwo,
+  stylingTextThree,
+  finalText,
+  completedText,
+} from './constants';
 
 // Animation steps array
 type AnimationStep =
   | { type: 'typing'; text: string }
+  | { type: 'mistake'; text: string }
   | { type: 'markup'; markup: string }
-  | { type: 'styling'; styleKey: string }
-  | { type: 'final' };
+  | { type: 'pre-style'; text: string }
+  | { type: 'styling'; styleKey: typeof h1StyleSteps | typeof h3StyleSteps | typeof buttonStyleSteps }
+  | { type: 'success'; text: string }
+  | { type: 'final'; text: string }
+  | { type: 'completed'; text: string };
 
 const animationSteps: AnimationStep[] = [
-  { type: 'typing', text: 'welcome in!' },
+  // first step heading h1
+  { type: 'typing', text: fullTextOne },
+  { type: 'mistake', text: mistakeTextOne },
   { type: 'markup', markup: '<h1>welcome in!</h1>' },
-  { type: 'styling', styleKey: 'styling-one' },
-  { type: 'typing', text: "I'm glad you're here :)" },
+  { type: 'pre-style', text: stylingTextOne },
+  { type: 'styling', styleKey: h1StyleSteps },
+  { type: 'success', text: successTextOne },
+
+  // second step heading h3
+  { type: 'typing', text: fullTextTwo },
+  { type: 'mistake', text: mistakeTextTwo },
   { type: 'markup', markup: "<h3>I'm glad you're here :)</h3>" },
-  { type: 'styling', styleKey: 'styling-two' },
-  { type: 'typing', text: 'Start' },
+  { type: 'pre-style', text: stylingTextTwo },
+  { type: 'styling', styleKey: h3StyleSteps },
+  { type: 'success', text: successTextTwo },
+
+  // third step button
+  { type: 'typing', text: fullTextThree },
+  { type: 'mistake', text: mistakeTextThree },
   { type: 'markup', markup: '<button>Start</button>' },
-  { type: 'styling', styleKey: 'styling-three' },
-  { type: 'final' },
+  { type: 'pre-style', text: stylingTextThree },
+  { type: 'styling', styleKey: buttonStyleSteps },
+  { type: 'success', text: successTextThree },
+
+  // final step and completion
+  { type: 'final', text: finalText },
+  { type: 'completed', text: completedText },
 ];
 
 export const OnboardingAnimation: React.FC = () => {
   const [phase, setPhase] = React.useState<
-    'typing' | 'markup' | 'styling' | 'final' | 'completed'
+    'typing' | 'mistake' | 'markup' | 'styling' | 'completed'
   >('typing');
   const [stepIndex, setStepIndex] = React.useState(0);
   const [typed, setTyped] = React.useState('');
@@ -133,7 +173,13 @@ export const OnboardingAnimation: React.FC = () => {
       leftChildren={
         <TypingAnimation stage={phase} typed={typed} styleStep={styleStep} />
       }
-      rightChildren={<CSSAnimation stage={phase} styleStep={styleStep} currentStep={currentStep} />}
+      rightChildren={
+        <CSSAnimation
+          stage={phase}
+          styleStep={styleStep}
+          currentStep={currentStep}
+        />
+      }
     />
   );
 };

@@ -1,6 +1,22 @@
+// Typing animation texts for all the states
 const fullTextOne = 'welcome in!';
 const fullTextTwo = "I'm glad you're here :)";
 const fullTextThree = 'Start';
+
+const mistakeTextOne = `Oops... let's make that a heading instead, shall we?`;
+const mistakeTextTwo = `Ha! I forgot again. Let's make that a subheading.`;
+const mistakeTextThree = `Well you can't click on that, can you now? Let's make that a button!`;
+
+const stylingTextOne = `Something is missing... styling perhaps?`;
+const stylingTextTwo = `Let's add some styling to that.`;
+const stylingTextThree = `And now... the finishing touches!`;
+
+const successTextOne = `Great! Now let's make a subheading.`;
+const successTextTwo = `Perfect! Now let's make a button.`;
+const successTextThree = `There we go. We're done! :)`;
+
+const finalText = '...well then...';
+const completedText = 'Now I can properly introduce you!';
 
 const HTMLCodeOne = `
   <h1 class="css-H1heading">
@@ -80,6 +96,17 @@ export {
   fullTextOne,
   fullTextTwo,
   fullTextThree,
+  mistakeTextOne,
+  mistakeTextTwo,
+  mistakeTextThree,
+  successTextOne,
+  successTextTwo,
+  successTextThree,
+  finalText,
+  completedText,
+  stylingTextOne,
+  stylingTextTwo,
+  stylingTextThree,
   HTMLCodeOne,
   HTMLCodeTwo,
   HTMLCodeThree,
