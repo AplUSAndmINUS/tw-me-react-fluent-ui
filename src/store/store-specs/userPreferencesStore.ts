@@ -63,12 +63,12 @@ export const useUserPreferencesStore = create<UserPreferencesState>()(
           preferences: { ...state.preferences, [key]: value },
         })),
       setBackgroundImage: (image) => {
-        console.log('Setting background image to:', image);
+        // console.log('Setting background image to:', image);
         set((state) => {
           const newState = {
             preferences: { ...state.preferences, backgroundImage: image },
           };
-          console.log('New preferences state:', newState.preferences);
+          // console.log('New preferences state:', newState.preferences);
           return newState;
         });
       },

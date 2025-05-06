@@ -45,6 +45,7 @@ export const useAppTheme = () => React.useContext(ThemeContext);
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
+  // console.log('[ThemeProvider] MOUNT');
   const { preferences, setPreference, toggleTheme } = useUserPreferencesStore();
   const { currentView } = useNavigationStore();
   const themeMode = preferences.themeMode;
@@ -61,12 +62,18 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
 
   // Handle theme changes
   React.useEffect(() => {
+    // console.log('[ThemeProvider] themeMode effect', themeMode);
     applyThemeToDocument(themeMode);
     setTheme(themeMap[themeMode]);
   }, [themeMode]);
 
   // Handle background image two theme switching
   React.useEffect(() => {
+    // console.log('[ThemeProvider] background/theme effect', {
+    //   currentView,
+    //   background: preferences.backgroundImage,
+    //   themeMode,
+    // });
     if (currentView === 'home' && preferences.backgroundImage === 'two') {
       if (themeMode === 'light') {
         setPreviousTheme('light');
@@ -87,6 +94,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
 
   // Handle system theme changes
   React.useEffect(() => {
+    // console.log('[ThemeProvider] system theme effect', preferences.themeMode);
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     const handleChange = (e: MediaQueryListEvent) => {
@@ -102,12 +110,14 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
 
   // Handle reading direction changes
   React.useEffect(() => {
+    // console.log('[ThemeProvider] reading direction effect', readingDirection);
     document.documentElement.dir = readingDirection;
     document.documentElement.lang = readingDirection === 'rtl' ? 'ar' : 'en';
   }, [readingDirection]);
 
   // Handle layout preference changes
   React.useEffect(() => {
+    // console.log('[ThemeProvider] layout preference effect', layoutPreference);
     document.documentElement.classList.toggle(
       'left-handed',
       layoutPreference === 'left-handed'
@@ -152,6 +162,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     toggleLayoutPreference,
     fluentTheme: themeMap.light,
   };
+
+  // console.log('[ThemeProvider] value', value);
 
   return (
     <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>

@@ -91,10 +91,17 @@ const OnboardingContentScreenFive = ({ theme }: { theme: IExtendedTheme }) => {
 };
 
 export const Onboarding: React.FC = () => {
+  console.log('[Onboarding] MOUNT');
   const [view, setView] = React.useState('animation');
   const { theme } = useAppTheme();
 
+  console.log('[Onboarding] render, view:', view);
+
   const renderView = handleShowView(view);
+
+  // React.useEffect(() => {
+  //   console.log('[Onboarding] view changed:', view);
+  // }, [view]);
 
   return view === 'animation' ? (
     <OnboardingAnimation />

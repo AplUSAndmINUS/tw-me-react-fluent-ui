@@ -30,7 +30,7 @@ const FluentStepper: React.FC<StepperProps> = ({ steps, currentStep }) => {
           flexDirection='column'
           alignItems='center'
           justifyContent='center'
-          key={step.label + idx}
+          // key={step.label + idx}
         >
           <FluentIcon
             color={theme.palette.themeSecondary}
