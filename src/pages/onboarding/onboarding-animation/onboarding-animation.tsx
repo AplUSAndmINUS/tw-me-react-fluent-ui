@@ -46,11 +46,11 @@ const FinalFluentButton = () => (
 export const BlinkingCursor: React.FC = () => {
   const blinkingCursorStyles = {
     display: 'inline-block',
-    width: '1ch',
+    width: 'clamp(0.5ch, 1cqi, 1ch)',
     animation: 'blink 1s steps(1) infinite',
     color: 'inherit',
     fontWeight: 300,
-    fontSize: 'clamp(2.5rem, 2cqi, 3rem)',
+    fontSize: 'clamp(1.5rem, 2cqi, 3rem)',
     verticalAlign: 'baseline',
   };
 
@@ -94,6 +94,7 @@ const TypingAnimation: React.FC<TypingAnimationProps> = ({ stage, typed }) => {
           <span role='img' aria-label='angry'>
             😠
           </span>
+          <BlinkingCursor />
         </code>
       </div>
     );
@@ -103,6 +104,7 @@ const TypingAnimation: React.FC<TypingAnimationProps> = ({ stage, typed }) => {
     return (
       <div className='onboarding-typed-animation-container'>
         <code style={typingStyles}>{typed}</code>
+        <BlinkingCursor />
       </div>
     );
   }
@@ -111,6 +113,7 @@ const TypingAnimation: React.FC<TypingAnimationProps> = ({ stage, typed }) => {
     return (
       <div className='onboarding-typed-animation-container'>
         <code style={typingStyles}>{/* ... */}</code>
+        <BlinkingCursor />
       </div>
     );
   }
@@ -126,6 +129,7 @@ const TypingAnimation: React.FC<TypingAnimationProps> = ({ stage, typed }) => {
           <span role='img' aria-label='confetti'>
             🎉
           </span>
+          <BlinkingCursor />
         </code>
       </div>
     );
@@ -251,7 +255,7 @@ const OnboardingAnimation: React.FC = () => {
       leftChildren={
         <TypingAnimation
           stage={phase}
-          typed={displayedText}
+          typed={(displayedText as string) ?? ''}
           styleStep={styleStep}
         />
       }
