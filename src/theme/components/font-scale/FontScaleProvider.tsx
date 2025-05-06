@@ -10,6 +10,7 @@ interface FontScaleProviderProps {
 export const FontScaleProvider: React.FC<FontScaleProviderProps> = ({
   children,
 }) => {
+  // console.log('[FontScaleProvider] MOUNT');
   const { preferences } = useUserPreferencesStore();
 
   React.useEffect(() => {
@@ -21,12 +22,17 @@ export const FontScaleProvider: React.FC<FontScaleProviderProps> = ({
 
     // Validate the numbers are within reasonable bounds
     if (fontScale < 0.1 || fontScale > 10) {
-      console.warn('Font scale is outside reasonable bounds:', fontScale);
+      // console.warn('Font scale is outside reasonable bounds:', fontScale);
       return;
     }
 
     // Calculate new font size
     const newFontSize = baseFontSize * fontScale;
+    // console.log('[FontScaleProvider] effect', {
+    //   baseFontSize,
+    //   fontScale,
+    //   newFontSize,
+    // });
 
     // Validate the result
     if (isNaN(newFontSize)) {

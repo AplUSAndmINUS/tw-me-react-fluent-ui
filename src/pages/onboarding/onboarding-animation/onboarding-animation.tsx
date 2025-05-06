@@ -7,6 +7,13 @@ import { useAppTheme } from '../../../theme/ThemeProvider';
 import useOnboardingAnimation from './hooks/useOnboardingAnimation';
 import { ViewportGrid } from '../../../theme/layouts/ViewportGrid';
 
+type TypingAnimationProps = {
+  stage: string;
+  typed: string;
+  styleStep: number;
+  currentStep?: any;
+};
+
 const NonStyledTypography = ({ children }: { children: React.ReactNode }) => (
   <p style={{ fontSize: '2rem' }}>{children}</p>
 );
@@ -36,11 +43,30 @@ const FinalFluentButton = () => (
   </FluentButton>
 );
 
-type TypingAnimationProps = {
-  stage: string;
-  typed: string;
-  styleStep: number;
-  currentStep?: any;
+export const BlinkingCursor: React.FC = () => {
+  const blinkingCursorStyles = {
+    display: 'inline-block',
+    width: '1ch',
+    animation: 'blink 1s steps(1) infinite',
+    color: 'inherit',
+    fontWeight: 300,
+    fontSize: 'clamp(2.5rem, 2cqi, 3rem)',
+    verticalAlign: 'baseline',
+  };
+
+  return (
+    <span style={blinkingCursorStyles}>
+      |
+      <style>
+        {`
+          @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+          }
+        `}
+      </style>
+    </span>
+  );
 };
 
 const TypingAnimation: React.FC<TypingAnimationProps> = ({ stage, typed }) => {
@@ -55,6 +81,7 @@ const TypingAnimation: React.FC<TypingAnimationProps> = ({ stage, typed }) => {
     return (
       <div className='onboarding-typed-animation-container'>
         <code style={typingStyles}>{typed}</code>
+        <BlinkingCursor />
       </div>
     );
   }
@@ -205,6 +232,16 @@ const CSSAnimation: React.FC<{
 };
 
 const OnboardingAnimation: React.FC = () => {
+  const didMount = React.useRef(false);
+  React.useEffect(() => {
+    if (didMount.current) {
+      console.warn('OnboardingAnimation remounted!');
+    } else {
+      didMount.current = true;
+    }
+  }, []);
+
+  console.log('[OnboardingAnimation] MOUNT');
   const { phase, styleStep, displayedText, currentStep, prevMarkup } =
     useOnboardingAnimation();
 

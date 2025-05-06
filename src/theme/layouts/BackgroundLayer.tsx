@@ -99,7 +99,7 @@ export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
 
   return (
     <div
-      key={`${backgroundImage}-${orientation}`}
+      // key={`${backgroundImage}-${orientation}`}
       style={{
         position: 'absolute',
         top: 0,

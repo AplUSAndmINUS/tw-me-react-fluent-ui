@@ -51,21 +51,21 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   const orientation = useDeviceOrientation();
   const isXLScreen = useIsLargeDesktop();
 
-  console.log('ViewportGrid Props:', {
-    isHomePage,
-    backgroundImage,
-    orientation,
-    layoutPreference,
-    respectLayoutPreference,
-  });
+  // console.log('ViewportGrid Props:', {
+  //   isHomePage,
+  //   backgroundImage,
+  //   orientation,
+  //   layoutPreference,
+  //   respectLayoutPreference,
+  // });
 
   // Handle route changes
   React.useEffect(() => {
-    console.log('ViewportGrid Route Change:', {
-      isHomePage,
-      backgroundImage,
-      orientation,
-    });
+    // console.log('ViewportGrid Route Change:', {
+    //   isHomePage,
+    //   backgroundImage,
+    //   orientation,
+    // });
     setIsEntering(true);
     const timer = setTimeout(() => setIsEntering(false), 200);
     return () => clearTimeout(timer);
@@ -97,13 +97,13 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
     layoutPreference
   );
 
-  console.log('Layout Config:', {
-    gridTemplateColumns,
-    containerStyle,
-    orientation,
-    isHomePage,
-    backgroundImage,
-  });
+  // console.log('Layout Config:', {
+  //   gridTemplateColumns,
+  //   containerStyle,
+  //   orientation,
+  //   isHomePage,
+  //   backgroundImage,
+  // });
 
   // Determine which children to show based on layout
   const shouldShowLeftChildren = React.useMemo(() => {

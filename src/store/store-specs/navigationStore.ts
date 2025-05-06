@@ -3,6 +3,8 @@ import axios from 'axios';
 
 import { useUserPreferencesStore } from './userPreferencesStore';
 
+// console.log('[navigationStore] module loaded');
+
 export type View =
   | 'home'
   | 'about'
@@ -58,6 +60,7 @@ export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
 
   // Navigation Actions
   navigateTo: (view, postId = undefined) => {
+    // console.log('[navigationStore] navigateTo called', { view, postId });
     // if the user navigates off the home page,
     // we will swap the home view's background image
     if (useNavigationStore.getState().currentView === 'home') {
@@ -68,35 +71,45 @@ export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
       }
     }
 
-    set((state) => ({
-      currentView: view,
-      currentPostId: postId,
-      viewHistory: [...state.viewHistory, view],
-    }));
+    set((state) => {
+      // console.log('[navigationStore] navigateTo setState', {
+      //   prevView: state.currentView,
+      //   nextView: view,
+      //   prevPostId: state.currentPostId,
+      //   nextPostId: postId,
+      //   prevHistory: state.viewHistory,
+      // });
+      return {
+        currentView: view,
+        currentPostId: postId,
+        viewHistory: [...state.viewHistory, view],
+      };
+    });
   },
 
   navigateToView: (view) => {
+    // console.log('[navigationStore] navigateToView called', { view });
     set((state) => {
       // Get the current preferences directly from the store
       const preferences = useUserPreferencesStore.getState().preferences;
       const currentBackground = preferences.backgroundImage;
 
-      console.log('Navigation Debug:', {
-        currentView: state.currentView,
-        newView: view,
-        currentBackground,
-        shouldChange: state.currentView === 'home' || view === 'home',
-      });
+      // console.log('[navigationStore] navigateToView setState', {
+      //   prevView: state.currentView,
+      //   nextView: view,
+      //   prevHistory: state.viewHistory,
+      //   currentBackground,
+      // });
 
       // Swap the background image when navigating to/from home page
       if (state.currentView === 'home' || view === 'home') {
         const newBackground = currentBackground === 'one' ? 'two' : 'one';
-        console.log(
-          'Changing background from',
-          currentBackground,
-          'to',
-          newBackground
-        );
+        // console.log(
+        //   '[navigationStore] Changing background from',
+        //   currentBackground,
+        //   'to',
+        //   newBackground
+        // );
         useUserPreferencesStore.getState().setBackgroundImage(newBackground);
       }
 
@@ -110,6 +123,9 @@ export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
 
   goBack: () =>
     set((state) => {
+      // console.log('[navigationStore] goBack called', {
+      //   prevHistory: state.viewHistory,
+      // });
       if (state.viewHistory.length <= 1) return state;
       const newHistory = state.viewHistory.slice(0, -1);
       return {
@@ -121,6 +137,9 @@ export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
 
   goForward: () =>
     set((state) => {
+      // console.log('[navigationStore] goForward called', {
+      //   prevHistory: state.viewHistory,
+      // });
       if (state.viewHistory.length <= 1) return state;
       const newHistory = state.viewHistory.slice(0, -1);
       return {
@@ -132,6 +151,7 @@ export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
 
   // API Actions
   fetchPost: async (postId) => {
+    // console.log('[navigationStore] fetchPost called', { postId });
     set({ isLoading: true, error: null });
     try {
       const response = await axios.get(`/api/posts/${postId}`);
@@ -145,6 +165,7 @@ export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
   },
 
   fetchPosts: async (page) => {
+    // console.log('[navigationStore] fetchPosts called', { page });
     set({ isLoading: true, error: null });
     try {
       const response = await axios.get(`/api/posts?page=${page}`);
