@@ -1,6 +1,8 @@
 import React from 'react';
-import useAnimationStore from '../../../../store/store-specs/animationStore';
 
+// Remove zustand store import
+// import useAnimationStore from '../../../../store/store-specs/animationStore';
+import { animationSteps } from '../constants';
 // Hooks
 
 // Typing hooks for typing and backspacing
@@ -9,113 +11,21 @@ import {
   useTypewriter,
   useBackspace,
 } from './useTypingHooks';
-
-// Styles
-import {
-  fullTextOne,
-  fullTextThree,
-  fullTextTwo,
-  h1StyleSteps,
-  h3StyleSteps,
-  buttonStyleSteps,
-  mistakeTextOne,
-  mistakeTextTwo,
-  mistakeTextThree,
-  successTextOne,
-  successTextTwo,
-  successTextThree,
-  stylingTextOne,
-  stylingTextTwo,
-  stylingTextThree,
-  finalText,
-  completedText,
-} from '../constants';
-
-// Animation steps array
-type AnimationStep =
-  | { type: 'wait'; duration: number }
-  | { type: 'typing'; text: string; speed: 150 }
-  | { type: 'backspace'; text: string; speed: 80 }
-  | { type: 'mistake'; text: string; speed: 120 }
-  | { type: 'markup'; markup: string; speed: 125 }
-  | { type: 'pre-style'; text: string; speed: 125 }
-  | {
-      type: 'styling';
-      styleKey:
-        | typeof h1StyleSteps
-        | typeof h3StyleSteps
-        | typeof buttonStyleSteps;
-      speed: number;
-    }
-  | { type: 'success'; text: string; speed: 120 }
-  | { type: 'final'; text: string; speed: 120 }
-  | { type: 'completed'; text: string; speed: 120 };
-
-const animationSteps: AnimationStep[] = [
-  // first step heading h1
-  { type: 'wait', duration: 1000 },
-  { type: 'typing', text: fullTextOne, speed: 150 },
-  { type: 'backspace', text: fullTextOne, speed: 80 },
-  { type: 'mistake', text: mistakeTextOne, speed: 120 },
-  { type: 'backspace', text: mistakeTextOne, speed: 80 },
-  { type: 'markup', markup: '<h1>welcome in!</h1>', speed: 125 },
-  { type: 'pre-style', text: stylingTextOne, speed: 125 },
-  { type: 'styling', styleKey: h1StyleSteps, speed: 125 },
-  { type: 'success', text: successTextOne, speed: 120 },
-  { type: 'backspace', text: successTextOne, speed: 80 },
-  // second step heading h3
-  { type: 'wait', duration: 1000 },
-  { type: 'typing', text: fullTextTwo, speed: 150 },
-  { type: 'backspace', text: fullTextTwo, speed: 80 },
-  { type: 'mistake', text: mistakeTextTwo, speed: 120 },
-  { type: 'backspace', text: mistakeTextTwo, speed: 80 },
-  { type: 'markup', markup: "<h3>I'm glad you're here :)</h3>", speed: 125 },
-  { type: 'pre-style', text: stylingTextTwo, speed: 125 },
-  { type: 'styling', styleKey: h3StyleSteps, speed: 125 },
-  { type: 'success', text: successTextTwo, speed: 120 },
-  { type: 'backspace', text: successTextTwo, speed: 80 },
-
-  // third step button
-  { type: 'wait', duration: 1000 },
-  { type: 'typing', text: fullTextThree, speed: 150 },
-  { type: 'backspace', text: fullTextThree, speed: 80 },
-  { type: 'mistake', text: mistakeTextThree, speed: 120 },
-  { type: 'backspace', text: mistakeTextThree, speed: 80 },
-  { type: 'markup', markup: '<button>Start</button>', speed: 125 },
-  { type: 'pre-style', text: stylingTextThree, speed: 125 },
-  { type: 'styling', styleKey: buttonStyleSteps, speed: 125 },
-  { type: 'success', text: successTextThree, speed: 120 },
-  { type: 'backspace', text: successTextThree, speed: 80 },
-  // final step and completion
-  { type: 'wait', duration: 1000 },
-  { type: 'final', text: finalText, speed: 120 },
-  { type: 'completed', text: completedText, speed: 120 },
-];
+import { AnimationStep } from '../../onboarding.types';
 
 const useOnboardingAnimation = () => {
   console.log('[useOnboardingAnimation] MOUNT');
-  // Use zustand store for animation state
-  const {
-    phase,
-    stepIndex,
-    styleStep,
-    changePhase,
-    incrementStepIndex,
-    incrementStyleStep,
-  } = useAnimationStore();
-
-  const currentStep = React.useMemo(
-    () => animationSteps[stepIndex],
-    [stepIndex]
-  );
-  const fullText = React.useMemo(
-    () =>
-      ('text' in currentStep && currentStep.text) ||
-      ('markup' in currentStep && currentStep.markup) ||
-      '',
-    [currentStep]
-  );
+  // Use local state for animation
+  const [stepIndex, setStepIndex] = React.useState(0);
+  const [styleStep, setStyleStep] = React.useState(0);
+  const [waitDone, setWaitDone] = React.useState(false);
+  
+  const currentStep = animationSteps[stepIndex];
+  const phase = currentStep.type;
+  const fullText = 'text' in currentStep ? currentStep.text : 'markup' in currentStep ? currentStep.markup : '';
   const speed = ('speed' in currentStep && currentStep.speed) || 40;
+  console.log('[useOnboardingAnimation] fullText:', fullText);
+  console.log('[useOnboardingAnimation] speed:', speed);
   const typedText = useTypewriter(fullText, speed);
   const lineByLineText = useLineByLineTyping(fullText, speed);
   const backspaceText = useBackspace(typedText, speed);
@@ -137,47 +47,129 @@ const useOnboardingAnimation = () => {
       .find((step) => step.type === 'markup')?.markup;
   }, [stepIndex]);
 
-  // Animation logic: advance steps, handle styleStep, etc.
+  // // Animation logic: advance steps, handle styleStep, etc.
   React.useEffect(() => {
-    let timeout: NodeJS.Timeout | undefined;
+    console.log('[useOnboardingAnimation] Animation effect running', {
+      phase,
+      stepIndex,
+      // typedText,
+      // backspaceText,
+      // lineByLineText,
+      // currentStep,
+      // fullText,
+    });
 
-    if (phase === 'wait' && currentStep.type === 'wait') {
-      console.log('[ANIMATION] phase: wait', {
-        stepIndex,
-        duration: currentStep.duration,
-      });
-      timeout = setTimeout(() => incrementStepIndex(), currentStep.duration);
-    } else if (phase === 'typing' && typedText.length === fullText.length) {
-      console.log('[ANIMATION] phase: typing', {
-        stepIndex,
-        typedTextLength: typedText.length,
-      });
-      timeout = setTimeout(() => incrementStepIndex(), 800);
+    // Check if the current step is "done"
+    let isDone = false;
+    if (phase === 'wait') {
+      // console.log(`  [useOnboardingAnimation] wait ${stepIndex} start`);
+      setWaitDone(false);
+      const duration = currentStep.duration || 1000;
+      const timeout = setTimeout(() => setWaitDone(true), duration);
+      // console.log(`[useOnboardingAnimation] wait ${stepIndex} done`);
+      return () => clearTimeout(timeout);
+    } else if (phase === 'typing') {
+      console.log('[useOnboardingAnimation] typing done');
+      // isDone = typedText.length === fullText.length;
+    } else if (phase === 'backspace') {
+      console.log('[useOnboardingAnimation] backspace done');
+      // isDone = backspaceText.length === 0;
+    } else if (phase === 'mistake' || phase === 'success' || phase === 'final' || phase === 'completed') {
+      console.log('[useOnboardingAnimation] mistake/success/final/completed done');
+      // isDone = typedText.length === 0;
+    } else if (phase === 'styling') {
+      console.log('[useOnboardingAnimation] styling done');
+      // isDone = lineByLineText.length === 0;
     }
+    // ...other phases
+  }, [phase, stepIndex, currentStep /* other dependencies needed for isDone */]);
 
-    return () => timeout && clearTimeout(timeout);
-  }, [phase, stepIndex, currentStep, typedText, fullText, incrementStepIndex]);
-
-  // Reset styleStep when stepIndex changes
   React.useEffect(() => {
-    // Reset styleStep to 0 when stepIndex changes
-    useAnimationStore.setState({ styleStep: 0 });
-  }, [stepIndex]);
+    let isDone = false;
+    if (phase === 'wait') {
+      isDone = waitDone;
+    }
+    // if (waitDone) {
+    //   if (stepIndex < animationSteps.length - 1) {
+    //     setStepIndex(stepIndex + 1);
+    //   }
+    // }
+  }, [waitDone, phase, stepIndex]);
 
-  console.log(
-    '[useOnboardingAnimation] MOUNT stepIndex:',
-    stepIndex,
-    'phase:',
-    phase
-  );
+  //   const handlePhaseChange = (newPhase: AnimationStep['type']) => {
+  //     setPhase(newPhase);
+  //     setStepIndex((i) => i + 1);
+  //   };
+
+  //   // Map phase to its "done" condition and log message
+  //   const phaseDoneConditions: Record<AnimationStep['type'], boolean> = {
+  //     wait: phase === 'wait' && currentStep.type === 'wait',
+  //     typing: phase === 'typing' && typedText.length === fullText.length,
+  //     backspace: phase === 'backspace' && backspaceText.length === 0,
+  //     mistake: phase === 'mistake' && typedText.length === 0,
+  //     success: phase === 'success' && typedText.length === 0,
+  //     final: phase === 'final' && typedText.length === 0,
+  //     completed: phase === 'completed' && typedText.length === 0,
+  //     styling: phase === 'styling' && lineByLineText.length === 0,
+  //     markup: false, // add logic if needed
+  //     'pre-style': false, // add logic if needed
+  //   };
+
+  //   const phaseDelays: Record<AnimationStep['type'], number> = {
+  //     wait: currentStep.type === 'wait' ? currentStep.duration : 800,
+  //     typing: 800,
+  //     backspace: 800,
+  //     mistake: 800,
+  //     success: 800,
+  //     final: 800,
+  //     completed: 800,
+  //     styling: 800,
+  //     markup: 800,
+  //     'pre-style': 800,
+  //   };
+
+  //   if (phaseDoneConditions[phase] && nextStep) {
+  //     console.log(`[ANIMATION] phase: ${phase}`, { stepIndex });
+  //     timeout = setTimeout(
+  //       () => handlePhaseChange(nextStep.type),
+  //       phaseDelays[phase]
+  //     );
+  //   }
+
+  //   return () => timeout && clearTimeout(timeout);
+
+  // }, [
+  //   phase,
+  //   currentStep,
+  //   stepIndex,
+  //   // typedText,
+  //   // backspaceText,
+  //   // lineByLineText,
+  //   // fullText,
+  // ]);
+  //   phase,
+  //   backspaceText,
+  //   lineByLineText,
+  //   typedText,
+  //   stepIndex,
+  //   currentStep,
+  //   fullText,
+  // ]);
+
+  // // Reset styleStep when stepIndex changes
+  // React.useEffect(() => {
+  //   setStyleStep(0);
+  // }, [stepIndex]);
+
+  // console.log('[useOnboardingAnimation] render', { stepIndex, phase });
 
   return {
     phase,
     stepIndex,
-    styleStep,
-    displayedText,
+    styleStep: 0,
+    displayedText: '',
     currentStep,
-    prevMarkup,
+    prevMarkup: '',
   };
 };
 

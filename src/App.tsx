@@ -22,7 +22,7 @@ const Onboarding = React.lazy(() => import('./pages/onboarding/onboarding'));
 const Portfolio = React.lazy(() => import('./pages/portfolio/portfolio'));
 
 const AppContent: React.FC = () => {
-  // console.log('[AppContent] MOUNT');
+  console.log('[AppContent] MOUNT');
   const { currentView, currentPostId } = useNavigationStore();
   const { theme, themeMode } = useAppTheme();
 
@@ -36,12 +36,12 @@ const AppContent: React.FC = () => {
   }, [theme, themeMode]);
 
   // Add this useEffect for debugging
-  // React.useEffect(() => {
-  //   console.log('Current view changed to:', currentView);
-  // }, [currentView]);
+  React.useEffect(() => {
+    console.log('Current view changed to:', currentView);
+  }, [currentView]);
 
   const renderView = () => {
-    // console.log('Rendering view:', currentView); // Add this debug log
+    console.log('Rendering view:', currentView); // Add this debug log
     switch (currentView) {
       case 'home':
         return <Home />;

@@ -1,3 +1,5 @@
+import { AnimationStep } from "../onboarding.types";
+
 // Typing animation texts for all the states
 const fullTextOne = 'welcome in!';
 const fullTextTwo = "I'm glad you're here :)";
@@ -92,6 +94,47 @@ const buttonStyleSteps = [
   { border: 'none' },
 ];
 
+const animationSteps: AnimationStep[] = [
+  // first step heading h1
+  { type: 'wait', duration: 1000 },
+  { type: 'typing', text: fullTextOne, speed: 150 },
+  { type: 'backspace', text: fullTextOne, speed: 80 },
+  { type: 'mistake', text: mistakeTextOne, speed: 120 },
+  { type: 'backspace', text: mistakeTextOne, speed: 80 },
+  { type: 'markup', markup: '<h1>welcome in!</h1>', speed: 125 },
+  { type: 'pre-style', text: stylingTextOne, speed: 125 },
+  { type: 'styling', styleKey: h1StyleSteps, speed: 125 },
+  { type: 'success', text: successTextOne, speed: 120 },
+  { type: 'backspace', text: successTextOne, speed: 80 },
+  // second step heading h3
+  { type: 'wait', duration: 1000 },
+  { type: 'typing', text: fullTextTwo, speed: 150 },
+  { type: 'backspace', text: fullTextTwo, speed: 80 },
+  { type: 'mistake', text: mistakeTextTwo, speed: 120 },
+  { type: 'backspace', text: mistakeTextTwo, speed: 80 },
+  { type: 'markup', markup: "<h3>I'm glad you're here :)</h3>", speed: 125 },
+  { type: 'pre-style', text: stylingTextTwo, speed: 125 },
+  { type: 'styling', styleKey: h3StyleSteps, speed: 125 },
+  { type: 'success', text: successTextTwo, speed: 120 },
+  { type: 'backspace', text: successTextTwo, speed: 80 },
+
+  // third step button
+  { type: 'wait', duration: 1000 },
+  { type: 'typing', text: fullTextThree, speed: 150 },
+  { type: 'backspace', text: fullTextThree, speed: 80 },
+  { type: 'mistake', text: mistakeTextThree, speed: 120 },
+  { type: 'backspace', text: mistakeTextThree, speed: 80 },
+  { type: 'markup', markup: '<button>Start</button>', speed: 125 },
+  { type: 'pre-style', text: stylingTextThree, speed: 125 },
+  { type: 'styling', styleKey: buttonStyleSteps, speed: 125 },
+  { type: 'success', text: successTextThree, speed: 120 },
+  { type: 'backspace', text: successTextThree, speed: 80 },
+  // final step and completion
+  { type: 'wait', duration: 1000 },
+  { type: 'final', text: finalText, speed: 120 },
+  { type: 'completed', text: completedText, speed: 120 },
+];
+
 export {
   fullTextOne,
   fullTextTwo,
@@ -116,4 +159,5 @@ export {
   h1StyleSteps,
   h3StyleSteps,
   buttonStyleSteps,
+  animationSteps,
 };

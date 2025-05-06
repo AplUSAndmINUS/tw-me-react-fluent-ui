@@ -14,6 +14,7 @@ const useLineByLineTyping = (text: string, speed = 125) => {
 };
 
 const useTypewriter = (text: string, baseSpeed = 150, minSpeed = 40) => {
+  console.log('[useTypewriter] MOUNT');
   const [count, setCount] = React.useState(0);
   const [speed, setSpeed] = React.useState(baseSpeed);
 
@@ -53,6 +54,14 @@ const useTypewriter = (text: string, baseSpeed = 150, minSpeed = 40) => {
     }
   }, [count, text, speed, baseSpeed, minSpeed]);
 
+  console.log('[useTypewriter] RETURN:', {
+    count,
+    text,
+    speed,
+    minSpeed,
+    baseSpeed,
+  });
+  console.log('[useTypewriter] END function call');
   return text.slice(0, count);
 };
 
