@@ -86,14 +86,20 @@ const TypingAnimation: React.FC<TypingAnimationProps> = ({ stage, typed }) => {
     );
   }
 
+  if (stage === 'backspace') {
+    return (
+      <div className='onboarding-typed-animation-container'>
+        <code style={typingStyles}>{typed}</code>
+        <BlinkingCursor />
+      </div>
+    );
+  }
+
   if (stage === 'mistake') {
     return (
       <div className='onboarding-typed-animation-container'>
         <code className='mistake-text' style={typingStyles}>
-          {typed}{' '}
-          <span role='img' aria-label='angry'>
-            😠
-          </span>
+          {typed}
           <BlinkingCursor />
         </code>
       </div>
@@ -122,13 +128,7 @@ const TypingAnimation: React.FC<TypingAnimationProps> = ({ stage, typed }) => {
     return (
       <div className='onboarding-typed-animation-container'>
         <code className='success-text' style={typingStyles}>
-          {typed}{' '}
-          <span role='img' aria-label='smile'>
-            😄
-          </span>
-          <span role='img' aria-label='confetti'>
-            🎉
-          </span>
+          {typed}
           <BlinkingCursor />
         </code>
       </div>
