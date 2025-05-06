@@ -9,6 +9,10 @@ const mistakeTextOne = `Oops... let's make that a heading instead, shall we?`;
 const mistakeTextTwo = `Ha! I forgot again. Let's make that a subheading.`;
 const mistakeTextThree = `Well you can't click on that, can you now? Let's make that a button!`;
 
+const markupTextOne = '<h1 class="css-H1heading">welcome in!</h1>';
+const markupTextTwo = '<h3 class="css-H3heading">I\'m glad you\'re here :)</h3>';
+const markupTextThree = '<button class="css-button">Start</button>';
+
 const stylingTextOne = `Something is missing... styling perhaps?`;
 const stylingTextTwo = `Let's add some styling to that.`;
 const stylingTextThree = `And now... the finishing touches!`;
@@ -101,7 +105,7 @@ const animationSteps: AnimationStep[] = [
   { type: 'backspace', text: fullTextOne, speed: 80 },
   { type: 'mistake', text: mistakeTextOne, speed: 120 },
   { type: 'backspace', text: mistakeTextOne, speed: 80 },
-  { type: 'markup', markup: '<h1>welcome in!</h1>', speed: 125 },
+  { type: 'markup', markup: markupTextOne, speed: 125 },
   { type: 'pre-style', text: stylingTextOne, speed: 125 },
   { type: 'styling', styleKey: h1StyleSteps, speed: 125 },
   { type: 'success', text: successTextOne, speed: 120 },
@@ -112,7 +116,7 @@ const animationSteps: AnimationStep[] = [
   { type: 'backspace', text: fullTextTwo, speed: 80 },
   { type: 'mistake', text: mistakeTextTwo, speed: 120 },
   { type: 'backspace', text: mistakeTextTwo, speed: 80 },
-  { type: 'markup', markup: "<h3>I'm glad you're here :)</h3>", speed: 125 },
+  { type: 'markup', markup: markupTextTwo, speed: 125 },
   { type: 'pre-style', text: stylingTextTwo, speed: 125 },
   { type: 'styling', styleKey: h3StyleSteps, speed: 125 },
   { type: 'success', text: successTextTwo, speed: 120 },
@@ -124,7 +128,7 @@ const animationSteps: AnimationStep[] = [
   { type: 'backspace', text: fullTextThree, speed: 80 },
   { type: 'mistake', text: mistakeTextThree, speed: 120 },
   { type: 'backspace', text: mistakeTextThree, speed: 80 },
-  { type: 'markup', markup: '<button>Start</button>', speed: 125 },
+  { type: 'markup', markup: markupTextThree, speed: 125 },
   { type: 'pre-style', text: stylingTextThree, speed: 125 },
   { type: 'styling', styleKey: buttonStyleSteps, speed: 125 },
   { type: 'success', text: successTextThree, speed: 120 },

@@ -113,53 +113,51 @@ export const Onboarding: React.FC = () => {
     console.log('[Onboarding] view changed:', view);
   }, [view]);
 
-  return <OnboardingAnimation />;
-
-  // return view === 'animation' ? (
-  //   <OnboardingAnimation />
-  // ) : (
-  //   <ViewportGrid
-  //     fullscreen
-  //     placeItemsLeft='normal' // brings content to the center of the screen
-  //     leftChildren={
-  //       <React.Fragment>
-  //         {view !== 'animation' && (
-  //           <FluentStepper
-  //             steps={[
-  //               {
-  //                 label: 'Screen One',
-  //                 description: 'Screen One',
-  //                 completed: false,
-  //               },
-  //               {
-  //                 label: 'Screen Two',
-  //                 description: 'Screen Two',
-  //                 completed: false,
-  //               },
-  //               {
-  //                 label: 'Screen Three',
-  //                 description: 'Screen Three',
-  //                 completed: false,
-  //               },
-  //               {
-  //                 label: 'Screen Four',
-  //                 description: 'Screen Four',
-  //                 completed: false,
-  //               },
-  //               {
-  //                 label: 'Screen Five',
-  //                 description: 'Screen Five',
-  //                 completed: false,
-  //               },
-  //             ]}
-  //           />
-  //         )}
-  //         {/* {typeof renderView === 'function' ? renderView(theme) : renderView} */}
-  //       </React.Fragment>
-  //     }
-  //     rightChildren={null}
-  //   />
-  // );
+  return view === 'animation' ? (
+    <OnboardingAnimation />
+  ) : (
+    <ViewportGrid
+      fullscreen
+      placeItemsLeft='normal' // brings content to the center of the screen
+      leftChildren={
+        <React.Fragment>
+          {view !== 'animation' && (
+            <FluentStepper
+              steps={[
+                {
+                  label: 'Screen One',
+                  description: 'Screen One',
+                  completed: false,
+                },
+                {
+                  label: 'Screen Two',
+                  description: 'Screen Two',
+                  completed: false,
+                },
+                {
+                  label: 'Screen Three',
+                  description: 'Screen Three',
+                  completed: false,
+                },
+                {
+                  label: 'Screen Four',
+                  description: 'Screen Four',
+                  completed: false,
+                },
+                {
+                  label: 'Screen Five',
+                  description: 'Screen Five',
+                  completed: false,
+                },
+              ]}
+            />
+          )}
+          {/* {typeof renderView === 'function' ? renderView(theme) : renderView} */}
+        </React.Fragment>
+      }
+      rightChildren={null}
+    />
+  );
 };
 
 export default Onboarding;
