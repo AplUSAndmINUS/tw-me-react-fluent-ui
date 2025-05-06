@@ -33,10 +33,18 @@ const useTypewriter = (text: string, baseSpeed = 150, minSpeed = 40) => {
   React.useEffect(() => {
     if (count < text.length) {
       const progress = count / text.length;
-      const nextSpeed = Math.max(
-        minSpeed,
-        baseSpeed - Math.floor(progress * (baseSpeed - minSpeed))
-      );
+      // Human typing profile: slow at start, fast in middle, slow at end
+      let profileSpeed = baseSpeed;
+      if (progress < 0.2) {
+        profileSpeed = baseSpeed + 60; // slow at start
+      } else if (progress > 0.5) {
+        profileSpeed = minSpeed + 40; // slow at end
+      } else {
+        profileSpeed = minSpeed + 10; // fast in middle
+      }
+      // Add random jitter (+/- 10ms)
+      const jitter = Math.floor(Math.random() * 21) - 10;
+      const nextSpeed = Math.max(minSpeed, profileSpeed + jitter);
       console.log('[useTypewriter] Typing:', {
         count,
         char: text[count],
@@ -65,17 +73,27 @@ const useTypewriter = (text: string, baseSpeed = 150, minSpeed = 40) => {
   return text.slice(0, count);
 };
 
-const useBackspace = (text: string, speed = 80) => {
+const useBackspace = (text: string, speed = 120) => {
+  console.log('[useBackspace] MOUNT');
   const [typed, setTyped] = React.useState(text);
 
+  // Reset when text changes
   React.useEffect(() => {
-    const timeout = setTimeout(
-      () => setTyped(text.slice(0, typed.length - 1)),
-      speed
-    );
-    return () => clearTimeout(timeout);
-  }, [typed, text, speed]);
+    setTyped(text);
+  }, [text]);
 
+  React.useEffect(() => {
+    console.log('[useBackspace] BACKSPACE', { typed, speed });
+    if (typed.length > 0) {
+      const timeout = setTimeout(
+        () => setTyped(typed.slice(0, typed.length - 1)),
+        speed
+      );
+      return () => clearTimeout(timeout);
+    }
+  }, [typed, speed]);
+
+  console.log('[useBackspace] RETURN:', { typed });
   return typed;
 };
 

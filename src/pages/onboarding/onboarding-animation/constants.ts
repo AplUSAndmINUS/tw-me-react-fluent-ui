@@ -1,28 +1,48 @@
-import { AnimationStep } from "../onboarding.types";
+import React from 'react';
+
+import { AnimationStep } from '../onboarding.types';
+// Emojis
+export const EMOJI_ANGRY = '😠';
+export const EMOJI_SMILE = '😄';
+export const EMOJI_FIRE = '🔥';
+export const EMOJI_ROCKET = '🚀';
+export const EMOJI_CONFETTI = '🎉';
+export const EMOJI_PAINT = '🎨';
 
 // Typing animation texts for all the states
-const fullTextOne = 'welcome in!';
-const fullTextTwo = "I'm glad you're here :)";
-const fullTextThree = 'Start';
+const introText = 'well hi there!';
+const fullTextOne = `welcome in! ${EMOJI_SMILE}`;
+const fullTextTwo = `I'm glad you're here :)`;
+const fullTextThree = `Start`;
 
-const mistakeTextOne = `Oops... let's make that a heading instead, shall we?`;
-const mistakeTextTwo = `Ha! I forgot again. Let's make that a subheading.`;
-const mistakeTextThree = `Well you can't click on that, can you now? Let's make that a button!`;
+const mistakeTextIntro = 'Hmmm... this website is kind of boring, ya think?';
+const mistakeTextIntroOne = `Hey, I know! ${EMOJI_SMILE}`;
+const mistakeTextIntroTwo = `Let's paint this baby up, shall we? ${EMOJI_PAINT}`;
+const mistakeTextOne = `First, let's make this text bigger...`;
+const mistakeTextTwo = `Ha! I forgot again. ${EMOJI_ANGRY} Let's make that a subheading.`;
+const mistakeTextThree = `Well, you can't click on that, can you now? ${EMOJI_ANGRY} Let's make that a button!`;
+const mistakeTextFour = `Let's make that a button!`;
 
-const markupTextOne = '<h1 class="css-H1heading">welcome in!</h1>';
-const markupTextTwo = '<h3 class="css-H3heading">I\'m glad you\'re here :)</h3>';
-const markupTextThree = '<button class="css-button">Start</button>';
+const markupTextOne = `<h1 class="css-H1heading">
+  welcome in!
+</h1>`;
+const markupTextTwo = `<h3 class="css-H3heading">
+  I'm glad you're here :)
+</h3>`;
+const markupTextThree = `<button class="css-button">
+  Start
+</button>`;
 
-const stylingTextOne = `Something is missing... styling perhaps?`;
-const stylingTextTwo = `Let's add some styling to that.`;
-const stylingTextThree = `And now... the finishing touches!`;
+const stylingTextOne = `Something is missing... styling perhaps? ${EMOJI_ROCKET}`;
+const stylingTextTwo = `Let's add some styling to that. ${EMOJI_FIRE}`;
+const stylingTextThree = `And now... the finishing touches! ${EMOJI_ROCKET}`;
 
 const successTextOne = `Great! Now let's make a subheading.`;
 const successTextTwo = `Perfect! Now let's make a button.`;
-const successTextThree = `There we go. We're done! :)`;
+const successTextThree = `There we go. We're done! ${EMOJI_CONFETTI}`;
 
 const finalText = '...well then...';
-const completedText = 'Now I can properly introduce you!';
+const completedText = `Now I can properly introduce you! ${EMOJI_SMILE}`;
 
 const HTMLCodeOne = `
   <h1 class="css-H1heading">
@@ -101,43 +121,96 @@ const buttonStyleSteps = [
 const animationSteps: AnimationStep[] = [
   // first step heading h1
   { type: 'wait', duration: 1000 },
-  { type: 'typing', text: fullTextOne, speed: 150 },
-  { type: 'backspace', text: fullTextOne, speed: 80 },
-  { type: 'mistake', text: mistakeTextOne, speed: 120 },
-  { type: 'backspace', text: mistakeTextOne, speed: 80 },
-  { type: 'markup', markup: markupTextOne, speed: 125 },
-  { type: 'pre-style', text: stylingTextOne, speed: 125 },
-  { type: 'styling', styleKey: h1StyleSteps, speed: 125 },
-  { type: 'success', text: successTextOne, speed: 120 },
-  { type: 'backspace', text: successTextOne, speed: 80 },
+  { type: 'typing', text: introText, speed: 175, pauseAfterStep: 2000 },
+  { type: 'backspace', text: introText, speed: 120, pauseAfterStep: 200 },
+  { type: 'typing', text: fullTextOne, speed: 175, pauseAfterStep: 2000 },
+  { type: 'backspace', text: fullTextOne, speed: 120, pauseAfterStep: 200 },
+  { type: 'typing', text: mistakeTextIntro, speed: 175, pauseAfterStep: 2000 },
+  { type: 'backspace', text: mistakeTextIntro, speed: 70, pauseAfterStep: 200 },
+  { type: 'typing', text: mistakeTextIntroOne, speed: 175, pauseAfterStep: 2000 },
+  { type: 'backspace', text: mistakeTextIntroOne, speed: 120, pauseAfterStep: 200 },
+  { type: 'typing', text: mistakeTextIntroTwo, speed: 175, pauseAfterStep: 2000 },
+  { type: 'backspace', text: mistakeTextIntroTwo, speed: 120, pauseAfterStep: 200 },
+  { type: 'mistake', text: mistakeTextOne, speed: 195, pauseAfterStep: 2000 },
+  { type: 'fade-out', text: mistakeTextOne, speed: 120, pauseAfterStep: 200 },
+  { type: 'markup', markup: markupTextOne, speed: 180, pauseAfterStep: 1000 },
+  { type: 'pre-style', text: stylingTextOne, speed: 125, pauseAfterStep: 2000 },
+  { type: 'styling', styleKey: h1StyleSteps, speed: 200, pauseAfterStep: 1000 },
+  { type: 'success', text: successTextOne, speed: 150, pauseAfterStep: 2000 },
+  { type: 'backspace', text: successTextOne, speed: 110, pauseAfterStep: 200 },
+
   // second step heading h3
   { type: 'wait', duration: 1000 },
-  { type: 'typing', text: fullTextTwo, speed: 150 },
-  { type: 'backspace', text: fullTextTwo, speed: 80 },
-  { type: 'mistake', text: mistakeTextTwo, speed: 120 },
-  { type: 'backspace', text: mistakeTextTwo, speed: 80 },
-  { type: 'markup', markup: markupTextTwo, speed: 125 },
-  { type: 'pre-style', text: stylingTextTwo, speed: 125 },
-  { type: 'styling', styleKey: h3StyleSteps, speed: 125 },
-  { type: 'success', text: successTextTwo, speed: 120 },
-  { type: 'backspace', text: successTextTwo, speed: 80 },
+  { type: 'typing', text: fullTextTwo, speed: 175, pauseAfterStep: 2000 },
+  { type: 'backspace', text: fullTextTwo, speed: 120, pauseAfterStep: 200 },
+  { type: 'mistake', text: mistakeTextTwo, speed: 175, pauseAfterStep: 2000 },
+  { type: 'backspace', text: mistakeTextTwo, speed: 110, pauseAfterStep: 200 },
+  { type: 'markup', markup: markupTextTwo, speed: 125, pauseAfterStep: 1000 },
+  { type: 'pre-style', text: stylingTextTwo, speed: 125, pauseAfterStep: 2000 },
+  { type: 'styling', styleKey: h3StyleSteps, speed: 125, pauseAfterStep: 1000 },
+  { type: 'success', text: successTextTwo, speed: 120, pauseAfterStep: 2000 },
+  { type: 'backspace', text: successTextTwo, speed: 110, pauseAfterStep: 200 },
 
   // third step button
   { type: 'wait', duration: 1000 },
-  { type: 'typing', text: fullTextThree, speed: 150 },
-  { type: 'backspace', text: fullTextThree, speed: 80 },
-  { type: 'mistake', text: mistakeTextThree, speed: 120 },
-  { type: 'backspace', text: mistakeTextThree, speed: 80 },
-  { type: 'markup', markup: markupTextThree, speed: 125 },
-  { type: 'pre-style', text: stylingTextThree, speed: 125 },
-  { type: 'styling', styleKey: buttonStyleSteps, speed: 125 },
-  { type: 'success', text: successTextThree, speed: 120 },
-  { type: 'backspace', text: successTextThree, speed: 80 },
+  { type: 'typing', text: fullTextThree, speed: 150, pauseAfterStep: 2000 },
+  { type: 'backspace', text: fullTextThree, speed: 120, pauseAfterStep: 200 },
+  { type: 'mistake', text: mistakeTextThree, speed: 120, pauseAfterStep: 2000 },
+  {
+    type: 'backspace',
+    text: mistakeTextThree,
+    speed: 120,
+    pauseAfterStep: 2000,
+  },
+  { type: 'typing', text: mistakeTextFour, speed: 150, pauseAfterStep: 2000 },
+  { type: 'backspace', text: mistakeTextFour, speed: 120, pauseAfterStep: 200 },
+  { type: 'markup', markup: markupTextThree, speed: 125, pauseAfterStep: 1000 },
+  {
+    type: 'pre-style',
+    text: stylingTextThree,
+    speed: 125,
+    pauseAfterStep: 2000,
+  },
+  {
+    type: 'styling',
+    styleKey: buttonStyleSteps,
+    speed: 125,
+    pauseAfterStep: 1000,
+  },
+  { type: 'success', text: successTextThree, speed: 120, pauseAfterStep: 2000 },
+  {
+    type: 'backspace',
+    text: successTextThree,
+    speed: 120,
+    pauseAfterStep: 200,
+  },
+
   // final step and completion
   { type: 'wait', duration: 1000 },
-  { type: 'final', text: finalText, speed: 120 },
-  { type: 'completed', text: completedText, speed: 120 },
+  { type: 'final', text: finalText, speed: 120, pauseAfterStep: 2000 },
+  { type: 'completed', text: completedText, speed: 120, pauseAfterStep: 2000 },
 ];
+
+const useBackspace = (text: string, speed = 120) => {
+  const [typed, setTyped] = React.useState(text);
+
+  // Reset when text changes
+  React.useEffect(() => {
+    setTyped(text);
+  }, [text]);
+
+  React.useEffect(() => {
+    if (typed.length > 0) {
+      const timeout = setTimeout(
+        () => setTyped(typed.slice(0, typed.length - 1)),
+        speed
+      );
+      return () => clearTimeout(timeout);
+    }
+  }, [typed, speed]);
+
+  return typed;
+};
 
 export {
   fullTextOne,
@@ -164,4 +237,5 @@ export {
   h3StyleSteps,
   buttonStyleSteps,
   animationSteps,
+  useBackspace,
 };
