@@ -8,6 +8,7 @@ import { Typography } from '../../theme/components/typography/typography';
 import { useAppTheme } from '../../theme/ThemeProvider';
 import { IExtendedTheme } from '../../theme/theme';
 import OnboardingAnimation from './onboarding-animation/onboarding-animation';
+
 const handleShowView = (view: string) => {
   switch (view) {
     case 'animation':
@@ -95,59 +96,70 @@ export const Onboarding: React.FC = () => {
   const [view, setView] = React.useState('animation');
   const { theme } = useAppTheme();
 
+  // Track mount vs remount
+  const didMount = React.useRef(false);
+  React.useEffect(() => {
+    if (didMount.current) {
+      console.warn('[Onboarding] REMOUNT!');
+    } else {
+      console.log('[Onboarding] didMount OK');
+      didMount.current = true;
+    }
+  }, []);
+
   console.log('[Onboarding] render, view:', view);
 
-  const renderView = handleShowView(view);
+  React.useEffect(() => {
+    console.log('[Onboarding] view changed:', view);
+  }, [view]);
 
-  // React.useEffect(() => {
-  //   console.log('[Onboarding] view changed:', view);
-  // }, [view]);
+  return <OnboardingAnimation />;
 
-  return view === 'animation' ? (
-    <OnboardingAnimation />
-  ) : (
-    <ViewportGrid
-      fullscreen
-      placeItemsLeft='normal' // brings content to the center of the screen
-      leftChildren={
-        <React.Fragment>
-          {view !== 'animation' && (
-            <FluentStepper
-              steps={[
-                {
-                  label: 'Screen One',
-                  description: 'Screen One',
-                  completed: false,
-                },
-                {
-                  label: 'Screen Two',
-                  description: 'Screen Two',
-                  completed: false,
-                },
-                {
-                  label: 'Screen Three',
-                  description: 'Screen Three',
-                  completed: false,
-                },
-                {
-                  label: 'Screen Four',
-                  description: 'Screen Four',
-                  completed: false,
-                },
-                {
-                  label: 'Screen Five',
-                  description: 'Screen Five',
-                  completed: false,
-                },
-              ]}
-            />
-          )}
-          {typeof renderView === 'function' ? renderView(theme) : renderView}
-        </React.Fragment>
-      }
-      rightChildren={null}
-    />
-  );
+  // return view === 'animation' ? (
+  //   <OnboardingAnimation />
+  // ) : (
+  //   <ViewportGrid
+  //     fullscreen
+  //     placeItemsLeft='normal' // brings content to the center of the screen
+  //     leftChildren={
+  //       <React.Fragment>
+  //         {view !== 'animation' && (
+  //           <FluentStepper
+  //             steps={[
+  //               {
+  //                 label: 'Screen One',
+  //                 description: 'Screen One',
+  //                 completed: false,
+  //               },
+  //               {
+  //                 label: 'Screen Two',
+  //                 description: 'Screen Two',
+  //                 completed: false,
+  //               },
+  //               {
+  //                 label: 'Screen Three',
+  //                 description: 'Screen Three',
+  //                 completed: false,
+  //               },
+  //               {
+  //                 label: 'Screen Four',
+  //                 description: 'Screen Four',
+  //                 completed: false,
+  //               },
+  //               {
+  //                 label: 'Screen Five',
+  //                 description: 'Screen Five',
+  //                 completed: false,
+  //               },
+  //             ]}
+  //           />
+  //         )}
+  //         {/* {typeof renderView === 'function' ? renderView(theme) : renderView} */}
+  //       </React.Fragment>
+  //     }
+  //     rightChildren={null}
+  //   />
+  // );
 };
 
 export default Onboarding;

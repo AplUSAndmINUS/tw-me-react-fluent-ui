@@ -232,16 +232,17 @@ const CSSAnimation: React.FC<{
 };
 
 const OnboardingAnimation: React.FC = () => {
+  console.log('[OnboardingAnimation] MOUNT');
   const didMount = React.useRef(false);
   React.useEffect(() => {
     if (didMount.current) {
       console.warn('OnboardingAnimation remounted!');
     } else {
+      console.log('[OnboardingAnimation] didMount OK');
       didMount.current = true;
     }
   }, []);
 
-  console.log('[OnboardingAnimation] MOUNT');
   const { phase, styleStep, displayedText, currentStep, prevMarkup } =
     useOnboardingAnimation();
 

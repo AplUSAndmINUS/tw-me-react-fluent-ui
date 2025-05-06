@@ -3,7 +3,7 @@ import axios from 'axios';
 
 import { useUserPreferencesStore } from './userPreferencesStore';
 
-// console.log('[navigationStore] module loaded');
+console.log('[navigationStore] module loaded');
 
 export type View =
   | 'home'
@@ -60,7 +60,7 @@ export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
 
   // Navigation Actions
   navigateTo: (view, postId = undefined) => {
-    // console.log('[navigationStore] navigateTo called', { view, postId });
+    console.log('[navigationStore] navigateTo called', { view, postId });
     // if the user navigates off the home page,
     // we will swap the home view's background image
     if (useNavigationStore.getState().currentView === 'home') {
@@ -72,13 +72,13 @@ export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
     }
 
     set((state) => {
-      // console.log('[navigationStore] navigateTo setState', {
-      //   prevView: state.currentView,
-      //   nextView: view,
-      //   prevPostId: state.currentPostId,
-      //   nextPostId: postId,
-      //   prevHistory: state.viewHistory,
-      // });
+      console.log('[navigationStore] navigateTo setState', {
+        prevView: state.currentView,
+        nextView: view,
+        prevPostId: state.currentPostId,
+        nextPostId: postId,
+        prevHistory: state.viewHistory,
+      });
       return {
         currentView: view,
         currentPostId: postId,
@@ -88,28 +88,28 @@ export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
   },
 
   navigateToView: (view) => {
-    // console.log('[navigationStore] navigateToView called', { view });
+    console.log('[navigationStore] navigateToView called', { view });
     set((state) => {
       // Get the current preferences directly from the store
       const preferences = useUserPreferencesStore.getState().preferences;
       const currentBackground = preferences.backgroundImage;
 
-      // console.log('[navigationStore] navigateToView setState', {
-      //   prevView: state.currentView,
-      //   nextView: view,
-      //   prevHistory: state.viewHistory,
-      //   currentBackground,
-      // });
+      console.log('[navigationStore] navigateToView setState', {
+        prevView: state.currentView,
+        nextView: view,
+        prevHistory: state.viewHistory,
+        currentBackground,
+      });
 
       // Swap the background image when navigating to/from home page
       if (state.currentView === 'home' || view === 'home') {
         const newBackground = currentBackground === 'one' ? 'two' : 'one';
-        // console.log(
-        //   '[navigationStore] Changing background from',
-        //   currentBackground,
-        //   'to',
-        //   newBackground
-        // );
+        console.log(
+          '[navigationStore] Changing background from',
+          currentBackground,
+          'to',
+          newBackground
+        );
         useUserPreferencesStore.getState().setBackgroundImage(newBackground);
       }
 
@@ -121,7 +121,8 @@ export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
     });
   },
 
-  goBack: () =>
+  goBack: () => {
+    console.log('[navigationStore] goBack called');
     set((state) => {
       // console.log('[navigationStore] goBack called', {
       //   prevHistory: state.viewHistory,
@@ -133,9 +134,11 @@ export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
         currentPostId: null,
         viewHistory: newHistory,
       };
-    }),
+    });
+  },
 
-  goForward: () =>
+  goForward: () => {
+    console.log('[navigationStore] goForward called');
     set((state) => {
       // console.log('[navigationStore] goForward called', {
       //   prevHistory: state.viewHistory,
@@ -147,7 +150,8 @@ export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
         currentPostId: null,
         viewHistory: newHistory,
       };
-    }),
+    });
+  },
 
   // API Actions
   fetchPost: async (postId) => {
