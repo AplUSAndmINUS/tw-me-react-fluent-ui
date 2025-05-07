@@ -8,18 +8,20 @@ export const EMOJI_FIRE = '🔥';
 export const EMOJI_ROCKET = '🚀';
 export const EMOJI_CONFETTI = '🎉';
 export const EMOJI_PAINT = '🎨';
+export const EMOJI_SWEAT = '😅';
 
 // Typing animation texts for all the states
-const introText = 'well hi there!';
+const introText = `well hi there! ${EMOJI_SMILE}`;
 const fullTextOne = `welcome in! ${EMOJI_SMILE}`;
 const fullTextTwo = `I'm glad you're here :)`;
 const fullTextThree = `Start`;
 
-const mistakeTextIntro = 'Hmmm... this website is kind of boring, ya think?';
+const mistakeTextIntro = 'Hmmm...';
+const mistakeTextIntroOneA = `This probably isn't the best way to show my skills, is it? ${EMOJI_SWEAT}`;
 const mistakeTextIntroOne = `Hey, I know! ${EMOJI_SMILE}`;
-const mistakeTextIntroTwo = `Let's paint this baby up, shall we? ${EMOJI_PAINT}`;
-const mistakeTextOne = `First, let's make this text bigger...`;
-const mistakeTextTwo = `Ha! I forgot again. ${EMOJI_ANGRY} Let's make that a subheading.`;
+const mistakeTextIntroTwo = `I'll bring you in with a warm welcome! ${EMOJI_PAINT}`;
+const mistakeTextOne = `First, let's make my welcome text bigger...`;
+const mistakeTextTwo = `Ugh! I forgot again. ${EMOJI_ANGRY} Let's make that a subheading.`;
 const mistakeTextThree = `Well, you can't click on that, can you now? ${EMOJI_ANGRY} Let's make that a button!`;
 const mistakeTextFour = `Let's make that a button!`;
 
@@ -122,20 +124,50 @@ const animationSteps: AnimationStep[] = [
   // first step heading h1
   { type: 'wait', duration: 1000 },
   { type: 'typing', text: introText, speed: 175, pauseAfterStep: 2000 },
-  { type: 'backspace', text: introText, speed: 120, pauseAfterStep: 200 },
+  { type: 'backspace', text: introText, speed: 80, pauseAfterStep: 200 },
   { type: 'typing', text: fullTextOne, speed: 175, pauseAfterStep: 2000 },
-  { type: 'backspace', text: fullTextOne, speed: 120, pauseAfterStep: 200 },
+  { type: 'backspace', text: fullTextOne, speed: 80, pauseAfterStep: 200 },
   { type: 'typing', text: mistakeTextIntro, speed: 175, pauseAfterStep: 2000 },
-  { type: 'backspace', text: mistakeTextIntro, speed: 70, pauseAfterStep: 200 },
+  // { type: 'scroll-down', text: mistakeTextIntro, speed: 70, pauseAfterStep: 200 },
+  { type: 'typing', text: mistakeTextIntroOneA, speed: 175, pauseAfterStep: 2000 },
+  {
+    type: 'backspace',
+    text: mistakeTextIntroOneA,
+    speed: 70,
+    pauseAfterStep: 200,
+  },
   { type: 'typing', text: mistakeTextIntroOne, speed: 175, pauseAfterStep: 2000 },
-  { type: 'backspace', text: mistakeTextIntroOne, speed: 120, pauseAfterStep: 200 },
-  { type: 'typing', text: mistakeTextIntroTwo, speed: 175, pauseAfterStep: 2000 },
-  { type: 'backspace', text: mistakeTextIntroTwo, speed: 120, pauseAfterStep: 200 },
+  {
+    type: 'typing',
+    text: mistakeTextIntroOne,
+    speed: 175,
+    pauseAfterStep: 2000,
+  },
+  {
+    type: 'backspace',
+    text: mistakeTextIntroOne,
+    speed: 70,
+    pauseAfterStep: 200,
+  },
+  {
+    type: 'typing',
+    text: mistakeTextIntroTwo,
+    speed: 175,
+    pauseAfterStep: 2000,
+  },
+  {
+    type: 'backspace',
+    text: mistakeTextIntroTwo,
+    speed: 70,
+    pauseAfterStep: 200,
+  },
   { type: 'mistake', text: mistakeTextOne, speed: 195, pauseAfterStep: 2000 },
-  { type: 'fade-out', text: mistakeTextOne, speed: 120, pauseAfterStep: 200 },
+  // { type: 'fade-out', text: mistakeTextOne, speed: 70, pauseAfterStep: 200 },
   { type: 'markup', markup: markupTextOne, speed: 180, pauseAfterStep: 1000 },
+  // { type: 'scroll-down', text: markupTextOne, speed: 70, pauseAfterStep: 200 },
   { type: 'pre-style', text: stylingTextOne, speed: 125, pauseAfterStep: 2000 },
   { type: 'styling', styleKey: h1StyleSteps, speed: 200, pauseAfterStep: 1000 },
+  { type: 'scroll-down', text: stylingTextOne, speed: 70, pauseAfterStep: 200 },
   { type: 'success', text: successTextOne, speed: 150, pauseAfterStep: 2000 },
   { type: 'backspace', text: successTextOne, speed: 110, pauseAfterStep: 200 },
 
@@ -144,12 +176,12 @@ const animationSteps: AnimationStep[] = [
   { type: 'typing', text: fullTextTwo, speed: 175, pauseAfterStep: 2000 },
   { type: 'backspace', text: fullTextTwo, speed: 120, pauseAfterStep: 200 },
   { type: 'mistake', text: mistakeTextTwo, speed: 175, pauseAfterStep: 2000 },
-  { type: 'backspace', text: mistakeTextTwo, speed: 110, pauseAfterStep: 200 },
+  { type: 'backspace', text: mistakeTextTwo, speed: 70, pauseAfterStep: 200 },
   { type: 'markup', markup: markupTextTwo, speed: 125, pauseAfterStep: 1000 },
   { type: 'pre-style', text: stylingTextTwo, speed: 125, pauseAfterStep: 2000 },
   { type: 'styling', styleKey: h3StyleSteps, speed: 125, pauseAfterStep: 1000 },
   { type: 'success', text: successTextTwo, speed: 120, pauseAfterStep: 2000 },
-  { type: 'backspace', text: successTextTwo, speed: 110, pauseAfterStep: 200 },
+  { type: 'backspace', text: successTextTwo, speed: 70, pauseAfterStep: 200 },
 
   // third step button
   { type: 'wait', duration: 1000 },
@@ -159,7 +191,7 @@ const animationSteps: AnimationStep[] = [
   {
     type: 'backspace',
     text: mistakeTextThree,
-    speed: 120,
+    speed: 70,
     pauseAfterStep: 2000,
   },
   { type: 'typing', text: mistakeTextFour, speed: 150, pauseAfterStep: 2000 },

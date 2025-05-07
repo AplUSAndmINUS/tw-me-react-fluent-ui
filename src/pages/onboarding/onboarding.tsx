@@ -1,12 +1,13 @@
 import React from 'react';
 
+import { useAppTheme } from '../../theme/ThemeProvider';
 import { FluentButton } from '../../theme/components/button/button';
 import { Container } from '../../theme/layouts/Container';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import FluentStepper from '../../theme/components/stepper/stepper';
 import { Typography } from '../../theme/components/typography/typography';
-import { useAppTheme } from '../../theme/ThemeProvider';
 import { IExtendedTheme } from '../../theme/theme';
+
 import OnboardingAnimation from './onboarding-animation/onboarding-animation';
 
 const handleShowView = (view: string) => {
@@ -94,7 +95,6 @@ const OnboardingContentScreenFive = ({ theme }: { theme: IExtendedTheme }) => {
 export const Onboarding: React.FC = () => {
   console.log('[Onboarding] MOUNT');
   const [view, setView] = React.useState('animation');
-  const { theme } = useAppTheme();
 
   // Track mount vs remount
   const didMount = React.useRef(false);
@@ -113,9 +113,13 @@ export const Onboarding: React.FC = () => {
     console.log('[Onboarding] view changed:', view);
   }, [view]);
 
-  return view === 'animation' ? (
-    <OnboardingAnimation />
-  ) : (
+  const { theme } = useAppTheme();
+
+  const viewComponent = handleShowView(view);
+  const renderedView =
+    typeof viewComponent === 'function' ? viewComponent(theme) : viewComponent;
+
+  return (
     <ViewportGrid
       fullscreen
       placeItemsLeft='normal' // brings content to the center of the screen
@@ -152,7 +156,7 @@ export const Onboarding: React.FC = () => {
               ]}
             />
           )}
-          {/* {typeof renderView === 'function' ? renderView(theme) : renderView} */}
+          {renderedView}
         </React.Fragment>
       }
       rightChildren={null}

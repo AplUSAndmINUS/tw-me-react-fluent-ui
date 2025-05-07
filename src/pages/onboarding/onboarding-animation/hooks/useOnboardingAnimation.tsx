@@ -3,8 +3,9 @@ import React from 'react';
 // Remove zustand store import
 // import useAnimationStore from '../../../../store/store-specs/animationStore';
 import { animationSteps } from '../constants';
-// Hooks
 
+// Hooks
+import { useFadeIn, useFadeOut, useScrollDown } from './useAnimations';
 // Typing hooks for typing and backspacing
 import {
   useLineByLineTyping,
@@ -34,6 +35,9 @@ const useOnboardingAnimation = () => {
   const typedText = useTypewriter(fullText, speed);
   const lineByLineText = useLineByLineTyping(fullText, speed);
   const backspaceText = useBackspace(backspaceTarget, speed);
+  const fadeOutText = useFadeOut(fullText, speed);
+  const fadeInText = useFadeIn(fullText, speed);
+  const scrollDownText = useScrollDown(fullText, speed);
 
   // Wait phase: set up timer
   React.useEffect(() => {
@@ -81,8 +85,20 @@ const useOnboardingAnimation = () => {
     if (phase === 'styling') return lineByLineText;
     if ('text' in currentStep) return currentStep.text;
     if ('markup' in currentStep) return currentStep.markup;
+    if (phase === 'fade-out') return fadeOutText;
+    if (phase === 'fade-in') return fadeInText;
+    if (phase === 'scroll-down') return scrollDownText;
     return '';
-  }, [phase, typedText, backspaceText, lineByLineText, currentStep]);
+  }, [
+    phase,
+    fadeOutText,
+    fadeInText,
+    scrollDownText,
+    typedText,
+    backspaceText,
+    lineByLineText,
+    currentStep,
+  ]);
 
   const prevMarkup = React.useMemo(() => {
     return animationSteps
@@ -91,94 +107,27 @@ const useOnboardingAnimation = () => {
       .find((step) => step.type === 'markup')?.markup;
   }, [stepIndex]);
 
-  // Advance step when phase is done, with a pause
+  // Set backspace target only when entering backspace phase
+  React.useEffect(() => {
+    if (phase === 'backspace') {
+      const prevStep = animationSteps[stepIndex - 1];
+      if ('text' in prevStep) setBackspaceTarget(prevStep.text);
+      else if ('markup' in prevStep) setBackspaceTarget(prevStep.markup);
+      else setBackspaceTarget('');
+    }
+  }, [phase, stepIndex]);
+
+  // Step advancement effect
   React.useEffect(() => {
     if (isPhaseDone && stepIndex < animationSteps.length - 1) {
-      const pause = currentStep.pauseAfterStep ?? 800; // 800ms default pause
+      const pause = currentStep.pauseAfterStep ?? 800;
       const timeout = setTimeout(() => {
         setStepIndex((i) => i + 1);
-        setWaitDone(false); // reset for next wait phase
+        setWaitDone(false);
       }, pause);
       return () => clearTimeout(timeout);
     }
   }, [isPhaseDone, stepIndex, currentStep]);
-
-  // Animation logic: advance steps, handle styleStep, etc.
-  React.useEffect(() => {
-    console.log('[useOnboardingAnimation] Animation effect running', {
-      phase,
-      stepIndex,
-      typedText,
-      backspaceText,
-      lineByLineText,
-      currentStep,
-      fullText,
-    });
-
-    const handlePauseAndAdvance = (
-      phase: (typeof animationSteps)[number]['type'],
-      isPhaseDone?: boolean,
-      pause = 2500
-    ) => {
-      let timeout: NodeJS.Timeout | undefined;
-
-      switch (phase) {
-        case 'wait':
-          setWaitDone(false);
-          timeout = setTimeout(() => setWaitDone(true), 0);
-          break;
-        case 'typing':
-        case 'markup':
-        case 'mistake':
-        case 'pre-style':
-        case 'success':
-        case 'final':
-        case 'completed': {
-          const speed = 'speed' in currentStep ? currentStep.speed : 150;
-          if (!isPhaseDone) {
-            timeout = setTimeout(() => setWaitDone(false), speed);
-          }
-          break;
-        }
-        case 'backspace': {
-          const backspaceSpeed =
-            'speed' in currentStep ? currentStep.speed : 120;
-          const prevStep = animationSteps[stepIndex - 1];
-          if ('text' in prevStep) {
-            setBackspaceTarget(prevStep.text);
-          } else if ('markup' in prevStep) {
-            setBackspaceTarget(prevStep.markup);
-          } else setBackspaceTarget('');
-          if (!isPhaseDone) {
-            timeout = setTimeout(() => setWaitDone(false), backspaceSpeed);
-          }
-          break;
-        }
-        case 'styling':
-          // Only set up timer if not done
-          if (!isPhaseDone) {
-            // ...your styling timer logic here if needed
-          }
-          break;
-        // ...other phases
-      }
-
-      return () => clearTimeout(timeout);
-    };
-
-    // Always call handlePauseAndAdvance for the current phase
-    return handlePauseAndAdvance(phase, isPhaseDone);
-  }, [
-    phase,
-    isPhaseDone,
-    stepIndex,
-    backspaceText,
-    lineByLineText,
-    currentStep,
-    fullText,
-    waitDone,
-    typedText,
-  ]);
 
   // Reset styleStep when stepIndex changes
   React.useEffect(() => {
