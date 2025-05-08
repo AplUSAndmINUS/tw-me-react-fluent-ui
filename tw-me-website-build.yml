@@ -1,0 +1,62 @@
+name: Deploy to Azure
+
+on:
+  push:
+    branches:
+      - develop
+      - staging
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js v22
+        uses: actions/setup-node@v3
+        with:
+          node-version: '22'
+          cache: 'yarn'
+
+      - name: Install Yarn globally
+        run: npm install -g yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build the project
+        run: yarn build
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: build-artifacts
+          path: ./build
+          retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref != 'refs/heads/develop'
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v3
+        with:
+          name: build-artifacts
+          path: ./build
+
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          # Use the full JSON output from az ad sp create-for-rbac --sdk-auth
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Deploy to Azure Web Apps
+        run: |
+          if [[ "${{ github.ref }}" == "refs/heads/staging" ]]; then
+            az webapp deploy --resource-group az-tw-website-staging --name az-tw-website-staginghg --src-path ./build
+          elif [[ "${{ github.ref }}" == "refs/heads/master" ]]; then
+            az webapp deploy --resource-group az-tw-website-prod --name az-tw-website-prod --src-path ./build
+          fi
