@@ -23,75 +23,56 @@ import './onboarding.module.scss';
 import { useFadeInOutView, ViewType } from './hooks/useFadeInOutView';
 
 export const Onboarding: React.FC = () => {
-  console.log('[Onboarding] MOUNT');
-  const [view, setView] = React.useState('welcome');
-  const [transition, setTransition] = React.useState<
-    'idle' | 'fadingOut' | 'fadingIn'
-  >('idle');
-  const [pendingView, setPendingView] = React.useState<string | null>(null);
   const { onboardingDoneOrSkipped, userFirstName } = useUserPreferencesStore(
     (state) => state.preferences
   );
   const { setOnboardingDoneOrSkipped, setUserFirstName } =
     useUserPreferencesStore();
 
-  const setViewWithTransition = (nextView: string) => {
-    setPendingView(nextView);
-    setTransition('fadingOut');
-  };
-
   const handleSkipOnboarding = () => {
     setOnboardingDoneOrSkipped(true);
     setViewWithTransition('complete');
   };
 
-  const { isFading, setCurrentView, setShowSkip, renderedView } =
+  const setViewWithTransition = (nextView: string) => {
+    setCurrentView(nextView as ViewType);
+  };
+
+  const { currentView, isFading, renderedView, setCurrentView } =
     useFadeInOutView(
       ['welcome', 'start', 'welcome-done'],
       handleSkipOnboarding,
       setViewWithTransition,
-      'welcome',
+      'welcome'
     );
 
-  // Track mount vs remount
-  const didMount = React.useRef(false);
-
-  React.useEffect(() => {
-    if (didMount.current) {
-      console.warn('[Onboarding] REMOUNT!');
-    } else {
-      console.log('[Onboarding] didMount OK');
-      didMount.current = true;
+  const getCurrentStep = () => {
+    switch (currentView) {
+      case 'welcome':
+      case 'start':
+      case 'welcome-done':
+        return 0;
+      case 'name':
+        return 1;
+      case 'layout':
+        return 2;
+      case 'fontSize':
+        return 3;
+      case 'theme':
+        return 4;
+      case 'accessibility':
+        return 5;
+      case 'complete':
+        return 6;
+      default:
+        return 0;
     }
-  }, []);
-
-  React.useEffect(() => {
-    if (transition === 'fadingOut' && pendingView) {
-      const timeout = setTimeout(() => {
-        setView(pendingView);
-        setTransition('fadingIn');
-      }, 300);
-      return () => clearTimeout(timeout);
-    }
-
-    if (transition === 'fadingIn') {
-      const timeout = setTimeout(() => {
-        setTransition('idle');
-      }, 300);
-      return () => clearTimeout(timeout);
-    }
-  }, [transition, pendingView]);
-
-  // console.log('[Onboarding] render, view:', view);
-
-  // React.useEffect(() => {
-  //   console.log('[Onboarding] view changed:', view);
-  // }, [view]);
+  };
 
   return (
     <ViewportGrid
       fullscreen
-      placeItemsLeft='normal' // brings content to the center of the screen
+      placeItemsLeft='normal'
       leftChildren={
         <Container
           display='grid'
@@ -107,63 +88,64 @@ export const Onboarding: React.FC = () => {
             transition: 'opacity 0.7s',
           }}
         >
-          {view === 'animation' ? (
-            <OnboardingAnimation
-              animationClassName={`fade-transition${transition !== 'idle' ? ' ' + transition : ''}`}
-            />
-          ) : view === 'welcome' ? (
+          {currentView === ('animation' as ViewType) ? (
+            <OnboardingAnimation />
+          ) : ['welcome', 'start', 'welcome-done'].includes(currentView) ? (
             <OnboardingWelcome
               setViewWithTransition={setViewWithTransition}
               skipOnboarding={handleSkipOnboarding}
             />
           ) : (
-            <FluentStepper
-              steps={[
-                {
-                  label: 'Welcome',
-                  description: 'Welcome',
-                  completed: true,
-                },
-                {
-                  label: 'Name',
-                  description: 'Name',
-                  completed: false,
-                  currentStep: view === 'name',
-                },
-                {
-                  label: 'Layout',
-                  description: 'Layout',
-                  completed: false,
-                  currentStep: view === 'layout',
-                },
-                {
-                  label: 'Font Size',
-                  description: 'Font Size',
-                  completed: false,
-                  currentStep: view === 'fontSize',
-                },
-                {
-                  label: 'Theme',
-                  description: 'Theme',
-                  completed: false,
-                  currentStep: view === 'theme',
-                },
-                {
-                  label: 'Accessibility',
-                  description: 'Accessibility',
-                  completed: false,
-                  currentStep: view === 'accessibility',
-                },
-                {
-                  label: 'Complete',
-                  description: 'Complete',
-                  completed: false,
-                  currentStep: view === 'complete',
-                },
-              ]}
-            />
+            <>
+              <FluentStepper
+                steps={[
+                  {
+                    label: 'Welcome',
+                    description: 'Welcome',
+                    completed: getCurrentStep() > 0,
+                    currentStep: getCurrentStep() === 0,
+                  },
+                  {
+                    label: 'Name',
+                    description: 'Name',
+                    completed: getCurrentStep() > 1,
+                    currentStep: getCurrentStep() === 1,
+                  },
+                  {
+                    label: 'Layout',
+                    description: 'Layout',
+                    completed: getCurrentStep() > 2,
+                    currentStep: getCurrentStep() === 2,
+                  },
+                  {
+                    label: 'Font Size',
+                    description: 'Font Size',
+                    completed: getCurrentStep() > 3,
+                    currentStep: getCurrentStep() === 3,
+                  },
+                  {
+                    label: 'Theme',
+                    description: 'Theme',
+                    completed: getCurrentStep() > 4,
+                    currentStep: getCurrentStep() === 4,
+                  },
+                  {
+                    label: 'Accessibility',
+                    description: 'Accessibility',
+                    completed: getCurrentStep() > 5,
+                    currentStep: getCurrentStep() === 5,
+                  },
+                  {
+                    label: 'Complete',
+                    description: 'Complete',
+                    completed: getCurrentStep() > 6,
+                    currentStep: getCurrentStep() === 6,
+                  },
+                ]}
+              />
+              {renderedView}
+            </>
           )}
-          {renderedView}
         </Container>
       }
       rightChildren={null}

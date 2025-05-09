@@ -1,11 +1,10 @@
 import React from 'react';
 
-import { Container } from '../../../theme/layouts/Container';
-import { Typography } from '../../../theme/components/typography/typography';
-
 // Types & Components
+import { Container } from '../../../theme/layouts/Container';
 import { OnboardingContentScreenProps } from '../onboarding.types';
 import ButtonArray from '../component/button-array';
+import { H1styles } from '../component/typography';
 
 const OnboardingAccessibility: React.FC<OnboardingContentScreenProps> = ({
   setViewWithTransition,
@@ -13,10 +12,10 @@ const OnboardingAccessibility: React.FC<OnboardingContentScreenProps> = ({
 }) => {
   return (
     <Container display='flex' flexDirection='column' alignItems='center'>
-      <Typography variant='h1'>Accessibility</Typography>
+      <H1styles text='Accessibility' />
       <ButtonArray
         backButtonText='Theme'
-        nextButtonText='Finished!'
+        nextButtonText='Complete!'
         setViewWithTransition={setViewWithTransition}
         skipOnboarding={skipOnboarding}
       />

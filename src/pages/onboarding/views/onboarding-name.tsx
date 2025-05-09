@@ -22,7 +22,7 @@ const OnboardingName: React.FC<OnboardingContentScreenProps> = ({
       <H1styles text='Name' />
       <ButtonArray
         backButtonText='Welcome'
-        nextButtonText='Font Size'
+        nextButtonText='Layout'
         setViewWithTransition={setViewWithTransition}
         skipOnboarding={skipOnboarding}
       />

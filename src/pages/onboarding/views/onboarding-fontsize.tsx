@@ -14,8 +14,8 @@ const OnboardingFontSize: React.FC<OnboardingContentScreenProps> = ({
     <Container display='flex' flexDirection='column' alignItems='center'>
       <H1styles text='Font Size' />
       <ButtonArray
-        backButtonText='Theme'
-        nextButtonText='Finished!'
+        backButtonText='Layout'
+        nextButtonText='Theme'
         setViewWithTransition={setViewWithTransition}
         skipOnboarding={skipOnboarding}
       />
