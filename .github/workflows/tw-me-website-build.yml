@@ -29,16 +29,7 @@ jobs:
       - name: Build the project
         run: yarn build
 
-      - name: Upload build artifacts (Develop Only)
-        if: github.ref == 'refs/heads/develop'
-        uses: actions/upload-artifact@v3
-        with:
-          name: build-artifacts
-          path: ./build
-          retention-days: 7
-
-      - name: Upload build artifacts (Staging and Production Only)
-        if: github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/master'
+      - name: Upload build artifacts
         uses: actions/upload-artifact@v3
         with:
           name: build-artifacts
