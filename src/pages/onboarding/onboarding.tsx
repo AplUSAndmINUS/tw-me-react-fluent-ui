@@ -5,7 +5,6 @@ import { useAppTheme } from '../../theme/ThemeProvider';
 import { Container } from '../../theme/layouts/Container';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import FluentStepper from '../../theme/components/stepper/stepper';
-import { IExtendedTheme } from '../../theme/theme';
 
 // Store
 import { useUserPreferencesStore } from '../../store/store-specs/userPreferencesStore';
@@ -20,81 +19,9 @@ import OnboardingTheme from './views/onboarding-theme';
 import OnboardingAccessibility from './views/onboarding-accessibility';
 import OnboardingComplete from './views/onboarding-complete';
 
-// Styles
+// Styles & Hooks
 import './onboarding.module.scss';
-
-const getViewComponent = (view: string, setOnboardingDoneOrSkipped: (doneOrSkipped: boolean) => void) => {
-  switch (view) {
-    case 'name':
-      return (
-        theme: IExtendedTheme,
-        setViewWithTransition: (view: string) => void
-      ) => (
-        <OnboardingName
-          theme={theme}
-          setViewWithTransition={setViewWithTransition}
-          skipOnboarding={() => setOnboardingDoneOrSkipped(true)} 
-        />
-      );
-    case 'layout':
-      return (
-        theme: IExtendedTheme,
-        setViewWithTransition: (view: string) => void
-      ) => (
-        <OnboardingLayout
-          theme={theme}
-          setViewWithTransition={setViewWithTransition}
-          skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
-        />
-      );
-    case 'fontSize':
-      return (
-        theme: IExtendedTheme,
-        setViewWithTransition: (view: string) => void
-      ) => (
-        <OnboardingFontSize
-          theme={theme}
-          setViewWithTransition={setViewWithTransition}
-          skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
-        />
-      );
-    case 'theme':
-      return (
-        theme: IExtendedTheme,
-        setViewWithTransition: (view: string) => void
-      ) => (
-        <OnboardingTheme
-          theme={theme}
-          setViewWithTransition={setViewWithTransition}
-          skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
-        />
-      );
-    case 'accessibility':
-      return (
-        theme: IExtendedTheme,
-        setViewWithTransition: (view: string) => void
-      ) => (
-        <OnboardingAccessibility
-          theme={theme}
-          setViewWithTransition={setViewWithTransition}
-          skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
-        />
-      );
-    case 'complete':
-      return (
-        theme: IExtendedTheme,
-        setViewWithTransition: (view: string) => void
-      ) => (
-        <OnboardingComplete
-          theme={theme}
-          setViewWithTransition={setViewWithTransition}
-          skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
-        />
-      );
-    default:
-      return () => null;
-  }
-};
+import { useFadeInOutView, ViewType } from './hooks/useFadeInOutView';
 
 export const Onboarding: React.FC = () => {
   console.log('[Onboarding] MOUNT');
@@ -109,13 +36,21 @@ export const Onboarding: React.FC = () => {
   const { setOnboardingDoneOrSkipped, setUserFirstName } =
     useUserPreferencesStore();
 
-  // Track mount vs remount
-  const didMount = React.useRef(false);
-
   const setViewWithTransition = (nextView: string) => {
     setPendingView(nextView);
     setTransition('fadingOut');
   };
+
+  const { isFading, setCurrentView, setShowSkip, renderedView } =
+    useFadeInOutView(
+      ['welcome', 'start', 'welcome-done'],
+      setOnboardingDoneOrSkipped,
+      setViewWithTransition,
+      'welcome',
+    );
+
+  // Track mount vs remount
+  const didMount = React.useRef(false);
 
   React.useEffect(() => {
     if (didMount.current) {
@@ -151,12 +86,6 @@ export const Onboarding: React.FC = () => {
 
   const { theme } = useAppTheme();
 
-  const viewComponent = getViewComponent(view, setOnboardingDoneOrSkipped);
-  const renderedView =
-    typeof viewComponent === 'function'
-      ? viewComponent(theme, setViewWithTransition)
-      : viewComponent;
-
   return (
     <ViewportGrid
       fullscreen
@@ -171,6 +100,10 @@ export const Onboarding: React.FC = () => {
           justifyContent='center'
           height='100%'
           maxWidth='clamp(60rem, 90vw, 70rem)'
+          style={{
+            opacity: isFading ? 0 : 1,
+            transition: 'opacity 0.7s',
+          }}
         >
           {view === 'animation' ? (
             <OnboardingAnimation

@@ -1,53 +1,27 @@
 import React from 'react';
 
 import { Container } from '../../../theme/layouts/Container';
-import { Typography } from '../../../theme/components/typography/typography';
+import { H1styles, H3styles, H5styles } from '../component/typography';
 import FluentButton from '../../../theme/components/button/button';
+import { useFadeInOutView, ViewType } from '../hooks/useFadeInOutView';
 
 // Types
 import { OnboardingContentScreenProps } from '../onboarding.types';
 import '../onboarding.module.scss';
-
-const VIEWS = ['welcome', 'start', 'done'] as const;
-type ViewType = (typeof VIEWS)[number];
+import SkipView from './onboarding-skip';
 
 const OnboardingWelcome: React.FC<OnboardingContentScreenProps> = ({
   theme,
   setViewWithTransition,
   skipOnboarding,
 }) => {
-  const [currentView, setCurrentView] = React.useState<ViewType>('welcome');
-  const [isFading, setIsFading] = React.useState(false);
-  const [showSkip, setShowSkip] = React.useState(false);
-
-  React.useEffect(() => {
-    // Fading experience on initial mount
-    setIsFading(true);
-    const fadeInTimeout = setTimeout(() => {
-      setIsFading(false);
-    }, 10); // 10ms is enough to trigger the transition
-
-    return () => clearTimeout(fadeInTimeout);
-  }, []);
-
-  React.useEffect(() => {
-    // Fading experience on view change
-    if (currentView === 'done') return; // Stop cycling at last view
-
-    const fadeTimeout = setTimeout(() => {
-      setIsFading(true);
-      const viewTimeout = setTimeout(() => {
-        // Move to next view after fade out
-        const currentIdx = VIEWS.indexOf(currentView);
-        setCurrentView(VIEWS[currentIdx + 1]);
-        setIsFading(false);
-      }, 800); // fade out duration
-
-      return () => clearTimeout(viewTimeout);
-    }, 4500);
-
-    return () => clearTimeout(fadeTimeout);
-  }, [currentView, showSkip]);
+  const { currentView, isFading, showSkip, setShowSkip, setCurrentView } =
+    useFadeInOutView(
+      ['welcome', 'start', 'welcome-done'],
+      skipOnboarding,
+      setViewWithTransition,
+      'welcome',
+    );
 
   const handleSkipOnboarding = () => {
     setShowSkip(true);
@@ -58,77 +32,6 @@ const OnboardingWelcome: React.FC<OnboardingContentScreenProps> = ({
     opacity: isFading ? 0 : 1,
     transition: 'opacity 0.7s',
   };
-
-  const H1styles = ({
-    className,
-    text,
-  }: {
-    className?: string;
-    text: string;
-  }) => (
-    <Typography
-      variant='h1'
-      textAlign='center'
-      fontSize='clamp(3rem, 4cqi, 5rem)'
-      color={
-        theme.isInverted ? theme.palette.white : theme.palette.themePrimary
-      }
-      textShadow={theme.typography.textShadows.textLight}
-      marginBottom='clamp(1rem, 1cqi, 2rem)'
-      className={className}
-    >
-      {text}
-    </Typography>
-  );
-
-  const H3styles = ({
-    className,
-    text,
-    marginBottom,
-  }: {
-    className?: string;
-    text: string;
-    marginBottom?: string;
-  }) => (
-    <Typography
-      variant='h3'
-      textAlign='center'
-      fontWeight='200'
-      fontVariationSettings='"wght" 300, "wdth" 200, "slnt" 0'
-      fontSize='clamp(1.5rem, 3cqi, 3rem)'
-      color={theme.palette.neutralPrimary}
-      className={className}
-      marginBottom={marginBottom}
-    >
-      {text}
-    </Typography>
-  );
-
-  const H5styles = ({
-    className,
-    text,
-    marginTop,
-    marginBottom,
-  }: {
-    className?: string;
-    text: string;
-    marginTop?: string;
-    marginBottom?: string;
-  }) => (
-    <Typography
-      variant='h5'
-      textAlign='center'
-      fontWeight='200'
-      fontVariationSettings='"wght" 300, "wdth" 200, "slnt" 0'
-      fontSize='clamp(1rem, 1.2cqi, 2rem)'
-      color={theme.palette.neutralPrimary}
-      className={className}
-      marginTop={marginTop}
-      marginBottom={marginBottom}
-    >
-      {text}
-    </Typography>
-  );
 
   const WelcomeView = () => (
     <>
@@ -180,23 +83,12 @@ const OnboardingWelcome: React.FC<OnboardingContentScreenProps> = ({
     </>
   );
 
-  const SkipView = () => (
-    <>
-      <H1styles text='No problem!' />
-      <H3styles text='You can always come back to this later by clicking the "Start onboarding" button in the main menu.' />
-      <H3styles
-        text='These settings are also available in the Settings gear.'
-        className='headingStylesLastChild'
-      />
-    </>
-  );
-
   const renderView = () => {
     if (showSkip) return <SkipView />;
     const view = currentView;
     if (view === 'welcome') return <WelcomeView />;
     if (view === 'start') return <StartView />;
-    if (view === 'done') return <DoneView />;
+    if (view === 'welcome-done') return <DoneView />;
     return null;
   };
 
