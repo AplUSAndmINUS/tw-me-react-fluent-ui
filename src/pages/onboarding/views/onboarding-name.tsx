@@ -21,10 +21,13 @@ const OnboardingName: React.FC<OnboardingContentScreenProps> = ({
     <Container display='flex' flexDirection='column' alignItems='center'>
       <H1styles text='Name' />
       <ButtonArray
-        backButtonText='Welcome'
+        showBackButton={false}
+        showNextButton={true}
+        showSkipButton={true}
         nextButtonText='Layout'
         setViewWithTransition={setViewWithTransition}
         skipOnboarding={skipOnboarding}
+        currentView='name'
       />
     </Container>
   );
