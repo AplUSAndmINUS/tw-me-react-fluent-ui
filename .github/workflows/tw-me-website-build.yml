@@ -59,7 +59,7 @@ jobs:
       - name: Deploy to Azure Web Apps
         run: |
           if [[ "${{ github.ref }}" == "refs/heads/staging" ]]; then
-            az webapp deploy --resource-group az-tw-website-staging --name az-tw-website-staging --src-path ./build
+            az webapp deploy --resource-group az-tw-website-staging --name az-tw-website-staging --src-path build
           elif [[ "${{ github.ref }}" == "refs/heads/master" ]]; then
-            az webapp deploy --resource-group az-tw-website-prod --name az-tw-website-prod --src-path ./build
+            az webapp deploy --resource-group az-tw-website-prod --name az-tw-website-prod --src-path build
           fi
