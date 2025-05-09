@@ -18,8 +18,8 @@ const OnboardingTheme: React.FC<OnboardingContentScreenProps> = ({
     <Container display='flex' flexDirection='column' alignItems='center'>
       <H1styles text='Theme' />
       <ButtonArray
-        backButtonText='Name'
-        nextButtonText='Font Size'
+        backButtonText='Font Size'
+        nextButtonText='Accessibility'
         setViewWithTransition={setViewWithTransition}
         skipOnboarding={skipOnboarding}
       />

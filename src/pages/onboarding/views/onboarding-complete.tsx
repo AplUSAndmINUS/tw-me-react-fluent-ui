@@ -1,11 +1,11 @@
 import React from 'react';
 
-// Theme
+// Theme & Components
 import { Container } from '../../../theme/layouts/Container';
-import { Typography } from '../../../theme/components/typography/typography';
 import FluentButton from '../../../theme/components/button/button';
+import { H1styles } from '../component/typography';
 
-// Types & Components
+// Types
 import { OnboardingContentScreenProps } from '../onboarding.types';
 
 const OnboardingComplete: React.FC<OnboardingContentScreenProps> = ({
@@ -13,7 +13,7 @@ const OnboardingComplete: React.FC<OnboardingContentScreenProps> = ({
 }) => {
   return (
     <Container display='flex' flexDirection='column' alignItems='center'>
-      <Typography variant='h1'>Onboarding Complete</Typography>
+      <H1styles text='Onboarding Complete' />
       <FluentButton
         variant='primary'
         onClick={() => setViewWithTransition('layout')}
