@@ -13,6 +13,7 @@ import { useUserPreferencesStore } from '../../../store/store-specs/userPreferen
 const OnboardingName: React.FC<OnboardingContentScreenProps> = ({
   theme,
   setViewWithTransition,
+  skipOnboarding,
 }) => {
   const { setUserFirstName } = useUserPreferencesStore();
 

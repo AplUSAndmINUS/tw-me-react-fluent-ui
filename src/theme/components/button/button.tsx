@@ -7,8 +7,13 @@ import {
   IButtonStyles,
   IIconProps,
 } from '@fluentui/react';
+
+// Store
 import { useAppTheme } from '../../ThemeProvider';
 import { useIsMobileLandscape } from '../../hooks/useMediaQuery';
+
+// Styles
+import './button.scss';
 
 interface ButtonProps extends Omit<IButtonProps, 'size'> {
   variant?:
@@ -85,6 +90,9 @@ export const FluentButton: React.FC<ButtonProps> = ({
   };
 
   const getLighterColor = (variant: string) => {
+    if (isOutlined) {
+      return getColorFromVariant(variant);
+    }
     switch (variant) {
       case 'primary':
         return theme.themeMode === 'high-contrast'
@@ -190,20 +198,6 @@ export const FluentButton: React.FC<ButtonProps> = ({
     cursor: 'not-allowed',
   });
 
-  // const nudgeInKeyframes = {
-  //   '0%': { transform: 'scale(0.95) rotate(0deg)' },
-  //   '10%': { transform: 'scale(1.05) rotate(-8deg)' },
-  //   '20%': { transform: 'scale(1.1) rotate(8deg)' },
-  //   '30%': { transform: 'scale(1.1) rotate(-8deg)' },
-  //   '40%': { transform: 'scale(1.1) rotate(8deg)' },
-  //   '50%': { transform: 'scale(1.1) rotate(-8deg)' },
-  //   '60%': { transform: 'scale(1.1) rotate(8deg)' },
-  //   '70%': { transform: 'scale(1.1) rotate(-8deg)' },
-  //   '80%': { transform: 'scale(1.05) rotate(8deg)' },
-  //   '90%': { transform: 'scale(1.02) rotate(0deg)' },
-  //   '100%': { transform: 'scale(1) rotate(0deg)' },
-  // }; // TODO: implement later as part of animation
-
   const buttonStyles: IButtonStyles = {
     root: {
       backgroundColor: getBackgroundColor(),
@@ -218,11 +212,20 @@ export const FluentButton: React.FC<ButtonProps> = ({
       animation: nudged ? 'nudgeInKeyframes 0.5s ease-in-out' : 'none',
       textTransform: 'lowercase',
       selectors: {
-        ':hover': {
-          backgroundColor: getLighterColor(variant),
-          color: theme.palette.black,
-          border: `1px solid ${getLighterColor(variant)}`,
-        },
+        ':hover': isOutlined
+          ? {
+              backgroundColor: getColorFromVariant(variant),
+              color:
+                variant === 'warning'
+                  ? theme.palette.black
+                  : theme.palette.white,
+              border: `1px solid ${getColorFromVariant(variant)}`,
+            }
+          : {
+              backgroundColor: getLighterColor(variant),
+              color: theme.palette.black,
+              border: `1px solid ${getLighterColor(variant)}`,
+            },
         ':active': {
           backgroundColor:
             theme.themeMode === 'high-contrast'
@@ -241,20 +244,38 @@ export const FluentButton: React.FC<ButtonProps> = ({
           backgroundColor: getBackgroundColor(),
           border: getBorderStyle(),
           selectors: {
-            ':hover': {
-              backgroundColor: `${getLighterColor(variant)} !important`,
-              color: `${theme.palette.black} !important`,
-              border: `1px solid ${getLighterColor(variant)} !important`,
-            },
+            ':hover': isOutlined
+              ? {
+                  backgroundColor: getColorFromVariant(variant),
+                  color:
+                    variant === 'warning'
+                      ? theme.palette.black
+                      : theme.palette.white,
+                  border: `1px solid ${getColorFromVariant(variant)}`,
+                }
+              : {
+                  backgroundColor: `${getLighterColor(variant)} !important`,
+                  color: `${theme.palette.black} !important`,
+                  border: `1px solid ${getLighterColor(variant)} !important`,
+                },
           },
         },
         '&.ms-Button': {
           selectors: {
-            ':hover': {
-              backgroundColor: `${getLighterColor(variant)} !important`,
-              color: `${theme.palette.black} !important`,
-              border: `1px solid ${getLighterColor(variant)} !important`,
-            },
+            ':hover': isOutlined
+              ? {
+                  backgroundColor: getColorFromVariant(variant),
+                  color:
+                    variant === 'warning'
+                      ? theme.palette.black
+                      : theme.palette.white,
+                  border: `1px solid ${getColorFromVariant(variant)}`,
+                }
+              : {
+                  backgroundColor: `${getLighterColor(variant)} !important`,
+                  color: `${theme.palette.black} !important`,
+                  border: `1px solid ${getLighterColor(variant)} !important`,
+                },
           },
         },
       },

@@ -11,6 +11,7 @@ import { IExtendedTheme } from '../../theme/theme';
 export interface OnboardingContentScreenProps {
   theme: IExtendedTheme;
   setViewWithTransition: (view: string) => void;
+  skipOnboarding: (doneOrSkipped: boolean) => void;
 }
 
 // Animation steps array
