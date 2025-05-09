@@ -54,6 +54,7 @@ interface TypographyProps {
   paddingRight?: string;
   padding?: string;
   style?: React.CSSProperties;
+  className?: string;
 }
 
 export const Typography: React.FC<TypographyProps> = ({
@@ -94,6 +95,7 @@ export const Typography: React.FC<TypographyProps> = ({
   paddingRight,
   padding,
   style,
+  className,
 }) => {
   // Get theme defaults for the variant, fallback to 'body' if not found
   const themeDefaults =
@@ -163,7 +165,14 @@ export const Typography: React.FC<TypographyProps> = ({
   // Fallback to 'p' if variant is not allowed
   const tag = allowedTags.includes(variant) ? variant : 'p';
 
-  return React.createElement(tag, { style: typeMergedStyles }, children);
+  return React.createElement(
+    tag,
+    {
+      style: typeMergedStyles,
+      className: className,
+    },
+    children
+  );
 };
 
 export default Typography;
