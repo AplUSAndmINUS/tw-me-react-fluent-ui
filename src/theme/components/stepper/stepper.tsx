@@ -27,6 +27,7 @@ const FluentStepper: React.FC<StepperProps> = ({ steps, currentStep }) => {
     >
       {steps.map((step, idx) => (
         <Container
+          key={step.label + idx}
           display='flex'
           flexDirection='column'
           alignItems='center'

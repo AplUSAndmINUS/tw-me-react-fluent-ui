@@ -14,7 +14,7 @@ const OnboardingWelcome: React.FC<OnboardingContentScreenProps> = ({
   setViewWithTransition,
   skipOnboarding,
 }) => {
-  const { currentView, isFading, showSkip, setShowSkip, setCurrentView } =
+  const { currentView, isFading, showSkip } =
     useFadeInOutView(
       ['welcome', 'start', 'welcome-done'],
       skipOnboarding,
