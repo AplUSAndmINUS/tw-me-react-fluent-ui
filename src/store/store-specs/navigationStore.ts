@@ -51,9 +51,9 @@ const userPreferences = useUserPreferencesStore.getState();
 
 export const useNavigationStore = create<NavigationStoreState>((set, get) => ({
   // Initial State
-  currentView: 'onboarding',
+  currentView: 'home',
   currentPostId: null,
-  viewHistory: ['onboarding'],
+  viewHistory: ['home'],
   posts: {},
   isLoading: false,
   error: null,
