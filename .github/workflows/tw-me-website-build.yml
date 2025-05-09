@@ -29,9 +29,6 @@ jobs:
       - name: Build the project
         run: yarn build
 
-      - name: Debug Build Directory
-        run: ls -la ./build || echo "Build directory missing!"
-
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -42,28 +39,29 @@ jobs:
       - name: Zip build directory
         run: zip -r build.zip build
 
+      - name: Upload build.zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-zip
+          path: build.zip
+          retention-days: 7
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/master' # Only deploy to staging and production
     steps:
-      - name: Download build artifacts
+      - name: Download build.zip artifact
         uses: actions/download-artifact@v4
         with:
-          name: build-artifacts
-          path: build
+          name: build-zip
+          path: .
 
       - name: Azure Login
         uses: azure/login@v1
         with:
           # Use the full JSON output from az ad sp create-for-rbac --sdk-auth
           creds: ${{ secrets.AZURE_CREDENTIALS }}
-
-      - name: Debug build directory before deploy
-        run: |
-          pwd
-          ls -la
-          ls -la build
 
       - name: Deploy to Azure Web Apps
         run: |
