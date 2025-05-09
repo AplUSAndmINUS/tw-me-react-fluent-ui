@@ -9,7 +9,6 @@ import FluentButton from '../../../theme/components/button/button';
 import { OnboardingContentScreenProps } from '../onboarding.types';
 
 const OnboardingComplete: React.FC<OnboardingContentScreenProps> = ({
-  theme,
   setViewWithTransition,
 }) => {
   return (

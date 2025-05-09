@@ -3,7 +3,7 @@ import React from 'react';
 import { Container } from '../../../theme/layouts/Container';
 import { H1styles, H3styles, H5styles } from '../component/typography';
 import FluentButton from '../../../theme/components/button/button';
-import { useFadeInOutView, ViewType } from '../hooks/useFadeInOutView';
+import { useFadeInOutView } from '../hooks/useFadeInOutView';
 
 // Types
 import { OnboardingContentScreenProps } from '../onboarding.types';
@@ -11,7 +11,6 @@ import '../onboarding.module.scss';
 import SkipView from './onboarding-skip';
 
 const OnboardingWelcome: React.FC<OnboardingContentScreenProps> = ({
-  theme,
   setViewWithTransition,
   skipOnboarding,
 }) => {
@@ -22,11 +21,6 @@ const OnboardingWelcome: React.FC<OnboardingContentScreenProps> = ({
       setViewWithTransition,
       'welcome',
     );
-
-  const handleSkipOnboarding = () => {
-    setShowSkip(true);
-    skipOnboarding(true);
-  };
 
   const fadeStyle = {
     opacity: isFading ? 0 : 1,
@@ -73,10 +67,7 @@ const OnboardingWelcome: React.FC<OnboardingContentScreenProps> = ({
         size='large'
         variant='error'
         isOutlined
-        onClick={(e) => {
-          e.stopPropagation(); // Prevents the parent div's onClick from firing
-          handleSkipOnboarding();
-        }}
+        onClick={skipOnboarding}
       >
         Skip and Go to Homepage
       </FluentButton>

@@ -1,8 +1,5 @@
 import React from 'react';
 
-// Types
-import { IExtendedTheme } from '../../../theme/theme';
-
 // Hooks
 import { useAppTheme } from '../../../theme/ThemeProvider';
 
@@ -47,66 +44,54 @@ const getViewComponent = (
   switch (view) {
     case 'name':
       return (
-        theme: IExtendedTheme,
         setViewWithTransition: (view: string) => void
       ) => (
         <OnboardingName
-          theme={theme}
           setViewWithTransition={setViewWithTransition}
           skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
         />
       );
     case 'layout':
       return (
-        theme: IExtendedTheme,
         setViewWithTransition: (view: string) => void
       ) => (
         <OnboardingLayout
-          theme={theme}
           setViewWithTransition={setViewWithTransition}
           skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
         />
       );
     case 'fontSize':
       return (
-        theme: IExtendedTheme,
         setViewWithTransition: (view: string) => void
       ) => (
         <OnboardingFontSize
-          theme={theme}
           setViewWithTransition={setViewWithTransition}
           skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
         />
       );
     case 'theme':
       return (
-        theme: IExtendedTheme,
         setViewWithTransition: (view: string) => void
       ) => (
         <OnboardingTheme
-          theme={theme}
           setViewWithTransition={setViewWithTransition}
           skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
         />
       );
     case 'accessibility':
       return (
-        theme: IExtendedTheme,
         setViewWithTransition: (view: string) => void
       ) => (
         <OnboardingAccessibility
-          theme={theme}
           setViewWithTransition={setViewWithTransition}
           skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
         />
       );
     case 'complete':
       return (
-        theme: IExtendedTheme,
         setViewWithTransition: (view: string) => void
       ) => (
         <OnboardingComplete
-          theme={theme}
           setViewWithTransition={setViewWithTransition}
           skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
         />
@@ -130,13 +115,11 @@ export const useFadeInOutView = (
   const [isFading, setIsFading] = React.useState(false);
   const [showSkip, setShowSkip] = React.useState(false);
 
-  const { theme } = useAppTheme();
-
   const viewComponent = getViewComponent(currentView, setOnboardingDoneOrSkipped);
 
   const renderedView =
     typeof viewComponent === 'function'
-      ? viewComponent(theme, setViewWithTransition)
+      ? viewComponent(setViewWithTransition)
       : viewComponent;
 
   // Initial fade-in

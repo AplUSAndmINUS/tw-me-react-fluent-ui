@@ -7,7 +7,6 @@ import { Typography } from '../../../theme/components/typography/typography';
 import { OnboardingContentScreenProps } from '../onboarding.types';
 
 const OnboardingLayout: React.FC<OnboardingContentScreenProps> = ({
-  theme,
   setViewWithTransition,
   skipOnboarding,
 }) => {

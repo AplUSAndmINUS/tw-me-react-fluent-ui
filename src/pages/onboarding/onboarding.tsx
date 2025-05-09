@@ -1,7 +1,6 @@
 import React from 'react';
 
 // Theme
-import { useAppTheme } from '../../theme/ThemeProvider';
 import { Container } from '../../theme/layouts/Container';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import FluentStepper from '../../theme/components/stepper/stepper';
@@ -41,10 +40,15 @@ export const Onboarding: React.FC = () => {
     setTransition('fadingOut');
   };
 
+  const handleSkipOnboarding = () => {
+    setOnboardingDoneOrSkipped(true);
+    setViewWithTransition('complete');
+  };
+
   const { isFading, setCurrentView, setShowSkip, renderedView } =
     useFadeInOutView(
       ['welcome', 'start', 'welcome-done'],
-      setOnboardingDoneOrSkipped,
+      handleSkipOnboarding,
       setViewWithTransition,
       'welcome',
     );
@@ -84,8 +88,6 @@ export const Onboarding: React.FC = () => {
   //   console.log('[Onboarding] view changed:', view);
   // }, [view]);
 
-  const { theme } = useAppTheme();
-
   return (
     <ViewportGrid
       fullscreen
@@ -111,9 +113,8 @@ export const Onboarding: React.FC = () => {
             />
           ) : view === 'welcome' ? (
             <OnboardingWelcome
-              theme={theme}
               setViewWithTransition={setViewWithTransition}
-              skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
+              skipOnboarding={handleSkipOnboarding}
             />
           ) : (
             <FluentStepper

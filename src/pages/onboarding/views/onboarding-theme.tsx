@@ -2,7 +2,7 @@ import React from 'react';
 
 // Theme
 import { Container } from '../../../theme/layouts/Container';
-import { Typography } from '../../../theme/components/typography/typography';
+import { H1styles, H3styles } from '../component/typography';
 
 // Types
 import { OnboardingContentScreenProps } from '../onboarding.types';
@@ -11,17 +11,17 @@ import { OnboardingContentScreenProps } from '../onboarding.types';
 import ButtonArray from '../component/button-array';
 
 const OnboardingTheme: React.FC<OnboardingContentScreenProps> = ({
-  theme,
   setViewWithTransition,
+  skipOnboarding,
 }) => {
   return (
     <Container display='flex' flexDirection='column' alignItems='center'>
-      <Typography variant='h1'>Theme</Typography>
+      <H1styles text='Theme' />
       <ButtonArray
         backButtonText='Name'
         nextButtonText='Font Size'
-        theme={theme}
         setViewWithTransition={setViewWithTransition}
+        skipOnboarding={skipOnboarding}
       />
     </Container>
   );
