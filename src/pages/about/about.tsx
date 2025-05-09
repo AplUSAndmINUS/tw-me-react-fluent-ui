@@ -5,9 +5,15 @@ import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import { useAppTheme } from '../../theme/ThemeProvider';
 import { IExtendedTheme } from '../../theme/theme';
 import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
+import { UnderConstruction } from '../home/home';
 
-const AboutContent = (theme: IExtendedTheme) => {
-  return (
+const AboutContent: React.FC<{
+  isUnderConstruction?: boolean;
+  theme: IExtendedTheme;
+}> = ({ isUnderConstruction = false, theme }) => {
+  return isUnderConstruction ? (
+    <UnderConstruction />
+  ) : (
     <div
       style={{
         display: 'grid',
@@ -49,7 +55,7 @@ export const About: React.FC = () => {
   return (
     <ViewportGrid
       leftChildren={<ImageCard orientation={orientation} />}
-      rightChildren={<AboutContent {...theme} />}
+      rightChildren={<AboutContent isUnderConstruction={true} theme={theme} />}
       respectLayoutPreference={true}
     />
   );
