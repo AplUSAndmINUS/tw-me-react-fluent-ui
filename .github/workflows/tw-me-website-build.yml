@@ -12,10 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3.0.2
+        uses: actions/checkout@v3
 
       - name: Set up Node.js v22
-        uses: actions/setup-node@v3.0.2
+        uses: actions/setup-node@v3
         with:
           node-version: '22'
           cache: 'yarn'
@@ -28,6 +28,9 @@ jobs:
 
       - name: Build the project
         run: yarn build
+
+      - name: Debug Build Directory
+        run: ls -la ./build || echo "Build directory missing!"
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v3.0.2
@@ -42,7 +45,7 @@ jobs:
     if: github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/master' # Only deploy to staging and production
     steps:
       - name: Download build artifacts
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v3.0.2
         with:
           name: build-artifacts
           path: ./build
