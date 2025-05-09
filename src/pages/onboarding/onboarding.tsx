@@ -94,7 +94,8 @@ const OnboardingContentScreenFive = ({ theme }: { theme: IExtendedTheme }) => {
 
 export const Onboarding: React.FC = () => {
   console.log('[Onboarding] MOUNT');
-  const [view, setView] = React.useState('animation');
+  // const [view, setView] = React.useState('animation');
+  const view = 'animation'; // TODO: remove this and replace with line 97
 
   // Track mount vs remount
   const didMount = React.useRef(false);
