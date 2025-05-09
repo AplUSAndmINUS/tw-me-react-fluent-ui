@@ -23,7 +23,7 @@ import OnboardingComplete from './views/onboarding-complete';
 // Styles
 import './onboarding.module.scss';
 
-const getViewComponent = (view: string) => {
+const getViewComponent = (view: string, setOnboardingDoneOrSkipped: (doneOrSkipped: boolean) => void) => {
   switch (view) {
     case 'name':
       return (
@@ -33,6 +33,7 @@ const getViewComponent = (view: string) => {
         <OnboardingName
           theme={theme}
           setViewWithTransition={setViewWithTransition}
+          skipOnboarding={() => setOnboardingDoneOrSkipped(true)} 
         />
       );
     case 'layout':
@@ -43,6 +44,7 @@ const getViewComponent = (view: string) => {
         <OnboardingLayout
           theme={theme}
           setViewWithTransition={setViewWithTransition}
+          skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
         />
       );
     case 'fontSize':
@@ -53,6 +55,7 @@ const getViewComponent = (view: string) => {
         <OnboardingFontSize
           theme={theme}
           setViewWithTransition={setViewWithTransition}
+          skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
         />
       );
     case 'theme':
@@ -63,6 +66,7 @@ const getViewComponent = (view: string) => {
         <OnboardingTheme
           theme={theme}
           setViewWithTransition={setViewWithTransition}
+          skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
         />
       );
     case 'accessibility':
@@ -73,6 +77,7 @@ const getViewComponent = (view: string) => {
         <OnboardingAccessibility
           theme={theme}
           setViewWithTransition={setViewWithTransition}
+          skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
         />
       );
     case 'complete':
@@ -83,6 +88,7 @@ const getViewComponent = (view: string) => {
         <OnboardingComplete
           theme={theme}
           setViewWithTransition={setViewWithTransition}
+          skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
         />
       );
     default:
@@ -145,7 +151,7 @@ export const Onboarding: React.FC = () => {
 
   const { theme } = useAppTheme();
 
-  const viewComponent = getViewComponent(view);
+  const viewComponent = getViewComponent(view, setOnboardingDoneOrSkipped);
   const renderedView =
     typeof viewComponent === 'function'
       ? viewComponent(theme, setViewWithTransition)
@@ -164,6 +170,7 @@ export const Onboarding: React.FC = () => {
           alignItems='center'
           justifyContent='center'
           height='100%'
+          maxWidth='clamp(60rem, 90vw, 70rem)'
         >
           {view === 'animation' ? (
             <OnboardingAnimation
@@ -173,6 +180,7 @@ export const Onboarding: React.FC = () => {
             <OnboardingWelcome
               theme={theme}
               setViewWithTransition={setViewWithTransition}
+              skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
             />
           ) : (
             <FluentStepper

@@ -14,6 +14,7 @@ type ViewType = (typeof VIEWS)[number];
 const OnboardingWelcome: React.FC<OnboardingContentScreenProps> = ({
   theme,
   setViewWithTransition,
+  skipOnboarding,
 }) => {
   const [currentView, setCurrentView] = React.useState<ViewType>('welcome');
   const [isFading, setIsFading] = React.useState(false);
@@ -31,7 +32,6 @@ const OnboardingWelcome: React.FC<OnboardingContentScreenProps> = ({
 
   React.useEffect(() => {
     // Fading experience on view change
-    if (showSkip) return;
     if (currentView === 'done') return; // Stop cycling at last view
 
     const fadeTimeout = setTimeout(() => {
@@ -48,6 +48,11 @@ const OnboardingWelcome: React.FC<OnboardingContentScreenProps> = ({
 
     return () => clearTimeout(fadeTimeout);
   }, [currentView, showSkip]);
+
+  const handleSkipOnboarding = () => {
+    setShowSkip(true);
+    skipOnboarding(true);
+  };
 
   const fadeStyle = {
     opacity: isFading ? 0 : 1,
@@ -152,6 +157,7 @@ const OnboardingWelcome: React.FC<OnboardingContentScreenProps> = ({
         variant='primary'
         onClick={() => setViewWithTransition('name')}
         style={{ marginBottom: '2rem' }}
+        nudged
       >
         let's start!
       </FluentButton>
@@ -164,7 +170,10 @@ const OnboardingWelcome: React.FC<OnboardingContentScreenProps> = ({
         size='large'
         variant='error'
         isOutlined
-        onClick={() => setShowSkip(true)}
+        onClick={(e) => {
+          e.stopPropagation(); // Prevents the parent div's onClick from firing
+          handleSkipOnboarding();
+        }}
       >
         Skip and Go to Homepage
       </FluentButton>
