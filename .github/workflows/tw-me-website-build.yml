@@ -11,12 +11,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Clear GitHub Runner Cache
-        run: sudo rm -rf /opt/hostedtoolcache
-
-      - name: Debug Build Directory
-        run: ls -la ./build || echo "Build directory missing!"
-
       - name: Checkout repository
         uses: actions/checkout@v3.0.2
 
