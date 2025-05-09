@@ -23,6 +23,11 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
   setViewWithTransition,
   skipOnboarding,
 }) => {
+  // Count how many buttons are visible
+  const visibleButtons = [showBackButton, showNextButton].filter(
+    Boolean
+  ).length;
+
   return (
     <Container
       display='grid'
@@ -31,18 +36,23 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
       width='50%'
       margin='0 auto'
     >
-      <Container
-        display='grid'
-        gridTemplateColumns='1fr 1fr'
-        gap='1rem'
-        width='100%'
-        padding='0'
+      {/* Needed a manual div grid to make the buttons full width */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: visibleButtons === 2 ? '1fr 1fr' : '1fr',
+          gap: '1rem',
+          width: '100%',
+          padding: '0',
+        }}
       >
         {showBackButton && (
           <FluentButton
             variant='primary'
             size='large'
-            fullWidth // add fulWidth just to make sure the button is full width of the grid
+            style={
+              visibleButtons === 1 ? { gridColumn: '1 / span 2' } : undefined
+            }
             onClick={() => setViewWithTransition('layout')}
           >
             back{`: ${backButtonText}`}
@@ -52,13 +62,15 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
           <FluentButton
             variant='primary'
             size='large'
-            fullWidth // add fulWidth just to make sure the button is full width of the grid
+            style={
+              visibleButtons === 1 ? { gridColumn: '1 / span 2' } : undefined
+            }
             onClick={() => setViewWithTransition('layout')}
           >
             next{`: ${nextButtonText}`}
           </FluentButton>
         )}
-      </Container>
+      </div>
       {showSkipButton && <SkipButton skipOnboarding={skipOnboarding} />}
     </Container>
   );
