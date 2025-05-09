@@ -19,10 +19,10 @@ const OnboardingLayout: React.FC<OnboardingContentScreenProps> = ({
         nextButtonText='Font Size'
         setViewWithTransition={setViewWithTransition}
         skipOnboarding={skipOnboarding}
+        currentView='layout'
       />
     </Container>
   );
 };
 
 export default OnboardingLayout;
-

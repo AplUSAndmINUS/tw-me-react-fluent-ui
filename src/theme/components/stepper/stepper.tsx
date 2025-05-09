@@ -38,7 +38,7 @@ const FluentStepper: React.FC<StepperProps> = ({ steps, currentStep }) => {
             color={theme.palette.themeSecondary}
             iconName={
               step.currentStep
-                ? 'CircleRingFilled'
+                ? 'CircleFill'
                 : step.completed
                   ? 'Checkmark'
                   : 'CircleRing'

@@ -106,30 +106,30 @@ export const FluentButton: React.FC<ButtonProps> = ({
     switch (variant) {
       case 'primary':
         return theme.themeMode === 'high-contrast'
-          ? theme.palette.themeLighter
+          ? theme.palette.themeDarker
           : theme.isInverted
-            ? theme.palette.themeLighter
-            : theme.palette.themeLighter;
+            ? theme.palette.themeDarker
+            : theme.palette.themeDarker;
       case 'secondary':
-        return theme.palette.themeLighterAlt;
+        return theme.palette.themeDarker;
       case 'tertiary':
-        return theme.palette.themeLighter;
+        return theme.palette.themeDarker;
       case 'success':
         return theme.themeMode === 'protanopia'
-          ? theme.palette.neutralLight
-          : theme.palette.neutralLight;
+          ? theme.palette.neutralDark
+          : theme.palette.neutralDark;
       case 'error':
         return theme.themeMode === 'protanopia'
-          ? theme.palette.neutralLight
-          : theme.palette.neutralLight;
+          ? theme.palette.neutralDark
+          : theme.palette.neutralDark;
       case 'warning':
-        return theme.palette.neutralLight;
+        return theme.palette.neutralDark;
       case 'info':
-        return theme.palette.themeLighter;
+        return theme.palette.themeDarker;
       default:
         return theme.isInverted
-          ? theme.palette.themeLighter
-          : theme.palette.themeLighter;
+          ? theme.palette.themeDarker
+          : theme.palette.themeDarker;
     }
   };
 
@@ -226,22 +226,22 @@ export const FluentButton: React.FC<ButtonProps> = ({
         nudged && !removeNudge ? 'nudgeInKeyframes 0.5s ease-in-out' : 'none',
       textTransform: 'lowercase',
       selectors: {
-        ':hover': {
-          ...(isOutlined
-            ? {
-                backgroundColor: getColorFromVariant(variant),
-                color:
-                  variant === 'warning'
-                    ? theme.palette.black
-                    : theme.palette.white,
-                border: `1px solid ${getColorFromVariant(variant)}`,
-              }
-            : {
-                backgroundColor: getLighterColor(variant),
-                color: theme.palette.black,
-                border: `1px solid ${getLighterColor(variant)}`,
-              }),
-        },
+        ':hover': isOutlined
+          ? {
+              backgroundColor: getColorFromVariant(variant),
+              color:
+                variant === 'warning'
+                  ? theme.palette.black
+                  : theme.palette.white,
+              border: `1px solid ${getColorFromVariant(variant)}`,
+              animation: 'none',
+            }
+          : {
+              backgroundColor: getLighterColor(variant),
+              color: theme.palette.white,
+              border: `1px solid ${getLighterColor(variant)}`,
+              animation: 'none',
+            },
         ':active': {
           backgroundColor:
             theme.themeMode === 'high-contrast'
@@ -271,7 +271,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
                 }
               : {
                   backgroundColor: `${getLighterColor(variant)} !important`,
-                  color: `${theme.palette.black} !important`,
+                  color: `${theme.palette.white} !important`,
                   border: `1px solid ${getLighterColor(variant)} !important`,
                 },
           },
@@ -289,7 +289,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
                 }
               : {
                   backgroundColor: `${getLighterColor(variant)} !important`,
-                  color: `${theme.palette.black} !important`,
+                  color: `${theme.palette.white} !important`,
                   border: `1px solid ${getLighterColor(variant)} !important`,
                 },
           },
