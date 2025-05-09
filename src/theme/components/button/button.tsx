@@ -183,19 +183,19 @@ export const FluentButton: React.FC<ButtonProps> = ({
     cursor: 'not-allowed',
   });
 
-  const nudgeInKeyframes = {
-    '0%': { transform: 'scale(0.95) rotate(0deg)' },
-    '10%': { transform: 'scale(1.05) rotate(-8deg)' },
-    '20%': { transform: 'scale(1.1) rotate(8deg)' },
-    '30%': { transform: 'scale(1.1) rotate(-8deg)' },
-    '40%': { transform: 'scale(1.1) rotate(8deg)' },
-    '50%': { transform: 'scale(1.1) rotate(-8deg)' },
-    '60%': { transform: 'scale(1.1) rotate(8deg)' },
-    '70%': { transform: 'scale(1.1) rotate(-8deg)' },
-    '80%': { transform: 'scale(1.05) rotate(8deg)' },
-    '90%': { transform: 'scale(1.02) rotate(0deg)' },
-    '100%': { transform: 'scale(1) rotate(0deg)' },
-  };
+  // const nudgeInKeyframes = {
+  //   '0%': { transform: 'scale(0.95) rotate(0deg)' },
+  //   '10%': { transform: 'scale(1.05) rotate(-8deg)' },
+  //   '20%': { transform: 'scale(1.1) rotate(8deg)' },
+  //   '30%': { transform: 'scale(1.1) rotate(-8deg)' },
+  //   '40%': { transform: 'scale(1.1) rotate(8deg)' },
+  //   '50%': { transform: 'scale(1.1) rotate(-8deg)' },
+  //   '60%': { transform: 'scale(1.1) rotate(8deg)' },
+  //   '70%': { transform: 'scale(1.1) rotate(-8deg)' },
+  //   '80%': { transform: 'scale(1.05) rotate(8deg)' },
+  //   '90%': { transform: 'scale(1.02) rotate(0deg)' },
+  //   '100%': { transform: 'scale(1) rotate(0deg)' },
+  // }; // TODO: implement later as part of animation
 
   const buttonStyles: IButtonStyles = {
     root: {
