@@ -10,29 +10,49 @@ import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import { LayoutGrid } from '../../theme/layouts/LayoutGrid';
 import { FluentButton } from '../../theme/components/button/button';
 import { Typography } from '../../theme/components/typography/typography';
+import { useNavigationStore } from '../../store/store-specs/navigationStore';
 
 export const UnderConstruction = () => {
   const { theme } = useAppTheme();
   const orientation = useDeviceOrientation();
+  const { currentView } = useNavigationStore();
 
   return (
     <div>
       <h1
         style={{
           ...theme.typography.fonts.h1,
-          color: theme.palette.neutralLighterAlt,
+          color:
+            currentView === 'home'
+              ? theme.palette.neutralLighterAlt
+              : theme.palette.themePrimary,
           marginBottom: `${orientation === 'mobile-landscape' ? theme.spacing.xxs : theme.spacing.s}`,
-          fontSize: theme.typography.fonts.h1.fontSize,
+          ...(orientation === 'portrait' && {
+            fontSize: 'clamp(2.5rem, 8cqi, 4rem)',
+          }),
+          ...(orientation === 'square' && {
+            fontSize: 'clamp(4rem, 12cqi, 6rem)',
+          }),
+          ...(orientation === 'mobile-landscape' && {
+            fontSize: 'clamp(2.5rem, 8cqi, 4rem)',
+          }),
+          ...(orientation === 'landscape' && {
+            fontSize: 'clamp(4rem, 8cqi, 6rem)',
+          }),
           textShadow: theme.typography.textShadows.textBig,
+          textAlign: 'center',
           opacity: 1,
         }}
       >
-        Thanks for visiting!
+        Thanks for <br />visiting!
       </h1>
       <h2
         style={{
           ...theme.typography.fonts.homeH3,
-          color: theme.palette.neutralLighterAlt,
+          color:
+            currentView === 'home'
+              ? theme.palette.neutralLighterAlt
+              : theme.palette.neutralPrimary,
           marginBottom: 0,
           opacity: 1,
           ...(orientation === 'portrait' && {
@@ -48,12 +68,13 @@ export const UnderConstruction = () => {
             fontSize: 'clamp(2.5rem, 3cqi, 3.5rem)',
           }),
           textTransform: 'none',
+          textAlign: 'center',
         }}
       >
         I'm currently working on this site.
         <br />
-        Please check back soon, or feel free to click around some parts of the
-        site. <br />
+        Please check back soon! <br />
+        My Linktree is in the menu.
       </h2>
     </div>
   );
@@ -338,29 +359,29 @@ const HomeContent: React.FC<{
         <FluentButton
           variant='primary'
           onClick={tidycalButton}
-        style={{
-          width: '100%',
-          opacity: 0,
-          transform: 'translateY(20px)',
-          fontSize: `${orientation === 'mobile-landscape'} ? theme.typography.fonts.h6.fontSize : theme.typography.fonts.h3.fontSize}`,
-          ...(animateSubHeader && {
-            animation: 'slideInUp 0.4s ease-in-out forwards',
-            animationDelay: '1.5s',
-          }),
-          ...(orientation === 'portrait' && {
-            fontSize: 'clamp(1.2rem, 3.2cqi, 1.8rem)',
-          }),
-          ...(orientation === 'square' && {
-            fontSize: 'clamp(1.5rem, 3.7cqi, 2rem)',
-          }),
-          ...(orientation === 'landscape' && {
-            fontSize: 'clamp(1.8rem, 2.2cqi, 2.5rem)',
-          }),
-          ...(orientation === 'mobile-landscape' && {
-            fontSize: 'clamp(1.2rem, 3.2cqi, 1.8rem)',
-          }),
-        }}
-      >
+          style={{
+            width: '100%',
+            opacity: 0,
+            transform: 'translateY(20px)',
+            fontSize: `${orientation === 'mobile-landscape'} ? theme.typography.fonts.h6.fontSize : theme.typography.fonts.h3.fontSize}`,
+            ...(animateSubHeader && {
+              animation: 'slideInUp 0.4s ease-in-out forwards',
+              animationDelay: '1.5s',
+            }),
+            ...(orientation === 'portrait' && {
+              fontSize: 'clamp(1.2rem, 3.2cqi, 1.8rem)',
+            }),
+            ...(orientation === 'square' && {
+              fontSize: 'clamp(1.5rem, 3.7cqi, 2rem)',
+            }),
+            ...(orientation === 'landscape' && {
+              fontSize: 'clamp(1.8rem, 2.2cqi, 2.5rem)',
+            }),
+            ...(orientation === 'mobile-landscape' && {
+              fontSize: 'clamp(1.2rem, 3.2cqi, 1.8rem)',
+            }),
+          }}
+        >
           Hire me!
         </FluentButton>
       )}
