@@ -1,104 +1,116 @@
 import React from 'react';
 
+// Theme
 import { useAppTheme } from '../../theme/ThemeProvider';
-import { FluentButton } from '../../theme/components/button/button';
 import { Container } from '../../theme/layouts/Container';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import FluentStepper from '../../theme/components/stepper/stepper';
-import { Typography } from '../../theme/components/typography/typography';
 import { IExtendedTheme } from '../../theme/theme';
 
-import OnboardingAnimation from './onboarding-animation/onboarding-animation';
+// Store
+import { useUserPreferencesStore } from '../../store/store-specs/userPreferencesStore';
 
-const handleShowView = (view: string) => {
+// Views
+import OnboardingAnimation from './onboarding-animation/onboarding-animation';
+import OnboardingWelcome from './views/onboarding-welcome';
+import OnboardingName from './views/onboarding-name';
+import OnboardingLayout from './views/onboarding-layout';
+import OnboardingFontSize from './views/onboarding-fontsize';
+import OnboardingTheme from './views/onboarding-theme';
+import OnboardingAccessibility from './views/onboarding-accessibility';
+import OnboardingComplete from './views/onboarding-complete';
+
+// Styles
+import './onboarding.module.scss';
+
+const getViewComponent = (view: string) => {
   switch (view) {
-    case 'animation':
-      return <OnboardingAnimation />;
-    case 'screenOne':
-      return (theme: IExtendedTheme) => (
-        <OnboardingContentScreenOne theme={theme} />
+    case 'name':
+      return (
+        theme: IExtendedTheme,
+        setViewWithTransition: (view: string) => void
+      ) => (
+        <OnboardingName
+          theme={theme}
+          setViewWithTransition={setViewWithTransition}
+        />
       );
-    case 'screenTwo':
-      return (theme: IExtendedTheme) => (
-        <OnboardingContentScreenTwo theme={theme} />
+    case 'layout':
+      return (
+        theme: IExtendedTheme,
+        setViewWithTransition: (view: string) => void
+      ) => (
+        <OnboardingLayout
+          theme={theme}
+          setViewWithTransition={setViewWithTransition}
+        />
       );
-    case 'screenThree':
-      return (theme: IExtendedTheme) => (
-        <OnboardingContentScreenThree theme={theme} />
+    case 'fontSize':
+      return (
+        theme: IExtendedTheme,
+        setViewWithTransition: (view: string) => void
+      ) => (
+        <OnboardingFontSize
+          theme={theme}
+          setViewWithTransition={setViewWithTransition}
+        />
       );
-    case 'screenFour':
-      return (theme: IExtendedTheme) => (
-        <OnboardingContentScreenFour theme={theme} />
+    case 'theme':
+      return (
+        theme: IExtendedTheme,
+        setViewWithTransition: (view: string) => void
+      ) => (
+        <OnboardingTheme
+          theme={theme}
+          setViewWithTransition={setViewWithTransition}
+        />
       );
-    case 'screenFive':
-      return (theme: IExtendedTheme) => (
-        <OnboardingContentScreenFive theme={theme} />
+    case 'accessibility':
+      return (
+        theme: IExtendedTheme,
+        setViewWithTransition: (view: string) => void
+      ) => (
+        <OnboardingAccessibility
+          theme={theme}
+          setViewWithTransition={setViewWithTransition}
+        />
+      );
+    case 'complete':
+      return (
+        theme: IExtendedTheme,
+        setViewWithTransition: (view: string) => void
+      ) => (
+        <OnboardingComplete
+          theme={theme}
+          setViewWithTransition={setViewWithTransition}
+        />
       );
     default:
       return () => null;
   }
 };
 
-export const OnboardingContentScreenOne = ({
-  theme,
-}: {
-  theme: IExtendedTheme;
-}) => {
-  return (
-    <Container display='flex' flexDirection='column' alignItems='center'>
-      <Typography
-        variant='h1'
-        textAlign='center'
-        fontSize='clamp(4rem, 4cqi, 6rem)'
-        color={
-          theme.isInverted ? theme.palette.white : theme.palette.themePrimary
-        }
-        textShadow={theme.typography.fonts.h1.textShadow}
-        marginBottom='clamp(0.5rem, 1cqi, 1rem)'
-      >
-        welcome in!
-      </Typography>
-      <Typography
-        variant='h3'
-        textAlign='center'
-        fontWeight='200'
-        fontVariationSettings='"wght" 300, "wdth" 200, "slnt" 0'
-        fontSize='clamp(1.5rem, 3cqi, 3.5rem)'
-        color={theme.palette.neutralPrimary}
-        marginBottom='clamp(1rem, 2cqi, 2rem)'
-      >
-        I'm glad you're here :)
-      </Typography>
-      <FluentButton size='large' variant='primary'>
-        Start
-      </FluentButton>
-    </Container>
-  );
-};
-
-const OnboardingContentScreenTwo = ({ theme }: { theme: IExtendedTheme }) => {
-  return <div>Screen Two</div>;
-};
-
-const OnboardingContentScreenThree = ({ theme }: { theme: IExtendedTheme }) => {
-  return <div>Screen Three</div>;
-};
-
-const OnboardingContentScreenFour = ({ theme }: { theme: IExtendedTheme }) => {
-  return <div>Screen Four</div>;
-};
-
-const OnboardingContentScreenFive = ({ theme }: { theme: IExtendedTheme }) => {
-  return <div>Screen Five</div>;
-};
-
 export const Onboarding: React.FC = () => {
   console.log('[Onboarding] MOUNT');
-  // const [view, setView] = React.useState('animation');
-  const view = 'animation'; // TODO: remove this and replace with line 97
+  const [view, setView] = React.useState('welcome');
+  const [transition, setTransition] = React.useState<
+    'idle' | 'fadingOut' | 'fadingIn'
+  >('idle');
+  const [pendingView, setPendingView] = React.useState<string | null>(null);
+  const { onboardingDoneOrSkipped, userFirstName } = useUserPreferencesStore(
+    (state) => state.preferences
+  );
+  const { setOnboardingDoneOrSkipped, setUserFirstName } =
+    useUserPreferencesStore();
 
   // Track mount vs remount
   const didMount = React.useRef(false);
+
+  const setViewWithTransition = (nextView: string) => {
+    setPendingView(nextView);
+    setTransition('fadingOut');
+  };
+
   React.useEffect(() => {
     if (didMount.current) {
       console.warn('[Onboarding] REMOUNT!');
@@ -108,57 +120,109 @@ export const Onboarding: React.FC = () => {
     }
   }, []);
 
-  console.log('[Onboarding] render, view:', view);
-
   React.useEffect(() => {
-    console.log('[Onboarding] view changed:', view);
-  }, [view]);
+    if (transition === 'fadingOut' && pendingView) {
+      const timeout = setTimeout(() => {
+        setView(pendingView);
+        setTransition('fadingIn');
+      }, 300);
+      return () => clearTimeout(timeout);
+    }
+
+    if (transition === 'fadingIn') {
+      const timeout = setTimeout(() => {
+        setTransition('idle');
+      }, 300);
+      return () => clearTimeout(timeout);
+    }
+  }, [transition, pendingView]);
+
+  // console.log('[Onboarding] render, view:', view);
+
+  // React.useEffect(() => {
+  //   console.log('[Onboarding] view changed:', view);
+  // }, [view]);
 
   const { theme } = useAppTheme();
 
-  const viewComponent = handleShowView(view);
+  const viewComponent = getViewComponent(view);
   const renderedView =
-    typeof viewComponent === 'function' ? viewComponent(theme) : viewComponent;
+    typeof viewComponent === 'function'
+      ? viewComponent(theme, setViewWithTransition)
+      : viewComponent;
 
   return (
     <ViewportGrid
       fullscreen
       placeItemsLeft='normal' // brings content to the center of the screen
       leftChildren={
-        <React.Fragment>
-          {view !== 'animation' && (
+        <Container
+          display='grid'
+          gridTemplateColumns='1fr'
+          gap='clamp(1rem, 2cqi, 2rem)'
+          flexDirection='column'
+          alignItems='center'
+          justifyContent='center'
+          height='100%'
+        >
+          {view === 'animation' ? (
+            <OnboardingAnimation
+              animationClassName={`fade-transition${transition !== 'idle' ? ' ' + transition : ''}`}
+            />
+          ) : view === 'welcome' ? (
+            <OnboardingWelcome
+              theme={theme}
+              setViewWithTransition={setViewWithTransition}
+            />
+          ) : (
             <FluentStepper
               steps={[
                 {
-                  label: 'Screen One',
-                  description: 'Screen One',
-                  completed: false,
+                  label: 'Welcome',
+                  description: 'Welcome',
+                  completed: true,
                 },
                 {
-                  label: 'Screen Two',
-                  description: 'Screen Two',
+                  label: 'Name',
+                  description: 'Name',
                   completed: false,
+                  currentStep: view === 'name',
                 },
                 {
-                  label: 'Screen Three',
-                  description: 'Screen Three',
+                  label: 'Layout',
+                  description: 'Layout',
                   completed: false,
+                  currentStep: view === 'layout',
                 },
                 {
-                  label: 'Screen Four',
-                  description: 'Screen Four',
+                  label: 'Font Size',
+                  description: 'Font Size',
                   completed: false,
+                  currentStep: view === 'fontSize',
                 },
                 {
-                  label: 'Screen Five',
-                  description: 'Screen Five',
+                  label: 'Theme',
+                  description: 'Theme',
                   completed: false,
+                  currentStep: view === 'theme',
+                },
+                {
+                  label: 'Accessibility',
+                  description: 'Accessibility',
+                  completed: false,
+                  currentStep: view === 'accessibility',
+                },
+                {
+                  label: 'Complete',
+                  description: 'Complete',
+                  completed: false,
+                  currentStep: view === 'complete',
                 },
               ]}
             />
           )}
           {renderedView}
-        </React.Fragment>
+        </Container>
       }
       rightChildren={null}
     />

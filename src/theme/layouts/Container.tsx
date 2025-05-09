@@ -24,6 +24,10 @@ interface ContainerProps {
   alignItems?: AlignItems;
   justifyContent?: JustifyContent;
   gap?: string;
+  gridTemplateColumns?: string;
+  gridTemplateRows?: string;
+  gridTemplateAreas?: string;
+  gridTemplate?: string;
   padding?: string;
   margin?: string;
   width?: string | number;
@@ -61,6 +65,10 @@ export const Container: React.FC<ContainerProps> = ({
   alignItems = 'stretch',
   justifyContent = 'start',
   gap,
+  gridTemplateColumns,
+  gridTemplateRows,
+  gridTemplateAreas,
+  gridTemplate,
   padding,
   margin,
   width,
@@ -119,6 +127,10 @@ export const Container: React.FC<ContainerProps> = ({
     padding,
     margin,
     gap,
+    gridTemplateColumns,
+    gridTemplateRows,
+    gridTemplateAreas,
+    gridTemplate,
     ...getSizeStyles(size),
     ...style,
   };

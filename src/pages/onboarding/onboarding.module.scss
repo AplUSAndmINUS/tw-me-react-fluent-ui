@@ -1,0 +1,16 @@
+.fade-transition {
+  opacity: 1;
+  transition: opacity 0.3s;
+}
+.fade-transition.fadingOut {
+  opacity: 0;
+}
+.fade-transition.fadingIn {
+  opacity: 0;
+  animation: fadeIn 0.3s forwards;
+}
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}

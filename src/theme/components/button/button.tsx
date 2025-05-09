@@ -151,6 +151,13 @@ export const FluentButton: React.FC<ButtonProps> = ({
     }
   };
 
+  const getShadow = () => {
+    if (isOutlined) {
+      return '0 0 0 1px rgba(0, 0, 0, 0.2)';
+    }
+    return '0 2px 4px rgba(0,0,0,0.08)';
+  };
+
   const getTransform = () => {
     if (rotate !== 0) {
       return `rotate(${rotate}deg)`;
@@ -204,6 +211,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
       border: getBorderStyle(),
       transition: 'all 0.2s ease-in-out',
       fontFamily: theme.typography.fonts.medium.fontFamily,
+      boxShadow: getShadow(),
       fontSize: getFontSize(),
       transform: getTransform(),
       padding: getPadding(),

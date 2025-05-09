@@ -4,6 +4,15 @@ import {
   buttonStyleSteps,
 } from './onboarding-animation/constants';
 
+// Theme
+import { IExtendedTheme } from '../../theme/theme';
+
+// Props for onboarding content screens
+export interface OnboardingContentScreenProps {
+  theme: IExtendedTheme;
+  setViewWithTransition: (view: string) => void;
+}
+
 // Animation steps array
 export type AnimationStep =
   | ({ type: 'wait'; duration: number } & { pauseAfterStep?: number })

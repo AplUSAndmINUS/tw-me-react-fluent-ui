@@ -14,6 +14,8 @@ interface UserPreferences {
   isOnboarded: boolean;
   layoutPreference: 'left-handed' | 'right-handed';
   readingDirection: 'ltr' | 'rtl';
+  onboardingDoneOrSkipped: boolean;
+  userFirstName: string;
 }
 
 interface UserPreferencesState {
@@ -22,6 +24,8 @@ interface UserPreferencesState {
   resetPreferences: () => void;
   setPreference: (key: keyof UserPreferences, value: any) => void;
   toggleTheme: () => void;
+  setOnboardingDoneOrSkipped: (doneOrSkipped: boolean) => void;
+  setUserFirstName: (firstName: string) => void;
 }
 
 // Convert old fontSize string to scale number
@@ -51,6 +55,8 @@ const defaultPreferences: UserPreferences = {
   isOnboarded: false,
   layoutPreference: 'left-handed',
   readingDirection: 'ltr',
+  onboardingDoneOrSkipped: false,
+  userFirstName: '',
 };
 
 export const useUserPreferencesStore = create<UserPreferencesState>()(
@@ -80,6 +86,20 @@ export const useUserPreferencesStore = create<UserPreferencesState>()(
               state.preferences.themeMode === 'light' ? 'dark' : 'light',
           },
         })),
+      setOnboardingDoneOrSkipped: (doneOrSkipped: boolean) =>
+        set((state) => ({
+          preferences: {
+            ...state.preferences,
+            onboardingDoneOrSkipped: doneOrSkipped,
+          },
+        })),
+      setUserFirstName: (firstName: string) =>
+        set((state) => ({
+          preferences: {
+            ...state.preferences,
+            userFirstName: firstName,
+          },
+        })),
     }),
     {
       name: 'user-preferences',
@@ -102,6 +122,9 @@ export const useUserPreferencesStore = create<UserPreferencesState>()(
               maxFontScale: defaultPreferences.maxFontScale,
               // Remove old property
               fontSize: undefined,
+              onboardingDoneOrSkipped:
+                oldPrefs.onboardingDoneOrSkipped ?? false,
+              userFirstName: oldPrefs.userFirstName ?? '',
             },
           };
         }
