@@ -5,35 +5,63 @@ import FluentButton from '../../../theme/components/button/button';
 import SkipButton from './skip-button';
 
 interface ButtonArrayProps {
-  backButtonText: string;
-  nextButtonText: string;
+  showBackButton?: boolean;
+  showNextButton?: boolean;
+  showSkipButton?: boolean;
+  backButtonText?: string;
+  nextButtonText?: string;
   setViewWithTransition: (view: string) => void;
   skipOnboarding: () => void;
 }
 
 const ButtonArray: React.FC<ButtonArrayProps> = ({
-  backButtonText,
-  nextButtonText,
+  showBackButton = true,
+  showNextButton = true,
+  showSkipButton = true,
+  backButtonText = 'Back',
+  nextButtonText = 'Next',
   setViewWithTransition,
   skipOnboarding,
 }) => {
   return (
-    <Container display='flex' flexDirection='column' alignItems='center'>
-      <Container display='flex' flexDirection='row' alignItems='center'>
-        <FluentButton variant='primary' onClick={() => setViewWithTransition('layout')}>
-          Back: {backButtonText}
-        </FluentButton>
-        <FluentButton
-          variant='primary'
-          onClick={() => setViewWithTransition('layout')}
-        >
-          Next: {nextButtonText}
-        </FluentButton>
+    <Container
+      display='grid'
+      gridTemplateRows='auto auto'
+      gap='1rem'
+      width='50%'
+      margin='0 auto'
+    >
+      <Container
+        display='grid'
+        gridTemplateColumns='1fr 1fr'
+        gap='1rem'
+        width='100%'
+        padding='0'
+      >
+        {showBackButton && (
+          <FluentButton
+            variant='primary'
+            size='large'
+            fullWidth // add fulWidth just to make sure the button is full width of the grid
+            onClick={() => setViewWithTransition('layout')}
+          >
+            back{`: ${backButtonText}`}
+          </FluentButton>
+        )}
+        {showNextButton && (
+          <FluentButton
+            variant='primary'
+            size='large'
+            fullWidth // add fulWidth just to make sure the button is full width of the grid
+            onClick={() => setViewWithTransition('layout')}
+          >
+            next{`: ${nextButtonText}`}
+          </FluentButton>
+        )}
       </Container>
-      <SkipButton skipOnboarding={skipOnboarding} />
+      {showSkipButton && <SkipButton skipOnboarding={skipOnboarding} />}
     </Container>
   );
 };
 
 export default ButtonArray;
-

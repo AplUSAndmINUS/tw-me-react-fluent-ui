@@ -37,6 +37,7 @@ interface ButtonProps extends Omit<IButtonProps, 'size'> {
   rotate?: number;
   text?: string;
   nudged?: boolean;
+  fullWidth?: boolean;
 }
 
 export const FluentButton: React.FC<ButtonProps> = ({
@@ -54,6 +55,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
   isDisabled = false,
   isLoading = false,
   nudged = false,
+  fullWidth = false,
   ...props
 }) => {
   const { theme } = useAppTheme();
@@ -145,7 +147,9 @@ export const FluentButton: React.FC<ButtonProps> = ({
       ? isMobileLandscape
         ? theme.typography.fontSizes.clamp4
         : theme.typography.fontSizes.lg
-      : theme.typography.fonts.medium.fontSize;
+      : fullWidth
+        ? theme.typography.fontSizes.clamp5
+        : theme.typography.fonts.medium.fontSize;
   };
 
   const getPadding = () => {
@@ -206,6 +210,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
       transition: 'all 0.2s ease-in-out',
       fontFamily: theme.typography.fonts.medium.fontFamily,
       boxShadow: getShadow(),
+      width: fullWidth ? '100%' : 'auto',
       fontSize: getFontSize(),
       transform: getTransform(),
       padding: getPadding(),
