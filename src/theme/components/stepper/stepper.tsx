@@ -10,6 +10,7 @@ interface StepperProps {
     label: string;
     description: string;
     completed: boolean;
+    currentStep?: boolean;
   }[];
   currentStep?: number;
 }
@@ -34,7 +35,13 @@ const FluentStepper: React.FC<StepperProps> = ({ steps, currentStep }) => {
         >
           <FluentIcon
             color={theme.palette.themeSecondary}
-            iconName={step.completed ? 'CheckMark' : 'CircleRing'}
+            iconName={
+              step.currentStep
+                ? 'CircleRingFilled'
+                : step.completed
+                  ? 'Checkmark'
+                  : 'CircleRing'
+            }
           />
           <Typography
             textAlign='center'

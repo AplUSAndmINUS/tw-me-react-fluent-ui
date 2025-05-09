@@ -235,7 +235,7 @@ const CSSAnimation: React.FC<{
   return <div className='onboarding-css-animation-container'>{content}</div>;
 };
 
-const OnboardingAnimation: React.FC = () => {
+const OnboardingAnimation: React.FC<{ animationClassName?: string }> = ({ animationClassName }) => {
   console.log('[OnboardingAnimation] MOUNT');
   const didMount = React.useRef(false);
   React.useEffect(() => {
@@ -252,6 +252,7 @@ const OnboardingAnimation: React.FC = () => {
 
   return (
     <ViewportGrid
+      className={animationClassName}
       leftChildren={
         <TypingAnimation
           stage={phase}
