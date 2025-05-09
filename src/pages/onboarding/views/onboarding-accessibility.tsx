@@ -8,8 +8,8 @@ import { OnboardingContentScreenProps } from '../onboarding.types';
 import ButtonArray from '../component/button-array';
 
 const OnboardingAccessibility: React.FC<OnboardingContentScreenProps> = ({
-  theme,
   setViewWithTransition,
+  skipOnboarding,
 }) => {
   return (
     <Container display='flex' flexDirection='column' alignItems='center'>
@@ -17,8 +17,8 @@ const OnboardingAccessibility: React.FC<OnboardingContentScreenProps> = ({
       <ButtonArray
         backButtonText='Theme'
         nextButtonText='Finished!'
-        theme={theme}
         setViewWithTransition={setViewWithTransition}
+        skipOnboarding={skipOnboarding}
       />
     </Container>
   );

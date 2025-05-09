@@ -2,38 +2,35 @@ import React from 'react';
 
 import { Container } from '../../../theme/layouts/Container';
 import FluentButton from '../../../theme/components/button/button';
-import { IExtendedTheme } from '../../../theme/theme';
+import SkipButton from './skip-button';
 
 interface ButtonArrayProps {
   backButtonText: string;
   nextButtonText: string;
-  theme: IExtendedTheme;
   setViewWithTransition: (view: string) => void;
+  skipOnboarding: () => void;
 }
 
 const ButtonArray: React.FC<ButtonArrayProps> = ({
   backButtonText,
   nextButtonText,
-  theme,
   setViewWithTransition,
+  skipOnboarding,
 }) => {
   return (
     <Container display='flex' flexDirection='column' alignItems='center'>
-      <FluentButton variant='primary' onClick={() => setViewWithTransition('layout')}>
-        Back: {backButtonText}
-      </FluentButton>
-      <FluentButton
-        variant='primary'
-        onClick={() => setViewWithTransition('layout')}
-      >
-        Next: {nextButtonText}
-      </FluentButton>
-      <FluentButton
-        variant='error'
-        onClick={() => setViewWithTransition('layout')}
-      >
-        Skip and Go to Homepage
-      </FluentButton>
+      <Container display='flex' flexDirection='row' alignItems='center'>
+        <FluentButton variant='primary' onClick={() => setViewWithTransition('layout')}>
+          Back: {backButtonText}
+        </FluentButton>
+        <FluentButton
+          variant='primary'
+          onClick={() => setViewWithTransition('layout')}
+        >
+          Next: {nextButtonText}
+        </FluentButton>
+      </Container>
+      <SkipButton skipOnboarding={skipOnboarding} />
     </Container>
   );
 };
