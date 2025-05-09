@@ -56,6 +56,12 @@ jobs:
           # Use the full JSON output from az ad sp create-for-rbac --sdk-auth
           creds: ${{ secrets.AZURE_CREDENTIALS }}
 
+      - name: Debug build directory before deploy
+        run: |
+          pwd
+          ls -la
+          ls -la build
+
       - name: Deploy to Azure Web Apps
         run: |
           if [[ "${{ github.ref }}" == "refs/heads/staging" ]]; then
