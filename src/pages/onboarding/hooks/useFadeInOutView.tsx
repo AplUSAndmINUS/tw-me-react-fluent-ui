@@ -114,6 +114,7 @@ export const useFadeInOutView = (
   const [currentView, setCurrentView] = React.useState<ViewType>(initialView || 'welcome');
   const [isFading, setIsFading] = React.useState(false);
   const [showSkip, setShowSkip] = React.useState(false);
+  console.log('currentView', currentView);
 
   const viewComponent = getViewComponent(currentView, setOnboardingDoneOrSkipped);
 
@@ -132,6 +133,7 @@ export const useFadeInOutView = (
   // Auto-advance for certain views
   React.useEffect(() => {
     if (showSkip) return;
+    if (currentView === 'welcome-done') return;
     if (!autoAdvanceViews.includes(currentView)) return;
 
     const fadeTimeout = setTimeout(() => {

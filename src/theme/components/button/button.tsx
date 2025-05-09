@@ -60,6 +60,14 @@ export const FluentButton: React.FC<ButtonProps> = ({
 }) => {
   const { theme } = useAppTheme();
   const isMobileLandscape = useIsMobileLandscape();
+  const [removeNudge, setRemoveNudge] = React.useState(false);
+
+  React.useEffect(() => {
+    if (nudged) {
+      setTimeout(() => setRemoveNudge(true), 500);
+    }
+  }, [nudged]);
+
   const getColorFromVariant = (variant: string) => {
     switch (variant) {
       case 'primary':
@@ -214,23 +222,26 @@ export const FluentButton: React.FC<ButtonProps> = ({
       fontSize: getFontSize(),
       transform: getTransform(),
       padding: getPadding(),
-      animation: nudged ? 'nudgeInKeyframes 0.5s ease-in-out' : 'none',
+      animation:
+        nudged && !removeNudge ? 'nudgeInKeyframes 0.5s ease-in-out' : 'none',
       textTransform: 'lowercase',
       selectors: {
-        ':hover': isOutlined
-          ? {
-              backgroundColor: getColorFromVariant(variant),
-              color:
-                variant === 'warning'
-                  ? theme.palette.black
-                  : theme.palette.white,
-              border: `1px solid ${getColorFromVariant(variant)}`,
-            }
-          : {
-              backgroundColor: getLighterColor(variant),
-              color: theme.palette.black,
-              border: `1px solid ${getLighterColor(variant)}`,
-            },
+        ':hover': {
+          ...(isOutlined
+            ? {
+                backgroundColor: getColorFromVariant(variant),
+                color:
+                  variant === 'warning'
+                    ? theme.palette.black
+                    : theme.palette.white,
+                border: `1px solid ${getColorFromVariant(variant)}`,
+              }
+            : {
+                backgroundColor: getLighterColor(variant),
+                color: theme.palette.black,
+                border: `1px solid ${getLighterColor(variant)}`,
+              }),
+        },
         ':active': {
           backgroundColor:
             theme.themeMode === 'high-contrast'
