@@ -1,7 +1,5 @@
 import React from 'react';
 
-import { useAppTheme } from '../ThemeProvider';
-
 export type ContainerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 export type ContainerType = 'inline-size' | 'size' | 'normal';
 export type DisplayType = 'grid' | 'flex';
@@ -84,7 +82,6 @@ export const Container: React.FC<ContainerProps> = ({
   onMouseEnter,
   onMouseLeave,
 }) => {
-  const { theme } = useAppTheme();
 
   // Get size-based styles
   const getSizeStyles = (size?: ContainerSize): React.CSSProperties => {
