@@ -8,12 +8,17 @@ import FluentStepper from '../../theme/components/stepper/stepper';
 import { Typography } from '../../theme/components/typography/typography';
 import { IExtendedTheme } from '../../theme/theme';
 
-import OnboardingAnimation from './onboarding-animation/onboarding-animation';
+// ONLY for the PROD site while it's being built
+import UnderConstruction from './under-construction/under-construction';
+
+// TODO: commenting out to show "Under construction" view on the PROD site
+// import OnboardingAnimation from './onboarding-animation/onboarding-animation'; 
 
 const handleShowView = (view: string) => {
   switch (view) {
     case 'animation':
-      return <OnboardingAnimation />;
+      // return <OnboardingAnimation />; TODO: uncomment this when going live
+      return <UnderConstruction />;
     case 'screenOne':
       return (theme: IExtendedTheme) => (
         <OnboardingContentScreenOne theme={theme} />

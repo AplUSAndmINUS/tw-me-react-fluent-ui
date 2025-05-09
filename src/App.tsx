@@ -44,7 +44,7 @@ const AppContent: React.FC = () => {
     console.log('Rendering view:', currentView); // Add this debug log
     switch (currentView) {
       case 'home':
-        return <Home />;
+        return <Home isUnderConstruction={true} />;
       case 'about':
         return <About />;
       case 'blog':

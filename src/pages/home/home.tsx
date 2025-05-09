@@ -11,7 +11,58 @@ import { LayoutGrid } from '../../theme/layouts/LayoutGrid';
 import { FluentButton } from '../../theme/components/button/button';
 import { Typography } from '../../theme/components/typography/typography';
 
-const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
+export const UnderConstruction = () => {
+  const { theme } = useAppTheme();
+  const orientation = useDeviceOrientation();
+
+  return (
+    <div>
+      <h1
+        style={{
+          ...theme.typography.fonts.h1,
+          color: theme.palette.neutralLighterAlt,
+          marginBottom: `${orientation === 'mobile-landscape' ? theme.spacing.xxs : theme.spacing.s}`,
+          fontSize: theme.typography.fonts.h1.fontSize,
+          textShadow: theme.typography.textShadows.textBig,
+          opacity: 1,
+        }}
+      >
+        Thanks for visiting!
+      </h1>
+      <h2
+        style={{
+          ...theme.typography.fonts.homeH3,
+          color: theme.palette.neutralLighterAlt,
+          marginBottom: 0,
+          opacity: 1,
+          ...(orientation === 'portrait' && {
+            fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
+          }),
+          ...(orientation === 'square' && {
+            fontSize: 'clamp(2rem, 6cqi, 3rem)',
+          }),
+          ...(orientation === 'mobile-landscape' && {
+            fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
+          }),
+          ...(orientation === 'landscape' && {
+            fontSize: 'clamp(2.5rem, 3cqi, 3.5rem)',
+          }),
+          textTransform: 'none',
+        }}
+      >
+        I'm currently working on this site.
+        <br />
+        Please check back soon, or feel free to click around some parts of the
+        site. <br />
+      </h2>
+    </div>
+  );
+};
+
+const HomeContent: React.FC<{
+  isMobile: boolean;
+  isUnderConstruction: boolean;
+}> = ({ isMobile, isUnderConstruction }) => {
   const { theme, themeMode } = useAppTheme();
   const orientation = useDeviceOrientation();
   const [animateDivider, setAnimateDivider] = React.useState(false);
@@ -24,7 +75,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
   ]);
 
   const tidycalButton = () => {
-    const url = 'https://tidycal.com/terencewaters';
+    const url = 'https://bookings.terencewaters.com';
     window.open(url, '_blank');
   };
 
@@ -138,142 +189,155 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
           }
         `}
       </style>
+      {isUnderConstruction && <UnderConstruction />}
 
-      <Typography variant='h2'
-        style={{
-          ...theme.typography.fonts.homeH3,
-          color: theme.palette.neutralLighterAlt,
-          marginBottom: 0,
-          opacity: 0,
-          transform: 'translateX(-20px)',
-          ...(animateHeader && animationStyles.slideInRight),
-          ...(orientation === 'portrait' && {
-            fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
-          }),
-          ...(orientation === 'square' && {
-            fontSize: 'clamp(2rem, 6cqi, 3rem)',
-          }),
-          ...(orientation === 'mobile-landscape' && {
-            fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
-          }),
-          ...(orientation === 'landscape' && {
-            fontSize: 'clamp(2.5rem, 3cqi, 3.5rem)',
-          }),
-        }}
-      >
-        hi! my name is
-      </Typography>
-      <Typography variant='h1'
-        style={{
-          ...theme.typography.fonts.h1,
-          color: theme.palette.neutralLighterAlt,
-          marginBottom: `${orientation === 'mobile-landscape' ? theme.spacing.xxs : theme.spacing.s}`,
-          fontSize: theme.typography.fonts.h1.fontSize,
-          textShadow: theme.typography.textShadows.textBig,
-          opacity: 0,
-          transform: 'translateX(-20px)',
-          ...(animateHeader && {
-            ...animationStyles.slideInRight,
-            animationDelay: '0.5s',
-          }),
-          ...(orientation === 'portrait' && {
-            fontSize: 'clamp(2.5rem, 8cqi, 4rem)',
-          }),
-          ...(orientation === 'square' && {
-            fontSize: 'clamp(4rem, 12cqi, 6rem)',
-          }),
-          ...(orientation === 'mobile-landscape' && {
-            fontSize: 'clamp(2.5rem, 8cqi, 4rem)',
-          }),
-          ...(orientation === 'landscape' && {
-            fontSize: 'clamp(4rem, 8cqi, 6rem)',
-          }),
-        }}
-      >
-        terence waters
-      </Typography>
-
-      <hr
-        style={{
-          width: '95%',
-          height:
-            orientation === 'portrait' || orientation === 'mobile-landscape'
-              ? '1px'
-              : '2px',
-          color: theme.palette.themePrimary,
-          backgroundColor: theme.palette.themePrimary,
-          margin: 0,
-          opacity: 1,
-          boxShadow: `0 0 1px ${theme.palette.neutralPrimary}`,
-          transform: 'scaleX(0)',
-          transformOrigin: 'left',
-          ...(animateDivider && animationStyles.drawLine),
-        }}
-      />
-
-      <div
-        style={{
-          marginTop: `${orientation === 'mobile-landscape' ? theme.spacing.xxs : theme.spacing.m}`,
-          marginBottom: `${orientation === 'mobile-landscape' ? theme.spacing.xxs : theme.spacing.l}`,
-        }}
-      >
-        <Typography variant='h3'
+      {!isUnderConstruction && (
+        <Typography
+          variant='h2'
           style={{
-            color:
-              themeMode === 'grayscale'
-                ? theme.palette.neutralTertiary
-                : theme.palette.themeSecondary,
             ...theme.typography.fonts.homeH3,
-            lineHeight: theme.typography.lineHeights.tight,
-            fontWeight: theme.typography.fontWeights.extraLight,
-            fontSize: theme.typography.fonts.homeH3.fontSize,
+            color: theme.palette.neutralLighterAlt,
+            marginBottom: 0,
+            opacity: 0,
+            transform: 'translateX(-20px)',
+            ...(animateHeader && animationStyles.slideInRight),
             ...(orientation === 'portrait' && {
-              fontSize: 'clamp(2rem, 4cqi, 3rem)',
+              fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
             }),
             ...(orientation === 'square' && {
               fontSize: 'clamp(2rem, 6cqi, 3rem)',
             }),
             ...(orientation === 'mobile-landscape' && {
-              fontSize: 'clamp(2rem, 4cqi, 3rem)',
+              fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
             }),
             ...(orientation === 'landscape' && {
               fontSize: 'clamp(2.5rem, 3cqi, 3.5rem)',
             }),
           }}
         >
-          <div
-            style={{
-              opacity: 0,
-              transform: 'translateY(-10px)',
-              ...(animateSubHeaderLines[0] && animationStyles.slideInDown),
-            }}
-          >
-            <HighlightText text='ui/ux' /> designer
-          </div>
-          <div
-            style={{
-              opacity: 0,
-              transform: 'translateY(-10px)',
-              ...(animateSubHeaderLines[1] && animationStyles.slideInDown),
-            }}
-          >
-            <HighlightText text='web' /> developer
-          </div>
-          <div
-            style={{
-              opacity: 0,
-              transform: 'translateY(-10px)',
-              ...(animateSubHeaderLines[2] && animationStyles.slideInDown),
-            }}
-          >
-            <HighlightText text='personal' /> trainer
-            <HighlightText text=' & ' /> mentor
-          </div>
+          hi! my name is
         </Typography>
-      </div>
-      <FluentButton
-        variant='primary'
-        onClick={tidycalButton}
+      )}
+      {!isUnderConstruction && (
+        <Typography
+          variant='h1'
+          style={{
+            ...theme.typography.fonts.h1,
+            color: theme.palette.neutralLighterAlt,
+            marginBottom: `${orientation === 'mobile-landscape' ? theme.spacing.xxs : theme.spacing.s}`,
+            fontSize: theme.typography.fonts.h1.fontSize,
+            textShadow: theme.typography.textShadows.textBig,
+            opacity: 0,
+            transform: 'translateX(-20px)',
+            ...(animateHeader && {
+              ...animationStyles.slideInRight,
+              animationDelay: '0.5s',
+            }),
+            ...(orientation === 'portrait' && {
+              fontSize: 'clamp(2.5rem, 8cqi, 4rem)',
+            }),
+            ...(orientation === 'square' && {
+              fontSize: 'clamp(4rem, 12cqi, 6rem)',
+            }),
+            ...(orientation === 'mobile-landscape' && {
+              fontSize: 'clamp(2.5rem, 8cqi, 4rem)',
+            }),
+            ...(orientation === 'landscape' && {
+              fontSize: 'clamp(4rem, 8cqi, 6rem)',
+            }),
+          }}
+        >
+          terence waters
+        </Typography>
+      )}
+
+      {!isUnderConstruction && (
+        <hr
+          style={{
+            width: '95%',
+            height:
+              orientation === 'portrait' || orientation === 'mobile-landscape'
+                ? '1px'
+                : '2px',
+            color: theme.palette.themePrimary,
+            backgroundColor: theme.palette.themePrimary,
+            margin: 0,
+            opacity: 1,
+            boxShadow: `0 0 1px ${theme.palette.neutralPrimary}`,
+            transform: 'scaleX(0)',
+            transformOrigin: 'left',
+            ...(animateDivider && animationStyles.drawLine),
+          }}
+        />
+      )}
+
+      {!isUnderConstruction && (
+        <div
+          style={{
+            marginTop: `${orientation === 'mobile-landscape' ? theme.spacing.xxs : theme.spacing.m}`,
+            marginBottom: `${orientation === 'mobile-landscape' ? theme.spacing.xxs : theme.spacing.l}`,
+          }}
+        >
+          <Typography
+            variant='h3'
+            style={{
+              color:
+                themeMode === 'grayscale'
+                  ? theme.palette.neutralTertiary
+                  : theme.palette.themeSecondary,
+              ...theme.typography.fonts.homeH3,
+              lineHeight: theme.typography.lineHeights.tight,
+              fontWeight: theme.typography.fontWeights.extraLight,
+              fontSize: theme.typography.fonts.homeH3.fontSize,
+              ...(orientation === 'portrait' && {
+                fontSize: 'clamp(2rem, 4cqi, 3rem)',
+              }),
+              ...(orientation === 'square' && {
+                fontSize: 'clamp(2rem, 6cqi, 3rem)',
+              }),
+              ...(orientation === 'mobile-landscape' && {
+                fontSize: 'clamp(2rem, 4cqi, 3rem)',
+              }),
+              ...(orientation === 'landscape' && {
+                fontSize: 'clamp(2.5rem, 3cqi, 3.5rem)',
+              }),
+            }}
+          >
+            <div
+              style={{
+                opacity: 0,
+                transform: 'translateY(-10px)',
+                ...(animateSubHeaderLines[0] && animationStyles.slideInDown),
+              }}
+            >
+              <HighlightText text='ui/ux' /> designer
+            </div>
+            <div
+              style={{
+                opacity: 0,
+                transform: 'translateY(-10px)',
+                ...(animateSubHeaderLines[1] && animationStyles.slideInDown),
+              }}
+            >
+              <HighlightText text='web' /> developer
+            </div>
+            <div
+              style={{
+                opacity: 0,
+                transform: 'translateY(-10px)',
+                ...(animateSubHeaderLines[2] && animationStyles.slideInDown),
+              }}
+            >
+              <HighlightText text='personal' /> trainer
+              <HighlightText text=' & ' /> mentor
+            </div>
+          </Typography>
+        </div>
+      )}
+      {!isUnderConstruction && (
+        <FluentButton
+          variant='primary'
+          onClick={tidycalButton}
         style={{
           width: '100%',
           opacity: 0,
@@ -297,13 +361,16 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
           }),
         }}
       >
-        Hire me!
-      </FluentButton>
+          Hire me!
+        </FluentButton>
+      )}
     </LayoutGrid>
   );
 };
 
-export const Home: React.FC = () => {
+export const Home: React.FC<{ isUnderConstruction?: boolean }> = ({
+  isUnderConstruction = false,
+}) => {
   const { preferences } = useUserPreferencesStore();
   const isMobile = useIsMobile();
   const [isLoading, setIsLoading] = React.useState(true);
@@ -318,8 +385,18 @@ export const Home: React.FC = () => {
 
   return (
     <ViewportGrid
-      leftChildren={<HomeContent isMobile={isMobile} />}
-      rightChildren={<HomeContent isMobile={isMobile} />}
+      leftChildren={
+        <HomeContent
+          isMobile={isMobile}
+          isUnderConstruction={isUnderConstruction}
+        />
+      }
+      rightChildren={
+        <HomeContent
+          isMobile={isMobile}
+          isUnderConstruction={isUnderConstruction}
+        />
+      }
       isHomePage={true}
       respectLayoutPreference={true}
       backgroundImage={preferences.backgroundImage as 'one' | 'two'}

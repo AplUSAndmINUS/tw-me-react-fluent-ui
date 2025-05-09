@@ -1,12 +1,13 @@
 import React from 'react';
 
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
+import { UnderConstruction } from '../home/home';
 
 export const Music: React.FC = () => {
   return (
     <ViewportGrid
-      leftChildren={<div>Left Content</div>}
-      rightChildren={<div>This is my Music Page!</div>}
+      leftChildren={<div>This is my Music Page!</div>}
+      rightChildren={<UnderConstruction />}
     />
   );
 };
