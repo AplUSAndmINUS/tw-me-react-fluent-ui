@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { useAppTheme } from '../../ThemeProvider';
 import { useHoverState } from '../../hooks/useHoverState';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
-import { ROUTE_PATHS } from '../../../routing/routes';
+import { ROUTES } from '../../../routing/constants';
 
 interface NavigationButtonsProps {
   onSettingsClick: () => void;
@@ -31,10 +31,13 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
   const [isSettingsHovered, settingsHoverProps] = useHoverState();
   const [isMenuHovered, menuHoverProps] = useHoverState();
 
+  const homePath = ROUTES.find((route) => route.name === 'home')?.path;
+  const normalizedHomePath = homePath === '' ? '/' : `/${homePath}`;
+
   const getButtonColor = () => {
     if (
-      (location === ROUTE_PATHS.home ||
-        (isMobileLandscape && location !== ROUTE_PATHS.onboarding)) &&
+      (location === normalizedHomePath ||
+        (isMobileLandscape && location !== normalizedHomePath)) &&
       !isMenuOpen &&
       !isSettingsOpen
     ) {
@@ -65,7 +68,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       padding: theme.spacing.s,
       color:
         theme.themeMode === 'high-contrast' ||
-        location === ROUTE_PATHS.home ||
+        location === normalizedHomePath ||
         isMobileLandscape
           ? theme.palette.white
           : theme.palette.neutralPrimary,
@@ -99,8 +102,8 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       letterSpacing: theme.typography.letterSpacing.tight,
       fontWeight: theme.typography.fontWeights.semiBold,
       color:
-        (location === ROUTE_PATHS.home ||
-          (isMobileLandscape && location !== ROUTE_PATHS.onboarding)) &&
+        (location === normalizedHomePath ||
+          (isMobileLandscape && location !== normalizedHomePath)) &&
         !isMenuOpen &&
         !isSettingsOpen
           ? theme.palette.white

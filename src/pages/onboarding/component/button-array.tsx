@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Container } from '../../../theme/layouts/Container';
 import FluentButton from '../../../theme/components/button/button';
 import SkipButton from './skip-button';
-import { ROUTE_PATHS } from '../../../routing/routes';
+import { ROUTES } from '../../../routing/constants';
 
 interface ButtonArrayProps {
   showBackButton?: boolean;
@@ -19,39 +19,44 @@ interface ButtonArrayProps {
   onSkip?: () => void;
 }
 
-const getNextRoute = (current: string) => {
-  switch (current) {
-    case 'welcome':
-      return ROUTE_PATHS.onboardingName;
-    case 'name':
-      return ROUTE_PATHS.onboardingLayout;
-    case 'layout':
-      return ROUTE_PATHS.onboardingFontSize;
-    case 'font-size':
-      return ROUTE_PATHS.onboardingTheme;
-    case 'theme':
-      return ROUTE_PATHS.onboardingAccessibility;
-    case 'accessibility':
-      return ROUTE_PATHS.onboardingComplete;
-    default:
-      return ROUTE_PATHS.onboardingName;
-  }
-};
+const onboardingRoutes = ROUTES.filter((route) => route.name === 'onboarding');
+console.log('onboarding', onboardingRoutes);
 
+// TODO: This is a temporary function to get the previous route
 const getPreviousRoute = (current: string) => {
   switch (current) {
     case 'layout':
-      return ROUTE_PATHS.onboardingName;
+      return 'name';
     case 'font-size':
-      return ROUTE_PATHS.onboardingLayout;
+      return 'layout';
     case 'theme':
-      return ROUTE_PATHS.onboardingFontSize;
+      return 'font-size';
     case 'accessibility':
-      return ROUTE_PATHS.onboardingTheme;
+      return 'theme';
     case 'complete':
-      return ROUTE_PATHS.onboardingAccessibility;
+      return 'accessibility';
     default:
-      return ROUTE_PATHS.onboardingName;
+      return 'name';
+  }
+};
+
+// TODO: This is a temporary function to get the next route
+const getNextRoute = (current: string) => {
+  switch (current) {
+    case 'welcome':
+      return 'welcome';
+    case 'name':
+      return 'name';
+    case 'layout':
+      return 'layout';
+    case 'font-size':
+      return 'font-size';
+    case 'theme':
+      return 'theme';
+    case 'accessibility':
+      return 'accessibility';
+    default:
+      return 'name';
   }
 };
 
@@ -125,7 +130,14 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
       {showSkipButton && (
         <SkipButton
           skipOnboarding={
-            onSkip ? onSkip : () => navigate(ROUTE_PATHS.onboardingSkip)
+            onSkip
+              ? onSkip
+              : () =>
+                  navigate(
+                    onboardingRoutes?.find(
+                      (child) => child.name === 'onboarding-skip'
+                    )?.path ?? ''
+                  )
           }
         />
       )}
@@ -134,7 +146,7 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
           variant='primary'
           fullWidth
           size='large'
-          onClick={() => navigate(ROUTE_PATHS.home)}
+          onClick={() => navigate('/')}
         >
           Go to Homepage
         </FluentButton>

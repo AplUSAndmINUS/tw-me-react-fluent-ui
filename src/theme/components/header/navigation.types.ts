@@ -1,10 +1,9 @@
-import { View } from '../../../store/store-specs/navigationStore';
 import { FluentIconProps } from '../fluent-icon/fluent-icon';
 
 export interface NavItem {
   label: string;
   path: string;
-  view: View;
+  view: string; 
   icon: React.ReactElement<FluentIconProps>;
   iconName: string;
 }

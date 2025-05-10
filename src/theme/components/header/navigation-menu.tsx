@@ -1,17 +1,15 @@
 // src/theme/components/navigation/NavigationMenu.tsx
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
+
 import { useAppTheme } from '../../ThemeProvider';
-import {
-  useNavigationStore,
-  View,
-} from '../../../store/store-specs/navigationStore';
 import { useMultiHoverState } from '../../hooks/useHoverState';
 import { LayoutGrid } from '../../layouts/LayoutGrid';
 import { NavigationItem } from './navigation-item';
 import { SocialLinks } from './social-links';
 import ModalTitle from './navigation-modal-title';
-import { navItems } from './navigation.config';
 import LinktreeLogo from '../../../assets/svgs/LinktreeLogo';
+import { ROUTES } from '../../../routing/constants';
 
 interface NavigationMenuProps {
   onClose: () => void;
@@ -19,10 +17,10 @@ interface NavigationMenuProps {
 
 export const NavigationMenu: React.FC<NavigationMenuProps> = ({ onClose }) => {
   const { layoutPreference } = useAppTheme();
-  const { navigateToView } = useNavigationStore();
   const isLeftHanded = layoutPreference === 'left-handed';
   const { isHovered: isNavHovered, getHoverProps: getNavHoverProps } =
     useMultiHoverState();
+  const navigate = useNavigate();
 
   const styles = {
     root: {
@@ -40,8 +38,8 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ onClose }) => {
     },
   };
 
-  const handleNavigation = (view: View) => {
-    navigateToView(view);
+  const handleNavigation = (path: string) => {
+    navigate(path);
     onClose();
   };
 
@@ -58,13 +56,13 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ onClose }) => {
           margin={0}
           width='100%'
         >
-          {navItems.map((item) => (
+          {ROUTES.map((item) => (
             <NavigationItem
               key={item.path}
-              item={item}
               isHovered={isNavHovered(item.path)}
               getHoverProps={getNavHoverProps}
-              onClick={() => handleNavigation(item.view)}
+              onClick={() => handleNavigation(item.path)}
+              route={item}
             />
           ))}
           <a

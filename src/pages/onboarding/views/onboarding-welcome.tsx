@@ -4,7 +4,7 @@ import {
   useUserPreferencesStore,
   UserPreferencesState,
 } from '../../../store/store-specs/userPreferencesStore';
-import { ROUTE_PATHS } from '../../../routing/routes';
+import { ROUTES } from '../../../routing/constants';
 
 // Components
 import { Container } from '../../../theme/layouts/Container';
@@ -23,9 +23,11 @@ const OnboardingWelcome: React.FC = () => {
   const { onboardingDoneOrSkipped } = useUserPreferencesStore(
     (state: UserPreferencesState) => state.preferences
   );
+  const homePath = ROUTES.find((child) => child.name === 'home')?.path ?? '';
+  const normalizedHomePath = homePath === '' ? '/' : `/${homePath}`;
 
   if (onboardingDoneOrSkipped) {
-    navigate(ROUTE_PATHS.home, { replace: true });
+    navigate(normalizedHomePath, { replace: true });
   }
 
   React.useEffect(() => {
@@ -48,13 +50,15 @@ const OnboardingWelcome: React.FC = () => {
       }
       if (view === 'welcome-done') {
         setTimeout(() => {
-          navigate(ROUTE_PATHS.home, { replace: true });
+          navigate(normalizedHomePath, {
+            replace: true,
+          });
         }, 2500);
       }
     };
 
     handleFadeInOut();
-  }, [view, navigate]);
+  }, [view, navigate, normalizedHomePath]);
 
   const fadeStyle = {
     opacity: isFading ? 0 : 1,

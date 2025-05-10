@@ -17,7 +17,7 @@
 // // Styles & Hooks
 // import './onboarding.module.scss';
 // import { useFadeInOutView, ViewType } from './hooks/useFadeInOutView';
-// import { ROUTE_PATHS } from '@/routing/routes';
+// import { ROUTE_PATHS } from '@/routing/route-helpers';
 
 // console.log('Onboarding render');
 

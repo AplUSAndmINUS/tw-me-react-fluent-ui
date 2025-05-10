@@ -1,8 +1,8 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import { initializeIcons } from '@fluentui/font-icons-mdl2';
 
 import { useUserPreferencesStore } from '../store/store-specs/userPreferencesStore';
-import { useNavigationStore } from '../store/store-specs/navigationStore';
 
 import {
   ThemeContextType,
@@ -47,13 +47,12 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   // console.log('[ThemeProvider] MOUNT');
   const { preferences, setPreference, toggleTheme } = useUserPreferencesStore();
-  const { currentView } = useNavigationStore();
   const themeMode = preferences.themeMode;
   const [theme, setTheme] = React.useState(themeMap[themeMode]);
   const [previousTheme, setPreviousTheme] = React.useState<ThemeMode | null>(
     null
   );
-
+  const currentView = useLocation().pathname;
   // New state for reading direction and layout preferences
   const [readingDirection, setReadingDirection] =
     React.useState<ReadingDirection>('ltr');
