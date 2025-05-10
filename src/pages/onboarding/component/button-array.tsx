@@ -3,7 +3,6 @@ import React from 'react';
 import { Container } from '../../../theme/layouts/Container';
 import FluentButton from '../../../theme/components/button/button';
 import SkipButton from './skip-button';
-import { useNavigationStore } from '../../../store/store-specs/navigationStore';
 
 interface ButtonArrayProps {
   showBackButton?: boolean;
@@ -32,8 +31,6 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
   const visibleButtons = [showBackButton, showNextButton].filter(
     Boolean
   ).length;
-
-  const navigate = useNavigationStore().navigateTo;
 
   const getNextView = (current: string) => {
     switch (current) {

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
-import axios from 'axios';
+
+import type { PostTypeKey } from './apiStore';
 
 interface Post {
   id: string;
@@ -9,41 +10,47 @@ interface Post {
 }
 
 interface ContentState {
-  posts: Record<string, Post>;
+  blogPosts: Record<string, Post>;
+  artworkPosts: Record<string, Post>;
+  musicPosts: Record<string, Post>;
+  portfolioPosts: Record<string, Post>;
+  githubPosts: Record<string, Post>;
+  events: Record<string, Post>;
+  books: Record<string, Post>;
+  contactMeForm: Record<string, Post>;
   isLoading: boolean;
   error: string | null;
   fetchPost: (postId: string) => Promise<void>;
   fetchPosts: (page: number) => Promise<void>;
+  setPost: (postType: PostTypeKey, postId: string, post: Post) => void;
+  setPosts: (postType: PostTypeKey, posts: Record<string, Post>) => void;
 }
 
 export const useContentStore = create<ContentState>((set) => ({
-  posts: {},
+  blogPosts: {},
+  artworkPosts: {},
+  musicPosts: {},
+  portfolioPosts: {},
+  githubPosts: {},
+  events: {},
+  books: {},
+  contactMeForm: {},
   isLoading: false,
   error: null,
 
-  fetchPost: async (postId) => {
-    set({ isLoading: true, error: null });
-    try {
-      const response = await axios.get(`/api/posts/${postId}`);
-      set((state) => ({
-        posts: { ...state.posts, [postId]: response.data },
-        isLoading: false,
-      }));
-    } catch (error) {
-      set({ error: 'Failed to fetch post', isLoading: false });
-    }
+  // These are now no-ops or can be removed, since fetching is handled by apiStore
+  fetchPost: async (_postId) => {},
+  fetchPosts: async (_page) => {},
+
+  setPost: (postType, postId, post) => {
+    set((state) => ({
+      [postType]: { ...state[postType], [postId]: post },
+    }));
   },
 
-  fetchPosts: async (page) => {
-    set({ isLoading: true, error: null });
-    try {
-      const response = await axios.get(`/api/posts?page=${page}`);
-      set((state) => ({
-        posts: { ...state.posts, ...response.data },
-        isLoading: false,
-      }));
-    } catch (error) {
-      set({ error: 'Failed to fetch posts', isLoading: false });
-    }
+  setPosts: (postType, posts) => {
+    set((state) => ({
+      [postType]: { ...state[postType], ...posts },
+    }));
   },
 }));

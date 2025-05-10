@@ -1,5 +1,6 @@
 // src/theme/components/navigation/NavigationBar.tsx
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 
 import { useAppTheme } from '../../ThemeProvider';
 import { useMobileScroll } from '../../hooks/useMobileScroll';
@@ -7,7 +8,7 @@ import { NavigationButtons } from './navigation-buttons';
 import { createTypographyStyles } from './settings/fontsize-settings';
 import { LayoutGrid } from '../../layouts/LayoutGrid';
 import { useDeviceOrientation } from '../../hooks/useMediaQuery';
-import { useNavigationStore } from '../../../store/store-specs/navigationStore';
+// import { useNavigationStore } from '../../../store/store-specs/navigationStore';
 
 interface NavigationBarProps {
   onSettingsClick: () => void;
@@ -29,7 +30,8 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
   const isMobileLandscape = useDeviceOrientation() === 'mobile-landscape';
   const isScrolledPast = useMobileScroll();
   const typographyStyles = createTypographyStyles(theme);
-  const currentView = useNavigationStore((state) => state.currentView);
+  const currentView = useLocation().pathname;
+  // const currentView = useNavigationStore((state) => state.currentView);
 
   const pageTitleStyles = {
     ...typographyStyles.pageTitle,

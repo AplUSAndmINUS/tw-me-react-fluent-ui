@@ -1,17 +1,27 @@
+import React from 'react';
 import { createBrowserRouter as Router } from 'react-router-dom';
+import ProgressBar from '../theme/components/progress-bar/progress-bar';
 
 import { Onboarding } from '../pages/onboarding/onboarding';
 import Home from '../pages/home/home';
-import About from '../pages/about/about';
 import NotFound from '../pages/404/404';
-import Blog from '../pages/blog/blog';
 import ContactMe from '../pages/contact-me/contact-me';
 import Books from '../pages/books/books';
 import Events from '../pages/events/events';
 import GitHub from '../pages/github/github';
 import Music from '../pages/music/music';
 import Portfolio from '../pages/portfolio/portfolio';
-import ContentPost from '@/pages/content-post/content-post';
+import ContentPost from '../pages/content-post/content-post';
+
+// Lazy-load About and Blog
+const About = React.lazy(() => import('../pages/about/about'));
+const Blog = React.lazy(() => import('../pages/blog/blog'));
+
+const Loading = ({ children }: { children: React.ReactNode }) => (
+  <React.Suspense fallback={<ProgressBar label='Loading...' description='Loading...' />}>
+    {children}
+  </React.Suspense>
+);
 
 export const router = Router([
   {
@@ -20,11 +30,11 @@ export const router = Router([
   },
   {
     path: '/about',
-    element: <About />,
+    element: <Loading>{<About />}</Loading>,
   },
   {
     path: '/blog',
-    element: <Blog />,
+    element: <Loading>{<Blog />}</Loading>,
     children: [
       {
         path: '/blog/:id',
@@ -34,11 +44,11 @@ export const router = Router([
   },
   {
     path: '/contact-me',
-    element: <ContactMe />,
+    element: <Loading>{<ContactMe />}</Loading>,
   },
   {
     path: '/my-books',
-    element: <Books />,
+    element: <Loading>{<Books />}</Loading>,
     children: [
       {
         path: '/my-books/:id',
@@ -48,11 +58,11 @@ export const router = Router([
   },
   {
     path: '/events',
-    element: <Events />,
+    element: <Loading>{<Events />}</Loading>,
   },
   {
     path: '/github',
-    element: <GitHub />,
+    element: <Loading>{<GitHub />}</Loading>,
     children: [
       {
         path: '/github/:id',
@@ -62,7 +72,7 @@ export const router = Router([
   },
   {
     path: '/music',
-    element: <Music />,
+    element: <Loading>{<Music />}</Loading>,
     children: [
       {
         path: '/music/:id',
@@ -72,7 +82,7 @@ export const router = Router([
   },
   {
     path: '/portfolio',
-    element: <Portfolio />,
+    element: <Loading>{<Portfolio />}</Loading>,
     children: [
       {
         path: '/portfolio/:id',
@@ -82,10 +92,10 @@ export const router = Router([
   },
   {
     path: '/onboarding',
-    element: <Onboarding />,
+    element: <Loading>{<Onboarding />}</Loading>,
   },
   {
     path: '*',
-    element: <NotFound />,
+    element: <Loading>{<NotFound />}</Loading>,
   },
 ]);
