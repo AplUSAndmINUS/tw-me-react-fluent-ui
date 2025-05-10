@@ -1,8 +1,5 @@
 import React from 'react';
 
-// Hooks
-import { useAppTheme } from '../../../theme/ThemeProvider';
-
 // Components
 import OnboardingName from '../views/onboarding-name';
 import OnboardingLayout from '../views/onboarding-layout';

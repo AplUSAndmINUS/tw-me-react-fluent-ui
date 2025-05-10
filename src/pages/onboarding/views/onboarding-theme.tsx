@@ -2,7 +2,7 @@ import React from 'react';
 
 // Theme
 import { Container } from '../../../theme/layouts/Container';
-import { H1styles, H3styles } from '../component/typography';
+import { H1styles } from '../component/typography';
 
 // Types
 import { OnboardingContentScreenProps } from '../onboarding.types';

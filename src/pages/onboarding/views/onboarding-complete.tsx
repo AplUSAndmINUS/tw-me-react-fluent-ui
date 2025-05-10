@@ -20,7 +20,7 @@ const OnboardingComplete: React.FC<OnboardingContentScreenProps> = ({
       />
       <H3styles text="let's dive in!" textBold marginBottom='1.5rem' />
       <H5styles
-        text='(you can always make changes by clicking on the "settings" gear next to the top menu button)'
+        text='(you can always make changes by clicking on the "sehttings" gear next to the top menu button)'
         marginBottom='1rem'
       />
       <ButtonArray
