@@ -11,12 +11,6 @@ import { useUserPreferencesStore } from '../../store/store-specs/userPreferences
 // Views
 import OnboardingAnimation from './onboarding-animation/onboarding-animation';
 import OnboardingWelcome from './views/onboarding-welcome';
-import OnboardingName from './views/onboarding-name';
-import OnboardingLayout from './views/onboarding-layout';
-import OnboardingFontSize from './views/onboarding-fontsize';
-import OnboardingTheme from './views/onboarding-theme';
-import OnboardingAccessibility from './views/onboarding-accessibility';
-import OnboardingComplete from './views/onboarding-complete';
 import SkipView from './views/onboarding-skip';
 
 // Styles & Hooks
@@ -24,10 +18,10 @@ import './onboarding.module.scss';
 import { useFadeInOutView, ViewType } from './hooks/useFadeInOutView';
 
 export const Onboarding: React.FC = () => {
-  const { onboardingDoneOrSkipped, userFirstName } = useUserPreferencesStore(
-    (state) => state.preferences
-  );
-  const { setOnboardingDoneOrSkipped, setUserFirstName } =
+  // const { onboardingDoneOrSkipped, userFirstName } = useUserPreferencesStore(
+  //   (state) => state.preferences
+  // );
+  const { setOnboardingDoneOrSkipped } =
     useUserPreferencesStore();
 
   const handleSkipOnboarding = () => {
