@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { useAppTheme } from '../../theme/ThemeProvider';
 import {
@@ -10,6 +11,8 @@ import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import { LayoutGrid } from '../../theme/layouts/LayoutGrid';
 import { FluentButton } from '../../theme/components/button/button';
 import { Typography } from '../../theme/components/typography/typography';
+import { ProgressBar } from '../../theme/components/progress-bar/progress-bar';
+import { ROUTES } from '../../routing/constants';
 
 const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
   const { theme, themeMode } = useAppTheme();
@@ -23,8 +26,9 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
     false,
   ]);
 
-  const tidycalButton = () => {
-    const url = 'https://tidycal.com/terencewaters';
+  const bookingsButton = () => {
+    const url =
+      'https://outlook.office.com/owa/calendar/Bookings@terencewaters.com/bookings/';
     window.open(url, '_blank');
   };
 
@@ -139,7 +143,8 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
         `}
       </style>
 
-      <Typography variant='h2'
+      <Typography
+        variant='h2'
         style={{
           ...theme.typography.fonts.homeH3,
           color: theme.palette.neutralLighterAlt,
@@ -163,7 +168,8 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
       >
         hi! my name is
       </Typography>
-      <Typography variant='h1'
+      <Typography
+        variant='h1'
         style={{
           ...theme.typography.fonts.h1,
           color: theme.palette.neutralLighterAlt,
@@ -217,7 +223,8 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
           marginBottom: `${orientation === 'mobile-landscape' ? theme.spacing.xxs : theme.spacing.l}`,
         }}
       >
-        <Typography variant='h3'
+        <Typography
+          variant='h3'
           style={{
             color:
               themeMode === 'grayscale'
@@ -273,7 +280,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
       </div>
       <FluentButton
         variant='primary'
-        onClick={tidycalButton}
+        onClick={bookingsButton}
         style={{
           width: '100%',
           opacity: 0,
@@ -302,18 +309,34 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
     </LayoutGrid>
   );
 };
-
 export const Home: React.FC = () => {
-  const { preferences } = useUserPreferencesStore();
+  const { backgroundImage, onboardingDoneOrSkipped } = useUserPreferencesStore(
+    (state) => state.preferences
+  );
+  const { setOnboardingDoneOrSkipped } = useUserPreferencesStore();
   const isMobile = useIsMobile();
   const [isLoading, setIsLoading] = React.useState(true);
+  const navigate = useNavigate();
 
   React.useEffect(() => {
-    setIsLoading(false);
-  }, []);
+    // setting the onboarding to false each time for troubleshooting for now: TODO: remove
+    setOnboardingDoneOrSkipped(false);
+    // to be used later for loading
+    if (!onboardingDoneOrSkipped) {
+      setIsLoading(false);
+      // const onboardingPath = ROUTES.find(
+      //   (route) => route.name === 'onboarding'
+      // )?.path;
+
+      // console.log('onboardingPath', onboardingPath);
+      // if (onboardingPath) {
+        navigate('/onboarding');
+      // }
+    }
+  }, [navigate, onboardingDoneOrSkipped, setOnboardingDoneOrSkipped]);
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <ProgressBar label='Loading...' description='Loading...' />;
   }
 
   return (
@@ -322,7 +345,7 @@ export const Home: React.FC = () => {
       rightChildren={<HomeContent isMobile={isMobile} />}
       isHomePage={true}
       respectLayoutPreference={true}
-      backgroundImage={preferences.backgroundImage as 'one' | 'two'}
+      backgroundImage={backgroundImage as 'one' | 'two'}
     />
   );
 };

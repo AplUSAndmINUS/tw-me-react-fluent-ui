@@ -12,7 +12,7 @@ import OnboardingFontSize from '../pages/onboarding/views/onboarding-fontsize';
 import OnboardingTheme from '../pages/onboarding/views/onboarding-theme';
 import OnboardingAccessibility from '../pages/onboarding/views/onboarding-accessibility';
 import OnboardingComplete from '../pages/onboarding/views/onboarding-complete';
-import SkipView from '../pages/onboarding/views/onboarding-skip';
+import OnboardingSkip from '../pages/onboarding/views/onboarding-skip';
 
 // CSS Transition
 import InitialLayout from '../theme/layouts/InitialLayout';
@@ -149,7 +149,7 @@ const routes: RouteObject[] = [
           },
           {
             path: 'skip',
-            element: <SkipView />,
+            element: <OnboardingSkip />,
           },
         ],
       },

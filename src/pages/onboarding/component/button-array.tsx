@@ -22,42 +22,28 @@ interface ButtonArrayProps {
 const onboardingRoutes = ROUTES.filter((route) => route.name === 'onboarding');
 console.log('onboarding', onboardingRoutes);
 
-// TODO: This is a temporary function to get the previous route
-const getPreviousRoute = (current: string) => {
-  switch (current) {
-    case 'layout':
-      return 'name';
-    case 'font-size':
-      return 'layout';
-    case 'theme':
-      return 'font-size';
-    case 'accessibility':
-      return 'theme';
-    case 'complete':
-      return 'accessibility';
-    default:
-      return 'name';
-  }
+const stepOrder = [
+  'welcome',
+  'name',
+  'layout',
+  'font-size',
+  'theme',
+  'accessibility',
+  'complete',
+];
+
+const getStepPath = (step: string) => `/onboarding/${step}`;
+
+const previousStep = (current: string) => {
+  const currentStep = stepOrder.findIndex((step) => current.includes(step));
+  return currentStep > 0 ? getStepPath(stepOrder[currentStep - 1]) : null;
 };
 
-// TODO: This is a temporary function to get the next route
-const getNextRoute = (current: string) => {
-  switch (current) {
-    case 'welcome':
-      return 'welcome';
-    case 'name':
-      return 'name';
-    case 'layout':
-      return 'layout';
-    case 'font-size':
-      return 'font-size';
-    case 'theme':
-      return 'theme';
-    case 'accessibility':
-      return 'accessibility';
-    default:
-      return 'name';
-  }
+const nextStep = (current: string) => {
+  const currentStep = stepOrder.findIndex((step) => current.includes(step));
+  return currentStep < stepOrder.length - 1
+    ? getStepPath(stepOrder[currentStep + 1])
+    : null;
 };
 
 const ButtonArray: React.FC<ButtonArrayProps> = ({
@@ -106,7 +92,12 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
               visibleButtons === 1 ? { gridColumn: '1 / span 2' } : undefined
             }
             onClick={
-              onBack ? onBack : () => navigate(getPreviousRoute(currentView))
+              onBack
+                ? onBack
+                : () => {
+                    const prev = previousStep(currentView);
+                    if (prev) navigate(prev);
+                  }
             }
           >
             back{`: ${backButtonText}`}
@@ -120,7 +111,12 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
               visibleButtons === 1 ? { gridColumn: '1 / span 2' } : undefined
             }
             onClick={
-              onNext ? onNext : () => navigate(getNextRoute(currentView))
+              onNext
+                ? onNext
+                : () => {
+                    const next = nextStep(currentView);
+                    if (next) navigate(next);
+                  }
             }
           >
             next{`: ${nextButtonText}`}
