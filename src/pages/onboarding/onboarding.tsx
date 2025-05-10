@@ -25,15 +25,39 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Container } from '../../theme/layouts/Container';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import FluentStepper from '../../theme/components/stepper/stepper';
+import { ROUTES } from '../../routing/constants';
+
+const onboardingPath = '/onboarding';
 
 const steps = [
-  { label: 'Welcome', path: '' },
-  { label: 'First Name', path: 'name' },
-  { label: 'Layout', path: 'layout' },
-  { label: 'Font Size', path: 'font-size' },
-  { label: 'Theme', path: 'theme' },
-  { label: 'Accessibility', path: 'accessibility' },
-  { label: 'Complete', path: 'complete' },
+  {
+    label: 'Welcome',
+    path: `${onboardingPath}/${ROUTES.find((route) => route.name === 'onboarding-welcome')?.path}`,
+  },
+  {
+    label: 'First Name',
+    path: `${onboardingPath}/${ROUTES.find((route) => route.name === 'onboarding-name')?.path}`,
+  },
+  {
+    label: 'Layout',
+    path: `${onboardingPath}/${ROUTES.find((route) => route.name === 'onboarding-layout')?.path}`,
+  },
+  {
+    label: 'Font Size',
+    path: `${onboardingPath}/${ROUTES.find((route) => route.name === 'onboarding-font-size')?.path}`,
+  },
+  {
+    label: 'Theme',
+    path: `${onboardingPath}/${ROUTES.find((route) => route.name === 'onboarding-theme')?.path}`,
+  },
+  {
+    label: 'Accessibility',
+    path: `${onboardingPath}/${ROUTES.find((route) => route.name === 'onboarding-accessibility')?.path}`,
+  },
+  {
+    label: 'Complete',
+    path: `${onboardingPath}/${ROUTES.find((route) => route.name === 'onboarding-complete')?.path}`,
+  },
 ];
 
 export default function OnboardingLayout() {
