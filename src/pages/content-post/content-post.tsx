@@ -1,6 +1,6 @@
 import React from 'react';
 interface ContentPostProps {
-  postId: string;
+  postId?: string;
 }
 
 const ContentPost: React.FC<ContentPostProps> = ({ postId }) => {
