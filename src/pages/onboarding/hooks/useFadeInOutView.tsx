@@ -36,13 +36,12 @@ const VIEWS: ViewType[] = [
 
 const getViewComponent = (
   view: string,
-  setOnboardingDoneOrSkipped: (doneOrSkipped: boolean) => void
+  setOnboardingDoneOrSkipped: (doneOrSkipped: boolean) => void,
+  setViewWithTransition: (view: string) => void
 ) => {
   switch (view) {
     case 'name':
       return (
-        setViewWithTransition: (view: string) => void
-      ) => (
         <OnboardingName
           setViewWithTransition={setViewWithTransition}
           skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
@@ -50,8 +49,6 @@ const getViewComponent = (
       );
     case 'layout':
       return (
-        setViewWithTransition: (view: string) => void
-      ) => (
         <OnboardingLayout
           setViewWithTransition={setViewWithTransition}
           skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
@@ -59,8 +56,6 @@ const getViewComponent = (
       );
     case 'fontSize':
       return (
-        setViewWithTransition: (view: string) => void
-      ) => (
         <OnboardingFontSize
           setViewWithTransition={setViewWithTransition}
           skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
@@ -68,8 +63,6 @@ const getViewComponent = (
       );
     case 'theme':
       return (
-        setViewWithTransition: (view: string) => void
-      ) => (
         <OnboardingTheme
           setViewWithTransition={setViewWithTransition}
           skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
@@ -77,8 +70,6 @@ const getViewComponent = (
       );
     case 'accessibility':
       return (
-        setViewWithTransition: (view: string) => void
-      ) => (
         <OnboardingAccessibility
           setViewWithTransition={setViewWithTransition}
           skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
@@ -86,8 +77,6 @@ const getViewComponent = (
       );
     case 'complete':
       return (
-        setViewWithTransition: (view: string) => void
-      ) => (
         <OnboardingComplete
           setViewWithTransition={setViewWithTransition}
           skipOnboarding={() => setOnboardingDoneOrSkipped(true)}
@@ -96,7 +85,7 @@ const getViewComponent = (
     case 'skip':
       return <SkipView />;
     default:
-      return () => null;
+      return null;
   }
 };
 
@@ -106,19 +95,20 @@ export const useFadeInOutView = (
   setViewWithTransition: (view: string) => void,
   initialView?: ViewType,
   fadeDuration?: number,
-  displayDuration?: number,
+  displayDuration?: number
 ) => {
-  const [currentView, setCurrentView] = React.useState<ViewType>(initialView || 'welcome');
+  const [currentView, setCurrentView] = React.useState<ViewType>(
+    initialView || 'welcome'
+  );
   const [isFading, setIsFading] = React.useState(false);
   const [showSkip, setShowSkip] = React.useState(false);
   console.log('currentView', currentView);
 
-  const viewComponent = getViewComponent(currentView, setOnboardingDoneOrSkipped);
-
-  const renderedView =
-    typeof viewComponent === 'function'
-      ? viewComponent(setViewWithTransition)
-      : viewComponent;
+  const renderedView = getViewComponent(
+    currentView,
+    setOnboardingDoneOrSkipped,
+    setViewWithTransition
+  );
 
   // Initial fade-in
   React.useEffect(() => {
@@ -142,7 +132,7 @@ export const useFadeInOutView = (
       }, fadeDuration || 800);
 
       return () => clearTimeout(viewTimeout);
-    }, displayDuration || 4500);
+    }, displayDuration || 1000);
 
     return () => clearTimeout(fadeTimeout);
   }, [currentView, showSkip, autoAdvanceViews, fadeDuration, displayDuration]);
