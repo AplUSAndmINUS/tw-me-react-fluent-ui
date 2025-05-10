@@ -50,7 +50,7 @@ export const FluentInput: React.FC<FluentInputProps> = ({
       width: '100%',
       borderColor: theme.palette.neutralTertiary,
       borderRadius: theme.spacing.s2,
-      padding: theme.spacing.s,
+      padding: theme.spacing.l,
       fontFamily: theme.typography.fonts.body.fontFamily,
       fontVariationSettings: theme.typography.fonts.body.fontVariationSettings,
       selectors: {
@@ -72,18 +72,29 @@ export const FluentInput: React.FC<FluentInputProps> = ({
     },
     field: {
       color: theme.palette.neutralSecondary,
-      fontSize: theme.typography.fontSizes.base,
+      fontSize: '1rem',
       textTransform: 'lowercase',
       '::placeholder': {
         color: theme.palette.neutralSecondary,
-        fontSize: theme.typography.fontSizes.base,
+        fontSize: '1rem',
         textTransform: 'lowercase',
+      },
+    },
+    subComponentStyles: {
+      label: {
+        root: {
+          fontSize: '1.5rem',
+          color: theme.palette.themePrimary,
+          fontFamily: theme.typography.fonts.body.fontFamily,
+          fontVariationSettings: theme.typography.fonts.h2.fontVariationSettings,
+          textTransform: 'lowercase',
+        }
       },
     },
     fieldGroup: {
       borderColor: theme.palette.neutralTertiary,
       borderRadius: theme.spacing.s2,
-      padding: theme.spacing.s,
+      padding: theme.spacing.l,
     },
   };
 
