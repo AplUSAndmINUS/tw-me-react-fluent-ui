@@ -20,14 +20,16 @@
 // import { ROUTE_PATHS } from '@/routing/route-helpers';
 
 // console.log('Onboarding render');
+import React from 'react';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 
-import { Outlet, useLocation } from 'react-router-dom';
 import { Container } from '../../theme/layouts/Container';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import FluentStepper from '../../theme/components/stepper/stepper';
 import { ROUTES } from '../../routing/constants';
 
-const onboardingPath = '/onboarding';
+const onboardingPath =  
+  '/' + ROUTES.find((route) => route.name === 'onboarding')?.path;
 
 const steps = [
   {
@@ -61,6 +63,15 @@ const steps = [
 ];
 
 export default function OnboardingLayout() {
+  const navigate = useNavigate();
+
+  React.useEffect(() => {
+    console.log('onboardingPath', onboardingPath);
+    if (onboardingPath === '/onboarding') {
+      navigate('/onboarding/welcome');
+    }
+  }, [navigate]);
+
   const location = useLocation();
 
   // Find the current step index
@@ -83,15 +94,17 @@ export default function OnboardingLayout() {
           height='100%'
           maxWidth='clamp(60rem, 90vw, 70rem)'
         >
+          {(location.pathname !== '/onboarding/welcome' && location.pathname !== '/onboarding/skip') && (
           <FluentStepper
             steps={steps.map((step, idx) => ({
               label: step.label,
               description: step.label,
               completed: currentStep > idx,
               currentStep: currentStep === idx,
-            }))}
-          />
-          <Outlet />
+              }))}
+            />
+          )}
+          {location.pathname !== '/onboarding' && <Outlet />}
         </Container>
       }
       rightChildren={null}

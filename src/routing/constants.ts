@@ -17,18 +17,18 @@ export const ROUTES: Routes[] = [
   { name: 'music', path: 'music', isMenuItem: false },
   { name: 'onboarding', path: 'onboarding', isMenuItem: false },
   {
+    name: 'onboarding-welcome',
+    path: 'welcome',
+    isMenuItem: false,
+  },
+  {
     name: 'onboarding-skip',
-    path: 'onboarding-skip',
+    path: 'skip',
     isMenuItem: false,
   },
   {
     name: 'onboarding-animation',
     path: 'animation',
-    isMenuItem: false,
-  },
-  {
-    name: 'onboarding-welcome',
-    path: 'welcome',
     isMenuItem: false,
   },
   {
