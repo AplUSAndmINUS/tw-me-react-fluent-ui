@@ -1,15 +1,15 @@
 import React from 'react';
-import { RouterProvider as Router, useLocation } from 'react-router-dom';
+import { Outlet, RouterProvider, useLocation } from 'react-router-dom';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 
-import { routes } from './routing/routes';
+import { router } from './routing/routes';
 import { ThemeProvider, useAppTheme } from './theme/ThemeProvider';
 import Header from './theme/components/header/header';
 import { FontScaleProvider } from './theme/components/font-scale/FontScaleProvider';
 import './styles/_app.scss';
 
-const RouteTransitions: React.FC = () => {
-  console.log('[RouteTransitions] MOUNT');
+export const Layout: React.FC = () => {
+  console.log('[Layout (App.tsx)] MOUNT');
 
   const { theme, themeMode } = useAppTheme();
 
@@ -30,7 +30,7 @@ const RouteTransitions: React.FC = () => {
         classNames='route-fade'
         timeout={300}
       >
-        <Router router={routes} location={location} />
+        <Outlet />
       </CSSTransition>
     </TransitionGroup>
   );
@@ -43,7 +43,7 @@ const App: React.FC = () => {
     <ThemeProvider>
       <FontScaleProvider>
         <Header />
-        <RouteTransitions />
+        <RouterProvider router={router} />
       </FontScaleProvider>
     </ThemeProvider>
   );
