@@ -1,8 +1,10 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { Container } from '../../../theme/layouts/Container';
 import FluentButton from '../../../theme/components/button/button';
 import SkipButton from './skip-button';
+import { ROUTE_PATHS } from '../../../routing/routes';
 
 interface ButtonArrayProps {
   showBackButton?: boolean;
@@ -11,10 +13,47 @@ interface ButtonArrayProps {
   showGoToHomeButton?: boolean;
   backButtonText?: string;
   nextButtonText?: string;
-  setViewWithTransition: (view: string) => void;
-  skipOnboarding: () => void;
   currentView?: string;
+  onNext?: () => void;
+  onBack?: () => void;
+  onSkip?: () => void;
 }
+
+const getNextRoute = (current: string) => {
+  switch (current) {
+    case 'welcome':
+      return ROUTE_PATHS.onboardingName;
+    case 'name':
+      return ROUTE_PATHS.onboardingLayout;
+    case 'layout':
+      return ROUTE_PATHS.onboardingFontSize;
+    case 'font-size':
+      return ROUTE_PATHS.onboardingTheme;
+    case 'theme':
+      return ROUTE_PATHS.onboardingAccessibility;
+    case 'accessibility':
+      return ROUTE_PATHS.onboardingComplete;
+    default:
+      return ROUTE_PATHS.onboardingName;
+  }
+};
+
+const getPreviousRoute = (current: string) => {
+  switch (current) {
+    case 'layout':
+      return ROUTE_PATHS.onboardingName;
+    case 'font-size':
+      return ROUTE_PATHS.onboardingLayout;
+    case 'theme':
+      return ROUTE_PATHS.onboardingFontSize;
+    case 'accessibility':
+      return ROUTE_PATHS.onboardingTheme;
+    case 'complete':
+      return ROUTE_PATHS.onboardingAccessibility;
+    default:
+      return ROUTE_PATHS.onboardingName;
+  }
+};
 
 const ButtonArray: React.FC<ButtonArrayProps> = ({
   showBackButton = true,
@@ -23,48 +62,17 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
   showGoToHomeButton = false,
   backButtonText = 'Back',
   nextButtonText = 'Next',
-  setViewWithTransition,
-  skipOnboarding,
   currentView = 'name',
+  onNext,
+  onBack,
+  onSkip,
 }) => {
+  const navigate = useNavigate();
+
   // Count how many buttons are visible
   const visibleButtons = [showBackButton, showNextButton].filter(
     Boolean
   ).length;
-
-  const getNextView = (current: string) => {
-    switch (current) {
-      case 'name':
-        return 'layout';
-      case 'layout':
-        return 'fontSize';
-      case 'fontSize':
-        return 'theme';
-      case 'theme':
-        return 'accessibility';
-      case 'accessibility':
-        return 'complete';
-      default:
-        return 'name';
-    }
-  };
-
-  const getPreviousView = (current: string) => {
-    switch (current) {
-      case 'layout':
-        return 'name';
-      case 'fontSize':
-        return 'layout';
-      case 'theme':
-        return 'fontSize';
-      case 'accessibility':
-        return 'theme';
-      case 'complete':
-        return 'accessibility';
-      default:
-        return 'name';
-    }
-  };
 
   return (
     <Container
@@ -92,7 +100,9 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
             style={
               visibleButtons === 1 ? { gridColumn: '1 / span 2' } : undefined
             }
-            onClick={() => setViewWithTransition(getPreviousView(currentView))}
+            onClick={
+              onBack ? onBack : () => navigate(getPreviousRoute(currentView))
+            }
           >
             back{`: ${backButtonText}`}
           </FluentButton>
@@ -104,19 +114,27 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
             style={
               visibleButtons === 1 ? { gridColumn: '1 / span 2' } : undefined
             }
-            onClick={() => setViewWithTransition(getNextView(currentView))}
+            onClick={
+              onNext ? onNext : () => navigate(getNextRoute(currentView))
+            }
           >
             next{`: ${nextButtonText}`}
           </FluentButton>
         )}
       </div>
-      {showSkipButton && <SkipButton skipOnboarding={skipOnboarding} />}
+      {showSkipButton && (
+        <SkipButton
+          skipOnboarding={
+            onSkip ? onSkip : () => navigate(ROUTE_PATHS.onboardingSkip)
+          }
+        />
+      )}
       {showGoToHomeButton && (
         <FluentButton
           variant='primary'
           fullWidth
           size='large'
-          onClick={() => navigate('home')}
+          onClick={() => navigate(ROUTE_PATHS.home)}
         >
           Go to Homepage
         </FluentButton>

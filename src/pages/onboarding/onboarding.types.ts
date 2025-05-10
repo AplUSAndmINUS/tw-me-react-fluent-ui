@@ -4,12 +4,6 @@ import {
   buttonStyleSteps,
 } from './onboarding-animation/constants';
 
-// Props for onboarding content screens
-export interface OnboardingContentScreenProps {
-  setViewWithTransition: (view: string) => void;
-  skipOnboarding: () => void;
-}
-
 // Animation steps array
 export type AnimationStep =
   | ({ type: 'wait'; duration: number } & { pauseAfterStep?: number })

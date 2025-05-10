@@ -1,10 +1,10 @@
-// src/theme/components/navigation/NavigationButtons.tsx
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 
 import { useAppTheme } from '../../ThemeProvider';
-import { useNavigationStore } from '../../../store/store-specs/navigationStore';
 import { useHoverState } from '../../hooks/useHoverState';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
+import { ROUTE_PATHS } from '../../../routing/routes';
 
 interface NavigationButtonsProps {
   onSettingsClick: () => void;
@@ -26,15 +26,15 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
   style,
 }) => {
   const { theme, themeMode } = useAppTheme();
-  const { currentView } = useNavigationStore();
+  const location = useLocation().pathname;
   const [isThemeHovered, themeHoverProps] = useHoverState();
   const [isSettingsHovered, settingsHoverProps] = useHoverState();
   const [isMenuHovered, menuHoverProps] = useHoverState();
 
   const getButtonColor = () => {
     if (
-      (currentView === 'home' ||
-        (isMobileLandscape && currentView !== 'onboarding')) &&
+      (location === ROUTE_PATHS.home ||
+        (isMobileLandscape && location !== ROUTE_PATHS.onboarding)) &&
       !isMenuOpen &&
       !isSettingsOpen
     ) {
@@ -65,7 +65,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       padding: theme.spacing.s,
       color:
         theme.themeMode === 'high-contrast' ||
-        currentView === 'home' ||
+        location === ROUTE_PATHS.home ||
         isMobileLandscape
           ? theme.palette.white
           : theme.palette.neutralPrimary,
@@ -99,8 +99,8 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       letterSpacing: theme.typography.letterSpacing.tight,
       fontWeight: theme.typography.fontWeights.semiBold,
       color:
-        (currentView === 'home' ||
-          (isMobileLandscape && currentView !== 'onboarding')) &&
+        (location === ROUTE_PATHS.home ||
+          (isMobileLandscape && location !== ROUTE_PATHS.onboarding)) &&
         !isMenuOpen &&
         !isSettingsOpen
           ? theme.palette.white
