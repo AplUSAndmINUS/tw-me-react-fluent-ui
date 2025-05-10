@@ -17,29 +17,37 @@ import SkipView from './views/onboarding-skip';
 import './onboarding.module.scss';
 import { useFadeInOutView, ViewType } from './hooks/useFadeInOutView';
 
+console.log('Onboarding render');
+
 export const Onboarding: React.FC = () => {
   // const { onboardingDoneOrSkipped, userFirstName } = useUserPreferencesStore(
   //   (state) => state.preferences
   // );
-  const { setOnboardingDoneOrSkipped } =
-    useUserPreferencesStore();
-
-  const handleSkipOnboarding = () => {
-    setOnboardingDoneOrSkipped(true);
-    setViewWithTransition('skip');
-  };
-
-  const setViewWithTransition = (nextView: string) => {
-    setCurrentView(nextView as ViewType);
-  };
+  const { setOnboardingDoneOrSkipped } = useUserPreferencesStore();
 
   const { currentView, isFading, renderedView, setCurrentView } =
     useFadeInOutView(
       ['welcome', 'start', 'welcome-done'],
-      handleSkipOnboarding,
-      setViewWithTransition,
+      (doneOrSkipped: boolean) => {
+        setOnboardingDoneOrSkipped(doneOrSkipped);
+      },
+      (view: string) => {
+        setCurrentView(view as ViewType);
+      },
       'welcome'
     );
+
+  const setViewWithTransition = React.useCallback(
+    (nextView: string) => {
+      setCurrentView(nextView as ViewType);
+    },
+    [setCurrentView]
+  );
+
+  const handleSkipOnboarding = React.useCallback(() => {
+    setOnboardingDoneOrSkipped(true);
+    setViewWithTransition('skip');
+  }, [setOnboardingDoneOrSkipped, setViewWithTransition]);
 
   const getCurrentStep = () => {
     switch (currentView) {

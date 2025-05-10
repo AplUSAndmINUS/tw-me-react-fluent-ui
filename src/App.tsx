@@ -93,8 +93,8 @@ const AppContent: React.FC = () => {
 };
 
 const App: React.FC = () => {
-  // console.log('[App] MOUNT');
-  // console.log('[App] render');
+  console.log('[App] MOUNT');
+  console.log('[App] render');
   return (
     <ThemeProvider>
       <FontScaleProvider>

@@ -11,16 +11,15 @@ interface FluentInputProps {
   value: string;
   disabled?: boolean;
   required?: boolean;
-  error?: string;
   type?: string;
-  size?: number;
   maxLength?: number;
   minLength?: number;
   max?: number;
   min?: number;
   step?: number;
-  styles?: Partial<ITextFieldStyles>;
-  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  tabIndex?: number;
+  onChange: (value: string) => void;
+  pattern?: string;
 }
 
 export const FluentInput: React.FC<FluentInputProps> = ({
@@ -31,26 +30,23 @@ export const FluentInput: React.FC<FluentInputProps> = ({
   value,
   disabled,
   required,
-  error,
   type = 'text',
-  size = 100,
   maxLength,
   minLength,
   max,
   min,
   step,
-  styles,
+  pattern,
   onChange,
 }) => {
   const { theme } = useAppTheme();
 
   const inputStyles: Partial<ITextFieldStyles> = {
     root: {
-      ...styles,
       width: '100%',
       borderColor: theme.palette.neutralTertiary,
       borderRadius: theme.spacing.s2,
-      padding: theme.spacing.l,
+      padding: theme.spacing.m,
       fontFamily: theme.typography.fonts.body.fontFamily,
       fontVariationSettings: theme.typography.fonts.body.fontVariationSettings,
       selectors: {
@@ -86,9 +82,10 @@ export const FluentInput: React.FC<FluentInputProps> = ({
           fontSize: '1.5rem',
           color: theme.palette.themePrimary,
           fontFamily: theme.typography.fonts.body.fontFamily,
-          fontVariationSettings: theme.typography.fonts.h2.fontVariationSettings,
+          fontVariationSettings:
+            theme.typography.fonts.h2.fontVariationSettings,
           textTransform: 'lowercase',
-        }
+        },
       },
     },
     fieldGroup: {
@@ -111,25 +108,19 @@ export const FluentInput: React.FC<FluentInputProps> = ({
         styles={inputStyles}
         name={name}
         label={label}
-        key={id}
+        type={type}
         id={id}
-        placeholder={placeholder}
         value={value}
         disabled={disabled}
         required={required}
-        errorMessage={error}
-        type={type}
-        size={size}
+        placeholder={placeholder}
         maxLength={maxLength}
         minLength={minLength}
         max={max}
         min={min}
         step={step}
-        onChange={(_, newValue) =>
-          onChange({
-            target: { value: newValue || '' },
-          } as React.ChangeEvent<HTMLInputElement>)
-        }
+        pattern={pattern}
+        onChange={(_, newValue) => onChange(newValue || '')}
       />
     </div>
   );
