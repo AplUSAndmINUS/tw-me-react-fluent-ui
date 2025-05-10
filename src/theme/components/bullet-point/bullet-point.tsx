@@ -43,7 +43,7 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
         display='flex'
         flexDirection='column'
         alignItems='flex-start'
-        gap={theme.spacing.s}
+        gap={theme.spacing.xs}
         style={{ flexGrow: 1 }}
       >
         <Typography

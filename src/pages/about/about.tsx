@@ -39,35 +39,33 @@ export const ProfessionalSummary: React.FC = () => {
       padding={theme.spacing.l}
       style={{ width: '100%' }}
     >
-      {isMobile ? (
-        // Mobile layout - stack all items vertically
-        ABOUT_EXPORTS.ABOUT_BULLET_POINTS.map((point) => (
-          <BulletPoint
-            key={point.name}
-            name={point.name}
-            description={point.description}
-          />
-        ))
-      ) : (
-        // Desktop layout - display two items per row
-        bulletPairs.map((pair, rowIndex) => (
-          <Container 
-            key={rowIndex}
-            display='grid'
-            gridTemplateColumns='1fr 1fr'
-            gap={theme.spacing.m}
-            width="100%"
-          >
-            {pair.map(point => (
-              <BulletPoint
-                key={point.name}
-                name={point.name}
-                description={point.description}
-              />
-            ))}
-          </Container>
-        ))
-      )}
+      {isMobile
+        ? // Mobile layout - stack all items vertically
+          ABOUT_EXPORTS.ABOUT_BULLET_POINTS.map((point) => (
+            <BulletPoint
+              key={point.name}
+              name={point.name}
+              description={point.description}
+            />
+          ))
+        : // Desktop layout - display two items per row
+          bulletPairs.map((pair, rowIndex) => (
+            <Container
+              key={rowIndex}
+              display='grid'
+              gridTemplateColumns='1fr 1fr'
+              gap={theme.spacing.m}
+              width='100%'
+            >
+              {pair.map((point) => (
+                <BulletPoint
+                  key={point.name}
+                  name={point.name}
+                  description={point.description}
+                />
+              ))}
+            </Container>
+          ))}
     </Container>
   );
 };
