@@ -1,13 +1,9 @@
 import React from 'react';
-import {
-  Dropdown,
-  IDropdownOption,
-  IDropdownStyles,
-} from '@fluentui/react';
+import { Dropdown, IDropdownOption, IDropdownStyles } from '@fluentui/react';
 
 import { useAppTheme } from '../../../ThemeProvider';
 import { useThemeColor } from '../../../hooks/useThemeColor';
-import FluentTooltip from '../../form-elements/tooltip/tooltip';
+import FluentTooltip from '../tooltip/tooltip';
 import './dropdown.module.scss';
 
 interface DropdownProps {

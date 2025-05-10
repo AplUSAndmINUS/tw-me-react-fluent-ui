@@ -18,6 +18,7 @@ const OnboardingAccessibility: React.FC<OnboardingContentScreenProps> = ({
         nextButtonText='Complete!'
         setViewWithTransition={setViewWithTransition}
         skipOnboarding={skipOnboarding}
+        currentView='accessibility'
       />
     </Container>
   );

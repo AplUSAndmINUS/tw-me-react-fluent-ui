@@ -3,11 +3,13 @@ import React from 'react';
 import { Container } from '../../../theme/layouts/Container';
 import FluentButton from '../../../theme/components/button/button';
 import SkipButton from './skip-button';
+import { useNavigationStore } from '../../../store/store-specs/navigationStore';
 
 interface ButtonArrayProps {
   showBackButton?: boolean;
   showNextButton?: boolean;
   showSkipButton?: boolean;
+  showGoToHomeButton?: boolean;
   backButtonText?: string;
   nextButtonText?: string;
   setViewWithTransition: (view: string) => void;
@@ -19,6 +21,7 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
   showBackButton = true,
   showNextButton = true,
   showSkipButton = true,
+  showGoToHomeButton = false,
   backButtonText = 'Back',
   nextButtonText = 'Next',
   setViewWithTransition,
@@ -29,6 +32,8 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
   const visibleButtons = [showBackButton, showNextButton].filter(
     Boolean
   ).length;
+
+  const navigate = useNavigationStore().navigateTo;
 
   const getNextView = (current: string) => {
     switch (current) {
@@ -109,6 +114,16 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
         )}
       </div>
       {showSkipButton && <SkipButton skipOnboarding={skipOnboarding} />}
+      {showGoToHomeButton && (
+        <FluentButton
+          variant='primary'
+          fullWidth
+          size='large'
+          onClick={() => navigate('home')}
+        >
+          Go to Homepage
+        </FluentButton>
+      )}
     </Container>
   );
 };
