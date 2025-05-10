@@ -16,10 +16,16 @@ const OnboardingName: React.FC<OnboardingContentScreenProps> = ({
   setViewWithTransition,
   skipOnboarding,
 }) => {
-  const preferences: { userFirstName: string } = { userFirstName: '' };
-  const { setUserFirstName } = useUserPreferencesStore();
+  const userFirstName = useUserPreferencesStore(
+    (state) => state.preferences.userFirstName
+  );
+  const setUserFirstName = useUserPreferencesStore(
+    (state) => state.setUserFirstName
+  );
 
-  const handleFirstNameChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFirstNameChange = (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
     setUserFirstName(event.target.value);
   };
 
@@ -35,7 +41,7 @@ const OnboardingName: React.FC<OnboardingContentScreenProps> = ({
         minLength={1}
         maxLength={20}
         required
-        value={preferences.userFirstName}
+        value={userFirstName}
         onChange={handleFirstNameChange}
       />
       <ButtonArray
