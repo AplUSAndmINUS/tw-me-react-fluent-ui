@@ -5,7 +5,7 @@ import { useAppTheme } from '../../../ThemeProvider';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
 import useIsTextColorLight from '../../../hooks/useIsTextColorLight';
 import LineSpinner from '../../loading-spinner/loading-spinner';
-import { createTypographyStyles } from '../../../components/navigation/settings/fontsize-settings';
+import { createTypographyStyles } from '../../header/settings/fontsize-settings';
 import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
 
 interface ImageCardProps {

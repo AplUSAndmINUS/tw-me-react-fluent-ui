@@ -1,5 +1,5 @@
 import React from 'react';
-import { ProgressIndicator } from '@fluentui/react';
+import { ProgressIndicator, IProgressIndicatorStyles } from '@fluentui/react';
 
 interface ProgressBarProps {
   label: string;
@@ -8,6 +8,17 @@ interface ProgressBarProps {
   intervalDelay?: number;
   intervalIncrement?: number;
 }
+
+const customStyles: Partial<IProgressIndicatorStyles> = {
+  progressBar: {
+    background: '#1976d2', // Material UI blue
+    height: 6,
+    borderRadius: 3,
+  },
+  itemProgress: {
+    borderRadius: 3,
+  },
+};
 
 export const ProgressBar: React.FC<ProgressBarProps> = ({
   label,
@@ -33,6 +44,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       label={label}
       description={description}
       percentComplete={completeRate}
+      styles={customStyles}
     />
   );
 };

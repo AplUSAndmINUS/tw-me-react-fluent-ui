@@ -20,9 +20,9 @@ import { useFadeInOutView, ViewType } from './hooks/useFadeInOutView';
 console.log('Onboarding render');
 
 export const Onboarding: React.FC = () => {
-  // const { onboardingDoneOrSkipped, userFirstName } = useUserPreferencesStore(
-  //   (state) => state.preferences
-  // );
+  const { onboardingDoneOrSkipped } = useUserPreferencesStore(
+    (state) => state.preferences
+  );
   const { setOnboardingDoneOrSkipped } = useUserPreferencesStore();
 
   const { currentView, isFading, renderedView, setCurrentView } =
@@ -48,6 +48,12 @@ export const Onboarding: React.FC = () => {
     setOnboardingDoneOrSkipped(true);
     setViewWithTransition('skip');
   }, [setOnboardingDoneOrSkipped, setViewWithTransition]);
+
+  React.useEffect(() => {
+    if (onboardingDoneOrSkipped) {
+      setViewWithTransition('skip');
+    }
+  }, [onboardingDoneOrSkipped, setViewWithTransition]);
 
   const getCurrentStep = () => {
     switch (currentView) {
