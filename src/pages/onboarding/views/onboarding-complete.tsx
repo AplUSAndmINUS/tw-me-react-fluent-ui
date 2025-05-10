@@ -5,12 +5,9 @@ import { Container } from '../../../theme/layouts/Container';
 import { H1styles, H3styles, H5styles } from '../component/typography';
 
 // Types
-import { OnboardingContentScreenProps } from '../onboarding.types';
 import ButtonArray from '../component/button-array';
 
-const OnboardingComplete: React.FC<OnboardingContentScreenProps> = ({
-  setViewWithTransition,
-}) => {
+const OnboardingComplete: React.FC = () => {
   return (
     <Container display='flex' flexDirection='column' alignItems='center'>
       <H1styles text='excellent!' />
@@ -28,8 +25,6 @@ const OnboardingComplete: React.FC<OnboardingContentScreenProps> = ({
         showNextButton={false}
         showSkipButton={false}
         showGoToHomeButton={true}
-        setViewWithTransition={setViewWithTransition}
-        skipOnboarding={() => {}}
         currentView='complete'
       />
     </Container>

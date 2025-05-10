@@ -18,7 +18,7 @@ interface UserPreferences {
   userFirstName: string;
 }
 
-interface UserPreferencesState {
+export interface UserPreferencesState {
   preferences: UserPreferences;
   setBackgroundImage: (image: string) => void;
   resetPreferences: () => void;

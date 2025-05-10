@@ -1,87 +1,105 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  useUserPreferencesStore,
+  UserPreferencesState,
+} from '../../../store/store-specs/userPreferencesStore';
+import { ROUTE_PATHS } from '../../../routing/routes';
 
+// Components
 import { Container } from '../../../theme/layouts/Container';
 import { H1styles, H3styles, H5styles } from '../component/typography';
-import FluentButton from '../../../theme/components/button/button';
-import { useFadeInOutView } from '../hooks/useFadeInOutView';
+import ButtonArray from '../component/button-array';
 
-// Types
-import { OnboardingContentScreenProps } from '../onboarding.types';
+// Styles
 import '../onboarding.module.scss';
-import SkipView from './onboarding-skip';
 
-const OnboardingWelcome: React.FC<OnboardingContentScreenProps> = ({
-  setViewWithTransition,
-  skipOnboarding,
-}) => {
-  const { currentView, isFading, showSkip } =
-    useFadeInOutView(
-      ['welcome', 'start', 'welcome-done'],
-      skipOnboarding,
-      setViewWithTransition,
-      'welcome',
-    );
+const OnboardingWelcome: React.FC = () => {
+  const [view, setView] = React.useState<'welcome' | 'start' | 'welcome-done'>(
+    'welcome'
+  );
+  const [isFading, setIsFading] = React.useState(false);
+  const navigate = useNavigate();
+  const { onboardingDoneOrSkipped } = useUserPreferencesStore(
+    (state: UserPreferencesState) => state.preferences
+  );
+
+  if (onboardingDoneOrSkipped) {
+    navigate(ROUTE_PATHS.home, { replace: true });
+  }
+
+  React.useEffect(() => {
+    const handleFadeInOut = () => {
+      if (view === 'welcome') {
+        setIsFading(true);
+        const timeout = setTimeout(() => {
+          setIsFading(false);
+          setView('start');
+        }, 2500);
+        return () => clearTimeout(timeout);
+      }
+      if (view === 'start') {
+        setIsFading(true);
+        const timeout = setTimeout(() => {
+          setIsFading(false);
+          setView('welcome-done');
+        }, 2500);
+        return () => clearTimeout(timeout);
+      }
+      if (view === 'welcome-done') {
+        setTimeout(() => {
+          navigate(ROUTE_PATHS.home, { replace: true });
+        }, 2500);
+      }
+    };
+
+    handleFadeInOut();
+  }, [view, navigate]);
 
   const fadeStyle = {
     opacity: isFading ? 0 : 1,
     transition: 'opacity 0.7s',
   };
 
-  const WelcomeView = () => (
-    <>
-      <H1styles text='welcome in!' />
-      <H3styles text="I'm glad you're here :)" />
-    </>
-  );
-
-  const StartView = () => (
-    <>
-      <H1styles text="let's get started!" />
-      <H3styles text="I'll be asking you a few questions to personalize your experience while you're browsing my site." />
-    </>
-  );
-
-  const DoneView = () => (
-    <>
-      <H1styles text="Don't worry!" />
-      <H3styles text="We'll only do this once, and it'll only take a few minutes." />
-      <H3styles
-        text='go ahead and click on the Start button below!'
-        marginBottom='clamp(1.5rem, 2cqi, 2rem)'
-      />
-      <FluentButton
-        size='large'
-        variant='primary'
-        onClick={() => setViewWithTransition('name')}
-        style={{ marginBottom: '2rem' }}
-        nudged
-      >
-        let's start!
-      </FluentButton>
-      <H5styles
-        text='(Or if you want, you can skip this at any time by clicking on this Skip button.)'
-        marginTop='clamp(1rem, 1cqi, 2rem)'
-        marginBottom='clamp(1rem, 1cqi, 2rem)'
-      />
-      <FluentButton
-        size='large'
-        variant='error'
-        isOutlined
-        onClick={skipOnboarding}
-      >
-        Skip and Go to Homepage
-      </FluentButton>
-    </>
-  );
-
-  const renderView = () => {
-    if (showSkip) return <SkipView />;
-    const view = currentView;
-    if (view === 'welcome') return <WelcomeView />;
-    if (view === 'start') return <StartView />;
-    if (view === 'welcome-done') return <DoneView />;
-    return null;
-  };
+  let content;
+  if (view === 'welcome') {
+    content = (
+      <>
+        <H1styles text='welcome in!' />
+        <H3styles text="I'm glad you're here :)" />
+      </>
+    );
+  } else if (view === 'start') {
+    content = (
+      <>
+        <H1styles text="let's get started!" />
+        <H3styles text="I'll be asking you a few questions to personalize your experience while you're browsing my site." />
+      </>
+    );
+  } else {
+    content = (
+      <>
+        <H1styles text="Don't worry!" />
+        <H3styles text="We'll only do this once, and it'll only take a few minutes." />
+        <H3styles
+          text='go ahead and click on the Start button below!'
+          marginBottom='clamp(1.5rem, 2cqi, 2rem)'
+        />
+        <H5styles
+          text='(Or if you want, you can skip this at any time by clicking on this Skip button.)'
+          marginTop='clamp(1rem, 1cqi, 2rem)'
+          marginBottom='clamp(1rem, 1cqi, 2rem)'
+        />
+        <ButtonArray
+          showSkipButton={true}
+          showBackButton={false}
+          showNextButton={true}
+          nextButtonText="let's start!"
+          currentView='start'
+        />
+      </>
+    );
+  }
 
   return (
     <Container
@@ -91,7 +109,7 @@ const OnboardingWelcome: React.FC<OnboardingContentScreenProps> = ({
       justifyContent='center'
       style={fadeStyle}
     >
-      {renderView()}
+      {content}
     </Container>
   );
 };

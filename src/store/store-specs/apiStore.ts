@@ -23,7 +23,7 @@ export interface APIStoreState {
   fetchPosts: (page: number, postType: PostTypeKey) => Promise<void>;
 }
 
-export const useAppStore = create<APIStoreState>((set, get) => ({
+export const useApiStore = create<APIStoreState>((set, get) => ({
   isLoading: false,
   error: null,
 

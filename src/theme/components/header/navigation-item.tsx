@@ -1,15 +1,15 @@
 // src/theme/components/navigation/NavigationItem.tsx
 import React from 'react';
+import { useNavigate, Link } from 'react-router-dom';
 
 import { useAppTheme } from '../../ThemeProvider';
 import { createTypographyStyles } from './settings/fontsize-settings';
-import { View } from '@/store/store-specs/navigationStore';
 import { FluentIconProps } from '../fluent-icon/fluent-icon';
+import { ROUTE_PATHS } from '../../../routing/routes';
 
 interface NavItem {
   label: string;
   path: string;
-  view: View;
   icon: React.ReactElement<FluentIconProps>;
 }
 
@@ -62,8 +62,21 @@ export const NavigationItem: React.FC<NavigationItemProps> = ({
   };
 
   return (
-    <div onClick={onClick} {...getHoverProps(item.path)} style={styles.navItem}>
-      <h2 style={styles.navTooltip}>{item.label}</h2>
-    </div>
+    <>
+      {ROUTE_PATHS.filter((route) => route.label.includes('Onboarding')).map(
+        (route) => (
+          <div
+            onClick={onClick}
+            {...getHoverProps(route.path)}
+            style={styles.navItem}
+            key={route.path}
+          >
+            <Link to={route.path}>
+              <h2 style={styles.navTooltip}>{route.label}</h2>
+            </Link>
+          </div>
+        )
+      )}
+    </>
   );
 };

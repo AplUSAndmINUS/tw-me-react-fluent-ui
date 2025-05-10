@@ -2,7 +2,7 @@ import React from 'react';
 import { RouterProvider as Router, useLocation } from 'react-router-dom';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 
-import { router } from './routing/routes';
+import { routes } from './routing/routes';
 import { ThemeProvider, useAppTheme } from './theme/ThemeProvider';
 import Header from './theme/components/header/header';
 import { FontScaleProvider } from './theme/components/font-scale/FontScaleProvider';
@@ -30,7 +30,7 @@ const RouteTransitions: React.FC = () => {
         classNames='route-fade'
         timeout={300}
       >
-        <Router router={router} location={location} />
+        <Router router={routes} location={location} />
       </CSSTransition>
     </TransitionGroup>
   );

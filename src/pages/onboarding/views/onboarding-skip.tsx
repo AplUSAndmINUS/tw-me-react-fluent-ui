@@ -4,7 +4,7 @@ import { H1styles, H3styles } from '../component/typography';
 import { Container } from '../../../theme/layouts/Container';
 import ButtonArray from '../component/button-array';
 
-const SkipView: React.FC = () => {
+const OnboardingSkip: React.FC = () => {
   return (
     <Container
       display='flex'
@@ -20,12 +20,10 @@ const SkipView: React.FC = () => {
         showNextButton={false}
         showSkipButton={false}
         showGoToHomeButton={true}
-        setViewWithTransition={() => {}}
-        skipOnboarding={() => {}}
         currentView='skip'
       />
     </Container>
   );
 };
   
-export default SkipView;
+export default OnboardingSkip;

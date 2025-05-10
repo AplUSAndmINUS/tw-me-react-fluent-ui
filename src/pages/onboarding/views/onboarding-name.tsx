@@ -6,16 +6,10 @@ import { H3styles, H5styles } from '../component/typography';
 import ButtonArray from '../component/button-array';
 import FluentInput from '../../../theme/components/form-elements/input/input';
 
-// Types
-import { OnboardingContentScreenProps } from '../onboarding.types';
-
 // Store
 import { useUserPreferencesStore } from '../../../store/store-specs/userPreferencesStore';
 
-const OnboardingName: React.FC<OnboardingContentScreenProps> = ({
-  setViewWithTransition,
-  skipOnboarding,
-}) => {
+const OnboardingName: React.FC = () => {
   const userFirstName = useUserPreferencesStore(
     (state) => state.preferences.userFirstName
   );
@@ -66,8 +60,6 @@ const OnboardingName: React.FC<OnboardingContentScreenProps> = ({
         showNextButton={true}
         showSkipButton={true}
         nextButtonText='Layout'
-        setViewWithTransition={setViewWithTransition}
-        skipOnboarding={skipOnboarding}
         currentView='name'
       />
     </Container>
