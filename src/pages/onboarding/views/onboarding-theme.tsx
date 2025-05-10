@@ -22,6 +22,7 @@ const OnboardingTheme: React.FC<OnboardingContentScreenProps> = ({
         nextButtonText='Accessibility'
         setViewWithTransition={setViewWithTransition}
         skipOnboarding={skipOnboarding}
+        currentView='theme'
       />
     </Container>
   );

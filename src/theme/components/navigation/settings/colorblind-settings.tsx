@@ -3,7 +3,7 @@ import React from 'react';
 import { IDropdownOption } from '@fluentui/react';
 
 import { useAppTheme } from '../../../ThemeProvider';
-import FluentDropdown from '../../form-elements/input/dropdown';
+import FluentDropdown from '../../form-elements/dropdown/dropdown';
 import { ThemeMode } from '../../../theme';
 
 export const ColorblindSettings: React.FC = () => {

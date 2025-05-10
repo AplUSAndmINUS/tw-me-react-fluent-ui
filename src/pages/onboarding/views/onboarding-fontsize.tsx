@@ -18,6 +18,7 @@ const OnboardingFontSize: React.FC<OnboardingContentScreenProps> = ({
         nextButtonText='Theme'
         setViewWithTransition={setViewWithTransition}
         skipOnboarding={skipOnboarding}
+        currentView='fontSize'
       />
     </Container>
   );

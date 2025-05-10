@@ -2,8 +2,9 @@ import React from 'react';
 
 // Theme & Components
 import { Container } from '../../../theme/layouts/Container';
-import { H1styles } from '../component/typography';
+import { H3styles, H5styles } from '../component/typography';
 import ButtonArray from '../component/button-array';
+import FluentInput from '../../../theme/components/form-elements/input/input';
 
 // Types
 import { OnboardingContentScreenProps } from '../onboarding.types';
@@ -15,11 +16,28 @@ const OnboardingName: React.FC<OnboardingContentScreenProps> = ({
   setViewWithTransition,
   skipOnboarding,
 }) => {
+  const preferences: { userFirstName: string } = { userFirstName: '' };
   const { setUserFirstName } = useUserPreferencesStore();
+
+  const handleFirstNameChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setUserFirstName(event.target.value);
+  };
 
   return (
     <Container display='flex' flexDirection='column' alignItems='center'>
-      <H1styles text='Name' />
+      <H3styles text="what's your name?" />
+      <H5styles text='(just so I know what to call you)' />
+      <FluentInput
+        label='First Name'
+        id='first-name'
+        name='first-name'
+        placeholder='enter your first name'
+        minLength={1}
+        maxLength={20}
+        required
+        value={preferences.userFirstName}
+        onChange={handleFirstNameChange}
+      />
       <ButtonArray
         showBackButton={false}
         showNextButton={true}

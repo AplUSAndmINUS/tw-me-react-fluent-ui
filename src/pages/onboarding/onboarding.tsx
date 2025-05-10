@@ -17,6 +17,7 @@ import OnboardingFontSize from './views/onboarding-fontsize';
 import OnboardingTheme from './views/onboarding-theme';
 import OnboardingAccessibility from './views/onboarding-accessibility';
 import OnboardingComplete from './views/onboarding-complete';
+import SkipView from './views/onboarding-skip';
 
 // Styles & Hooks
 import './onboarding.module.scss';
@@ -31,7 +32,7 @@ export const Onboarding: React.FC = () => {
 
   const handleSkipOnboarding = () => {
     setOnboardingDoneOrSkipped(true);
-    setViewWithTransition('complete');
+    setViewWithTransition('skip');
   };
 
   const setViewWithTransition = (nextView: string) => {
@@ -90,6 +91,8 @@ export const Onboarding: React.FC = () => {
         >
           {currentView === ('animation' as ViewType) ? (
             <OnboardingAnimation />
+          ) : currentView === 'skip' ? (
+            <SkipView />
           ) : ['welcome', 'start', 'welcome-done'].includes(currentView) ? (
             <OnboardingWelcome
               setViewWithTransition={setViewWithTransition}
@@ -106,8 +109,8 @@ export const Onboarding: React.FC = () => {
                     currentStep: getCurrentStep() === 0,
                   },
                   {
-                    label: 'Name',
-                    description: 'Name',
+                    label: 'First Name',
+                    description: 'First Name',
                     completed: getCurrentStep() > 1,
                     currentStep: getCurrentStep() === 1,
                   },
