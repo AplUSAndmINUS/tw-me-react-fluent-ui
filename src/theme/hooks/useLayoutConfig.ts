@@ -81,7 +81,7 @@ export const useLayoutConfig = (
       case 'portrait':
         return { left: 12, right: 12 };
       case 'square':
-        return { left: 5, right: 7 };
+        return { left: 4, right: 8 };
       case 'tablet-portrait':
         return { left: 5, right: 7 };
       case 'large-portrait':
