@@ -14,7 +14,7 @@ export const ThemeSettings: React.FC<ThemeSettingsProps> = ({
   const { theme, themeMode, setThemeMode } = useAppTheme();
 
   return (
-    <>
+    <div>
       <FluentToggle
         label='Enable Dark Mode'
         checked={theme.isInverted}
@@ -48,6 +48,6 @@ export const ThemeSettings: React.FC<ThemeSettingsProps> = ({
           'dark',
         ].includes(themeMode)}
       />
-    </>
+    </div>
   );
 };

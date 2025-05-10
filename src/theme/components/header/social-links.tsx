@@ -29,7 +29,7 @@ export const SocialLinks: React.FC = () => {
   return (
     <div style={styles.footer}>
       {getSocialIcons().map((item) => (
-        <div key={item.url} style={{ position: 'relative' }}>
+        <div style={{ position: 'relative' }}>
           <a
             href={item.url}
             target='_blank'

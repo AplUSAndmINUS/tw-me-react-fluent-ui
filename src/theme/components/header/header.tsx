@@ -54,7 +54,7 @@ const Header: React.FC = () => {
   };
 
   return (
-    <>
+    <div>
       <NavigationBar
         onSettingsClick={handleSettingsClick}
         onMenuClick={handleMenuClick}
@@ -83,7 +83,7 @@ const Header: React.FC = () => {
           )}
         </div>
       </NavigationModal>
-    </>
+    </div>
   );
 };
 

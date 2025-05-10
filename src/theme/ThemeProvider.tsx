@@ -1,5 +1,4 @@
 import React from 'react';
-import { useLocation } from 'react-router-dom';
 import { initializeIcons } from '@fluentui/font-icons-mdl2';
 
 import { useUserPreferencesStore } from '../store/store-specs/userPreferencesStore';
@@ -49,10 +48,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   const { preferences, setPreference, toggleTheme } = useUserPreferencesStore();
   const themeMode = preferences.themeMode;
   const [theme, setTheme] = React.useState(themeMap[themeMode]);
-  const [previousTheme, setPreviousTheme] = React.useState<ThemeMode | null>(
-    null
-  );
-  const currentView = useLocation().pathname;
   // New state for reading direction and layout preferences
   const [readingDirection, setReadingDirection] =
     React.useState<ReadingDirection>('ltr');
@@ -65,32 +60,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     applyThemeToDocument(themeMode);
     setTheme(themeMap[themeMode]);
   }, [themeMode]);
-
-  // Handle background image two theme switching
-  React.useEffect(() => {
-    // console.log('[ThemeProvider] background/theme effect', {
-    //   currentView,
-    //   background: preferences.backgroundImage,
-    //   themeMode,
-    // });
-    if (currentView === 'home' && preferences.backgroundImage === 'two') {
-      if (themeMode === 'light') {
-        setPreviousTheme('light');
-        setPreference('themeMode', 'dark');
-      }
-    } else if (previousTheme) {
-      // If we're leaving home page or background image two and we have a previous theme, restore it
-      setPreference('themeMode', previousTheme);
-      setPreviousTheme(null);
-    }
-  }, [
-    currentView,
-    preferences.backgroundImage,
-    themeMode,
-    setPreference,
-    previousTheme,
-  ]);
-
   // Handle system theme changes
   React.useEffect(() => {
     // console.log('[ThemeProvider] system theme effect', preferences.themeMode);
@@ -168,3 +137,29 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 };
+
+// Old code to be removed later TODO: remove
+  // Handle background image two theme switching
+  // React.useEffect(() => {
+  //   // console.log('[ThemeProvider] background/theme effect', {
+  //   //   currentView,
+  //   //   background: preferences.backgroundImage,
+  //   //   themeMode,
+  //   // });
+  //   if (currentView === 'home' && preferences.backgroundImage === 'two') {
+  //     if (themeMode === 'light') {
+  //       setPreviousTheme('light');
+  //       setPreference('themeMode', 'dark');
+  //     }
+  //   } else if (previousTheme) {
+  //     // If we're leaving home page or background image two and we have a previous theme, restore it
+  //     setPreference('themeMode', previousTheme);
+  //     setPreviousTheme(null);
+  //   }
+  // }, [
+  //   currentView,
+  //   preferences.backgroundImage,
+  //   themeMode,
+  //   setPreference,
+  //   previousTheme,
+  // ]);

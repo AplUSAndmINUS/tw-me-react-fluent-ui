@@ -68,21 +68,21 @@ const OnboardingWelcome: React.FC = () => {
   let content;
   if (view === 'welcome') {
     content = (
-      <>
+      <div>
         <H1styles text='welcome in!' />
         <H3styles text="I'm glad you're here :)" />
-      </>
+      </div>
     );
   } else if (view === 'start') {
     content = (
-      <>
+      <div>
         <H1styles text="let's get started!" />
         <H3styles text="I'll be asking you a few questions to personalize your experience while you're browsing my site." />
-      </>
+      </div>
     );
   } else {
     content = (
-      <>
+      <div>
         <H1styles text="Don't worry!" />
         <H3styles text="We'll only do this once, and it'll only take a few minutes." />
         <H3styles
@@ -101,7 +101,7 @@ const OnboardingWelcome: React.FC = () => {
           nextButtonText="let's start!"
           currentView='start'
         />
-      </>
+      </div>
     );
   }
 

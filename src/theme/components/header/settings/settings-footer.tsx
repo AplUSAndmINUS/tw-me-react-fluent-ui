@@ -65,18 +65,18 @@ export const SettingsFooter: React.FC<SettingsFooterProps> = ({
       >
         <div style={styles.saveButtonContent}>
           {isSaving ? (
-            <>
+            <div>
               <FluentIcon
                 iconName='ProgressRingDots'
                 style={styles.spinAnimation}
               />
               saving...
-            </>
+            </div>
           ) : showSuccess ? (
-            <>
+            <div>
               <FluentIcon iconName='CheckMark' />
               saved!
-            </>
+            </div>
           ) : (
             'save settings'
           )}

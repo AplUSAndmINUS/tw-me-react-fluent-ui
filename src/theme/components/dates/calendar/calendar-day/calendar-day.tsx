@@ -69,7 +69,7 @@ export const CalendarDay: React.FC<CalendarDayProps> = ({
       );
   }
 
-  return <>{content}</>;
+  return content;
 };
 
 export default CalendarDay;

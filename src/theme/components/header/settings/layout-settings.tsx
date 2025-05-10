@@ -13,7 +13,7 @@ export const LayoutSettings: React.FC = () => {
   } = useAppTheme();
 
   return (
-    <>
+    <div>
       <FluentToggle
         label='Display content for left-handed people'
         checked={layoutPreference === 'left-handed'}
@@ -24,6 +24,6 @@ export const LayoutSettings: React.FC = () => {
         checked={readingDirection === 'rtl'}
         onChange={toggleReadingDirection}
       />
-    </>
+    </div>
   );
 };

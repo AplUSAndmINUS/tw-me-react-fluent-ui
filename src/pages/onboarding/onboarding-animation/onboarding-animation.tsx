@@ -219,17 +219,17 @@ const CSSAnimation: React.FC<{
   // Final output (fully styled)
   if (stage === 'completed') {
     content = (
-      <>
+      <div>
         <FinalH1Typography />
         <FinalH3Typography />
         <FinalFluentButton />
-      </>
+      </div>
     );
   }
 
   // Default fallback
   if (!content) {
-    content = <>&nbsp;</>;
+    content = <div>&nbsp;</div>;
   }
 
   return <div className='onboarding-css-animation-container'>{content}</div>;

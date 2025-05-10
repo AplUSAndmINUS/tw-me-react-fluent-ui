@@ -90,7 +90,7 @@ export const SmallContentGridItem: React.FC<SmallContentGridItemProps> = ({
       {isLoading ? (
         <div>Loading...</div> // Replace with your loading component
       ) : (
-        <>
+        <div>
           <div style={imageContainerStyles}>
             <img
               src={imgPostUrl || 'https://via.placeholder.com/640x480'}
@@ -118,7 +118,7 @@ export const SmallContentGridItem: React.FC<SmallContentGridItemProps> = ({
               {description.slice(0, 50)}...
             </h5>
           </div>
-        </>
+        </div>
       )}
     </div>
   );
