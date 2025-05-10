@@ -6,7 +6,9 @@ import { useUserPreferencesStore } from '../../store/store-specs/userPreferences
 const useBackgroundImage = () => {
   const location = useLocation();
   const prevPathRef = React.useRef<string | null>(null);
-  const { preferences, setBackgroundImage } = useUserPreferencesStore();
+  const prevThemeRef = React.useRef<string | null>(null);
+  const { preferences, setBackgroundImage, setPreference } =
+    useUserPreferencesStore();
 
   React.useEffect(() => {
     const prevPath = prevPathRef.current;
@@ -19,6 +21,19 @@ const useBackgroundImage = () => {
       const newBackground =
         preferences.backgroundImage === 'one' ? 'two' : 'one';
       setBackgroundImage(newBackground);
+
+      if (isHome(currentPath) && preferences.backgroundImage === 'two') {
+        prevThemeRef.current = preferences.themeMode;
+        if (preferences.themeMode !== 'dark') {
+          setPreference('themeMode', 'dark');
+        }
+      } else if (
+        prevThemeRef.current &&
+        preferences.themeMode !== prevThemeRef.current
+      ) {
+        setPreference('themeMode', prevThemeRef.current);
+        prevThemeRef.current = null;
+      }
     }
 
     prevPathRef.current = currentPath;

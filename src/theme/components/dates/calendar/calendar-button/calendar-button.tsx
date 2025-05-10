@@ -52,7 +52,7 @@ export const CalendarButton: React.FC<CalendarButtonProps> = ({
   });
 
   return (
-    <>
+    <div>
       {type === 'month' ? (
         <div
           className={buttonClass}
@@ -70,7 +70,7 @@ export const CalendarButton: React.FC<CalendarButtonProps> = ({
           <Text className={textClass}>{year}</Text>
         </div>
       )}
-    </>
+    </div>
   );
 };
 

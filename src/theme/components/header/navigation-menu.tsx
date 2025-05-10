@@ -39,7 +39,9 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ onClose }) => {
   };
 
   const handleNavigation = (path: string) => {
-    navigate(path);
+    const navPath = path.startsWith('/') ? path : `/${path}`;
+    console.log('Navigating to:', navPath);
+    navigate(navPath);
     onClose();
   };
 
@@ -56,7 +58,7 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ onClose }) => {
           margin={0}
           width='100%'
         >
-          {ROUTES.map((item) => (
+          {ROUTES.filter((item) => item.isMenuItem).map((item) => (
             <NavigationItem
               key={item.path}
               isHovered={isNavHovered(item.path)}

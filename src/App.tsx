@@ -3,7 +3,6 @@ import { RouterProvider } from 'react-router-dom';
 
 import { router } from './routing/routes';
 import { ThemeProvider } from './theme/ThemeProvider';
-import Header from './theme/components/header/header';
 import { FontScaleProvider } from './theme/components/font-scale/FontScaleProvider';
 
 import './styles/_app.scss';
@@ -12,13 +11,11 @@ const App: React.FC = () => {
   console.log('[App] MOUNT');
   console.log('[App] render');
   return (
-    <RouterProvider router={router}>
-      <ThemeProvider>
-        <FontScaleProvider>
-          <Header />
-        </FontScaleProvider>
-      </ThemeProvider>
-    </RouterProvider>
+    <ThemeProvider>
+      <FontScaleProvider>
+        <RouterProvider router={router} />
+      </FontScaleProvider>
+    </ThemeProvider>
   );
 };
 

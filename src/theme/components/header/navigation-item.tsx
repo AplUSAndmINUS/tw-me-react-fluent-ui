@@ -16,7 +16,7 @@ export const NavigationItem: React.FC<NavigationItemProps> = ({
   isHovered,
   getHoverProps,
   onClick,
-  route
+  route,
 }) => {
   const { theme, layoutPreference } = useAppTheme();
   const isLeftHanded = layoutPreference === 'left-handed';
@@ -54,14 +54,12 @@ export const NavigationItem: React.FC<NavigationItemProps> = ({
   };
 
   return (
-
-        <div
-          onClick={onClick}
-          {...getHoverProps(route.path)}
-          style={styles.navItem}
-          key={route.path}
-        >
-          <Link to={route.path === '' ? '/' : `/${route.path}`}>
+    <div
+      onClick={onClick}
+      {...getHoverProps(route.path)}
+      style={styles.navItem}
+    >
+      <Link to={route.path === '' ? '/' : `/${route.path}`}>
         <h2 style={styles.navTooltip}>{route.name}</h2>
       </Link>
     </div>

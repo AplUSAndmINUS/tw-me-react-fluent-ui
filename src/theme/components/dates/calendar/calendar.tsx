@@ -63,16 +63,16 @@ const CalendarDayRow = ({ daysOfWeek }: { daysOfWeek: string[] }) => {
   const renderDays = (dayIndex = 0): React.ReactElement | null => {
     if (dayIndex >= daysOfWeek.length) return null;
     return (
-      <>
+      <div>
         <div key={daysOfWeek[dayIndex]}>
           <CalendarDay type='day' day={daysOfWeek[dayIndex]} />
         </div>
         {renderDays(dayIndex + 1)}
-      </>
+      </div>
     );
   };
 
-  return <>{renderDays()}</>;
+  return <div>{renderDays()}</div>;
 };
 
 export const Calendar = () => {
@@ -135,7 +135,7 @@ export const Calendar = () => {
   });
 
   return (
-    <>
+    <div>
       <CalendarMonthYear
         currentMonth={0}
         currentYear={2024}
@@ -157,7 +157,7 @@ export const Calendar = () => {
           </div>
         ))}
       </div>
-    </>
+    </div>
   );
 };
 

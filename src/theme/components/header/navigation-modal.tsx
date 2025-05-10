@@ -61,9 +61,9 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
   };
 
   return (
-    <>
+    <div>
       <div style={modalStyles.backdrop} onClick={onClose} />
       <div style={modalStyles.root}>{children}</div>
-    </>
+    </div>
   );
 };

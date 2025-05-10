@@ -1,13 +1,15 @@
 import React from 'react';
 import { useLocation, Outlet } from 'react-router-dom';
-import { CSSTransition, TransitionGroup } from 'react-transition-group';
 
 import { useAppTheme } from '../ThemeProvider';
+import Header from '../components/header/header';
 
 const InitialLayout: React.FC = () => {
   console.log('[Layout (App.tsx)] MOUNT');
-
   const { theme, themeMode } = useAppTheme();
+  const [transitionStage, setTransitionStage] = React.useState('fade-out');
+  const location = useLocation();
+  const nodeRef = React.useRef(null);
 
   React.useEffect(() => {
     // Apply background to body
@@ -18,18 +20,24 @@ const InitialLayout: React.FC = () => {
     document.body.style.minHeight = '100vh';
   }, [theme, themeMode]);
 
-  const location = useLocation();
+  React.useEffect(() => {
+    setTransitionStage('fade-out');
+    const timeout = setTimeout(() => {
+      setTransitionStage('fade-in');
+    }, 800);
+    return () => clearTimeout(timeout);
+  }, [location.pathname]);
 
   return (
-    <TransitionGroup>
-      <CSSTransition
-        key={location.pathname}
-        classNames='route-fade'
-        timeout={300}
+    <div>
+      <Header />
+      <div
+        ref={nodeRef}
+        className={`route-transition ${transitionStage}`}
       >
         <Outlet />
-      </CSSTransition>
-    </TransitionGroup>
+      </div>
+    </div>
   );
 };
 
