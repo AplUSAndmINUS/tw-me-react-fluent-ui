@@ -1,30 +1,22 @@
 // src/theme/components/navigation/NavigationItem.tsx
 import React from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import { useAppTheme } from '../../ThemeProvider';
 import { createTypographyStyles } from './settings/fontsize-settings';
-import { FluentIconProps } from '../fluent-icon/fluent-icon';
-import { ROUTE_PATHS } from '../../../routing/routes';
-
-interface NavItem {
-  label: string;
-  path: string;
-  icon: React.ReactElement<FluentIconProps>;
-}
 
 interface NavigationItemProps {
-  item: NavItem;
   isHovered: boolean;
   getHoverProps: (path: string) => any;
   onClick: () => void;
+  route: any;
 }
 
 export const NavigationItem: React.FC<NavigationItemProps> = ({
-  item,
   isHovered,
   getHoverProps,
   onClick,
+  route
 }) => {
   const { theme, layoutPreference } = useAppTheme();
   const isLeftHanded = layoutPreference === 'left-handed';
@@ -62,21 +54,16 @@ export const NavigationItem: React.FC<NavigationItemProps> = ({
   };
 
   return (
-    <>
-      {ROUTE_PATHS.filter((route) => route.label.includes('Onboarding')).map(
-        (route) => (
-          <div
-            onClick={onClick}
-            {...getHoverProps(route.path)}
-            style={styles.navItem}
-            key={route.path}
-          >
-            <Link to={route.path}>
-              <h2 style={styles.navTooltip}>{route.label}</h2>
-            </Link>
-          </div>
-        )
-      )}
-    </>
+
+        <div
+          onClick={onClick}
+          {...getHoverProps(route.path)}
+          style={styles.navItem}
+          key={route.path}
+        >
+          <Link to={route.path === '' ? '/' : `/${route.path}`}>
+        <h2 style={styles.navTooltip}>{route.name}</h2>
+      </Link>
+    </div>
   );
 };

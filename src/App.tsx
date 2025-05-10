@@ -1,51 +1,24 @@
 import React from 'react';
-import { Outlet, RouterProvider, useLocation } from 'react-router-dom';
-import { CSSTransition, TransitionGroup } from 'react-transition-group';
+import { RouterProvider } from 'react-router-dom';
 
 import { router } from './routing/routes';
-import { ThemeProvider, useAppTheme } from './theme/ThemeProvider';
+import { ThemeProvider } from './theme/ThemeProvider';
 import Header from './theme/components/header/header';
 import { FontScaleProvider } from './theme/components/font-scale/FontScaleProvider';
+
 import './styles/_app.scss';
-
-export const Layout: React.FC = () => {
-  console.log('[Layout (App.tsx)] MOUNT');
-
-  const { theme, themeMode } = useAppTheme();
-
-  React.useEffect(() => {
-    // Apply background to body
-    document.body.style.background =
-      theme.gradients[themeMode === 'dark' ? 'dark' : 'light'].background;
-    document.body.style.margin = '0';
-    document.body.style.padding = '0';
-    document.body.style.minHeight = '100vh';
-  }, [theme, themeMode]);
-
-  const location = useLocation();
-  return (
-    <TransitionGroup>
-      <CSSTransition
-        key={location.pathname}
-        classNames='route-fade'
-        timeout={300}
-      >
-        <Outlet />
-      </CSSTransition>
-    </TransitionGroup>
-  );
-};
 
 const App: React.FC = () => {
   console.log('[App] MOUNT');
   console.log('[App] render');
   return (
-    <ThemeProvider>
-      <FontScaleProvider>
-        <Header />
-        <RouterProvider router={router} />
-      </FontScaleProvider>
-    </ThemeProvider>
+    <RouterProvider router={router}>
+      <ThemeProvider>
+        <FontScaleProvider>
+          <Header />
+        </FontScaleProvider>
+      </ThemeProvider>
+    </RouterProvider>
   );
 };
 

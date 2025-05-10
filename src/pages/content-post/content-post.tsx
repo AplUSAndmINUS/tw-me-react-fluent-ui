@@ -19,3 +19,26 @@ const ContentPost: React.FC = () => {
 };
 
 export default ContentPost;
+
+// example usage
+
+// const ContentPost: React.FC = () => {
+//   const { id } = useParams();
+//   const location = useLocation();
+
+//   // Example: /blog/123, /portfolio/456, etc.
+//   // You can parse the pathname to get the section
+//   const section = location.pathname.split('/')[1]; // 'blog', 'portfolio', etc.
+
+//   // Now you can use `section` to fetch the right data or adjust UI
+//   // ...
+
+//   return (
+//     <div>
+//       <h1>
+//         {section} Post {id}
+//       </h1>
+//       {/* ... */}
+//     </div>
+//   );
+// };
