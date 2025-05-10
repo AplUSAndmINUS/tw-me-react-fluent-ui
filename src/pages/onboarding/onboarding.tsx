@@ -141,7 +141,7 @@ export const Onboarding: React.FC = () => {
                   {
                     label: 'Complete',
                     description: 'Complete',
-                    completed: getCurrentStep() > 6,
+                    completed: getCurrentStep() > 5,
                     currentStep: getCurrentStep() === 6,
                   },
                 ]}
