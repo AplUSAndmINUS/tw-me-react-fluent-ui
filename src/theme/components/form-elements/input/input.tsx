@@ -20,6 +20,11 @@ interface FluentInputProps {
   tabIndex?: number;
   onChange: (value: string) => void;
   pattern?: string;
+  errorMessage?: string;
+  description?: string;
+  autoComplete?: string;
+  ariaLabel?: string;
+  'aria-describedby'?: string;
 }
 
 export const FluentInput: React.FC<FluentInputProps> = ({
@@ -38,60 +43,75 @@ export const FluentInput: React.FC<FluentInputProps> = ({
   step,
   pattern,
   onChange,
+  errorMessage,
+  description,
+  autoComplete,
+  ariaLabel,
+  'aria-describedby': ariaDescribedBy,
 }) => {
   const { theme } = useAppTheme();
 
   const inputStyles: Partial<ITextFieldStyles> = {
     root: {
       width: '100%',
-      borderColor: theme.palette.neutralTertiary,
-      borderRadius: theme.spacing.s2,
-      padding: theme.spacing.m,
       fontFamily: theme.typography.fonts.body.fontFamily,
       fontVariationSettings: theme.typography.fonts.body.fontVariationSettings,
-      selectors: {
-        '&:hover': {
-          borderColor: theme.palette.neutralPrimary,
-        },
-        '&:focus': {
-          borderColor: theme.palette.neutralPrimary,
-          boxShadow: `0 0 0 1px ${theme.palette.neutralPrimary}`,
-        },
-        '&:disabled': {
-          backgroundColor: theme.palette.neutralLighter,
-          color: theme.palette.neutralSecondary,
-        },
-        '&:focus::placeholder': {
-          color: theme.palette.neutralSecondary,
-        },
-      },
     },
     field: {
-      color: theme.palette.neutralSecondary,
-      fontSize: '1rem',
-      textTransform: 'lowercase',
+      color: theme.palette.neutralPrimary,
+      fontFamily: theme.typography.fonts.body.fontFamily,
+      fontSize: theme.typography.fonts.medium.fontSize,
+
+      // Lines 66-67: stupid hacks to make the input actually appear in the box
+      marginTop: '-1rem',
+      marginLeft: '-1.25rem',
+      cursor: 'text',
+      padding: theme.spacing.m,
       '::placeholder': {
         color: theme.palette.neutralSecondary,
-        fontSize: '1rem',
-        textTransform: 'lowercase',
+        fontSize: theme.typography.fonts.medium.fontSize,
       },
-    },
-    subComponentStyles: {
-      label: {
-        root: {
-          fontSize: '1.5rem',
-          color: theme.palette.themePrimary,
-          fontFamily: theme.typography.fonts.body.fontFamily,
-          fontVariationSettings:
-            theme.typography.fonts.h2.fontVariationSettings,
-          textTransform: 'lowercase',
+      selectors: {
+        ':hover': {
+          borderColor: theme.palette.themePrimary,
+        },
+        ':focus': {
+          borderColor: theme.palette.themePrimary,
+          outline: 'none',
         },
       },
     },
     fieldGroup: {
       borderColor: theme.palette.neutralTertiary,
-      borderRadius: theme.spacing.s2,
-      padding: theme.spacing.l,
+      borderRadius: theme.borderRadius.container.button,
+      padding: theme.spacing.l1,
+      transition: 'all 0.2s ease-in-out',
+      selectors: {
+        ':hover': {
+          borderColor: theme.palette.themePrimary,
+        },
+        ':focus-within': {
+          borderColor: theme.palette.themePrimary,
+          boxShadow: `0 0 0 1px ${theme.palette.themePrimary}`,
+        },
+        '&.ms-TextField-fieldGroup.is-disabled': {
+          backgroundColor: theme.palette.neutralLighter,
+          borderColor: theme.palette.neutralTertiary,
+        },
+      },
+    },
+    subComponentStyles: {
+      label: {
+        root: {
+          fontSize: theme.typography.fonts.h4.fontSize,
+          color: theme.palette.themePrimary,
+          textTransform: 'lowercase',
+          fontFamily: theme.typography.fonts.body.fontFamily,
+          fontVariationSettings:
+            theme.typography.fonts.body.fontVariationSettings,
+          marginTop: theme.spacing.s,
+        },
+      },
     },
   };
 
@@ -102,6 +122,7 @@ export const FluentInput: React.FC<FluentInputProps> = ({
         flexDirection: 'column',
         alignItems: 'flex-start',
         gap: theme.spacing.s1,
+        width: '100%',
       }}
     >
       <TextField
@@ -120,6 +141,11 @@ export const FluentInput: React.FC<FluentInputProps> = ({
         min={min}
         step={step}
         pattern={pattern}
+        errorMessage={errorMessage}
+        description={description}
+        autoComplete={autoComplete}
+        ariaLabel={ariaLabel}
+        aria-describedby={ariaDescribedBy}
         onChange={(_, newValue) => onChange(newValue || '')}
       />
     </div>

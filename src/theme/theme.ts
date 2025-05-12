@@ -109,7 +109,7 @@ export const borderRadius = {
     // Use-case specific
     card: 'clamp(0.5rem, 1cqi, 0.5rem)',
     button: 'clamp(0.25rem, 0.5cqi, 0.25rem)',
-    input: 'clamp(0.5rem, 1cqi, 0.5rem)',
+    input: 'clamp(0.25rem, 0.5cqi, 0.25rem)',
     tooltip: 'clamp(0.25rem, 0.5cqi, 0.25rem)',
     tooltipArrow: 'clamp(0.25rem, 0.5cqi, 0.25rem)',
     hero: 'clamp(1.5rem, 3cqi, 1.5rem)',
@@ -411,7 +411,7 @@ export const typography = {
     widest: '0.375rem',
   },
   textShadows: {
-    h1: 'var(--text-shadow-h1)',
+    h1: '2px 4px 4px rgba(0, 0, 0, 0.5)',
     h2: '1px 2px 3px rgba(0, 0, 0, 0.5)',
     h3: '1px 2px 2px rgba(0, 0, 0, 0.4)',
     h4: '1px 1px 2px rgba(0, 0, 0, 0.3)',
@@ -423,18 +423,18 @@ export const typography = {
     text: '1px 2px 3px rgba(0, 0, 0, 0.9)',
     textBig: '2px 4px 4px rgba(0, 0, 0, 0.5)',
     card: '0px 3px 3px 0px rgba(0, 0, 0, 0.5)',
-    cardImage: '2px 2px rgba(0, 0, 0, 0.9)'
+    cardImage: '2px 2px rgba(0, 0, 0, 0.9)',
   },
 };
 
 export const getFontVariationSettings = (
-    weight: number = 400,
-    width: number = 125,
-    slant: number = 0
-  ) => {
-    return {
-      fontVariationSettings: `'wght' ${weight}, 'wdth' ${width}, 'slnt' ${slant}`,
-    };
+  weight: number = 400,
+  width: number = 125,
+  slant: number = 0
+) => {
+  return {
+    fontVariationSettings: `'wght' ${weight}, 'wdth' ${width}, 'slnt' ${slant}`,
+  };
 };
 
 // Font widths
@@ -584,6 +584,11 @@ export const getTypographyStyle = (
     ...baseStyle,
     ...(options?.width && {
       fontStretch: typography.fontWidths[options.width],
+      fontVariationSettings: getFontVariationSettings(
+        typography.fontWeights[options.weight ?? 'regular'],
+        typography.fontWidths[options.width ?? 'normal'],
+        0
+      ),
     }),
     ...(options?.weight && {
       fontWeight: typography.fontWeights[options.weight],
@@ -692,8 +697,8 @@ export const darkTheme: IExtendedTheme = createExtendedTheme(
     semanticColors: {
       bodyText: '#FFFFFF',
       bodyBackground: '#1F1F1F',
-      errorText: '#F1707B',
-      errorBackground: '#442726',
+      errorText: '#BE1914',
+      errorBackground: '#A91B16',
       successText: '#92C353',
       successBackground: '#393D1B',
       successIcon: '#92C353',

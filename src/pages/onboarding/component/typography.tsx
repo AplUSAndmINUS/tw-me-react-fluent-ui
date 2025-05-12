@@ -14,10 +14,8 @@ const H1styles = ({
       variant='h1'
       textAlign='center'
       fontSize='clamp(3rem, 4cqi, 5rem)'
-      color={
-        theme.isInverted ? theme.palette.white : theme.palette.themePrimary
-      }
-      textShadow={theme.typography.textShadows.textLight}
+      color={theme.palette.themePrimary}
+      textShadow={theme.typography.textShadows.h2}
       marginBottom='clamp(1rem, 1cqi, 2rem)'
       className={className}
     >
@@ -42,7 +40,11 @@ const H3styles = ({
     <Typography
       variant='h3'
       textAlign='center'
-      fontVariationSettings={textBold ? '"wght" 600, "wdth" 200, "slnt" 0' : '"wght" 300, "wdth" 200, "slnt" 0'}
+      fontVariationSettings={
+        textBold
+          ? '"wght" 600, "wdth" 200, "slnt" 0'
+          : '"wght" 300, "wdth" 200, "slnt" 0'
+      }
       fontSize='clamp(1.5rem, 3cqi, 3rem)'
       color={theme.palette.neutralPrimary}
       className={className}
