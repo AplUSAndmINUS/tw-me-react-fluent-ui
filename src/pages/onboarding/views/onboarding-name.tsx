@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 // Theme & Components
 import { Container } from '../../../theme/layouts/Container';
@@ -16,10 +17,23 @@ const OnboardingName: React.FC = () => {
   const setUserFirstName = useUserPreferencesStore(
     (state) => state.setUserFirstName
   );
+  const [localFirstName, setLocalFirstName] = React.useState(
+    userFirstName || ''
+  );
 
   const handleFirstNameChange = (value: string) => {
-    setUserFirstName(value);
+    setLocalFirstName(value);
   };
+  const navigate = useNavigate();
+
+  // Update store only when component unmounts or when moving to next step
+  React.useEffect(() => {
+    return () => {
+      if (localFirstName) {
+        setUserFirstName(localFirstName);
+      }
+    };
+  }, [localFirstName, setUserFirstName]);
 
   React.useEffect(() => {
     console.log('OnboardingName MOUNT');
@@ -49,10 +63,10 @@ const OnboardingName: React.FC = () => {
           minLength={1}
           maxLength={20}
           required
-          value={userFirstName || ''}
+          value={localFirstName}
           tabIndex={0}
           onChange={handleFirstNameChange}
-          pattern='^[a-zA-Z]+$'
+          pattern='^[a-zA-Z\\s-]+$'
         />
       </div>
       <ButtonArray
@@ -61,6 +75,10 @@ const OnboardingName: React.FC = () => {
         showSkipButton={true}
         nextButtonText='Layout'
         currentView='name'
+        onNext={() => {
+          setUserFirstName(localFirstName);
+          navigate('/onboarding/layout');
+        }}
       />
     </Container>
   );

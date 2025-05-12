@@ -13,6 +13,8 @@ interface ButtonArrayProps {
   showGoToHomeButton?: boolean;
   backButtonText?: string;
   nextButtonText?: string;
+  backButtonIcon?: string;
+  nextButtonIcon?: string;
   currentView?: string;
   onNext?: () => void;
   onBack?: () => void;
@@ -23,7 +25,6 @@ const onboardingRoutes = ROUTES.filter((route) => route.name === 'onboarding');
 console.log('onboarding', onboardingRoutes);
 
 const stepOrder = [
-  'welcome',
   'name',
   'layout',
   'font-size',
@@ -53,6 +54,8 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
   showGoToHomeButton = false,
   backButtonText = 'Back',
   nextButtonText = 'Next',
+  backButtonIcon = 'ChevronLeft',
+  nextButtonIcon = 'ChevronRight',
   currentView = 'name',
   onNext,
   onBack,
@@ -88,6 +91,7 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
             variant='primary'
             isOutlined
             size='large'
+            icon={backButtonIcon}
             style={
               visibleButtons === 1 ? { gridColumn: '1 / span 2' } : undefined
             }
@@ -107,6 +111,8 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
           <FluentButton
             variant='primary'
             size='large'
+            icon={nextButtonIcon}
+            iconPosition='end'
             style={
               visibleButtons === 1 ? { gridColumn: '1 / span 2' } : undefined
             }

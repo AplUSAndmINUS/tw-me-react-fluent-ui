@@ -103,7 +103,7 @@ const OnboardingWelcome: React.FC = () => {
           marginBottom='clamp(1.5rem, 2cqi, 2rem)'
         />
         <H5styles
-          text='(Or if you want, you can skip this at any time by clicking on this Skip button.)'
+          text='(Or if you want, you can skip this at any time by clicking on the Skip button.)'
           marginTop='clamp(1rem, 1cqi, 2rem)'
           marginBottom='clamp(1rem, 1cqi, 2rem)'
         />

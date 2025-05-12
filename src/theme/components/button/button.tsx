@@ -300,9 +300,22 @@ export const FluentButton: React.FC<ButtonProps> = ({
       fontWeight: theme.typography.fontWeights.regular as 400,
       fontSize: 'inherit',
       color: 'inherit',
+      display: 'flex',
+      alignItems: 'center',
+      gap: '8px',
     },
     icon: {
       color: 'inherit',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontSize: 'inherit',
+    },
+    flexContainer: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '8px',
+      flexDirection: iconPosition === 'end' ? 'row-reverse' : 'row',
     },
   };
 
