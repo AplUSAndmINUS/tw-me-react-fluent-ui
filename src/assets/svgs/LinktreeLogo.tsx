@@ -2,7 +2,7 @@ import React from 'react';
 import { mergeStyles } from '@fluentui/react';
 
 import { useWindowSize } from '../../theme/hooks/useMediaQuery';
-import { useAppTheme } from '../../theme/ThemeProvider';
+import { useAppTheme } from '../../theme/hooks/useAppTheme';
 
 interface LinktreeLogoProps {
   className?: string;

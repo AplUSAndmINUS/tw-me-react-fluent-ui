@@ -1,7 +1,7 @@
 import React from 'react';
 import { Stack, Text, mergeStyles } from '@fluentui/react';
 
-import { useAppTheme } from '../../ThemeProvider';
+import { useAppTheme } from '../../hooks/useAppTheme';
 
 interface PercentageBulletProps {
   isMobile: boolean;
@@ -14,13 +14,13 @@ export const PercentageBullet: React.FC<PercentageBulletProps> = ({
   number,
   skillText,
 }) => {
-  const { fluentTheme } = useAppTheme();
+  const { theme } = useAppTheme();
   const circumference = 2 * Math.PI * 46;
 
   const getCircleColor = () => {
-    if (number < 50) return fluentTheme.palette.red;
-    if (number >= 50 && number < 80) return fluentTheme.palette.yellow;
-    return fluentTheme.palette.themePrimary;
+    if (number < 50) return theme.palette.red;
+    if (number >= 50 && number < 80) return theme.palette.yellow;
+    return theme.palette.themePrimary;
   };
 
   const containerClass = mergeStyles({

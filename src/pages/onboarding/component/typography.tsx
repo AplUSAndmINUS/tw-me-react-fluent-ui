@@ -1,5 +1,5 @@
 import { Typography } from '../../../theme/components/typography/typography';
-import { useAppTheme } from '../../../theme/ThemeProvider';
+import { useAppTheme } from '../../../theme/hooks/useAppTheme';
 
 const H1styles = ({
   className,

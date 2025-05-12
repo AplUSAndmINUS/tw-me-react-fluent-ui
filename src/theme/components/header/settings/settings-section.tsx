@@ -1,7 +1,7 @@
 // src/theme/components/navigation/SettingsSection.tsx
 import React from 'react';
 
-import { useAppTheme } from '../../../ThemeProvider';
+import { useAppTheme } from '../../../hooks/useAppTheme';
 import { createTypographyStyles } from './fontsize-settings';
 
 interface SettingsSectionProps {

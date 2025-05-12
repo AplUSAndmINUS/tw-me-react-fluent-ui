@@ -30,6 +30,10 @@ interface ContainerProps {
   gridTemplate?: string;
   padding?: string;
   margin?: string;
+  marginTop?: string;
+  marginBottom?: string;
+  marginLeft?: string;
+  marginRight?: string;
   width?: string | number;
   height?: string | number;
   minWidth?: string;
@@ -71,6 +75,10 @@ export const Container: React.FC<ContainerProps> = ({
   gridTemplate,
   padding,
   margin,
+  marginTop,
+  marginBottom,
+  marginLeft,
+  marginRight,
   width,
   height,
   minWidth,
@@ -126,6 +134,10 @@ export const Container: React.FC<ContainerProps> = ({
     maxHeight: containerQuery?.maxHeight || maxHeight,
     padding,
     margin,
+    marginTop,
+    marginBottom,
+    marginLeft,
+    marginRight,
     gap,
     gridTemplateColumns,
     gridTemplateRows,

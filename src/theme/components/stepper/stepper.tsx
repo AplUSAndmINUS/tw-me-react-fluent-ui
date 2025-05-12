@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { useAppTheme } from '../../ThemeProvider';
+import { useAppTheme } from '../../hooks/useAppTheme';
 import { Container } from '../../layouts/Container';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { Typography } from '../typography/typography';

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Toggle, IToggleStyles, TooltipHost } from '@fluentui/react';
 
-import { useAppTheme } from '../../../ThemeProvider';
+import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useThemeColor } from '../../../hooks/useThemeColor';
 
 interface ToggleProps {

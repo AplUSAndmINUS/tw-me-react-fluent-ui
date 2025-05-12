@@ -7,7 +7,7 @@ import {
 } from '@fluentui/react/lib/Breadcrumb';
 import { mergeStyles } from '@fluentui/react/lib/Styling';
 
-import { useAppTheme } from '../../ThemeProvider';
+import { useAppTheme } from '../../hooks/useAppTheme';
 
 interface StepIndicatorProps {
   steps: string[];
@@ -22,7 +22,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
   onStepClick,
   className,
 }) => {
-  const { fluentTheme } = useAppTheme();
+  const { theme } = useAppTheme();
 
   const breadcrumbItems: IBreadcrumbItem[] = steps.map((step, index) => ({
     text: step,
@@ -38,17 +38,17 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
       marginBottom: '1rem',
     },
     itemLink: {
-      color: fluentTheme.palette.neutralPrimary,
+      color: theme.palette.neutralPrimary,
       selectors: {
         '&:hover': {
-          color: fluentTheme.palette.themePrimary,
+          color: theme.palette.themePrimary,
         },
       },
     },
     item: {
       selectors: {
         '&:last-child': {
-          color: fluentTheme.palette.themePrimary,
+          color: theme.palette.themePrimary,
           fontWeight: 'bold',
         },
       },
@@ -61,8 +61,8 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
       alignItems: 'center',
       justifyContent: 'center',
       padding: '1rem',
-      backgroundColor: fluentTheme.palette.neutralLighter,
-      borderRadius: fluentTheme.effects.roundedCorner2,
+      backgroundColor: theme.palette.neutralLighter,
+      borderRadius: theme.effects.roundedCorner2,
     },
     className
   );

@@ -3,7 +3,7 @@ import React from 'react';
 import { Typography } from '../../../theme/components/typography/typography';
 import { FluentButton } from '../../../theme/components/button/button';
 import { buttonStyleSteps, h1StyleSteps, h3StyleSteps } from './constants';
-import { useAppTheme } from '../../../theme/ThemeProvider';
+import { useAppTheme } from '../../../theme/hooks/useAppTheme';
 import useOnboardingAnimation from './hooks/useOnboardingAnimation';
 import { ViewportGrid } from '../../../theme/layouts/ViewportGrid';
 
@@ -235,7 +235,9 @@ const CSSAnimation: React.FC<{
   return <div className='onboarding-css-animation-container'>{content}</div>;
 };
 
-const OnboardingAnimation: React.FC<{ animationClassName?: string }> = ({ animationClassName }) => {
+const OnboardingAnimation: React.FC<{ animationClassName?: string }> = ({
+  animationClassName,
+}) => {
   console.log('[OnboardingAnimation] MOUNT');
   const didMount = React.useRef(false);
   React.useEffect(() => {

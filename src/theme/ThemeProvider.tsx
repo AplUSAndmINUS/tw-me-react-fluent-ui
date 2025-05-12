@@ -1,165 +1,102 @@
-import React from 'react';
-import { initializeIcons } from '@fluentui/font-icons-mdl2';
+// TODO: remove! (replaced with useAppTheme.tsx useAppTheme hook)
 
-import { useUserPreferencesStore } from '../store/store-specs/userPreferencesStore';
+// import React from 'react';
+// import { initializeIcons } from '@fluentui/font-icons-mdl2';
 
-import {
-  ThemeContextType,
-  ThemeMode,
-  themeMap,
-  applyThemeToDocument,
-  IExtendedTheme,
-} from './theme';
+// import { useUserPreferencesStore } from '../store/store-specs/userPreferencesStore';
 
-// Initialize Fluent UI icons once at the application level
-initializeIcons();
+// import { ThemeMode, themeMap, applyThemeToDocument } from './theme';
 
-// Reading direction types
-export type ReadingDirection = 'ltr' | 'rtl';
-export type LayoutPreference = 'right-handed' | 'left-handed';
+// // Initialize Fluent UI icons once at the application level
+// initializeIcons();
 
-// Create context with default values
-const ThemeContext = React.createContext<
-  ThemeContextType & { fluentTheme: IExtendedTheme }
->({
-  theme: themeMap.light,
-  themeMode: 'light',
-  setThemeMode: () => {},
-  toggleTheme: () => {},
-  setAccessibilityTheme: () => {},
-  // New reading direction and layout preferences
-  readingDirection: 'ltr',
-  layoutPreference: 'right-handed',
-  setReadingDirection: () => {},
-  setLayoutPreference: () => {},
-  toggleReadingDirection: () => {},
-  toggleLayoutPreference: () => {},
-  fluentTheme: themeMap.light,
-});
+// // Reading direction types
+// export type ReadingDirection = 'ltr' | 'rtl';
+// export type LayoutPreference = 'right-handed' | 'left-handed';
 
-// Custom hook for using the theme context
-export const useAppTheme = () => React.useContext(ThemeContext);
+// // // Create context with default values TODO: remove
+// // const ThemeContext = React.createContext<
+// //   ThemeContextType & { fluentTheme: IExtendedTheme }
+// // >({
+// //   theme: themeMap.light,
+// //   themeMode: 'light',
+// //   setThemeMode: () => {},
+// //   toggleTheme: () => {},
+// //   setAccessibilityTheme: () => {},
+// //   // New reading direction and layout preferences
+// //   readingDirection: 'ltr',
+// //   layoutPreference: 'right-handed',
+// //   setReadingDirection: () => {},
+// //   setLayoutPreference: () => {},
+// //   toggleReadingDirection: () => {},
+// //   toggleLayoutPreference: () => {},
+// //   fluentTheme: themeMap.light,
+// // });
 
-// ThemeProvider component
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
-  children,
-}) => {
-  // console.log('[ThemeProvider] MOUNT');
-  const { preferences, setPreference, toggleTheme } = useUserPreferencesStore();
-  const themeMode = preferences.themeMode;
-  const [theme, setTheme] = React.useState(themeMap[themeMode]);
-  // New state for reading direction and layout preferences
-  const [readingDirection, setReadingDirection] =
-    React.useState<ReadingDirection>('ltr');
-  const [layoutPreference, setLayoutPreference] =
-    React.useState<LayoutPreference>('right-handed');
+// // Custom hook for using the theme context
+// import { useUserPreferencesStore } from '../store/store-specs/userPreferencesStore';
+// import {
+//   themeMap,
+//   ThemeMode,
+//   ReadingDirection,
+//   LayoutPreference,
+// } from './theme';
 
-  // Handle theme changes
-  React.useEffect(() => {
-    // console.log('[ThemeProvider] themeMode effect', themeMode);
-    applyThemeToDocument(themeMode);
-    setTheme(themeMap[themeMode]);
-  }, [themeMode]);
-  // Handle system theme changes
-  React.useEffect(() => {
-    // console.log('[ThemeProvider] system theme effect', preferences.themeMode);
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+// export const useAppTheme = () => {
+//   const { preferences, setPreference, toggleTheme } = useUserPreferencesStore();
+//   const themeMode = preferences.themeMode;
+//   const theme = themeMap[themeMode];
+//   const layoutPreference = preferences.layoutPreference;
+//   const readingDirection = preferences.readingDirection;
 
-    const handleChange = (e: MediaQueryListEvent) => {
-      // Only update if user hasn't explicitly set a theme
-      if (!preferences.themeMode) {
-        setPreference('themeMode', e.matches ? 'dark' : 'light');
-      }
-    };
+//   // Side effects (if needed) can be handled in App.tsx or a top-level component
 
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, [preferences.themeMode, setPreference]);
+//   return {
+//     theme,
+//     themeMode,
+//     setThemeMode: (mode: ThemeMode) => setPreference('themeMode', mode),
+//     toggleTheme,
+//     readingDirection,
+//     layoutPreference,
+//     setReadingDirection: (dir: ReadingDirection) =>
+//       setPreference('readingDirection', dir),
+//     setLayoutPreference: (pref: LayoutPreference) =>
+//       setPreference('layoutPreference', pref),
+//     toggleReadingDirection: () =>
+//       setPreference(
+//         'readingDirection',
+//         readingDirection === 'rtl' ? 'ltr' : 'rtl'
+//       ),
+//     toggleLayoutPreference: () =>
+//       setPreference(
+//         'layoutPreference',
+//         layoutPreference === 'left-handed' ? 'right-handed' : 'left-handed'
+//       ),
+//   };
+// };
 
-  // Handle reading direction changes
-  React.useEffect(() => {
-    // console.log('[ThemeProvider] reading direction effect', readingDirection);
-    document.documentElement.dir = readingDirection;
-    document.documentElement.lang = readingDirection === 'rtl' ? 'ar' : 'en';
-  }, [readingDirection]);
-
-  // Handle layout preference changes
-  React.useEffect(() => {
-    // console.log('[ThemeProvider] layout preference effect', layoutPreference);
-    document.documentElement.classList.toggle(
-      'left-handed',
-      layoutPreference === 'left-handed'
-    );
-  }, [layoutPreference]);
-
-  // Set specific accessibility theme
-  const setAccessibilityTheme = (mode: ThemeMode) => {
-    if (
-      ['high-contrast', 'protanopia', 'deuteranopia', 'tritanopia'].includes(
-        mode
-      )
-    ) {
-      setPreference('themeMode', mode);
-    }
-  };
-
-  // Toggle reading direction
-  const toggleReadingDirection = () => {
-    setReadingDirection((prev) => (prev === 'ltr' ? 'rtl' : 'ltr'));
-  };
-
-  // Toggle layout preference
-  const toggleLayoutPreference = () => {
-    setLayoutPreference((prev) =>
-      prev === 'right-handed' ? 'left-handed' : 'right-handed'
-    );
-  };
-
-  const value = {
-    theme,
-    themeMode,
-    setThemeMode: (mode: ThemeMode) => setPreference('themeMode', mode),
-    toggleTheme,
-    setAccessibilityTheme,
-    // New values and functions
-    readingDirection,
-    layoutPreference,
-    setReadingDirection,
-    setLayoutPreference,
-    toggleReadingDirection,
-    toggleLayoutPreference,
-    fluentTheme: themeMap.light,
-  };
-
-  // console.log('[ThemeProvider] value', value);
-
-  return (
-    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
-  );
-};
-
-// Old code to be removed later TODO: remove
-  // Handle background image two theme switching
-  // React.useEffect(() => {
-  //   // console.log('[ThemeProvider] background/theme effect', {
-  //   //   currentView,
-  //   //   background: preferences.backgroundImage,
-  //   //   themeMode,
-  //   // });
-  //   if (currentView === 'home' && preferences.backgroundImage === 'two') {
-  //     if (themeMode === 'light') {
-  //       setPreviousTheme('light');
-  //       setPreference('themeMode', 'dark');
-  //     }
-  //   } else if (previousTheme) {
-  //     // If we're leaving home page or background image two and we have a previous theme, restore it
-  //     setPreference('themeMode', previousTheme);
-  //     setPreviousTheme(null);
-  //   }
-  // }, [
-  //   currentView,
-  //   preferences.backgroundImage,
-  //   themeMode,
-  //   setPreference,
-  //   previousTheme,
-  // ]);
+// // Old code to be removed later TODO: remove
+// // Handle background image two theme switching
+// // React.useEffect(() => {
+// //   // console.log('[ThemeProvider] background/theme effect', {
+// //   //   currentView,
+// //   //   background: preferences.backgroundImage,
+// //   //   themeMode,
+// //   // });
+// //   if (currentView === 'home' && preferences.backgroundImage === 'two') {
+// //     if (themeMode === 'light') {
+// //       setPreviousTheme('light');
+// //       setPreference('themeMode', 'dark');
+// //     }
+// //   } else if (previousTheme) {
+// //     // If we're leaving home page or background image two and we have a previous theme, restore it
+// //     setPreference('themeMode', previousTheme);
+// //     setPreviousTheme(null);
+// //   }
+// // }, [
+// //   currentView,
+// //   preferences.backgroundImage,
+// //   themeMode,
+// //   setPreference,
+// //   previousTheme,
+// // ]);

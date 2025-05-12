@@ -1,10 +1,10 @@
 import React from 'react';
 import { Stack, mergeStyles } from '@fluentui/react';
-import dayjs from 'dayjs';
+// import dayjs from 'dayjs'; // TODO: update and implement
 
 import { CalendarButton } from './calendar-button/calendar-button';
 import { CalendarDay } from './calendar-day/calendar-day';
-import { useAppTheme } from '../../../ThemeProvider';
+import { useAppTheme } from '../../../hooks/useAppTheme';
 
 interface CalendarMonthYearProps {
   currentMonth: number;
@@ -76,7 +76,7 @@ const CalendarDayRow = ({ daysOfWeek }: { daysOfWeek: string[] }) => {
 };
 
 export const Calendar = () => {
-  const { fluentTheme } = useAppTheme();
+  const { theme } = useAppTheme();
   const isMobile = false; // TODO: Implement mobile detection
 
   const getCalendarDays = (year: number, month: number) => {
@@ -112,27 +112,27 @@ export const Calendar = () => {
   const calendarGridClass = mergeStyles({
     display: 'grid',
     gridTemplateColumns: 'repeat(7, 1fr)',
-    gap: fluentTheme.spacing.s1,
-    padding: fluentTheme.spacing.m,
+    gap: theme.spacing.s1,
+    padding: theme.spacing.m,
   });
 
-  const monthsGridClass = mergeStyles({
-    display: 'grid',
-    gridTemplateColumns: 'repeat(4, 1fr)',
-    gap: isMobile ? fluentTheme.spacing.s1 : fluentTheme.spacing.m,
-    padding: isMobile ? fluentTheme.spacing.s1 : fluentTheme.spacing.m,
-    marginTop: isMobile ? 16 : 32,
-    marginBottom: isMobile ? 32 : 0,
-  });
+  // const monthsGridClass = mergeStyles({
+  //   display: 'grid',
+  //   gridTemplateColumns: 'repeat(4, 1fr)',
+  //   gap: isMobile ? theme.spacing.s1 : theme.spacing.m,
+  //   padding: isMobile ? theme.spacing.s1 : theme.spacing.m,
+  //   marginTop: isMobile ? 16 : 32,
+  //   marginBottom: isMobile ? 32 : 0,
+  // });
 
-  const yearsGridClass = mergeStyles({
-    display: 'grid',
-    gridTemplateColumns: 'repeat(4, 1fr)',
-    gap: isMobile ? fluentTheme.spacing.s1 : fluentTheme.spacing.m,
-    padding: isMobile ? fluentTheme.spacing.s1 : fluentTheme.spacing.m,
-    marginTop: isMobile ? 16 : 32,
-    marginBottom: isMobile ? 32 : 0,
-  });
+  // const yearsGridClass = mergeStyles({
+  //   display: 'grid',
+  //   gridTemplateColumns: 'repeat(4, 1fr)',
+  //   gap: isMobile ? theme.spacing.s1 : theme.spacing.m,
+  //   padding: isMobile ? theme.spacing.s1 : theme.spacing.m,
+  //   marginTop: isMobile ? 16 : 32,
+  //   marginBottom: isMobile ? 32 : 0,
+  // });
 
   return (
     <div>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Stack, Text, mergeStyles, Icon } from '@fluentui/react';
-  
-import { useAppTheme } from '../../ThemeProvider';
+
+import { useAppTheme } from '../../hooks/useAppTheme';
 
 export interface ScrollerProps {
   text: string;
@@ -12,37 +12,37 @@ export const Scroller: React.FC<ScrollerProps> = ({
   text,
   isHomePage = false,
 }) => {
-  const { fluentTheme } = useAppTheme();
+  const { theme } = useAppTheme();
 
   const containerClass = mergeStyles({
     position: 'fixed',
     bottom: 0,
     right: 0,
     left: 0,
-    marginTop: fluentTheme.spacing.m,
-    marginBottom: fluentTheme.spacing.m,
+    marginTop: theme.spacing.m,
+    marginBottom: theme.spacing.m,
   });
 
   const textClass = mergeStyles({
-    fontFamily: fluentTheme.fonts.medium.fontFamily,
+    fontFamily: theme.fonts.medium.fontFamily,
     fontSize: '1.25rem',
     fontWeight: isHomePage
-      ? fluentTheme.fonts.medium.fontWeight
-      : fluentTheme.fonts.large.fontWeight,
+      ? theme.fonts.medium.fontWeight
+      : theme.fonts.large.fontWeight,
     letterSpacing: '0.2rem',
-    marginRight: fluentTheme.spacing.s1,
+    marginRight: theme.spacing.s1,
     textTransform: 'lowercase',
     color: isHomePage
-      ? fluentTheme.palette.white
-      : fluentTheme.palette.neutralPrimary,
+      ? theme.palette.white
+      : theme.palette.neutralPrimary,
   });
 
   const arrowClass = mergeStyles({
     transform: 'rotate(90deg)',
     fontSize: '1rem',
     color: isHomePage
-      ? fluentTheme.palette.white
-      : fluentTheme.palette.neutralPrimary,
+      ? theme.palette.white
+      : theme.palette.neutralPrimary,
   });
 
   return (

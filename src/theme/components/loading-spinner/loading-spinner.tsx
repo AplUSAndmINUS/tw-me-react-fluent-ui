@@ -1,7 +1,7 @@
 import { Spinner, SpinnerSize } from '@fluentui/react/lib/Spinner';
 
 import { LayoutGrid } from '../../layouts/LayoutGrid';
-import { useAppTheme } from '../../ThemeProvider';
+import { useAppTheme } from '../../hooks/useAppTheme';
 
 const LineSpinner = () => {
   const { theme } = useAppTheme();

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { useAppTheme } from '../../ThemeProvider';
+import { useAppTheme } from '../../hooks/useAppTheme';
 import { useMultiHoverState } from '../../hooks/useHoverState';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { getSocialIcons } from '../../../services/constants/social-icons';
@@ -29,7 +29,7 @@ export const SocialLinks: React.FC = () => {
   return (
     <div style={styles.footer}>
       {getSocialIcons().map((item) => (
-        <div style={{ position: 'relative' }}>
+        <div style={{ position: 'relative' }} key={item.url}>
           <a
             href={item.url}
             target='_blank'

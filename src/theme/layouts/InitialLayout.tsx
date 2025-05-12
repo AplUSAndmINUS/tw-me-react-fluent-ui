@@ -1,15 +1,20 @@
 import React from 'react';
 import { useLocation, Outlet } from 'react-router-dom';
 
-import { useAppTheme } from '../ThemeProvider';
+import { useAppTheme } from '../hooks/useAppTheme';
 import Header from '../components/header/header';
 
 const InitialLayout: React.FC = () => {
-  console.log('[Layout (App.tsx)] MOUNT');
+  console.log('[InitialLayout] RENDER');
   const { theme, themeMode } = useAppTheme();
   const [transitionStage, setTransitionStage] = React.useState('fade-out');
   const location = useLocation();
   const nodeRef = React.useRef(null);
+
+  React.useEffect(() => {
+    console.log('[InitialLayout] MOUNT');
+    return () => console.log('[InitialLayout] UNMOUNT');
+  }, []);
 
   React.useEffect(() => {
     // Apply background to body
@@ -21,6 +26,7 @@ const InitialLayout: React.FC = () => {
   }, [theme, themeMode]);
 
   React.useEffect(() => {
+    console.log('[InitialLayout] location changed:', location.pathname);
     setTransitionStage('fade-out');
     const timeout = setTimeout(() => {
       setTransitionStage('fade-in');
@@ -31,10 +37,7 @@ const InitialLayout: React.FC = () => {
   return (
     <div>
       <Header />
-      <div
-        ref={nodeRef}
-        className={`route-transition ${transitionStage}`}
-      >
+      <div ref={nodeRef} className={`route-transition ${transitionStage}`}>
         <Outlet />
       </div>
     </div>

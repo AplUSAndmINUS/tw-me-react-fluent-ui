@@ -2,13 +2,12 @@
 import React from 'react';
 import { IDropdownOption } from '@fluentui/react';
 
-import { useAppTheme } from '../../../ThemeProvider';
+import { useAppTheme } from '../../../hooks/useAppTheme';
 import FluentDropdown from '../../form-elements/dropdown/dropdown';
 import { ThemeMode } from '../../../theme';
 
 export const ColorblindSettings: React.FC = () => {
-  const { theme, setAccessibilityTheme, themeMode, setThemeMode } =
-    useAppTheme();
+  const { theme, themeMode, setThemeMode } = useAppTheme();
 
   const colorblindOptions: IDropdownOption[] = [
     { key: 'none', text: 'None' },
@@ -24,8 +23,7 @@ export const ColorblindSettings: React.FC = () => {
   ): void => {
     if (!option) return;
     const mode = option.key as ThemeMode | 'none';
-    setAccessibilityTheme(mode === 'none' ? 'light' : mode);
-    setThemeMode(mode === 'none' ? 'light' : mode);
+    setThemeMode(mode === 'none' ? 'light' : (mode as ThemeMode));
   };
 
   return (

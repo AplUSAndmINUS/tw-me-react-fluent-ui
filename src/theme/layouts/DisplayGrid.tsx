@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { useAppTheme } from '../ThemeProvider';
+import { useAppTheme } from '../hooks/useAppTheme';
 import { useDeviceOrientation } from '../hooks/useMediaQuery';
 import { LayoutGrid } from './LayoutGrid';
 

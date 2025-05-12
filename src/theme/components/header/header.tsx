@@ -1,7 +1,7 @@
 // src/theme/components/navigation/Navigation.tsx
 import React from 'react';
 
-import { useAppTheme } from '../../ThemeProvider';
+import { useAppTheme } from '../../hooks/useAppTheme';
 import { NavigationBar } from './navigation-bar';
 import { NavigationModal } from './navigation-modal';
 import { NavigationMenu } from './navigation-menu';

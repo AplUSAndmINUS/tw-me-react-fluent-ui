@@ -1,7 +1,7 @@
 // src/theme/components/navigation/NavigationModal.tsx
 import React from 'react';
 
-import { useAppTheme } from '../../ThemeProvider';
+import { useAppTheme } from '../../hooks/useAppTheme';
 import { useIsMobile } from '../../hooks/useMediaQuery';
 
 interface NavigationModalProps {
