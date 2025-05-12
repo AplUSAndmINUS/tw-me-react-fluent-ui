@@ -19,6 +19,7 @@ const OnboardingWelcome: React.FC = () => {
     'welcome'
   );
   const [isFading, setIsFading] = React.useState(false);
+  const [isMounted, setIsMounted] = React.useState(false);
   const navigate = useNavigate();
   const { onboardingDoneOrSkipped } = useUserPreferencesStore(
     (state: UserPreferencesState) => state.preferences
@@ -26,43 +27,55 @@ const OnboardingWelcome: React.FC = () => {
   const homePath = ROUTES.find((child) => child.name === 'home')?.path ?? '';
   const normalizedHomePath = homePath === '' ? '/' : `/${homePath}`;
 
+  // Handle initial mount
+  React.useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   if (onboardingDoneOrSkipped) {
     navigate(normalizedHomePath, { replace: true });
   }
 
   React.useEffect(() => {
+    // Only start animations after component is mounted
+    if (!isMounted) return;
+
     const handleFadeInOut = () => {
       if (view === 'welcome') {
-        setIsFading(true);
-        const timeout = setTimeout(() => {
-          setIsFading(false);
-          setView('start');
-        }, 2500);
-        return () => clearTimeout(timeout);
+        // Show welcome view for 3 seconds before fading
+        const showTimeout = setTimeout(() => {
+          setIsFading(true);
+          // Wait for fade out (0.7s) before changing view
+          const changeTimeout = setTimeout(() => {
+            setIsFading(false);
+            setView('start');
+          }, 700);
+          return () => clearTimeout(changeTimeout);
+        }, 3000);
+        return () => clearTimeout(showTimeout);
       }
       if (view === 'start') {
-        setIsFading(true);
-        const timeout = setTimeout(() => {
-          setIsFading(false);
-          setView('welcome-done');
-        }, 2500);
-        return () => clearTimeout(timeout);
-      }
-      if (view === 'welcome-done') {
-        setTimeout(() => {
-          navigate(normalizedHomePath, {
-            replace: true,
-          });
-        }, 2500);
+        // Show start view for 3 seconds before fading
+        const showTimeout = setTimeout(() => {
+          setIsFading(true);
+          // Wait for fade out (0.7s) before changing view
+          const changeTimeout = setTimeout(() => {
+            setIsFading(false);
+            setView('welcome-done');
+          }, 700);
+          return () => clearTimeout(changeTimeout);
+        }, 3000);
+        return () => clearTimeout(showTimeout);
       }
     };
 
     handleFadeInOut();
-  }, [view, navigate, normalizedHomePath]);
+  }, [view, navigate, normalizedHomePath, isMounted]);
 
   const fadeStyle = {
     opacity: isFading ? 0 : 1,
-    transition: 'opacity 0.7s',
+    transition: 'opacity 0.7s ease-in-out',
+    visibility: isMounted ? ('visible' as const) : ('hidden' as const),
   };
 
   let content;

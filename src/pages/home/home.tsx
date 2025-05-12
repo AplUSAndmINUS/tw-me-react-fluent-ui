@@ -12,7 +12,6 @@ import { LayoutGrid } from '../../theme/layouts/LayoutGrid';
 import { FluentButton } from '../../theme/components/button/button';
 import { Typography } from '../../theme/components/typography/typography';
 import { ProgressBar } from '../../theme/components/progress-bar/progress-bar';
-import { ROUTES } from '../../routing/constants';
 
 const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
   const { theme, themeMode } = useAppTheme();
@@ -313,27 +312,21 @@ export const Home: React.FC = () => {
   const { backgroundImage, onboardingDoneOrSkipped } = useUserPreferencesStore(
     (state) => state.preferences
   );
-  const { setOnboardingDoneOrSkipped } = useUserPreferencesStore();
   const isMobile = useIsMobile();
   const [isLoading, setIsLoading] = React.useState(true);
   const navigate = useNavigate();
 
   React.useEffect(() => {
-    // setting the onboarding to false each time for troubleshooting for now: TODO: remove
-    setOnboardingDoneOrSkipped(false);
-    // to be used later for loading
-    if (!onboardingDoneOrSkipped) {
+    // Remove the forced setting of onboardingDoneOrSkipped to false
+    // Only navigate to onboarding if not done and not already on onboarding path
+    if (
+      !onboardingDoneOrSkipped &&
+      !window.location.pathname.includes('/onboarding')
+    ) {
       setIsLoading(false);
-      // const onboardingPath = ROUTES.find(
-      //   (route) => route.name === 'onboarding'
-      // )?.path;
-
-      // console.log('onboardingPath', onboardingPath);
-      // if (onboardingPath) {
-        navigate('/onboarding');
-      // }
+      navigate('/onboarding');
     }
-  }, [navigate, onboardingDoneOrSkipped, setOnboardingDoneOrSkipped]);
+  }, [navigate, onboardingDoneOrSkipped]);
 
   if (isLoading) {
     return <ProgressBar label='Loading...' description='Loading...' />;
