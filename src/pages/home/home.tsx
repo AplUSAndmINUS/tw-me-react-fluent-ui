@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { useAppTheme } from '../../theme/ThemeProvider';
+import { useAppTheme } from '../../theme/hooks/useAppTheme';
 import {
   useDeviceOrientation,
   useIsMobile,

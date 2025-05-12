@@ -1,7 +1,7 @@
 // src/theme/components/navigation/SettingsFooter.tsx
 import React from 'react';
 
-import { useAppTheme } from '../../../ThemeProvider';
+import { useAppTheme } from '../../../hooks/useAppTheme';
 import { FluentButton } from '../../button/button';
 import { FluentIcon } from '../../fluent-icon/fluent-icon';
 import { useUserPreferencesStore } from '../../../../store/store-specs/userPreferencesStore';

@@ -1,5 +1,5 @@
 import { Text, mergeStyles } from '@fluentui/react';
-import { useAppTheme } from '../../../ThemeProvider';
+import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
 
 interface ContentCardProps {
@@ -13,7 +13,7 @@ export const ContentCard: React.FC<ContentCardProps> = ({
   title,
   onClick,
 }) => {
-  const { fluentTheme } = useAppTheme();
+  const { theme } = useAppTheme();
   const isMobile = useIsMobile();
 
   const cardClass = mergeStyles({
@@ -21,31 +21,31 @@ export const ContentCard: React.FC<ContentCardProps> = ({
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: fluentTheme.spacing.m,
-    backgroundColor: fluentTheme.palette.white,
-    borderRadius: fluentTheme.effects.roundedCorner2,
-    boxShadow: fluentTheme.effects.elevation4,
+    padding: theme.spacing.m,
+    backgroundColor: theme.palette.white,
+    borderRadius: theme.effects.roundedCorner2,
+    boxShadow: theme.effects.elevation4,
     cursor: 'pointer',
     transition: 'box-shadow 0.3s ease',
     selectors: {
       '&:hover': {
-        boxShadow: fluentTheme.effects.elevation8,
+        boxShadow: theme.effects.elevation8,
       },
     },
   });
 
   const titleClass = mergeStyles({
-    fontSize: fluentTheme.fonts.xLarge.fontSize,
-    fontWeight: fluentTheme.fonts.xLarge.fontWeight,
-    color: fluentTheme.palette.neutralPrimary,
+    fontSize: theme.fonts.xLarge.fontSize,
+    fontWeight: theme.fonts.xLarge.fontWeight,
+    color: theme.palette.neutralPrimary,
     textAlign: 'center',
-    paddingTop: isMobile ? 0 : fluentTheme.spacing.s1,
+    paddingTop: isMobile ? 0 : theme.spacing.s1,
     margin: 0,
   });
 
   const dateClass = mergeStyles({
-    fontSize: fluentTheme.fonts.medium.fontSize,
-    color: fluentTheme.palette.neutralSecondary,
+    fontSize: theme.fonts.medium.fontSize,
+    color: theme.palette.neutralSecondary,
     textAlign: 'center',
     margin: 0,
   });

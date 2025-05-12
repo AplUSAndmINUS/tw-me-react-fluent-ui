@@ -1,7 +1,7 @@
 import React from 'react';
 import { ITooltipStyles, TooltipHost, DirectionalHint } from '@fluentui/react';
 
-import { useAppTheme } from '../../../ThemeProvider';
+import { useAppTheme } from '../../../hooks/useAppTheme';
 
 interface TooltipProps {
   content: string;

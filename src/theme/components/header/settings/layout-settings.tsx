@@ -1,7 +1,7 @@
 // src/theme/components/navigation/settings/LayoutSettings.tsx
 import React from 'react';
 
-import { useAppTheme } from '../../../ThemeProvider';
+import { useAppTheme } from '../../../hooks/useAppTheme';
 import { FluentToggle } from '../../form-elements/toggle/toggle';
 
 export const LayoutSettings: React.FC = () => {

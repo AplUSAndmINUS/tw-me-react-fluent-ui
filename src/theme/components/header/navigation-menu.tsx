@@ -2,7 +2,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { useAppTheme } from '../../ThemeProvider';
+import { useAppTheme } from '../../hooks/useAppTheme';
 import { useMultiHoverState } from '../../hooks/useHoverState';
 import { LayoutGrid } from '../../layouts/LayoutGrid';
 import { NavigationItem } from './navigation-item';

@@ -2,7 +2,7 @@ import React from 'react';
 
 import { ImageCard } from '../../theme/components/card/card-image/card-image';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
-import { useAppTheme } from '../../theme/ThemeProvider';
+import { useAppTheme } from '../../theme/hooks/useAppTheme';
 import { IExtendedTheme } from '../../theme/theme';
 import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 

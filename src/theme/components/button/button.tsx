@@ -9,7 +9,7 @@ import {
 } from '@fluentui/react';
 
 // Store
-import { useAppTheme } from '../../ThemeProvider';
+import { useAppTheme } from '../../hooks/useAppTheme';
 import { useIsMobileLandscape } from '../../hooks/useMediaQuery';
 
 // Styles

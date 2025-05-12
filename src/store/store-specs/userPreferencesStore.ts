@@ -64,42 +64,56 @@ export const useUserPreferencesStore = create<UserPreferencesState>()(
     (set) => ({
       preferences: defaultPreferences,
       resetPreferences: () => set({ preferences: defaultPreferences }),
-      setPreference: (key, value) =>
+      setPreference: (key, value) => {
+        console.log('Setting preference:', key, value); 
         set((state) => ({
           preferences: { ...state.preferences, [key]: value },
-        })),
+        }));
+      },
       setBackgroundImage: (image) => {
-        // console.log('Setting background image to:', image);
+        console.log('Setting background image to:', image);    
         set((state) => {
           const newState = {
             preferences: { ...state.preferences, backgroundImage: image },
           };
-          // console.log('New preferences state:', newState.preferences);
+          console.log('New preferences state:', newState.preferences);
           return newState;
         });
       },
-      toggleTheme: () =>
+      setThemeMode: (themeMode: ThemeMode) => {
+        console.log('Setting theme mode to:', themeMode);
+        set((state) => ({
+          preferences: { ...state.preferences, themeMode },
+        }));
+      },
+      toggleTheme: () => {
+        console.log('Toggling theme');
         set((state) => ({
           preferences: {
             ...state.preferences,
             themeMode:
               state.preferences.themeMode === 'light' ? 'dark' : 'light',
           },
-        })),
-      setOnboardingDoneOrSkipped: (doneOrSkipped: boolean) =>
+        }));
+      },
+      setOnboardingDoneOrSkipped: (doneOrSkipped: boolean) => {
+        console.log('Setting onboarding done or skipped:', doneOrSkipped);
         set((state) => ({
           preferences: {
             ...state.preferences,
             onboardingDoneOrSkipped: doneOrSkipped,
           },
-        })),
-      setUserFirstName: (firstName: string) =>
+        }));
+      },
+      setUserFirstName: (firstName: string) => {
+        console.log('Setting user first name:', firstName);
         set((state) => ({
           preferences: {
             ...state.preferences,
             userFirstName: firstName,
           },
-        })),
+        }));
+      },
     }),
     {
       name: 'user-preferences',

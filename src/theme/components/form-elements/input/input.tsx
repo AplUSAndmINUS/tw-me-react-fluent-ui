@@ -1,7 +1,7 @@
 import React from 'react';
 import { TextField, ITextFieldStyles } from '@fluentui/react';
 
-import { useAppTheme } from '../../../ThemeProvider';
+import { useAppTheme } from '../../../hooks/useAppTheme';
 
 interface FluentInputProps {
   label: string;

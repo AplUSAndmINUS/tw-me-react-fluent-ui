@@ -1,4 +1,4 @@
-import { useAppTheme } from '../ThemeProvider';
+import { useAppTheme } from './useAppTheme';
 import { ThemeMode } from '../theme';
 
 interface ColorVisionFilter {

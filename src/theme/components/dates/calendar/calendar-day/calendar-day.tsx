@@ -1,5 +1,6 @@
 import { Text, mergeStyles } from '@fluentui/react';
-import { useAppTheme } from '../../../../ThemeProvider';
+
+import { useAppTheme } from '../../../../hooks/useAppTheme';
 
 interface CalendarDayProps {
   day?: number | string;
@@ -13,38 +14,38 @@ export const CalendarDay: React.FC<CalendarDayProps> = ({
   handleSetDay,
   type,
 }) => {
-  const { fluentTheme } = useAppTheme();
+  const { theme } = useAppTheme();
 
   const dayCardClass = mergeStyles({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: fluentTheme.spacing.l2,
-    margin: `0 ${fluentTheme.spacing.s1}`,
+    padding: theme.spacing.l2,
+    margin: `0 ${theme.spacing.s1}`,
     cursor: type === 'active' ? 'pointer' : 'default',
     backgroundColor:
       type === 'inactive'
-        ? fluentTheme.palette.neutralLighterAlt
-        : fluentTheme.palette.neutralLighter,
-    borderRadius: fluentTheme.effects.roundedCorner2,
+        ? theme.palette.neutralLighterAlt
+        : theme.palette.neutralLighter,
+    borderRadius: theme.effects.roundedCorner2,
     transition: 'background-color 0.2s ease',
     selectors: {
       '&:hover':
         type === 'active'
           ? {
-              backgroundColor: fluentTheme.palette.neutralLight,
+              backgroundColor: theme.palette.neutralLight,
             }
           : {},
     },
   });
 
   const textClass = mergeStyles({
-    fontSize: fluentTheme.fonts.xLarge.fontSize,
-    fontWeight: fluentTheme.fonts.xLarge.fontWeight,
+    fontSize: theme.fonts.xLarge.fontSize,
+    fontWeight: theme.fonts.xLarge.fontWeight,
     color:
       type === 'day'
-        ? fluentTheme.palette.white
-        : fluentTheme.palette.neutralPrimary,
+        ? theme.palette.white
+        : theme.palette.neutralPrimary,
     margin: 0,
   });
 

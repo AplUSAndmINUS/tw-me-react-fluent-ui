@@ -3,7 +3,7 @@ import React, { useRef, CSSProperties } from 'react';
 
 import { useDeviceOrientation } from '../../../hooks/useMediaQuery';
 import { useScrollToBottom } from '../../../hooks/useScrollToBottom';
-import { useAppTheme } from '../../../ThemeProvider';
+import { useAppTheme } from '../../../hooks/useAppTheme';
 import ModalTitle from '../navigation-modal-title';
 import { SettingsSection } from './settings-section';
 import { ColorblindSettings } from './colorblind-settings';
@@ -25,7 +25,7 @@ export const NavigationSettings: React.FC<NavigationSettingsProps> = ({
   const isAtBottom = useScrollToBottom<HTMLDivElement>(scrollContainerRef);
   const [isSaving, setIsSaving] = React.useState(false);
   const [showSuccess, setShowSuccess] = React.useState(false);
-  
+
   const styles = {
     root: {
       display: 'flex',
@@ -91,7 +91,10 @@ export const NavigationSettings: React.FC<NavigationSettingsProps> = ({
 
   return (
     <div style={styles.root}>
-      <ModalTitle title='Settings' isMobileLandscape={orientation === 'mobile-landscape'} />
+      <ModalTitle
+        title='Settings'
+        isMobileLandscape={orientation === 'mobile-landscape'}
+      />
       <div ref={scrollContainerRef} style={styles.scrollContainer}>
         <div style={styles.container}>
           <SettingsSection title='Accessibility'>

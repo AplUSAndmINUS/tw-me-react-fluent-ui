@@ -1,11 +1,14 @@
 import React from 'react';
 
-import { useAppTheme } from '../../ThemeProvider';
+import { useAppTheme } from '../../hooks/useAppTheme';
 import { createTypographyStyles } from './settings/fontsize-settings';
 import { useDeviceOrientation } from '../../hooks/useMediaQuery';
 
-const ModalTitle: React.FC<{ isMobileLandscape?: boolean, title: string }> = ({ isMobileLandscape = false, title }) => {
-  const { theme, readingDirection } = useAppTheme();
+const ModalTitle: React.FC<{ isMobileLandscape?: boolean; title: string }> = ({
+  isMobileLandscape = false,
+  title,
+}) => {
+  const { theme, readingDirection, layoutPreference } = useAppTheme();
   const orientation = useDeviceOrientation();
   const typographyStyles = createTypographyStyles(theme);
 
@@ -14,9 +17,7 @@ const ModalTitle: React.FC<{ isMobileLandscape?: boolean, title: string }> = ({ 
       padding:
         'clamp(1.5rem, 1vh, 2rem) clamp(2rem, 1vh, 2rem) 1rem clamp(2rem, 1vh, 2rem)',
       marginTop:
-        orientation === 'mobile-landscape'
-          ? '2rem'
-          : 'clamp(6rem, 1vh, 5rem)',
+        orientation === 'mobile-landscape' ? '2rem' : 'clamp(6rem, 1vh, 5rem)',
       marginBottom: 'clamp(0.5rem, 1vh, 1rem)',
     },
     menuTitle: {
@@ -24,13 +25,15 @@ const ModalTitle: React.FC<{ isMobileLandscape?: boolean, title: string }> = ({ 
       textAlign:
         isMobileLandscape && title === 'Settings'
           ? 'right'
-          : readingDirection === 'rtl'
-            ? title === 'Settings'
-              ? 'right'
-              : 'left'
-            : title === 'Settings'
-              ? 'left'
-              : 'right',
+          : layoutPreference === 'left-handed'
+            ? title === 'menu' && 'left'
+            : readingDirection === 'rtl'
+              ? title === 'Settings'
+                ? 'right'
+                : 'left'
+              : title === 'Settings'
+                ? 'left'
+                : 'right',
     } as React.CSSProperties,
   };
 

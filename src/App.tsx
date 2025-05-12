@@ -1,15 +1,18 @@
 import React from 'react';
 import { RouterProvider } from 'react-router-dom';
+import { ThemeProvider } from '@fluentui/react';
 
 import { router } from './routing/routes';
-import { ThemeProvider } from './theme/ThemeProvider';
 import { FontScaleProvider } from './theme/components/font-scale/FontScaleProvider';
 
 import './styles/_app.scss';
 
 const App: React.FC = () => {
-  console.log('[App] MOUNT');
-  console.log('[App] render');
+  console.log('[App] RENDER');
+  React.useEffect(() => {
+    console.log('[App] MOUNT');
+    return () => console.log('[App] UNMOUNT');
+  }, []);
   return (
     <ThemeProvider>
       <FontScaleProvider>

@@ -66,7 +66,7 @@ const OnboardingName: React.FC = () => {
           value={localFirstName}
           tabIndex={0}
           onChange={handleFirstNameChange}
-          pattern='^[a-zA-Z\\s-]+$'
+          pattern='^[a-zA-Z -]+$'
         />
       </div>
       <ButtonArray

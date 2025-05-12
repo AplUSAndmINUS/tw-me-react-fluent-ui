@@ -1,7 +1,7 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 
-import { useAppTheme } from '../../ThemeProvider';
+import { useAppTheme } from '../../hooks/useAppTheme';
 import { useHoverState } from '../../hooks/useHoverState';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { ROUTES } from '../../../routing/constants';
@@ -25,7 +25,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
   isMobileLandscape = false,
   style,
 }) => {
-  const { theme, themeMode } = useAppTheme();
+  const { theme, themeMode, layoutPreference } = useAppTheme();
   const location = useLocation().pathname;
   const [isThemeHovered, themeHoverProps] = useHoverState();
   const [isSettingsHovered, settingsHoverProps] = useHoverState();
@@ -121,7 +121,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
     <div
       style={{
         display: 'flex',
-        flexDirection: isMobileLandscape ? 'row-reverse' : 'row',
+        flexDirection: isMobileLandscape || layoutPreference === 'left-handed' ? 'row-reverse' : 'row',
         gap: '1rem',
         ...style,
       }}
