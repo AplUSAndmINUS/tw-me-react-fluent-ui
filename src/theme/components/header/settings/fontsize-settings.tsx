@@ -3,7 +3,7 @@ import React, { CSSProperties } from 'react';
 
 import { FluentSlider } from '../../form-elements/slider/slider';
 import { IExtendedTheme } from '../../../theme';
-import { useUserPreferencesStore } from '../../../../store/store-specs/userPreferencesStore';
+import { useAppTheme } from '../../../hooks/useAppTheme';
 
 export const createTypographyStyles = (theme: IExtendedTheme) => ({
   pageTitle: {
@@ -68,35 +68,29 @@ export const createTypographyStyles = (theme: IExtendedTheme) => ({
   } as CSSProperties,
 });
 
-export const FontSizeSettings: React.FC = () => {
-  const { preferences, setPreference } = useUserPreferencesStore();
-
-  const fontSizePercentage = Math.round((preferences.fontScale || 1) * 100);
-  const minFontSizePercentage = Math.round(
-    (preferences.minFontScale || 0.8) * 100
-  );
-  const maxFontSizePercentage = Math.round(
-    (preferences.maxFontScale || 1.5) * 100
-  );
+export const FontSizeSettings: React.FC<{ isOnboarding?: boolean }> = ({ isOnboarding = false }) => {
+  const { fontScale, setFontScale } = useAppTheme();
+  const minFontScale = 0.8;
+  const maxFontScale = 1.5;
+  const fontSizePercentage = Math.round((fontScale || 1) * 100);
+  const minFontSizePercentage = Math.round(minFontScale * 100);
+  const maxFontSizePercentage = Math.round(maxFontScale * 100);
 
   const handleFontSizeChange = (newPercentage: number) => {
     if (typeof newPercentage !== 'number' || isNaN(newPercentage)) {
       console.error('Invalid font size percentage:', newPercentage);
       return;
     }
-
     const newScale = newPercentage / 100;
     if (newScale < 0.1 || newScale > 10) {
       console.warn('Font scale is outside reasonable bounds:', newScale);
       return;
     }
-
     const clampedScale = Math.min(
-      Math.max(newScale, preferences.minFontScale),
-      preferences.maxFontScale
+      Math.max(newScale, minFontScale),
+      maxFontScale
     );
-
-    setPreference('fontScale', clampedScale);
+    setFontScale(clampedScale);
   };
 
   return (
@@ -107,7 +101,7 @@ export const FontSizeSettings: React.FC = () => {
       step={5}
       value={fontSizePercentage}
       onChange={handleFontSizeChange}
-      styles={{ root: { width: '100%' } }}
+      styles={{ root: { width: isOnboarding ? '50%' : '100%' } }}
     />
   );
 };

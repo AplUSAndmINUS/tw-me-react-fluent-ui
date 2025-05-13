@@ -11,15 +11,15 @@ interface ThemeSettingsProps {
 export const ThemeSettings: React.FC<ThemeSettingsProps> = ({
   onThemeClick,
 }) => {
-  const { theme, themeMode, setThemeMode } = useAppTheme();
+  const { themeMode, setThemeMode } = useAppTheme();
 
   return (
     <div>
       <FluentToggle
         label='Enable Dark Mode'
-        checked={theme.isInverted}
-        onChange={onThemeClick}
-        disabledTooltip='Dark mode is disabled when a colorblindness mode is enabled.'
+        checked={themeMode === 'dark'}
+        onChange={(checked) => setThemeMode(checked ? 'dark' : 'light')}
+        disabledTooltip='Dark mode is disabled when colorblindness or high contrast mode are enabled.'
         disabled={[
           'grayscale',
           'protanopia',
@@ -31,15 +31,10 @@ export const ThemeSettings: React.FC<ThemeSettingsProps> = ({
       <FluentToggle
         label='Enable High Contrast'
         checked={themeMode === 'high-contrast'}
+        onChange={(checked) =>
+          setThemeMode(checked ? 'high-contrast' : 'light')
+        }
         disabledTooltip='High contrast mode is disabled when colorblindness or dark mode are enabled.'
-        onChange={(checked) => {
-          if (checked) {
-            setThemeMode('light');
-            setThemeMode('high-contrast');
-          } else {
-            setThemeMode(theme.isInverted ? 'dark' : 'light');
-          }
-        }}
         disabled={[
           'grayscale',
           'protanopia',

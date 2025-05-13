@@ -75,6 +75,7 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
       gap='1rem'
       width='50%'
       margin='0 auto'
+      marginTop='2rem'
     >
       {/* Needed a manual div grid to make the buttons full width */}
       <div

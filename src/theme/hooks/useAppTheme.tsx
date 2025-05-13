@@ -39,6 +39,7 @@ import {
 export const useAppTheme = () => {
   const { preferences, setPreference, toggleTheme } = useUserPreferencesStore();
   const themeMode = preferences.themeMode;
+  const fontScale = preferences.fontScale;
   const theme = themeMap[themeMode];
   const layoutPreference = preferences.layoutPreference;
   const readingDirection = preferences.readingDirection;
@@ -48,6 +49,7 @@ export const useAppTheme = () => {
   return {
     theme,
     themeMode,
+    fontScale,
     setThemeMode: (mode: ThemeMode) => setPreference('themeMode', mode),
     toggleTheme,
     readingDirection,
@@ -56,6 +58,7 @@ export const useAppTheme = () => {
       setPreference('readingDirection', dir),
     setLayoutPreference: (pref: LayoutPreference) =>
       setPreference('layoutPreference', pref),
+    setFontScale: (scale: number) => setPreference('fontScale', scale),
     toggleReadingDirection: () =>
       setPreference(
         'readingDirection',
