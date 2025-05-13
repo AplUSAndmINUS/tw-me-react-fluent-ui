@@ -3,8 +3,17 @@ import React from 'react';
 
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { FluentToggle } from '../../form-elements/toggle/toggle';
+import { Container } from '../../../layouts/Container';
 
-export const LayoutSettings: React.FC = () => {
+interface LayoutSettingsProps {
+  isOnboarding?: boolean;
+  handleLayoutChange?: (changeType: 'layout' | 'readingDirection') => void;
+}
+
+export const LayoutSettings: React.FC<LayoutSettingsProps> = ({
+  isOnboarding = false,
+  handleLayoutChange,
+}) => {
   const {
     layoutPreference,
     readingDirection,
@@ -13,17 +22,31 @@ export const LayoutSettings: React.FC = () => {
   } = useAppTheme();
 
   return (
-    <div>
+    <Container
+      display='flex'
+      flexDirection='column'
+      alignItems={isOnboarding ? 'center' : 'start'}
+      paddingLeft='0'
+      gap='1rem'
+    >
       <FluentToggle
         label='Display content for left-handed people'
         checked={layoutPreference === 'left-handed'}
-        onChange={toggleLayoutPreference}
+        onChange={() =>
+          isOnboarding
+            ? handleLayoutChange?.('layout')
+            : toggleLayoutPreference()
+        }
       />
       <FluentToggle
         label='Show content read right-to-left'
         checked={readingDirection === 'rtl'}
-        onChange={toggleReadingDirection}
+        onChange={() =>
+          isOnboarding
+            ? handleLayoutChange?.('readingDirection')
+            : toggleReadingDirection()
+        }
       />
-    </div>
+    </Container>
   );
 };

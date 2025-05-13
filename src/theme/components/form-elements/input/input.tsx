@@ -18,6 +18,7 @@ interface FluentInputProps {
   min?: number;
   step?: number;
   tabIndex?: number;
+  error?: boolean;
   onChange: (value: string) => void;
   pattern?: string;
   errorMessage?: string;
@@ -47,6 +48,7 @@ export const FluentInput: React.FC<FluentInputProps> = ({
   description,
   autoComplete,
   ariaLabel,
+  error,
   'aria-describedby': ariaDescribedBy,
 }) => {
   const { theme } = useAppTheme();
@@ -141,7 +143,13 @@ export const FluentInput: React.FC<FluentInputProps> = ({
         min={min}
         step={step}
         pattern={pattern}
-        errorMessage={errorMessage}
+        errorMessage={
+          errorMessage
+            ? error
+              ? 'Invalid input'
+              : errorMessage
+            : null
+        }
         description={description}
         autoComplete={autoComplete}
         ariaLabel={ariaLabel}

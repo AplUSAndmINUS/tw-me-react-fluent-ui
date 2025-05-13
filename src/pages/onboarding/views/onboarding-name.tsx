@@ -6,9 +6,27 @@ import { Container } from '../../../theme/layouts/Container';
 import { H1styles, H3styles, H5styles } from '../component/typography';
 import ButtonArray from '../component/button-array';
 import FluentInput from '../../../theme/components/form-elements/input/input';
+import { ROUTES } from '../../../routing/constants';
 
 // Store
-import { useUserPreferencesStore } from '../../../store/store-specs/userPreferencesStore';
+import {
+  useUserPreferencesStore,
+  unacceptableWordsRegex,
+} from '../../../store/store-specs/userPreferencesStore';
+
+function removeAccents(str: string) {
+  return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+const isValidName = (name: string) => {
+  const trimmed = name.trim().toLowerCase();
+  const allowedPattern = /^[a-zA-ZÀ-ÖØ-öø-ÿ']+(?:[ -][a-zA-ZÀ-ÖØ-öø-ÿ']+)*$/;
+  if (trimmed.length < 2) return false;
+  const normalized = removeAccents(trimmed);
+  return (
+    allowedPattern.test(trimmed) && !unacceptableWordsRegex.test(normalized)
+  );
+};
 
 const OnboardingName: React.FC = () => {
   const userFirstName = useUserPreferencesStore(
@@ -20,9 +38,16 @@ const OnboardingName: React.FC = () => {
   const [localFirstName, setLocalFirstName] = React.useState(
     userFirstName || ''
   );
+  const [error, setError] = React.useState<string | null>(null);
 
   const handleFirstNameChange = (value: string) => {
     setLocalFirstName(value);
+
+    if (!isValidName(value)) {
+      setError('I would like your name with only letters and spaces :)');
+    } else {
+      setError(null);
+    }
   };
   const navigate = useNavigate();
 
@@ -48,7 +73,7 @@ const OnboardingName: React.FC = () => {
       width='100%'
     >
       <H1styles text="let's get started!" />
-      <H3styles text="what's your name?" />
+      <H3styles text="what's your first name?" />
       <H5styles text='(just so I know what to call you)' />
       <div
         className='w-50'
@@ -67,7 +92,8 @@ const OnboardingName: React.FC = () => {
           value={localFirstName}
           tabIndex={0}
           onChange={handleFirstNameChange}
-          pattern='^[a-zA-Z -]+$'
+          errorMessage={error || undefined}
+          error={!!error}
         />
       </div>
       <ButtonArray
@@ -75,10 +101,14 @@ const OnboardingName: React.FC = () => {
         showNextButton={true}
         showSkipButton={true}
         nextButtonText='Layout'
+        nextDisabled={!!error || localFirstName.length < 2}
         currentView='name'
         onNext={() => {
           setUserFirstName(localFirstName);
-          navigate('/onboarding/layout');
+          navigate(
+            ROUTES.find((route) => route.name === 'onboarding-layout')?.path ||
+              '/onboarding/layout'
+          );
         }}
       />
     </Container>

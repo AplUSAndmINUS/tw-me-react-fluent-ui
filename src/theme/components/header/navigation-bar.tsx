@@ -31,7 +31,6 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
   const isScrolledPast = useMobileScroll();
   const typographyStyles = createTypographyStyles(theme);
   const currentView = useLocation().pathname;
-  // const currentView = useNavigationStore((state) => state.currentView);
 
   const pageTitleStyles = {
     ...typographyStyles.pageTitle,

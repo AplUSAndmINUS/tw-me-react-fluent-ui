@@ -124,7 +124,7 @@ export const FluentToggle: React.FC<ToggleProps> = ({
   };
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center' }}>
+    <div style={{ display: 'flex', alignItems: 'center', minWidth: '300px' }}>
       {disabled && disabledTooltip ? (
         <TooltipHost content={disabledTooltip}>
           <Toggle
