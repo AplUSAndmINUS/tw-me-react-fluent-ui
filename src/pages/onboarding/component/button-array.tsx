@@ -13,6 +13,7 @@ interface ButtonArrayProps {
   showGoToHomeButton?: boolean;
   backButtonText?: string;
   nextButtonText?: string;
+  nextDisabled?: boolean;
   backButtonIcon?: string;
   nextButtonIcon?: string;
   currentView?: string;
@@ -54,6 +55,7 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
   showGoToHomeButton = false,
   backButtonText = 'Back',
   nextButtonText = 'Next',
+  nextDisabled = false,
   backButtonIcon = 'ChevronLeft',
   nextButtonIcon = 'ChevronRight',
   currentView = 'name',
@@ -112,6 +114,7 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
           <FluentButton
             variant='primary'
             size='large'
+            disabled={nextDisabled}
             icon={nextButtonIcon}
             iconPosition='end'
             style={

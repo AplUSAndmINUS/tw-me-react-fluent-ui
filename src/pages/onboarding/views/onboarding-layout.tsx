@@ -1,8 +1,9 @@
 import React from 'react';
 
 import { Container } from '../../../theme/layouts/Container';
-
+import { useAppTheme } from '../../../theme/hooks/useAppTheme';
 // Types
+
 import ButtonArray from '../component/button-array';
 import { H1styles, H3styles, H5styles } from '../component/typography';
 import { LayoutSettings } from '../../../theme/components/header/settings/layout-settings';
@@ -15,18 +16,47 @@ const OnboardingLayout: React.FC = () => {
     preferences: { userFirstName },
   } = useUserPreferencesStore();
   const HAPPY_EMOJI = '🙂';
+  const [isFading, setIsFading] = React.useState(false);
+  const { toggleLayoutPreference, toggleReadingDirection } = useAppTheme();
+
+  const handleLayoutChange = (changeType: 'layout' | 'readingDirection') => {
+    if (changeType === 'layout') {
+      toggleLayoutPreference();
+      return;
+    };
+    
+    setIsFading(true);
+    setTimeout(() => {
+      // Update the layout/reading direction here
+      toggleReadingDirection();
+      setIsFading(false);
+    }, 400); // match your CSS transition duration
+  };
 
   return (
     <Container display='flex' flexDirection='column' alignItems='center'>
-      <H1styles text={`Hi ${userFirstName}!`} />
-      <H3styles text={`Now, could you choose both your preferred layout and reading direction for me? ${HAPPY_EMOJI}`} marginBottom='clamp(1.5rem, 2vh, 2rem)' />
-      <H5styles text='(this sets how content looks on the page for you)' marginBottom='clamp(1.5rem, 2vh, 2rem)' />
-      <LayoutSettings />
-      <ButtonArray
-        backButtonText='Name'
-        nextButtonText='Font Size'
-        currentView='layout'
-      />
+      <div
+        style={{
+          opacity: isFading ? 0 : 1,
+          transition: 'opacity 0.4s',
+        }}
+      >
+        <H1styles text={`Hi ${userFirstName}!`} />
+        <H3styles
+          text={`Thanks for that; Next, could you select your preferred layout and reading direction? ${HAPPY_EMOJI}`}
+          marginBottom='clamp(1.5rem, 2vh, 2rem)'
+        />
+        <H5styles
+          text='(this sets how content looks on the page for you)'
+          marginBottom='clamp(1.5rem, 2vh, 2rem)'
+        />
+        <LayoutSettings isOnboarding handleLayoutChange={handleLayoutChange} />
+        <ButtonArray
+          backButtonText='Name'
+          nextButtonText='Font Size'
+          currentView='layout'
+        />
+      </div>
     </Container>
   );
 };

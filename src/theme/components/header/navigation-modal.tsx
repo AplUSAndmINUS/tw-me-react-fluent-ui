@@ -20,6 +20,8 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
   isMobileLandscape,
 }) => {
   const { theme, layoutPreference } = useAppTheme();
+  const [isVisible, setIsVisible] = React.useState(isOpen);
+  const [shouldShow, setShouldShow] = React.useState(false);
   const isMobile = useIsMobile();
   const isLeftHanded = layoutPreference === 'left-handed';
 
@@ -60,10 +62,33 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
     },
   };
 
+  React.useEffect(() => {
+    if (isOpen) {
+      setIsVisible(true);
+      setTimeout(() => setShouldShow(true), 10);
+    } else if (isVisible) {
+      setShouldShow(false);
+      const timeout = setTimeout(() => setIsVisible(false), 300);
+      return () => clearTimeout(timeout);
+    }
+  }, [isOpen, isVisible]);
+
   return (
     <div>
       <div style={modalStyles.backdrop} onClick={onClose} />
-      <div style={modalStyles.root}>{children}</div>
+      {(isOpen || isVisible) && (
+        <div
+          style={{
+            ...modalStyles.root,
+            transform: shouldShow
+              ? 'translateX(0)'
+              : `translateX(${isLeftHanded || isMobileLandscape ? '-100%' : '100%'})`,
+            transition: 'transform 0.3s ease-in-out',
+          }}
+        >
+          {children}
+        </div>
+      )}
     </div>
   );
 };

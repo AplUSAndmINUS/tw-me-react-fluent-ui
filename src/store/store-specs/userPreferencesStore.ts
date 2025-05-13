@@ -59,19 +59,40 @@ const defaultPreferences: UserPreferences = {
   userFirstName: '',
 };
 
+export const unacceptableWords = [
+  'fuck',
+  'shit',
+  'asshole',
+  'bitch',
+  'cunt',
+  'dick',
+  'faggot',
+  'nigga',
+  'nigger',
+  'pussy',
+  'whore',
+  'f@ggot',
+  'fag',
+];
+
+export const unacceptableWordsRegex = new RegExp(
+  `(${unacceptableWords.join('|')})`,
+  'i'
+);
+
 export const useUserPreferencesStore = create<UserPreferencesState>()(
   persist(
     (set) => ({
       preferences: defaultPreferences,
       resetPreferences: () => set({ preferences: defaultPreferences }),
       setPreference: (key, value) => {
-        console.log('Setting preference:', key, value); 
+        console.log('Setting preference:', key, value);
         set((state) => ({
           preferences: { ...state.preferences, [key]: value },
         }));
       },
       setBackgroundImage: (image) => {
-        console.log('Setting background image to:', image);    
+        console.log('Setting background image to:', image);
         set((state) => {
           const newState = {
             preferences: { ...state.preferences, backgroundImage: image },
@@ -107,6 +128,14 @@ export const useUserPreferencesStore = create<UserPreferencesState>()(
       },
       setUserFirstName: (firstName: string) => {
         console.log('Setting user first name:', firstName);
+        if (
+          firstName === '' ||
+          firstName === undefined ||
+          unacceptableWordsRegex.test(firstName)
+        ) {
+          console.log('Nah... that first name is unacceptable:');
+          return;
+        }
         set((state) => ({
           preferences: {
             ...state.preferences,

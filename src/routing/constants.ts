@@ -18,42 +18,47 @@ export const ROUTES: Routes[] = [
   { name: 'onboarding', path: 'onboarding', isMenuItem: false },
   {
     name: 'onboarding-welcome',
-    path: 'welcome',
+    path: '/onboarding/welcome',
     isMenuItem: false,
   },
   {
     name: 'onboarding-skip',
-    path: 'skip',
+    path: '/onboarding/skip',
     isMenuItem: false,
   },
   {
     name: 'onboarding-animation',
-    path: 'animation',
+    path: '/onboarding/animation',
     isMenuItem: false,
   },
   {
     name: 'onboarding-name',
-    path: 'name',
+    path: '/onboarding/name',
     isMenuItem: false,
   },
   {
     name: 'onboarding-layout',
-    path: 'layout',
+    path: '/onboarding/layout',
     isMenuItem: false,
   },
   {
     name: 'onboarding-font-size',
-    path: 'font-size',
+    path: '/onboarding/font-size',
     isMenuItem: false,
   },
   {
     name: 'onboarding-theme',
-    path: 'theme',
+    path: '/onboarding/theme',
     isMenuItem: false,
   },
   {
     name: 'onboarding-accessibility',
-    path: 'accessibility',
+    path: '/onboarding/accessibility',
+    isMenuItem: false,
+  },
+  {
+    name: 'onboarding-complete',
+    path: '/onboarding/complete',
     isMenuItem: false,
   },
   // Add more as needed
