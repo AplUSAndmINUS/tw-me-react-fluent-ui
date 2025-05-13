@@ -1,12 +1,14 @@
 // src/theme/components/navigation/settings/ColorblindSettings.tsx
 import React from 'react';
-import { IDropdownOption } from '@fluentui/react';
+import { IDropdownOption, IDropdownStyles } from '@fluentui/react';
 
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import FluentDropdown from '../../form-elements/dropdown/dropdown';
 import { ThemeMode } from '../../../theme';
 
-export const ColorblindSettings: React.FC = () => {
+export const ColorblindSettings: React.FC<{ isOnboarding?: boolean }> = ({
+  isOnboarding = false,
+}) => {
   const { theme, themeMode, setThemeMode } = useAppTheme();
 
   const colorblindOptions: IDropdownOption[] = [
@@ -26,6 +28,25 @@ export const ColorblindSettings: React.FC = () => {
     setThemeMode(mode === 'none' ? 'light' : (mode as ThemeMode));
   };
 
+  const colorBlindStyles: Partial<IDropdownStyles> = {
+    root: {
+      width: '50%',
+      fontFamily: theme.typography.fonts.body.fontFamily,
+      fontVariationSettings: theme.typography.fonts.body.fontVariationSettings,
+    },
+    label: {
+      root: {
+        fontSize: theme.typography.fonts.h4.fontSize,
+        color: theme.palette.themePrimary,
+        textTransform: 'lowercase',
+        fontFamily: theme.typography.fonts.body.fontFamily,
+        fontVariationSettings:
+          theme.typography.fonts.body.fontVariationSettings,
+        marginTop: theme.spacing.s,
+      },
+    },
+  };
+
   return (
     <FluentDropdown
       label='Colorblindness Mode'
@@ -36,6 +57,11 @@ export const ColorblindSettings: React.FC = () => {
       }
       onChange={handleColorblindChange}
       disabled={theme.themeMode === 'high-contrast'}
+      styles={
+        isOnboarding
+          ? { ...colorBlindStyles, root: { width: '50%' } }
+          : undefined
+      }
     />
   );
 };

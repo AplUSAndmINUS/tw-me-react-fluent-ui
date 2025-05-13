@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 // Theme & Components
 import { Container } from '../../../theme/layouts/Container';
-import { H3styles, H5styles } from '../component/typography';
+import { H1styles, H3styles, H5styles } from '../component/typography';
 import ButtonArray from '../component/button-array';
 import FluentInput from '../../../theme/components/form-elements/input/input';
 
@@ -47,6 +47,7 @@ const OnboardingName: React.FC = () => {
       alignItems='center'
       width='100%'
     >
+      <H1styles text="let's get started!" />
       <H3styles text="what's your name?" />
       <H5styles text='(just so I know what to call you)' />
       <div
