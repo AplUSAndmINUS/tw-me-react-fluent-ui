@@ -8,15 +8,16 @@ const H1styles = ({
   className?: string;
   text: string;
 }) => {
-  const { theme } = useAppTheme();
+  const { theme, fontScale } = useAppTheme();
+  const fontSize = `clamp(${4 * fontScale}rem, ${4 * fontScale}cqi, ${5 * fontScale}rem)`;
   return (
     <Typography
       variant='h1'
       textAlign='center'
-      fontSize='clamp(3rem, 4cqi, 5rem)'
+      fontSize={fontSize}
       color={theme.palette.themePrimary}
       textShadow={theme.typography.textShadows.h2}
-      marginBottom='clamp(1rem, 1cqi, 2rem)'
+      marginBottom={`clamp(${1 * fontScale}rem, ${1 * fontScale}cqi, ${2 * fontScale}rem)`}
       className={className}
     >
       {text}
@@ -35,7 +36,8 @@ const H3styles = ({
   marginBottom?: string;
   textBold?: boolean;
 }) => {
-  const { theme } = useAppTheme();
+  const { theme, fontScale } = useAppTheme();
+  const fontSize = `clamp(${1.5 * fontScale}rem, ${3 * fontScale}cqi, ${3 * fontScale}rem)`;
   return (
     <Typography
       variant='h3'
@@ -45,7 +47,7 @@ const H3styles = ({
           ? '"wght" 600, "wdth" 200, "slnt" 0'
           : '"wght" 300, "wdth" 200, "slnt" 0'
       }
-      fontSize='clamp(1.5rem, 3cqi, 3rem)'
+      fontSize={fontSize}
       color={theme.palette.neutralPrimary}
       className={className}
       marginBottom={marginBottom}
@@ -66,14 +68,15 @@ const H5styles = ({
   marginTop?: string;
   marginBottom?: string;
 }) => {
-  const { theme } = useAppTheme();
+  const { theme, fontScale } = useAppTheme();
+  const fontSize = `clamp(${1 * fontScale}rem, ${1.7 * fontScale}cqi, ${2 * fontScale}rem)`;
   return (
     <Typography
       variant='h5'
       textAlign='center'
       fontWeight='200'
       fontVariationSettings='"wght" 300, "wdth" 200, "slnt" 0'
-      fontSize='clamp(1rem, 1.2cqi, 2rem)'
+      fontSize={fontSize}
       color={theme.palette.neutralPrimary}
       className={className}
       marginTop={marginTop}

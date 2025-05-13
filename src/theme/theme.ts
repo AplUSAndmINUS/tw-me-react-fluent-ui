@@ -697,7 +697,7 @@ export const darkTheme: IExtendedTheme = createExtendedTheme(
     semanticColors: {
       bodyText: '#FFFFFF',
       bodyBackground: '#1F1F1F',
-      errorText: '#BE1914',
+      errorText: '#FFB3B3',
       errorBackground: '#A91B16',
       successText: '#92C353',
       successBackground: '#393D1B',
