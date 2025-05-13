@@ -106,7 +106,10 @@ export const FluentInput: React.FC<FluentInputProps> = ({
       label: {
         root: {
           fontSize: theme.typography.fonts.h4.fontSize,
-          color: theme.palette.themePrimary,
+          color:
+            theme.themeMode === 'high-contrast'
+              ? theme.palette.white
+              : theme.palette.themePrimary,
           textTransform: 'lowercase',
           fontFamily: theme.typography.fonts.body.fontFamily,
           fontVariationSettings:
@@ -144,11 +147,7 @@ export const FluentInput: React.FC<FluentInputProps> = ({
         step={step}
         pattern={pattern}
         errorMessage={
-          errorMessage
-            ? error
-              ? 'Invalid input'
-              : errorMessage
-            : null
+          errorMessage ? (error ? 'Invalid input' : errorMessage) : null
         }
         description={description}
         autoComplete={autoComplete}

@@ -41,9 +41,9 @@ const OnboardingLayout: React.FC = () => {
           transition: 'opacity 0.4s',
         }}
       >
-        <H1styles text={`thanks, ${userFirstName}!`} />
+        <H1styles text={`thanks, ${userFirstName}! ${HAPPY_EMOJI}`} />
         <H3styles
-          text={`next, could you specify your preferred layout and reading direction? ${HAPPY_EMOJI}`}
+          text={`next, please specify your preferred layout and reading direction`}
           marginBottom='clamp(1.5rem, 2vh, 2rem)'
         />
         <H5styles

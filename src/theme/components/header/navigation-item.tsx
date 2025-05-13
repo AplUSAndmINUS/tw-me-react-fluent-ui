@@ -24,7 +24,11 @@ export const NavigationItem: React.FC<NavigationItemProps> = ({
 
   const styles = {
     navItem: {
-      textDecoration: 'none',
+      textDecoration:
+        theme.themeMode === 'high-contrast' ? 'underline' : 'none',
+      textDecorationColor: theme.palette.themePrimary,
+      textDecorationThickness: '4px',
+      textUnderlineOffset: '4px',
       textAlign: isLeftHanded
         ? 'left'
         : ('right' as React.CSSProperties['textAlign']),

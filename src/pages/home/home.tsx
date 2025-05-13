@@ -329,7 +329,7 @@ export const Home: React.FC = () => {
   }, [navigate, onboardingDoneOrSkipped]);
 
   if (isLoading) {
-    return <ProgressBar label='Loading...' description='Loading...' />;
+    return <ProgressBar label='Loading...' />;
   }
 
   return (

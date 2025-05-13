@@ -34,7 +34,7 @@ export const FluentToggle: React.FC<ToggleProps> = ({
   style,
   variant = 'default',
 }) => {
-  const { theme } = useAppTheme();
+  const { theme, readingDirection } = useAppTheme();
   const { getThemedBackgroundColor, getThemedTextColor } = useThemeColor();
 
   const getHoverBackgroundColor = () => {
@@ -83,6 +83,9 @@ export const FluentToggle: React.FC<ToggleProps> = ({
       letterSpacing: theme.typography.fonts.medium.letterSpacing,
       fontFamily: theme.typography.fonts.medium.fontFamily,
       ...(displayAsRow ? { marginLeft: '0.5em' } : {}),
+      ...((readingDirection === 'rtl' && displayAsRow)
+        ? { marginRight: '0.5em' }
+        : {}),
     },
     pill: {
       backgroundColor: checked
@@ -135,7 +138,7 @@ export const FluentToggle: React.FC<ToggleProps> = ({
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', minWidth: '317px' }}>
-      {disabled && disabledTooltip ? (
+      {disabledTooltip ? (
         <TooltipHost content={disabledTooltip}>
           <Toggle
             label={label}

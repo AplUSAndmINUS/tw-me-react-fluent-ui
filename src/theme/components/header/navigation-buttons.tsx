@@ -38,6 +38,9 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
   const normalizedHomePath = homePath === '' ? '/' : `/${homePath}`;
 
   const getButtonColor = () => {
+    if (theme.themeMode === 'high-contrast') {
+      return theme.palette.white;
+    }
     if (
       (location === normalizedHomePath ||
         (isMobileLandscape && location !== normalizedHomePath)) &&
@@ -112,14 +115,15 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       opacity: 0,
       visibility: 'hidden',
       transition: 'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-      fontSize: theme.typography.fontSizes.clamp3,
+      fontSize: '1rem',
       letterSpacing: theme.typography.letterSpacing.tight,
       fontWeight: theme.typography.fontWeights.semiBold,
       color:
-        (location === normalizedHomePath ||
+        ((location === normalizedHomePath ||
           (isMobileLandscape && location !== normalizedHomePath)) &&
-        !isMenuOpen &&
-        !isSettingsOpen
+          !isMenuOpen &&
+          !isSettingsOpen) ||
+        theme.themeMode === 'high-contrast'
           ? theme.palette.white
           : theme.palette.themePrimary,
       textTransform: 'lowercase' as const,
@@ -136,9 +140,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       style={{
         display: 'flex',
         flexDirection:
-          isMobileLandscape || isLeftHanded
-            ? 'row-reverse'
-            : 'row',
+          isMobileLandscape || isLeftHanded ? 'row-reverse' : 'row',
         gap: '1rem',
         pointerEvents: 'auto',
         opacity: fadeStage === 'in' ? 1 : 0,

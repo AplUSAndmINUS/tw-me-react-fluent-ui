@@ -129,7 +129,8 @@ export default function OnboardingLayout() {
                 display: 'flex',
                 justifyContent: 'center',
                 alignItems:
-                  location.pathname !== '/onboarding/welcome'
+                  location.pathname !== '/onboarding/welcome' &&
+                  location.pathname !== '/onboarding/skip'
                     ? 'start'
                     : 'center',
               }}
