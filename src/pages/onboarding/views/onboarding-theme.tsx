@@ -19,7 +19,7 @@ const OnboardingTheme: React.FC = () => {
       <H1styles text={`nice ${userFirstName}!`} />
       <H3styles text='now, choose your preferred theme.' marginBottom='1rem' />
       <H5styles text='(this sets the color scheme of the app)' marginBottom='2rem' />
-      <ThemeSettings onThemeClick={() => {}} />
+      <ThemeSettings isOnboarding />
       <ButtonArray
         backButtonText='Font Size'
         nextButtonText='Accessibility'

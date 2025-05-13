@@ -10,7 +10,6 @@ import {
 
 // Store
 import { useAppTheme } from '../../hooks/useAppTheme';
-import { useIsMobileLandscape } from '../../hooks/useMediaQuery';
 
 // Styles
 import './button.scss';
@@ -59,7 +58,6 @@ export const FluentButton: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const { theme } = useAppTheme();
-  const isMobileLandscape = useIsMobileLandscape();
   const [removeNudge, setRemoveNudge] = React.useState(false);
 
   React.useEffect(() => {
@@ -111,6 +109,9 @@ export const FluentButton: React.FC<ButtonProps> = ({
             ? theme.palette.themeDarker
             : theme.palette.themeDarker;
       case 'secondary':
+        if (theme.themeMode === 'protanopia') {
+          return theme.palette.themePrimary;
+        }
         return theme.palette.themeDarker;
       case 'tertiary':
         return theme.palette.themeDarker;
@@ -147,18 +148,18 @@ export const FluentButton: React.FC<ButtonProps> = ({
   };
 
   const getTextColor = () => {
-    return isOutlined ? getColorFromVariant(variant) : theme.palette.white;
+    return isOutlined
+      ? variant === 'error'
+        ? theme.semanticColors.errorText
+        : getColorFromVariant(variant)
+      : theme.isInverted
+        ? variant === 'primary' || variant === 'secondary'
+          ? theme.palette.black
+          : theme.palette.white
+        : theme.palette.white;
   };
 
-  const getFontSize = () => {
-    return size === 'large'
-      ? isMobileLandscape
-        ? theme.typography.fontSizes.clamp4
-        : theme.typography.fontSizes.lg
-      : fullWidth
-        ? theme.typography.fontSizes.clamp5
-        : theme.typography.fonts.medium.fontSize;
-  };
+  const getFontSize = () => 'clamp(1rem, 2.5vw, 1.5rem)';
 
   const getPadding = () => {
     switch (size) {
@@ -230,7 +231,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
           ? {
               backgroundColor: getColorFromVariant(variant),
               color:
-                variant === 'warning'
+                theme.isInverted
                   ? theme.palette.black
                   : theme.palette.white,
               border: `1px solid ${getColorFromVariant(variant)}`,
@@ -238,7 +239,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
             }
           : {
               backgroundColor: getLighterColor(variant),
-              color: theme.palette.white,
+              color: theme.isInverted ? theme.palette.black : theme.palette.white,
               border: `1px solid ${getLighterColor(variant)}`,
               animation: 'none',
             },
@@ -343,7 +344,10 @@ export const FluentButton: React.FC<ButtonProps> = ({
       className={className}
     >
       {iconPosition === 'start' && icon && (
-        <span className='ms-Button-icon'>
+        <span
+          className='ms-Button-icon'
+          style={{ width: '1em', height: '1em' }}
+        >
           <i
             className={`ms-Icon ms-Icon--${typeof icon === 'string' ? icon : (icon as IIconProps).iconName}`}
           />
@@ -354,6 +358,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
         <span className='ms-Button-icon'>
           <i
             className={`ms-Icon ms-Icon--${typeof icon === 'string' ? icon : (icon as IIconProps).iconName}`}
+            style={{ width: '1em', height: '1em' }}
           />
         </span>
       )}

@@ -26,11 +26,25 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
   isSettingsOpen = false,
 }) => {
   const { theme, readingDirection, layoutPreference } = useAppTheme();
-  const isLeftHanded = layoutPreference === 'left-handed';
+  const [fadeStage, setFadeStage] = React.useState<'in' | 'out'>('in');
+  const [pendingLayout, setPendingLayout] = React.useState(layoutPreference);
+  const prevLayout = React.useRef(layoutPreference);
+  const isLeftHanded = pendingLayout === 'left-handed';
   const isMobileLandscape = useDeviceOrientation() === 'mobile-landscape';
   const isScrolledPast = useMobileScroll();
   const typographyStyles = createTypographyStyles(theme);
   const currentView = useLocation().pathname;
+
+  React.useEffect(() => {
+    if (layoutPreference !== pendingLayout) {
+      setFadeStage('out');
+      const timeout = setTimeout(() => {
+        setPendingLayout(layoutPreference);
+        setFadeStage('in');
+      }, 300);
+      return () => clearTimeout(timeout);
+    }
+  }, [layoutPreference, pendingLayout]);
 
   const pageTitleStyles = {
     ...typographyStyles.pageTitle,
@@ -85,6 +99,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
           isMenuOpen={isMenuOpen}
           isMobileLandscape={isMobileLandscape}
           isSettingsOpen={isSettingsOpen}
+          fadeStage={fadeStage}
           style={{ pointerEvents: 'auto' }}
         />
       )}

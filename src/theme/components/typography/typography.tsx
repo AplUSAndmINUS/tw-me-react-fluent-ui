@@ -48,6 +48,7 @@ interface TypographyProps {
   marginLeft?: string;
   marginRight?: string;
   margin?: string;
+  maxWidth?: string;
   paddingBottom?: string;
   paddingTop?: string;
   paddingLeft?: string;
@@ -89,6 +90,7 @@ export const Typography: React.FC<TypographyProps> = ({
   marginLeft,
   marginRight,
   margin,
+  maxWidth,
   paddingBottom,
   paddingTop,
   paddingLeft,
@@ -133,6 +135,7 @@ export const Typography: React.FC<TypographyProps> = ({
     ...(animationPlayState ? { animationPlayState } : {}),
     ...(animationIterationCount ? { animationIterationCount } : {}),
     ...(animationName ? { animationName } : {}),
+    ...(maxWidth ? { maxWidth } : {}),
     ...(marginBottom ? { marginBottom } : {}),
     ...(marginTop ? { marginTop } : {}),
     ...(marginLeft ? { marginLeft } : {}),

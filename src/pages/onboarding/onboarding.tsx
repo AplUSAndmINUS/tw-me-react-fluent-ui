@@ -27,6 +27,7 @@ import { Container } from '../../theme/layouts/Container';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import FluentStepper from '../../theme/components/stepper/stepper';
 import { ROUTES } from '../../routing/constants';
+import { useFadeInOut } from '../../theme/hooks/useFadeInOut';
 
 const onboardingPath =
   '/' + ROUTES.find((route) => route.name === 'onboarding')?.path;
@@ -64,7 +65,15 @@ const steps = [
 
 export default function OnboardingLayout() {
   console.log('[OnboardingLayout] RENDER');
+  const location = useLocation();
+  const [routeKey, setRouteKey] = React.useState(location.pathname);
+  const [showChild, setShowChild] = React.useState(false);
   const navigate = useNavigate();
+  const { style } = useFadeInOut(showChild, 300, () => {
+    // After fade out, update the key to the new route and fade in
+    setRouteKey(location.pathname);
+    setShowChild(true);
+  });
 
   React.useEffect(() => {
     console.log('[OnboardingLayout] MOUNT');
@@ -75,7 +84,11 @@ export default function OnboardingLayout() {
     return () => console.log('[OnboardingLayout] UNMOUNT');
   }, [navigate]);
 
-  const location = useLocation();
+  React.useEffect(() => {
+    if (location.pathname !== routeKey) {
+      setShowChild(false);
+    }
+  }, [location.pathname, routeKey]);
 
   // Find the current step index
   const currentStep = steps.findIndex((step) =>
@@ -90,7 +103,7 @@ export default function OnboardingLayout() {
         <Container
           display='grid'
           gridTemplateColumns='1fr'
-          gap='clamp(1rem, 2cqi, 2rem)'
+          gap='1rem'
           flexDirection='column'
           alignItems='center'
           justifyContent='center'
@@ -108,7 +121,23 @@ export default function OnboardingLayout() {
                 }))}
               />
             )}
-          {location.pathname !== '/onboarding' && <Outlet />}
+          {location.pathname !== '/onboarding' && (
+            <div
+              style={{
+                ...style,
+                opacity: showChild ? 1 : 0,
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems:
+                  location.pathname !== '/onboarding/welcome'
+                    ? 'start'
+                    : 'center',
+              }}
+              key={routeKey}
+            >
+              <Outlet />
+            </div>
+          )}
         </Container>
       }
       rightChildren={null}

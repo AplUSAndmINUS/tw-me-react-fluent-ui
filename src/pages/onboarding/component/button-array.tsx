@@ -75,9 +75,13 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
       display='grid'
       gridTemplateRows='auto auto'
       gap='1rem'
-      width='50%'
       margin='0 auto'
       marginTop='2rem'
+      style={{
+        maxWidth: 'clamp(40rem, 40dvw, 60rem)',
+        width: '100%',
+        margin: '0 auto',
+      }}
     >
       {/* Needed a manual div grid to make the buttons full width */}
       <div

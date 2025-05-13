@@ -13,7 +13,6 @@ const SkipButton: React.FC<SkipButtonProps> = ({
     <FluentButton
       size='large'
       variant='error'
-      isOutlined
       onClick={(e) => {
         e.stopPropagation(); // Prevents the parent div's onClick from firing
         skipOnboarding();

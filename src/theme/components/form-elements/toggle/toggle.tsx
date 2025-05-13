@@ -8,6 +8,7 @@ interface ToggleProps {
   label: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
+  displayAsRow?: boolean;
   disabled?: boolean;
   disabledTooltip?: string;
   className?: string;
@@ -26,6 +27,7 @@ export const FluentToggle: React.FC<ToggleProps> = ({
   label,
   checked,
   onChange,
+  displayAsRow = false,
   disabled,
   disabledTooltip,
   className,
@@ -65,6 +67,13 @@ export const FluentToggle: React.FC<ToggleProps> = ({
   const toggleStyles: Partial<IToggleStyles> = {
     root: {
       backgroundColor: 'transparent',
+      ...(displayAsRow
+        ? {
+            display: 'flex',
+            flexDirection: 'row-reverse',
+            alignItems: 'center',
+          }
+        : {}),
     },
     label: {
       color: theme.palette.neutralPrimary,
@@ -73,6 +82,7 @@ export const FluentToggle: React.FC<ToggleProps> = ({
       fontWeight: theme.typography.fonts.medium.fontWeight,
       letterSpacing: theme.typography.fonts.medium.letterSpacing,
       fontFamily: theme.typography.fonts.medium.fontFamily,
+      ...(displayAsRow ? { marginLeft: '0.5em' } : {}),
     },
     pill: {
       backgroundColor: checked
@@ -124,7 +134,7 @@ export const FluentToggle: React.FC<ToggleProps> = ({
   };
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', minWidth: '300px' }}>
+    <div style={{ display: 'flex', alignItems: 'center', minWidth: '317px' }}>
       {disabled && disabledTooltip ? (
         <TooltipHost content={disabledTooltip}>
           <Toggle

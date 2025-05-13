@@ -14,6 +14,7 @@ interface NavigationButtonsProps {
   isSettingsOpen?: boolean;
   isMobileLandscape?: boolean;
   style?: React.CSSProperties;
+  fadeStage?: 'in' | 'out';
 }
 
 export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
@@ -24,12 +25,14 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
   isSettingsOpen = false,
   isMobileLandscape = false,
   style,
+  fadeStage = 'in',
 }) => {
   const { theme, themeMode, layoutPreference } = useAppTheme();
   const location = useLocation().pathname;
   const [isThemeHovered, themeHoverProps] = useHoverState();
   const [isSettingsHovered, settingsHoverProps] = useHoverState();
   const [isMenuHovered, menuHoverProps] = useHoverState();
+  const [pendingLayout, setPendingLayout] = React.useState(layoutPreference);
 
   const homePath = ROUTES.find((route) => route.name === 'home')?.path;
   const normalizedHomePath = homePath === '' ? '/' : `/${homePath}`;
@@ -52,6 +55,17 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
     }
     return getButtonColor();
   };
+
+  const isLeftHanded = pendingLayout === 'left-handed';
+
+  React.useEffect(() => {
+    if (layoutPreference !== pendingLayout) {
+      const timeout = setTimeout(() => {
+        setPendingLayout(layoutPreference);
+      }, 300);
+      return () => clearTimeout(timeout);
+    }
+  }, [layoutPreference, pendingLayout]);
 
   const menuStyles = {
     menuButtonWithText: {
@@ -121,8 +135,14 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
     <div
       style={{
         display: 'flex',
-        flexDirection: isMobileLandscape || layoutPreference === 'left-handed' ? 'row-reverse' : 'row',
+        flexDirection:
+          isMobileLandscape || isLeftHanded
+            ? 'row-reverse'
+            : 'row',
         gap: '1rem',
+        pointerEvents: 'auto',
+        opacity: fadeStage === 'in' ? 1 : 0,
+        transition: 'opacity 0.3s',
         ...style,
       }}
     >

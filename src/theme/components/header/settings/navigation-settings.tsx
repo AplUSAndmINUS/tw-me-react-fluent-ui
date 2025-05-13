@@ -100,7 +100,7 @@ export const NavigationSettings: React.FC<NavigationSettingsProps> = ({
           <SettingsSection title='Accessibility'>
             <ColorblindSettings />
             <FontSizeSettings />
-            <ThemeSettings onThemeClick={handleSaveSettings} />
+            <ThemeSettings />
           </SettingsSection>
           <SettingsSection title='Layout'>
             <LayoutSettings />

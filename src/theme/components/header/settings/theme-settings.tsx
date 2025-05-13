@@ -5,11 +5,11 @@ import { useAppTheme } from '../../../hooks/useAppTheme';
 import { FluentToggle } from '../../form-elements/toggle/toggle';
 
 interface ThemeSettingsProps {
-  onThemeClick: () => void;
+  isOnboarding?: boolean;
 }
 
 export const ThemeSettings: React.FC<ThemeSettingsProps> = ({
-  onThemeClick,
+  isOnboarding = false,
 }) => {
   const { themeMode, setThemeMode } = useAppTheme();
 
@@ -18,6 +18,7 @@ export const ThemeSettings: React.FC<ThemeSettingsProps> = ({
       <FluentToggle
         label='Enable Dark Mode'
         checked={themeMode === 'dark'}
+        displayAsRow={isOnboarding}
         onChange={(checked) => setThemeMode(checked ? 'dark' : 'light')}
         disabledTooltip='Dark mode is disabled when colorblindness or high contrast mode are enabled.'
         disabled={[
@@ -30,6 +31,7 @@ export const ThemeSettings: React.FC<ThemeSettingsProps> = ({
       />
       <FluentToggle
         label='Enable High Contrast'
+        displayAsRow={isOnboarding}
         checked={themeMode === 'high-contrast'}
         onChange={(checked) =>
           setThemeMode(checked ? 'high-contrast' : 'light')

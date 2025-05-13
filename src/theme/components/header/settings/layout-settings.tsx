@@ -25,12 +25,15 @@ export const LayoutSettings: React.FC<LayoutSettingsProps> = ({
     <Container
       display='flex'
       flexDirection='column'
+      justifyContent='start'
       alignItems={isOnboarding ? 'center' : 'start'}
       paddingLeft='0'
+      paddingRight='0'
       gap='1rem'
     >
       <FluentToggle
         label='Display content for left-handed people'
+        displayAsRow={isOnboarding}
         checked={layoutPreference === 'left-handed'}
         onChange={() =>
           isOnboarding
@@ -40,6 +43,7 @@ export const LayoutSettings: React.FC<LayoutSettingsProps> = ({
       />
       <FluentToggle
         label='Show content read right-to-left'
+        displayAsRow={isOnboarding}
         checked={readingDirection === 'rtl'}
         onChange={() =>
           isOnboarding
