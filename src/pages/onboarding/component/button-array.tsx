@@ -5,6 +5,7 @@ import { Container } from '../../../theme/layouts/Container';
 import FluentButton from '../../../theme/components/button/button';
 import SkipButton from './skip-button';
 import { ROUTES } from '../../../routing/constants';
+import { useUserPreferencesStore } from '../../../store/store-specs/userPreferencesStore';
 
 interface ButtonArrayProps {
   showBackButton?: boolean;
@@ -19,7 +20,6 @@ interface ButtonArrayProps {
   currentView?: string;
   onNext?: () => void;
   onBack?: () => void;
-  onSkip?: () => void;
 }
 
 const onboardingRoutes = ROUTES.filter((route) => route.name === 'onboarding');
@@ -61,9 +61,17 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
   currentView = 'name',
   onNext,
   onBack,
-  onSkip,
 }) => {
   const navigate = useNavigate();
+  const { setOnboardingDoneOrSkipped } = useUserPreferencesStore();
+  const handleHomePage = () => {
+    setOnboardingDoneOrSkipped(true);
+
+    // give it some time to save the state so they aren't auto directed back to onboarding
+    setTimeout(() => {
+      navigate('/');
+    }, 1000);
+  };
 
   // Count how many buttons are visible
   const visibleButtons = [showBackButton, showNextButton].filter(
@@ -139,15 +147,10 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
       </div>
       {showSkipButton && (
         <SkipButton
-          skipOnboarding={
-            onSkip
-              ? onSkip
-              : () =>
-                  navigate(
-                    onboardingRoutes?.find(
-                      (child) => child.name === 'onboarding-skip'
-                    )?.path ?? ''
-                  )
+          skipOnboarding={() =>
+            navigate(
+              `${ROUTES.find((route) => route.name === 'onboarding-skip')?.path}`
+            )
           }
         />
       )}
@@ -156,7 +159,7 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
           variant='primary'
           fullWidth
           size='large'
-          onClick={() => navigate('/')}
+          onClick={handleHomePage}
         >
           Go to Homepage
         </FluentButton>

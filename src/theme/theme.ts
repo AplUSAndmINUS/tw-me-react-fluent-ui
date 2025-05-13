@@ -653,7 +653,7 @@ export const lightTheme: IExtendedTheme = createExtendedTheme(
       bodyText: '#323130',
       bodyBackground: '#FFFFFF',
       errorText: '#A4262C', // Red for errors
-      errorBackground: '#FDE7E7',
+      errorBackground: '#A91B16',
       successText: '#107C10', // Green for success
       successBackground: '#DFF6DD',
       messageText: '#C19C00', // Gold for warnings
@@ -720,7 +720,7 @@ export const darkTheme: IExtendedTheme = createExtendedTheme(
 export const highContrastTheme: IExtendedTheme = createExtendedTheme(
   createTheme({
     palette: {
-      themePrimary: '#0000FF',
+      themePrimary: '#3399FF',
       themeSecondary: '#F8F8F8',
       themeTertiary: '#CCCCCC',
       themeLight: '#F8F8F8',
@@ -734,7 +734,7 @@ export const highContrastTheme: IExtendedTheme = createExtendedTheme(
       neutralTertiaryAlt: '#F8F8F8',
       neutralQuaternary: '#F8F8F8',
       neutralQuaternaryAlt: '#F8F8F8',
-      accent: '#0000FF',
+      accent: '#3399FF',
       black: '#121212',
       white: '#F8F8F8',
       neutralLight: '#F8F8F8',
@@ -822,8 +822,8 @@ export const protanopiaTheme: IExtendedTheme = createExtendedTheme(
     semanticColors: {
       bodyText: '#333333',
       bodyBackground: '#ffffff',
-      errorText: '#0E8C77', // Dark teal for error states
-      errorBackground: '#E0F2F1', // Light teal background
+      errorText: '#B34C4C', // Dark teal for error states
+      errorBackground: '#A91B16', // Light teal background
       successText: '#1B5E20', // Dark green for success states
       successBackground: '#E8F5E9', // Light green background
       messageText: '#FFB900',
@@ -957,8 +957,8 @@ export const grayscaleTheme: IExtendedTheme = createExtendedTheme(
     semanticColors: {
       bodyText: '#000000',
       bodyBackground: '#FFFFFF',
-      errorText: '#4D0000', // Dark red in grayscale
-      errorBackground: '#F2F2F2',
+      errorText: '#888888', // Dark red in grayscale
+      errorBackground: '#999999',
       successText: '#1A1A1A', // Dark gray for success
       successBackground: '#E6E6E6',
       messageText: '#4D4D4D', // Mid gray for messages

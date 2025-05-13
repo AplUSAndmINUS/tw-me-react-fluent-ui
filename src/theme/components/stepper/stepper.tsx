@@ -48,7 +48,11 @@ const FluentStepper: React.FC<StepperProps> = ({ steps, currentStep }) => {
           <Typography
             textAlign='center'
             marginTop='0.5rem'
-            color={theme.palette.themePrimary}
+            color={
+              theme.themeMode === 'high-contrast'
+                ? theme.semanticColors.successIcon
+                : theme.palette.themePrimary
+            }
             variant='h6'
           >
             {step.label}

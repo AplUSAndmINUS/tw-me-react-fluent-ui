@@ -44,6 +44,7 @@ export const LayoutSettings: React.FC<LayoutSettingsProps> = ({
       <FluentToggle
         label='Show content read right-to-left'
         displayAsRow={isOnboarding}
+        disabledTooltip='Languages read right-to-left should have this setting auto-enabled; languages like English should not use this setting'
         checked={readingDirection === 'rtl'}
         onChange={() =>
           isOnboarding

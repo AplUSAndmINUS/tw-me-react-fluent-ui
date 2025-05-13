@@ -85,7 +85,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
       case 'error':
         return theme.themeMode === 'protanopia'
           ? theme.palette.neutralQuaternary
-          : theme.semanticColors.errorText;
+          : theme.semanticColors.errorBackground;
       case 'warning':
         return theme.semanticColors.warningText;
       case 'info':
@@ -135,12 +135,13 @@ export const FluentButton: React.FC<ButtonProps> = ({
   };
 
   const getBorderStyle = () => {
+    if (theme.themeMode === 'high-contrast') {
+      return `4px solid ${getColorFromVariant(variant)}`;
+    }
     if (isOutlined) {
       return `1px solid ${getColorFromVariant(variant)}`;
     }
-    return theme.themeMode === 'high-contrast'
-      ? 'none'
-      : '1px solid transparent';
+    return '1px solid transparent';
   };
 
   const getBackgroundColor = () => {
@@ -152,11 +153,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
       ? variant === 'error'
         ? theme.semanticColors.errorText
         : getColorFromVariant(variant)
-      : theme.isInverted
-        ? variant === 'primary' || variant === 'secondary'
-          ? theme.palette.black
-          : theme.palette.white
-        : theme.palette.white;
+      : theme.palette.white;
   };
 
   const getFontSize = () => 'clamp(1rem, 2.5vw, 1.5rem)';
@@ -230,16 +227,17 @@ export const FluentButton: React.FC<ButtonProps> = ({
         ':hover': isOutlined
           ? {
               backgroundColor: getColorFromVariant(variant),
-              color:
-                theme.isInverted
-                  ? theme.palette.black
-                  : theme.palette.white,
+              color: theme.isInverted
+                ? theme.palette.black
+                : theme.palette.white,
               border: `1px solid ${getColorFromVariant(variant)}`,
               animation: 'none',
             }
           : {
               backgroundColor: getLighterColor(variant),
-              color: theme.isInverted ? theme.palette.black : theme.palette.white,
+              color: theme.isInverted
+                ? theme.palette.black
+                : theme.palette.white,
               border: `1px solid ${getLighterColor(variant)}`,
               animation: 'none',
             },
