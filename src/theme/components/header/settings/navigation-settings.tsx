@@ -117,7 +117,6 @@ export const NavigationSettings: React.FC<NavigationSettingsProps> = ({
         </FluentButton>
         <FluentButton
           variant='error'
-          isOutlined
           onClick={() => {
             /* Your reset logic */
           }}
