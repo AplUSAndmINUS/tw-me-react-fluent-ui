@@ -4,6 +4,7 @@ import { useAppTheme } from '../../hooks/useAppTheme';
 import { Container } from '../../layouts/Container';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { Typography } from '../typography/typography';
+import { useDeviceType } from '../../hooks/useMediaQuery';
 
 interface StepperProps {
   steps: {
@@ -17,6 +18,7 @@ interface StepperProps {
 
 const FluentStepper: React.FC<StepperProps> = ({ steps, currentStep }) => {
   const { theme } = useAppTheme();
+  const { deviceType } = useDeviceType();
 
   return (
     <Container
@@ -26,48 +28,60 @@ const FluentStepper: React.FC<StepperProps> = ({ steps, currentStep }) => {
       justifyContent='space-around'
     >
       {steps.map((step, idx) => (
-        <Container
-          key={step.label + idx}
-          display='flex'
-          flexDirection='column'
-          alignItems='center'
-          justifyContent='center'
-        >
-          <FluentIcon
-            color={theme.palette.themeSecondary}
-            iconName={
-              step.label === 'Complete' && (step.currentStep || step.completed)
-                ? 'Checkmark'
-                : step.currentStep
-                  ? 'CircleFill'
-                  : step.completed
-                    ? 'Checkmark'
-                    : 'CircleRing'
-            }
-          />
-          <Typography
-            textAlign='center'
-            marginTop='0.5rem'
-            color={
-              theme.themeMode === 'high-contrast'
-                ? theme.semanticColors.successIcon
-                : theme.palette.themePrimary
-            }
-            variant='h6'
+        <React.Fragment key={step.label + idx}>
+          <Container
+            display='flex'
+            flexDirection='column'
+            alignItems='center'
+            justifyContent='center'
+            minWidth='80px'
+            maxWidth='120px'
+            padding='0'
           >
-            {step.label}
-          </Typography>
-          {idx < steps.length && (
+            <FluentIcon
+              color={theme.palette.themeSecondary}
+              iconName={
+                step.label === 'Complete' &&
+                (step.currentStep || step.completed)
+                  ? 'Checkmark'
+                  : step.currentStep
+                    ? 'CircleFill'
+                    : step.completed
+                      ? 'Checkmark'
+                      : 'CircleRing'
+              }
+              size={
+                deviceType === 'mobile' || deviceType === 'tablet'
+                  ? 'small'
+                  : 'medium'
+              }
+            />
+            <Typography
+              textAlign='center'
+              marginTop='0.5rem'
+              color={
+                theme.themeMode === 'high-contrast'
+                  ? theme.semanticColors.successIcon
+                  : theme.palette.themePrimary
+              }
+              variant='h6'
+              fontSize='clamp(0.65rem, 1vw, 0.95rem)'
+              style={{ whiteSpace: 'nowrap' }}
+            >
+              {step.label}
+            </Typography>
+          </Container>
+          {idx < steps.length - 1 && (
             <div
               style={{
-                width: '90%',
+                flex: 1,
                 height: 2,
                 background: theme.palette.themeSecondary,
-                marginTop: '0.5rem',
+                alignSelf: 'center',
               }}
             />
           )}
-        </Container>
+        </React.Fragment>
       ))}
     </Container>
   );

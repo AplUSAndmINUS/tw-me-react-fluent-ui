@@ -105,16 +105,20 @@ export const FluentInput: React.FC<FluentInputProps> = ({
     subComponentStyles: {
       label: {
         root: {
-          fontSize: theme.typography.fonts.h4.fontSize,
           color:
             theme.themeMode === 'high-contrast'
               ? theme.palette.white
               : theme.palette.themePrimary,
-          textTransform: 'lowercase',
           fontFamily: theme.typography.fonts.body.fontFamily,
           fontVariationSettings:
             theme.typography.fonts.body.fontVariationSettings,
+          fontSize: theme.typography.fonts.h4.fontSize,
+          fontWeight: theme.typography.fonts.medium.fontWeight,
+          letterSpacing: theme.typography.letterSpacing.normal,
+          lineHeight: theme.typography.lineHeights.tight,
+          textTransform: 'lowercase' as const,
           marginTop: theme.spacing.s,
+          marginBottom: theme.spacing.s,
         },
       },
     },

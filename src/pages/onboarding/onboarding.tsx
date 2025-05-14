@@ -35,31 +35,32 @@ const onboardingPath =
 const steps = [
   {
     label: 'Welcome',
-    path: `${onboardingPath}/${ROUTES.find((route) => route.name === 'onboarding-welcome')?.path}`,
+    path: ROUTES.find((route) => route.name === 'onboarding-welcome')?.path,
   },
   {
     label: 'First Name',
-    path: `${onboardingPath}/${ROUTES.find((route) => route.name === 'onboarding-name')?.path}`,
+    path: ROUTES.find((route) => route.name === 'onboarding-name')?.path,
   },
   {
     label: 'Layout',
-    path: `${onboardingPath}/${ROUTES.find((route) => route.name === 'onboarding-layout')?.path}`,
+    path: ROUTES.find((route) => route.name === 'onboarding-layout')?.path,
   },
   {
     label: 'Font Size',
-    path: `${onboardingPath}/${ROUTES.find((route) => route.name === 'onboarding-font-size')?.path}`,
+    path: ROUTES.find((route) => route.name === 'onboarding-font-size')?.path,
   },
   {
     label: 'Theme',
-    path: `${onboardingPath}/${ROUTES.find((route) => route.name === 'onboarding-theme')?.path}`,
+    path: ROUTES.find((route) => route.name === 'onboarding-theme')?.path,
   },
   {
     label: 'Accessibility',
-    path: `${onboardingPath}/${ROUTES.find((route) => route.name === 'onboarding-accessibility')?.path}`,
+    path: ROUTES.find((route) => route.name === 'onboarding-accessibility')
+      ?.path,
   },
   {
     label: 'Complete',
-    path: `${onboardingPath}/${ROUTES.find((route) => route.name === 'onboarding-complete')?.path}`,
+    path: ROUTES.find((route) => route.name === 'onboarding-complete')?.path,
   },
 ];
 
@@ -90,10 +91,15 @@ export default function OnboardingLayout() {
     }
   }, [location.pathname, routeKey]);
 
-  // Find the current step index
-  const currentStep = steps.findIndex((step) =>
-    location.pathname.endsWith(step.path)
+  const normalize = (path: string) => path.replace(/\/+$/, '').split('?')[0];
+  const currentStep = steps.findIndex(
+    (step) => normalize(location.pathname) === normalize(step?.path ?? '')
   );
+
+  console.log('location.pathname:', location.pathname);
+  steps.forEach((step, idx) => {
+    console.log(`step[${idx}].path:`, step.path);
+  });
 
   return (
     <ViewportGrid
