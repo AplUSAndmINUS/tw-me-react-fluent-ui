@@ -90,7 +90,6 @@ const StepperWithArrows: React.FC<StepperProps> = ({ steps, currentStep }) => {
   const [canScrollLeft, setCanScrollLeft] = React.useState(false);
   const [canScrollRight, setCanScrollRight] = React.useState(true);
   const { theme } = useAppTheme();
-  const { style } = useFadeInOut(canScrollLeft || canScrollRight);
 
   // Check scroll position
   const checkScroll = () => {
@@ -124,7 +123,6 @@ const StepperWithArrows: React.FC<StepperProps> = ({ steps, currentStep }) => {
           type='button'
           className='stepper-arrow-btn'
           style={{
-            ...style,
             position: 'absolute',
             left: 0,
             top: '50%',
@@ -166,7 +164,6 @@ const StepperWithArrows: React.FC<StepperProps> = ({ steps, currentStep }) => {
           type='button'
           className={styles.stepperArrowBtn}
           style={{
-            ...style,
             paddingLeft: '0',
             position: 'absolute',
             right: 0,
