@@ -150,16 +150,16 @@ export default function Onboarding() {
             flexDirection='column'
             alignItems='center'
             justifyContent='center'
-            height='100%'
-            width='100%'
-            maxWidth='100vw'
-            boxSizing='border-box'
             alignContent={
               location.pathname === '/onboarding/welcome' ||
               location.pathname === '/onboarding/skip'
                 ? 'center'
                 : 'normal'
             }
+            height='100%'
+            width='100%'
+            maxWidth='100vw'
+            boxSizing='border-box'
           >
             {!isMobile &&
               !isTablet &&
