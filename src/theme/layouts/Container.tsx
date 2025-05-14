@@ -2,27 +2,18 @@ import React from 'react';
 
 export type ContainerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 export type ContainerType = 'inline-size' | 'size' | 'normal';
-export type DisplayType = 'grid' | 'flex';
-export type FlexDirection = 'row' | 'column' | 'row-reverse' | 'column-reverse';
-export type AlignItems = 'start' | 'center' | 'end' | 'stretch';
-export type JustifyContent =
-  | 'start'
-  | 'center'
-  | 'end'
-  | 'stretch'
-  | 'space-between'
-  | 'space-around'
-  | 'space-evenly';
 
 interface ContainerProps {
   children: React.ReactNode;
   className?: string;
   size?: ContainerSize;
   type?: ContainerType;
-  display?: DisplayType;
-  flexDirection?: FlexDirection;
-  alignItems?: AlignItems;
-  justifyContent?: JustifyContent;
+  display?: React.CSSProperties['display'];
+  flexDirection?: React.CSSProperties['flexDirection'];
+  alignItems?: React.CSSProperties['alignItems'];
+  justifyContent?: React.CSSProperties['justifyContent'];
+  alignContent?: React.CSSProperties['alignContent'];
+  position?: React.CSSProperties['position'];
   boxSizing?: string;
   gap?: string;
   gridTemplateColumns?: string;
@@ -45,7 +36,6 @@ interface ContainerProps {
   maxWidth?: string;
   minHeight?: string;
   maxHeight?: string;
-  position?: React.CSSProperties['position'];
   top?: number | string;
   right?: number | string;
   bottom?: number | string;
@@ -73,6 +63,8 @@ export const Container: React.FC<ContainerProps> = ({
   flexDirection = 'row',
   alignItems = 'stretch',
   justifyContent = 'start',
+  alignContent,
+  position,
   boxSizing,
   gap,
   gridTemplateColumns,
@@ -95,7 +87,6 @@ export const Container: React.FC<ContainerProps> = ({
   maxWidth,
   minHeight,
   maxHeight,
-  position,
   top,
   right,
   bottom,
@@ -136,6 +127,7 @@ export const Container: React.FC<ContainerProps> = ({
     bottom,
     left,
     boxSizing: boxSizing as React.CSSProperties['boxSizing'],
+    alignContent,
     width: fullWidth ? '100%' : width,
     height: fullHeight ? '100%' : height,
     minWidth: containerQuery?.minWidth || minWidth,
@@ -166,6 +158,7 @@ export const Container: React.FC<ContainerProps> = ({
     containerStyle.flexDirection = flexDirection;
     containerStyle.alignItems = alignItems;
     containerStyle.justifyContent = justifyContent;
+    containerStyle.alignContent = alignContent;
   }
 
   // Build class names

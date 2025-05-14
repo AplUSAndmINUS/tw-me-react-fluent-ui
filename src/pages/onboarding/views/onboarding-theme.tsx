@@ -16,8 +16,8 @@ const OnboardingTheme: React.FC = () => {
 
   return (
     <Container display='flex' flexDirection='column' alignItems='center'>
-      <H1styles text={`nice ${userFirstName}!`} />
-      <H3styles text='now, choose your preferred theme.' marginBottom='1rem' />
+      <H1styles text={`very nice!`} />
+      <H3styles text={`${userFirstName}, choose your preferred theme.`} marginBottom='1rem' />
       <H5styles text='(this sets the color scheme of the app)' marginBottom='2rem' />
       <ThemeSettings isOnboarding />
       <ButtonArray
