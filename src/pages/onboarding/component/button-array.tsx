@@ -20,6 +20,7 @@ interface ButtonArrayProps {
   currentView?: string;
   onNext?: () => void;
   onBack?: () => void;
+  style?: React.CSSProperties;
 }
 
 const onboardingRoutes = ROUTES.filter((route) => route.name === 'onboarding');
@@ -87,6 +88,7 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
       gap='1rem'
       margin='0 auto'
       marginTop='2rem'
+      fullWidth
       style={{
         maxWidth: 'clamp(40rem, 40dvw, 60rem)',
         width: '100%',
