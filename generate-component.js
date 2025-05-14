@@ -42,3 +42,16 @@ files.forEach((file) => {
     console.log(`Skipped ${filePath} (already exists)`);
   }
 });
+
+/* Add to YAML files to cache the dependencies later
+// # - name: Cache Yarn dependencies
+//       #   uses: actions/cache@v3
+//       #   with:
+//       #     path: |
+//       #       ~/.yarn/cache
+//       #       .yarn/cache
+//       #       node_modules
+//       #     key: ${{ runner.os }}-yarn-${{ hashFiles('**/
+//       #     yarn.lock') }}
+//       #     restore-keys: |
+//       #       ${{ runner.os }}-yarn-

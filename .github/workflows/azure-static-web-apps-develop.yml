@@ -19,6 +19,8 @@ jobs:
         with:
           submodules: true
           lfs: false
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
       - name: Generate SCSS types
         run: yarn scss-types
       - name: Build And Deploy
