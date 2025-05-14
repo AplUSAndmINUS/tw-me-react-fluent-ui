@@ -9,7 +9,7 @@ const H1styles = ({
   text: string;
 }) => {
   const { theme, fontScale } = useAppTheme();
-  const fontSize = `clamp(${4 * fontScale}rem, ${4 * fontScale}cqi, ${5 * fontScale}rem)`;
+  const fontSize = `clamp(${3.25 * fontScale}rem, ${4 * fontScale}cqi, ${4.5 * fontScale}rem)`;
   return (
     <Typography
       variant='h1'

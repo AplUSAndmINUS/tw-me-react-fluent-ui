@@ -13,6 +13,7 @@ import {
   useUserPreferencesStore,
   unacceptableWordsRegex,
 } from '../../../store/store-specs/userPreferencesStore';
+import { useDeviceType } from '../../../theme/hooks/useMediaQuery';
 
 function removeAccents(str: string) {
   return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -29,6 +30,7 @@ const isValidName = (name: string) => {
 };
 
 const OnboardingName: React.FC = () => {
+  const { isMobile } = useDeviceType();
   const userFirstName = useUserPreferencesStore(
     (state) => state.preferences.userFirstName
   );
@@ -76,8 +78,9 @@ const OnboardingName: React.FC = () => {
       <H3styles text="what's your first name?" />
       <H5styles text='(just so I know what to call you)' />
       <div
-        className='w-50'
+        className={isMobile ? 'w-100' : 'w-50'}
         style={{
+          paddingTop: '1.25rem',
           paddingBottom: '1.25rem',
         }}
       >

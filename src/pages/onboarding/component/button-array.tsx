@@ -78,6 +78,8 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
     Boolean
   ).length;
 
+  const isMobile = window.innerWidth < 600; // or use a hook
+
   return (
     <Container
       display='grid'
@@ -95,7 +97,11 @@ const ButtonArray: React.FC<ButtonArrayProps> = ({
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: visibleButtons === 2 ? '1fr 1fr' : '1fr',
+          gridTemplateColumns: isMobile
+            ? '1fr'
+            : visibleButtons === 2
+              ? '1fr 1fr'
+              : '1fr',
           gap: '1rem',
           width: '100%',
           padding: '0',

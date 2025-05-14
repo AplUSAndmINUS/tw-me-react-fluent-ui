@@ -163,7 +163,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
     return theme.palette.white;
   };
 
-  const getFontSize = () => 'clamp(1rem, 2.5vw, 1.5rem)';
+  const getFontSize = () => 'clamp(1.25rem, 2.5vw, 1.5rem)';
 
   const getPadding = () => {
     switch (size) {
