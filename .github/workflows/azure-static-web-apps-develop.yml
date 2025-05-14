@@ -20,7 +20,7 @@ jobs:
           submodules: true
           lfs: false
       - name: Generate SCSS types
-        run: yarn scss-types &
+        run: yarn scss-types
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
