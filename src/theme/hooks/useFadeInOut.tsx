@@ -1,33 +1,27 @@
 import React from 'react';
 
-export const useFadeInOut = (
-  isVisible: boolean,
-  duration: number = 800,
-  onFadeOutComplete?: () => void
-) => {
+export const useFadeInOut = (targetPath: string, duration: number = 800) => {
+  const [displayedPath, setDisplayedPath] = React.useState(targetPath);
   const [fadeStage, setFadeStage] = React.useState<'in' | 'out' | 'pending-in'>(
     'in'
   );
 
-  // Handle fade out and pending-in
   React.useEffect(() => {
-    if (isVisible) {
-      if (fadeStage === 'out') {
-        setFadeStage('pending-in');
-      } else if (fadeStage !== 'in') {
-        setFadeStage('in');
-      }
-    } else {
+    if (targetPath !== displayedPath) {
       setFadeStage('out');
+    }
+  }, [targetPath, displayedPath]);
+
+  React.useEffect(() => {
+    if (fadeStage === 'out') {
       const timeout = setTimeout(() => {
-        if (onFadeOutComplete) onFadeOutComplete();
+        setDisplayedPath(targetPath);
+        setFadeStage('pending-in');
       }, duration);
       return () => clearTimeout(timeout);
     }
-    // eslint-disable-next-line
-  }, [isVisible, duration, onFadeOutComplete]);
+  }, [fadeStage, targetPath, duration]);
 
-  // When pending-in, trigger fade-in on next tick
   React.useEffect(() => {
     if (fadeStage === 'pending-in') {
       const timeout = setTimeout(() => {
@@ -37,11 +31,10 @@ export const useFadeInOut = (
     }
   }, [fadeStage]);
 
-  // Optionally, return a style object for direct use
   const style = {
     opacity: fadeStage === 'in' ? 1 : 0,
     transition: `opacity ${duration}ms`,
   };
 
-  return { fadeStage, style };
+  return { style, displayedPath };
 };

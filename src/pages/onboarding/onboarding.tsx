@@ -39,6 +39,7 @@ import { ROUTES } from '../../routing/constants';
 
 // Hooks
 import { useDeviceType } from '../../theme/hooks/useMediaQuery';
+import { useFadeInOut } from '../../theme/hooks/useFadeInOut';
 
 // Views
 import OnboardingWelcome from './views/onboarding-welcome';
@@ -88,10 +89,7 @@ const steps = [
 export default function Onboarding() {
   console.log('[Onboarding] RENDER');
   const location = useLocation();
-  const [displayedPath, setDisplayedPath] = React.useState(location.pathname);
-  const [fadeStage, setFadeStage] = React.useState<'in' | 'out' | 'pending-in'>(
-    'in'
-  );
+  const { style, displayedPath } = useFadeInOut(location.pathname, 800);
   const { isMobile, isTablet, isMobileLandscape } = useDeviceType();
   const navigate = useNavigate();
 
@@ -101,35 +99,8 @@ export default function Onboarding() {
     if (onboardingPath === '/onboarding') {
       navigate('/onboarding/welcome');
     }
-    setFadeStage('in');
     return () => console.log('[Onboarding] UNMOUNT');
   }, [navigate]);
-
-  React.useEffect(() => {
-    if (location.pathname !== displayedPath) {
-      setFadeStage('out');
-    }
-  }, [location.pathname, displayedPath]);
-
-  React.useEffect(() => {
-    if (fadeStage === 'out') {
-      const timeout = setTimeout(() => {
-        setDisplayedPath(location.pathname);
-        setFadeStage('pending-in');
-      }, 800);
-      return () => clearTimeout(timeout);
-    }
-  }, [fadeStage, location.pathname]);
-
-  // This effect triggers the fade-in after the new content is mounted
-  React.useEffect(() => {
-    if (fadeStage === 'pending-in') {
-      const timeout = setTimeout(() => {
-        setFadeStage('in');
-      }, 10); // next tick, small delay
-      return () => clearTimeout(timeout);
-    }
-  }, [fadeStage]);
 
   const normalize = (path: string) => path.replace(/\/+$/, '').split('?')[0];
   const currentStep = steps.findIndex(
@@ -205,20 +176,7 @@ export default function Onboarding() {
                 </div>
               )}
             {location.pathname !== '/onboarding' && (
-              <div
-                style={{
-                  opacity: fadeStage === 'in' ? 1 : 0,
-                  transition: 'opacity 0.8s',
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems:
-                    location.pathname !== '/onboarding/welcome' &&
-                    location.pathname !== '/onboarding/skip'
-                      ? 'start'
-                      : 'center',
-                }}
-                key={displayedPath}
-              >
+              <div key={displayedPath} style={style}>
                 <Routes location={{ ...location, pathname: displayedPath }}>
                   <Route
                     path='/onboarding'
