@@ -1,5 +1,6 @@
 @use '../../../../styles/typography' as *;
 
+// these are used globally within dropdown to override all of their defaults as important along with the JSX
 :global {
   .ms-Dropdown {
     font-family: $font-family !important;
