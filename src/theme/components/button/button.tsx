@@ -145,12 +145,28 @@ export const FluentButton: React.FC<ButtonProps> = ({
   };
 
   const getBackgroundColor = () => {
-    return isOutlined ? 'transparent' : getColorFromVariant(variant);
+    if (isOutlined) return 'transparent';
+    if (variant === 'error') {
+      if (theme.themeMode === 'protanopia') {
+        return theme.palette.neutralQuaternary;
+      }
+      if (
+        theme.themeMode === 'deuteranopia' ||
+        theme.themeMode === 'tritanopia'
+      ) {
+        return theme.semanticColors.errorText;
+      }
+      return getColorFromVariant(variant);
+    }
+    return getColorFromVariant(variant);
   };
 
   const getTextColor = () => {
     if (isOutlined) {
-      if ((variant === 'primary' || variant === 'secondary') && theme.isInverted) {
+      if (
+        (variant === 'primary' || variant === 'secondary') &&
+        theme.isInverted
+      ) {
         return theme.palette.white;
       }
       if (variant === 'error') {
@@ -215,6 +231,18 @@ export const FluentButton: React.FC<ButtonProps> = ({
     cursor: 'not-allowed',
   });
 
+  const getStrongHoverColor = (variant: string) => {
+    if (
+      theme.themeMode === 'deuteranopia' ||
+      theme.themeMode === 'protanopia'
+    ) {
+      if (variant === 'error') return theme.semanticColors.errorText;
+      // For navigation/primary, use themePrimary
+      return theme.palette.themePrimary;
+    }
+    return getColorFromVariant(variant);
+  };
+
   const buttonStyles: IButtonStyles = {
     root: {
       backgroundColor: getBackgroundColor(),
@@ -233,11 +261,9 @@ export const FluentButton: React.FC<ButtonProps> = ({
       selectors: {
         ':hover': isOutlined
           ? {
-              backgroundColor: getColorFromVariant(variant),
-              color: theme.isInverted
-                ? theme.palette.black
-                : theme.palette.white,
-              border: `1px solid ${getColorFromVariant(variant)}`,
+              backgroundColor: getStrongHoverColor(variant),
+              color: theme.palette.white,
+              border: `1px solid ${getStrongHoverColor(variant)}`,
               animation: 'none',
             }
           : {
@@ -268,12 +294,9 @@ export const FluentButton: React.FC<ButtonProps> = ({
           selectors: {
             ':hover': isOutlined
               ? {
-                  backgroundColor: getColorFromVariant(variant),
-                  color:
-                    variant === 'warning'
-                      ? theme.palette.black
-                      : theme.palette.white,
-                  border: `1px solid ${getColorFromVariant(variant)}`,
+                  backgroundColor: getStrongHoverColor(variant),
+                  color: theme.palette.white,
+                  border: `1px solid ${getStrongHoverColor(variant)}`,
                 }
               : {
                   backgroundColor: `${getLighterColor(variant)} !important`,
