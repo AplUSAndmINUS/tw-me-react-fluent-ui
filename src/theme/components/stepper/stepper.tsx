@@ -4,7 +4,6 @@ import { useAppTheme } from '../../hooks/useAppTheme';
 import { Container } from '../../layouts/Container';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { Typography } from '../typography/typography';
-import { useFadeInOut } from '../../hooks/useFadeInOut';
 import styles from './stepper.module.scss';
 
 interface StepperProps {
