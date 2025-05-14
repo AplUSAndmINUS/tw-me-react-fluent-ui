@@ -36,8 +36,9 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "scss-types": "typed-scss-modules src/**/*.module.scss --includePaths src --watch",
-    "start": "concurrently \"yarn begin\" \"yarn scss-types\"",
+    "scss-types": "typed-scss-modules src/**/*.module.scss --includePaths src",
+    "scss-types:watch": "typed-scss-modules src/**/*.module.scss --includePaths src --watch",
+    "start": "concurrently \"yarn begin\" \"yarn scss-types:watch\"",
     "generate:component": "node src/generate-component.js"
   },
   "eslintConfig": {
