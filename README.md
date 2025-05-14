@@ -73,7 +73,7 @@ src/theme/components/MyComponent/
  |- MyComponent.storybook.tsx
  |- MyComponent.test.ts
 
-To create a component this way, execute this command from bash: `yarn generate:component <component-name>` (without brackets). This runs a script from "generate-component.js" in the root folder to create your component.
+To create a component this way, execute this command from bash: `yarn generate:component <component-name>` (without brackets). This runs a script from "src/generate-component.js" to create your component.
 
 ## Learn More
 
