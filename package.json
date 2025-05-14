@@ -3,35 +3,39 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@fluentui/react": "^8.122.14",
+    "@fluentui/react": "^8.122.17",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
-    "@testing-library/user-event": "^13.2.1",
-    "@types/jest": "^27.0.1",
-    "@types/node": "^16.7.13",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "axios": "^1.8.4",
-    "bootstrap": "^5.3.5",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.15.18",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.5",
+    "axios": "^1.9.0",
+    "bootstrap": "^5.3.6",
     "dayjs": "^1.11.13",
     "prettier": "^3.5.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-helmet-async": "^2.0.5",
     "react-router-dom": "^7.6.0",
-    "react-scripts": "5.0.1",
-    "sass": "^1.86.3",
+    "react-scripts": "^5.0.1",
+    "sass": "^1.88.0",
     "storybook": "^8.6.12",
     "typescript": "^5.8.3",
-    "web-vitals": "^2.1.0",
-    "zustand": "^5.0.3"
+    "upgrade": "^1.1.0",
+    "web-vitals": "^5.0.1",
+    "zustand": "^5.0.4"
   },
   "scripts": {
-    "start": "react-scripts start",
+    "begin": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "scss-types": "typed-scss-modules src/**/*.module.scss --includePaths src --watch",
+    "start": "concurrently \"yarn begin\" \"yarn scss-types\"",
+    "generate:component": "node src/generate-component.js"
   },
   "eslintConfig": {
     "extends": [
@@ -56,6 +60,8 @@
     "postcss": "^8.4.31"
   },
   "devDependencies": {
-    "@types/react-transition-group": "^4.4.12"
+    "@types/react-transition-group": "^4.4.12",
+    "concurrently": "^9.1.2",
+    "typed-scss-modules": "^8.1.1"
   }
 }

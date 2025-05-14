@@ -28,7 +28,6 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
   const { theme, readingDirection, layoutPreference } = useAppTheme();
   const [fadeStage, setFadeStage] = React.useState<'in' | 'out'>('in');
   const [pendingLayout, setPendingLayout] = React.useState(layoutPreference);
-  const prevLayout = React.useRef(layoutPreference);
   const isLeftHanded = pendingLayout === 'left-handed';
   const isMobileLandscape = useDeviceOrientation() === 'mobile-landscape';
   const isScrolledPast = useMobileScroll();

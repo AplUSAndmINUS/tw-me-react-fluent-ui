@@ -5,7 +5,7 @@ import { Container } from '../../layouts/Container';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { Typography } from '../typography/typography';
 import { useFadeInOut } from '../../hooks/useFadeInOut';
-import './stepper.scss';
+import styles from './stepper.module.scss';
 
 interface StepperProps {
   steps: {
@@ -164,7 +164,7 @@ const StepperWithArrows: React.FC<StepperProps> = ({ steps, currentStep }) => {
       {canScrollRight && (
         <button
           type='button'
-          className='stepper-arrow-btn'
+          className={styles.stepperArrowBtn}
           style={{
             ...style,
             paddingLeft: '0',
