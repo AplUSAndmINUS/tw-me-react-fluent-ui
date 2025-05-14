@@ -11,9 +11,6 @@ import { Container } from '../../../theme/layouts/Container';
 import { H1styles, H3styles, H5styles } from '../component/typography';
 import ButtonArray from '../component/button-array';
 
-// Styles
-import '../onboarding.module.scss';
-
 const OnboardingWelcome: React.FC = () => {
   const [view, setView] = React.useState<'welcome' | 'start' | 'welcome-done'>(
     'welcome'

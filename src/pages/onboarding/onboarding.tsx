@@ -51,6 +51,9 @@ import OnboardingAccessibility from './views/onboarding-accessibility';
 import OnboardingComplete from './views/onboarding-complete';
 import OnboardingSkip from './views/onboarding-skip';
 
+// Styles
+import styles from './onboarding.module.scss';
+
 const onboardingPath =
   '/' + ROUTES.find((route) => route.name === 'onboarding')?.path;
 
@@ -176,7 +179,16 @@ export default function Onboarding() {
                 </div>
               )}
             {location.pathname !== '/onboarding' && (
-              <div key={displayedPath} style={style}>
+              <div
+                key={displayedPath}
+                style={style}
+                className={
+                  location.pathname === '/onboarding/welcome' ||
+                  location.pathname === '/onboarding/skip'
+                    ? styles.onboardingContainer
+                    : undefined
+                }
+              >
                 <Routes location={{ ...location, pathname: displayedPath }}>
                   <Route
                     path='/onboarding'
