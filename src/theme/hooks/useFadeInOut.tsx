@@ -5,11 +5,18 @@ export const useFadeInOut = (
   duration: number = 800,
   onFadeOutComplete?: () => void
 ) => {
-  const [fadeStage, setFadeStage] = React.useState<'in' | 'out'>('in');
+  const [fadeStage, setFadeStage] = React.useState<'in' | 'out' | 'pending-in'>(
+    'in'
+  );
 
+  // Handle fade out and pending-in
   React.useEffect(() => {
     if (isVisible) {
-      setFadeStage('in');
+      if (fadeStage === 'out') {
+        setFadeStage('pending-in');
+      } else if (fadeStage !== 'in') {
+        setFadeStage('in');
+      }
     } else {
       setFadeStage('out');
       const timeout = setTimeout(() => {
@@ -17,7 +24,18 @@ export const useFadeInOut = (
       }, duration);
       return () => clearTimeout(timeout);
     }
+    // eslint-disable-next-line
   }, [isVisible, duration, onFadeOutComplete]);
+
+  // When pending-in, trigger fade-in on next tick
+  React.useEffect(() => {
+    if (fadeStage === 'pending-in') {
+      const timeout = setTimeout(() => {
+        setFadeStage('in');
+      }, 10);
+      return () => clearTimeout(timeout);
+    }
+  }, [fadeStage]);
 
   // Optionally, return a style object for direct use
   const style = {

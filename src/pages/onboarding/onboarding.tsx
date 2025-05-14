@@ -21,13 +21,34 @@
 
 // console.log('Onboarding render');
 import React from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import {
+  useLocation,
+  useNavigate,
+  Routes,
+  Route,
+  Navigate,
+} from 'react-router-dom';
 
+// Theme & Components
 import { Container } from '../../theme/layouts/Container';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import StepperWithArrows from '../../theme/components/stepper/stepper';
+
+// Routing
 import { ROUTES } from '../../routing/constants';
-import { useFadeInOut } from '../../theme/hooks/useFadeInOut';
+
+// Hooks
+import { useDeviceType } from '../../theme/hooks/useMediaQuery';
+
+// Views
+import OnboardingWelcome from './views/onboarding-welcome';
+import OnboardingName from './views/onboarding-name';
+import OnboardingLayout from './views/onboarding-layout';
+import OnboardingFontSize from './views/onboarding-fontsize';
+import OnboardingTheme from './views/onboarding-theme';
+import OnboardingAccessibility from './views/onboarding-accessibility';
+import OnboardingComplete from './views/onboarding-complete';
+import OnboardingSkip from './views/onboarding-skip';
 
 const onboardingPath =
   '/' + ROUTES.find((route) => route.name === 'onboarding')?.path;
@@ -64,32 +85,51 @@ const steps = [
   },
 ];
 
-export default function OnboardingLayout() {
-  console.log('[OnboardingLayout] RENDER');
+export default function Onboarding() {
+  console.log('[Onboarding] RENDER');
   const location = useLocation();
-  const [routeKey, setRouteKey] = React.useState(location.pathname);
-  const [showChild, setShowChild] = React.useState(false);
+  const [displayedPath, setDisplayedPath] = React.useState(location.pathname);
+  const [fadeStage, setFadeStage] = React.useState<'in' | 'out' | 'pending-in'>(
+    'in'
+  );
+  const { isMobile, isTablet, isMobileLandscape } = useDeviceType();
   const navigate = useNavigate();
-  const { style } = useFadeInOut(showChild, 300, () => {
-    // After fade out, update the key to the new route and fade in
-    setRouteKey(location.pathname);
-    setShowChild(true);
-  });
 
   React.useEffect(() => {
-    console.log('[OnboardingLayout] MOUNT');
+    console.log('[Onboarding] MOUNT');
     console.log('onboardingPath', onboardingPath);
     if (onboardingPath === '/onboarding') {
       navigate('/onboarding/welcome');
     }
-    return () => console.log('[OnboardingLayout] UNMOUNT');
+    setFadeStage('in');
+    return () => console.log('[Onboarding] UNMOUNT');
   }, [navigate]);
 
   React.useEffect(() => {
-    if (location.pathname !== routeKey) {
-      setShowChild(false);
+    if (location.pathname !== displayedPath) {
+      setFadeStage('out');
     }
-  }, [location.pathname, routeKey]);
+  }, [location.pathname, displayedPath]);
+
+  React.useEffect(() => {
+    if (fadeStage === 'out') {
+      const timeout = setTimeout(() => {
+        setDisplayedPath(location.pathname);
+        setFadeStage('pending-in');
+      }, 800);
+      return () => clearTimeout(timeout);
+    }
+  }, [fadeStage, location.pathname]);
+
+  // This effect triggers the fade-in after the new content is mounted
+  React.useEffect(() => {
+    if (fadeStage === 'pending-in') {
+      const timeout = setTimeout(() => {
+        setFadeStage('in');
+      }, 10); // next tick, small delay
+      return () => clearTimeout(timeout);
+    }
+  }, [fadeStage]);
 
   const normalize = (path: string) => path.replace(/\/+$/, '').split('?')[0];
   const currentStep = steps.findIndex(
@@ -106,26 +146,17 @@ export default function OnboardingLayout() {
       fullscreen
       placeItemsLeft='normal'
       leftChildren={
-        <Container
-          display='grid'
-          gridTemplateColumns='1fr'
-          gap='1rem'
-          flexDirection='column'
-          alignItems='center'
-          justifyContent='center'
-          height='100%'
-          width='100%'
-          maxWidth='100vw'
-          boxSizing='border-box'
-        >
-          {location.pathname !== '/onboarding/welcome' &&
+        <>
+          {/* Place the stepper outside of the container on mobile or tablet so it doesn't bounce */}
+          {(isMobile || isTablet || isMobileLandscape) &&
+            location.pathname !== '/onboarding/welcome' &&
             location.pathname !== '/onboarding/skip' && (
               <div
                 style={{
                   width: '100%',
                   overflowX: 'auto',
                   WebkitOverflowScrolling: 'touch',
-                  marginBottom: '1rem',
+                  marginBottom: '2rem',
                 }}
               >
                 <StepperWithArrows
@@ -138,25 +169,77 @@ export default function OnboardingLayout() {
                 />
               </div>
             )}
-          {location.pathname !== '/onboarding' && (
-            <div
-              style={{
-                ...style,
-                opacity: showChild ? 1 : 0,
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems:
-                  location.pathname !== '/onboarding/welcome' &&
-                  location.pathname !== '/onboarding/skip'
-                    ? 'start'
-                    : 'center',
-              }}
-              key={routeKey}
-            >
-              <Outlet />
-            </div>
-          )}
-        </Container>
+          <Container
+            display='grid'
+            gridTemplateColumns='1fr'
+            gap='1rem'
+            flexDirection='column'
+            alignItems='center'
+            justifyContent='center'
+            height='100%'
+            width='100%'
+            maxWidth='100vw'
+            boxSizing='border-box'
+          >
+            {!isMobile &&
+              !isTablet &&
+              !isMobileLandscape &&
+              location.pathname !== '/onboarding/welcome' &&
+              location.pathname !== '/onboarding/skip' && (
+                <div
+                  style={{
+                    width: '100%',
+                    overflowX: 'auto',
+                    WebkitOverflowScrolling: 'touch',
+                    marginBottom: '1rem',
+                  }}
+                >
+                  <StepperWithArrows
+                    steps={steps.map((step, idx) => ({
+                      label: step.label,
+                      description: step.label,
+                      completed: currentStep > idx,
+                      currentStep: currentStep === idx,
+                    }))}
+                  />
+                </div>
+              )}
+            {location.pathname !== '/onboarding' && (
+              <div
+                style={{
+                  opacity: fadeStage === 'in' ? 1 : 0,
+                  transition: 'opacity 0.8s',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems:
+                    location.pathname !== '/onboarding/welcome' &&
+                    location.pathname !== '/onboarding/skip'
+                      ? 'start'
+                      : 'center',
+                }}
+                key={displayedPath}
+              >
+                <Routes location={{ ...location, pathname: displayedPath }}>
+                  <Route
+                    path='/onboarding'
+                    element={<Navigate to='/onboarding/welcome' />}
+                  />
+                  <Route path='welcome' element={<OnboardingWelcome />} />
+                  <Route path='name' element={<OnboardingName />} />
+                  <Route path='layout' element={<OnboardingLayout />} />
+                  <Route path='font-size' element={<OnboardingFontSize />} />
+                  <Route path='theme' element={<OnboardingTheme />} />
+                  <Route
+                    path='accessibility'
+                    element={<OnboardingAccessibility />}
+                  />
+                  <Route path='complete' element={<OnboardingComplete />} />
+                  <Route path='skip' element={<OnboardingSkip />} />
+                </Routes>
+              </div>
+            )}
+          </Container>
+        </>
       }
       rightChildren={null}
     />
