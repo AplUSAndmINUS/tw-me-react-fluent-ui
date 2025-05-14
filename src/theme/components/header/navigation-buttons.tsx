@@ -5,7 +5,7 @@ import { useAppTheme } from '../../hooks/useAppTheme';
 import { useHoverState } from '../../hooks/useHoverState';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { ROUTES } from '../../../routing/constants';
-
+import { useDeviceType } from '../../hooks/useMediaQuery';
 interface NavigationButtonsProps {
   onSettingsClick: () => void;
   onMenuClick: () => void;
@@ -33,6 +33,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
   const [isSettingsHovered, settingsHoverProps] = useHoverState();
   const [isMenuHovered, menuHoverProps] = useHoverState();
   const [pendingLayout, setPendingLayout] = React.useState(layoutPreference);
+  const { isMobile } = useDeviceType();
 
   const homePath = ROUTES.find((route) => route.name === 'home')?.path;
   const normalizedHomePath = homePath === '' ? '/' : `/${homePath}`;
@@ -115,7 +116,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       opacity: 0,
       visibility: 'hidden',
       transition: 'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-      fontSize: '1rem',
+      fontSize: isMobile ? '0.75rem' : '1rem',
       letterSpacing: theme.typography.letterSpacing.tight,
       fontWeight: theme.typography.fontWeights.semiBold,
       color:
