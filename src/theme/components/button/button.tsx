@@ -149,11 +149,18 @@ export const FluentButton: React.FC<ButtonProps> = ({
   };
 
   const getTextColor = () => {
-    return isOutlined
-      ? variant === 'error'
-        ? theme.semanticColors.errorText
-        : getColorFromVariant(variant)
-      : theme.palette.white;
+    if (isOutlined) {
+      if ((variant === 'primary' || variant === 'secondary') && theme.isInverted) {
+        return theme.palette.white;
+      }
+      if (variant === 'error') {
+        return theme.isInverted
+          ? theme.palette.white
+          : theme.semanticColors.errorText;
+      }
+      return getColorFromVariant(variant);
+    }
+    return theme.palette.white;
   };
 
   const getFontSize = () => 'clamp(1rem, 2.5vw, 1.5rem)';
