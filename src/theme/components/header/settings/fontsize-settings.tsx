@@ -4,7 +4,7 @@ import React, { CSSProperties } from 'react';
 import { FluentSlider } from '../../form-elements/slider/slider';
 import { IExtendedTheme } from '../../../theme';
 import { useAppTheme } from '../../../hooks/useAppTheme';
-
+import { useDeviceType } from '../../../hooks/useMediaQuery';
 export const createTypographyStyles = (theme: IExtendedTheme) => ({
   pageTitle: {
     color: theme.isInverted ? theme.palette.white : theme.palette.black,
@@ -75,6 +75,7 @@ export const FontSizeSettings: React.FC<{ isOnboarding?: boolean }> = ({ isOnboa
   const fontSizePercentage = Math.round((fontScale || 1) * 100);
   const minFontSizePercentage = Math.round(minFontScale * 100);
   const maxFontSizePercentage = Math.round(maxFontScale * 100);
+  const { isMobile } = useDeviceType();
 
   const handleFontSizeChange = (newPercentage: number) => {
     if (typeof newPercentage !== 'number' || isNaN(newPercentage)) {
@@ -101,7 +102,7 @@ export const FontSizeSettings: React.FC<{ isOnboarding?: boolean }> = ({ isOnboa
       step={5}
       value={fontSizePercentage}
       onChange={handleFontSizeChange}
-      styles={{ root: { width: isOnboarding ? '50%' : '100%' } }}
+      styles={{ root: { width: isOnboarding && !isMobile ? '50%' : '100%' } }}
     />
   );
 };

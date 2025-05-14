@@ -25,7 +25,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 
 import { Container } from '../../theme/layouts/Container';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
-import FluentStepper from '../../theme/components/stepper/stepper';
+import StepperWithArrows from '../../theme/components/stepper/stepper';
 import { ROUTES } from '../../routing/constants';
 import { useFadeInOut } from '../../theme/hooks/useFadeInOut';
 
@@ -114,18 +114,29 @@ export default function OnboardingLayout() {
           alignItems='center'
           justifyContent='center'
           height='100%'
-          maxWidth='clamp(60rem, 90vw, 70rem)'
+          width='100%'
+          maxWidth='100vw'
+          boxSizing='border-box'
         >
           {location.pathname !== '/onboarding/welcome' &&
             location.pathname !== '/onboarding/skip' && (
-              <FluentStepper
-                steps={steps.map((step, idx) => ({
-                  label: step.label,
-                  description: step.label,
-                  completed: currentStep > idx,
-                  currentStep: currentStep === idx,
-                }))}
-              />
+              <div
+                style={{
+                  width: '100%',
+                  overflowX: 'auto',
+                  WebkitOverflowScrolling: 'touch',
+                  marginBottom: '1rem',
+                }}
+              >
+                <StepperWithArrows
+                  steps={steps.map((step, idx) => ({
+                    label: step.label,
+                    description: step.label,
+                    completed: currentStep > idx,
+                    currentStep: currentStep === idx,
+                  }))}
+                />
+              </div>
             )}
           {location.pathname !== '/onboarding' && (
             <div

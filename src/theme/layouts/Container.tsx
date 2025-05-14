@@ -23,6 +23,7 @@ interface ContainerProps {
   flexDirection?: FlexDirection;
   alignItems?: AlignItems;
   justifyContent?: JustifyContent;
+  boxSizing?: string;
   gap?: string;
   gridTemplateColumns?: string;
   gridTemplateRows?: string;
@@ -72,6 +73,7 @@ export const Container: React.FC<ContainerProps> = ({
   flexDirection = 'row',
   alignItems = 'stretch',
   justifyContent = 'start',
+  boxSizing,
   gap,
   gridTemplateColumns,
   gridTemplateRows,
@@ -106,7 +108,6 @@ export const Container: React.FC<ContainerProps> = ({
   onMouseEnter,
   onMouseLeave,
 }) => {
-
   // Get size-based styles
   const getSizeStyles = (size?: ContainerSize): React.CSSProperties => {
     if (!size) return {};
@@ -134,6 +135,7 @@ export const Container: React.FC<ContainerProps> = ({
     right,
     bottom,
     left,
+    boxSizing: boxSizing as React.CSSProperties['boxSizing'],
     width: fullWidth ? '100%' : width,
     height: fullHeight ? '100%' : height,
     minWidth: containerQuery?.minWidth || minWidth,
@@ -183,6 +185,7 @@ export const Container: React.FC<ContainerProps> = ({
       onClick={onClick}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
+      {...(boxSizing ? { boxSizing } : {})}
     >
       {children}
     </div>
