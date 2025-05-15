@@ -13,7 +13,8 @@ export const ColorblindSettings: React.FC<{ isOnboarding?: boolean }> = ({
 
   const colorblindOptions: IDropdownOption[] = [
     { key: 'none', text: 'None' },
-    { key: 'grayscale', text: 'Grayscale' },
+    { key: 'grayscale', text: 'Grayscale (Light Mode)' },
+    { key: 'grayscale-dark', text: 'Grayscale (Dark Mode)' },
     { key: 'protanopia', text: 'Protanopia (Red-Colorblind)' },
     { key: 'deuteranopia', text: 'Deuteranopia (Green-Colorblind)' },
     { key: 'tritanopia', text: 'Tritanopia (Blue-Colorblind)' },
@@ -36,7 +37,7 @@ export const ColorblindSettings: React.FC<{ isOnboarding?: boolean }> = ({
     },
     label: {
       root: {
-        fontSize: theme.typography.fonts.h4.fontSize,
+        fontSize: theme.typography.fontSizes.clamp4,
         color: theme.palette.themePrimary,
         textTransform: 'lowercase',
         fontFamily: theme.typography.fonts.body.fontFamily,

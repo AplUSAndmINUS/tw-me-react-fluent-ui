@@ -61,6 +61,12 @@ const FluentDropdown: React.FC<DropdownProps> = ({
           fontFamily: theme.typography.fonts.body.fontFamily,
           fontVariationSettings:
             theme.typography.fonts.body.fontVariationSettings,
+          color:
+            theme.themeMode === 'high-contrast' ||
+            theme.themeMode === 'grayscale-dark' ||
+            theme.themeMode === 'dark'
+              ? theme.palette.white
+              : undefined
         },
         '.ms-Dropdown-item': {
           fontFamily: theme.typography.fonts.body.fontFamily,
@@ -94,7 +100,9 @@ const FluentDropdown: React.FC<DropdownProps> = ({
       label: {
         root: {
           color:
-            theme.themeMode === 'high-contrast'
+            theme.themeMode === 'high-contrast' ||
+            theme.themeMode === 'grayscale-dark' ||
+            theme.themeMode === 'dark'
               ? theme.palette.white
               : theme.palette.themePrimary,
           fontFamily: theme.typography.fonts.body.fontFamily,

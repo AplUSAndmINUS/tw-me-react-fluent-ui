@@ -10,6 +10,7 @@ import { SocialLinks } from './social-links';
 import ModalTitle from './navigation-modal-title';
 import LinktreeLogo from '../../../assets/svgs/LinktreeLogo';
 import { ROUTES } from '../../../routing/constants';
+import { useUserPreferencesStore } from '../../../store/store-specs/userPreferencesStore';
 
 interface NavigationMenuProps {
   onClose: () => void;
@@ -21,6 +22,8 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ onClose }) => {
   const { isHovered: isNavHovered, getHoverProps: getNavHoverProps } =
     useMultiHoverState();
   const navigate = useNavigate();
+  const onboardingDoneOrSkipped = useUserPreferencesStore((state) => state.preferences.onboardingDoneOrSkipped);
+  const setOnboardingDoneOrSkipped = useUserPreferencesStore((state) => state.setOnboardingDoneOrSkipped);
 
   const styles = {
     root: {
@@ -39,6 +42,12 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ onClose }) => {
   };
 
   const handleNavigation = (path: string) => {
+    // allow the user to skip onboarding by clicking on a menu item
+    if (!onboardingDoneOrSkipped) {
+      console.log('Skipping onboarding');
+      setOnboardingDoneOrSkipped(true);
+    }
+    
     const navPath = path.startsWith('/') ? path : `/${path}`;
     console.log('Navigating to:', navPath);
     navigate(navPath);

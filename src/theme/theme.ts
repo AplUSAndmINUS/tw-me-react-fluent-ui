@@ -930,7 +930,7 @@ export const tritanopiaTheme: IExtendedTheme = createExtendedTheme(
   }
 );
 
-// Grayscale Theme
+// Grayscale Light Theme
 export const grayscaleTheme: IExtendedTheme = createExtendedTheme(
   createTheme({
     palette: {
@@ -972,6 +972,87 @@ export const grayscaleTheme: IExtendedTheme = createExtendedTheme(
   {
     ...baseExtendedProps,
     themeMode: 'grayscale' as ThemeMode,
+  }
+);
+
+// Grayscale Dark Theme
+export const grayscaleDarkTheme: IExtendedTheme = createExtendedTheme(
+  createTheme({
+    palette: {
+      themePrimary: '#bfbfbf', // Lighter gray for primary interactive elements
+      themeSecondary: '#a6a6a6', // Lighter gray for secondary
+      themeTertiary: '#808080', // Mid gray for tertiary
+      themeLight: '#1a1a1a', // Dark backgrounds
+      themeDark: '#e0e0e0', // Light text and borders
+      themeDarker: '#f0f0f0', // Lightest elements
+      themeLighter: '#333333', // Darker backgrounds
+      themeLighterAlt: '#000000', // Black
+      neutralPrimary: '#ffffff', // Primary text (white)
+      neutralSecondary: '#bfbfbf', // Secondary text (light gray)
+      neutralTertiary: '#666666', // Disabled text (mid gray)
+      neutralTertiaryAlt: '#404040', // Borders (darker gray)
+      neutralQuaternary: '#262626', // Very dark borders
+      neutralQuaternaryAlt: '#1a1a1a', // Very dark backgrounds
+      neutralDark: '#f0f0f0', // Light text
+      neutralLight: '#000000', // Black
+      accent: '#bfbfbf', // Accent elements (light gray)
+      black: '#000000', // White
+      white: '#ffffff', // Black
+    },
+    semanticColors: {
+      bodyText: '#ffffff',
+      bodyBackground: '#1a1a1a',
+      errorText: '#bbbbbb', // Light gray for error
+      errorBackground: '#222222',
+      successText: '#f0f0f0', // Light gray for success
+      successBackground: '#262626',
+      messageText: '#bfbfbf', // Light gray for messages
+      warningText: '#bfbfbf',
+      warningBackground: '#222222',
+      link: '#bfbfbf',
+      linkHovered: '#f0f0f0',
+    },
+    isInverted: true,
+  }),
+  {
+    ...baseExtendedProps,
+    themeMode: 'grayscale-dark' as ThemeMode,
+    gradients: {
+      light: {
+        solid: '#1F1F1F',
+        background: '#1F1F1F',
+        menu: '#1F1F1F',
+        radial: '#1F1F1F',
+        vignette: '#1F1F1F',
+        linear: '#1F1F1F',
+      },
+      dark: {
+        solid: '#1F1F1F',
+        background:
+          '#1F1F1F radial-gradient(circle at 20% 50%, #2A2A2A 0%, #2E2E2E 30%, #1C1C1C 70%, #171717 100%)',
+        menu: '#1F1F1F radial-gradient(circle at 80% 50%, #252525 0%, #2A2A2A 30%, #242424 70%, #1A1A1A 100%)',
+        radial:
+          '#1F1F1F radial-gradient(circle at center, #2A2A2A 0%, #242424 30%, #1F1F1F 70%, #1A1A1A 100%)',
+        vignette:
+          'radial-gradient(circle at center, transparent 0%, #1A1A1A 100%)',
+        linear:
+          'linear-gradient(90deg, #1F1F1F 0%, #242424 50%, #1F1F1F 100%) no-repeat center',
+      },
+      components: {
+        card: {
+          light: '#1F1F1F',
+          dark: '#1F1F1F',
+        },
+        button: {
+          light: '#1F1F1F',
+          dark: '#1F1F1F',
+        },
+        modal: {
+          light: '#1F1F1F',
+          dark: '#1F1F1F',
+        },
+      },
+    },
   }
 );
 
@@ -1095,7 +1176,8 @@ export type ThemeMode =
   | 'protanopia'
   | 'deuteranopia'
   | 'tritanopia'
-  | 'grayscale';
+  | 'grayscale'
+  | 'grayscale-dark';
 
 export type ReadingDirection = 'ltr' | 'rtl';
 export type LayoutPreference = 'right-handed' | 'left-handed';
@@ -1124,6 +1206,7 @@ export const themeMap: Record<ThemeMode, IExtendedTheme> = {
   deuteranopia: deuteranopiaTheme,
   tritanopia: tritanopiaTheme,
   grayscale: grayscaleTheme,
+  'grayscale-dark': grayscaleDarkTheme,
 };
 
 // Theme persistence key
