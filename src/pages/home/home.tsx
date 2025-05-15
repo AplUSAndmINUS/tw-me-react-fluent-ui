@@ -95,6 +95,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
       flexDirection='column'
       alignItems='center'
       justifyContent='center'
+      gap={isMobile ? '0.25rem' : '0.5rem'}
       padding={
         orientation === 'portrait' ? theme.spacing.s : `0 ${theme.spacing.l}`
       }
@@ -115,6 +116,10 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
           maxWidth: '450px',
           margin: '0 auto',
         }),
+        paddingTop: 'max(3rem, env(safe-area-inset-top, 0px))',
+        paddingBottom: 'max(3rem, env(safe-area-inset-bottom, 0px))',
+        paddingLeft: 'clamp(1rem, 4vw, 2rem)',
+        paddingRight: 'clamp(1rem, 4vw, 2rem)',
       }}
     >
       <style>
@@ -182,16 +187,16 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
             animationDelay: '0.5s',
           }),
           ...(orientation === 'portrait' && {
-            fontSize: 'clamp(2.5rem, 8cqi, 4rem)',
+            fontSize: 'clamp(2rem, 8cqi, 4rem)',
           }),
           ...(orientation === 'square' && {
-            fontSize: 'clamp(4rem, 12cqi, 6rem)',
+            fontSize: 'clamp(3rem, 12cqi, 6rem)',
           }),
           ...(orientation === 'mobile-landscape' && {
-            fontSize: 'clamp(2.5rem, 8cqi, 4rem)',
+            fontSize: 'clamp(2rem, 8cqi, 4rem)',
           }),
           ...(orientation === 'landscape' && {
-            fontSize: 'clamp(4rem, 8cqi, 6rem)',
+            fontSize: 'clamp(3rem, 8cqi, 6rem)',
           }),
         }}
       >
@@ -234,13 +239,13 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
             fontWeight: theme.typography.fontWeights.extraLight,
             fontSize: theme.typography.fonts.homeH3.fontSize,
             ...(orientation === 'portrait' && {
-              fontSize: 'clamp(2rem, 4cqi, 3rem)',
+              fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
             }),
             ...(orientation === 'square' && {
               fontSize: 'clamp(2rem, 6cqi, 3rem)',
             }),
             ...(orientation === 'mobile-landscape' && {
-              fontSize: 'clamp(2rem, 4cqi, 3rem)',
+              fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
             }),
             ...(orientation === 'landscape' && {
               fontSize: 'clamp(2.5rem, 3cqi, 3.5rem)',
@@ -301,6 +306,7 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
           ...(orientation === 'mobile-landscape' && {
             fontSize: 'clamp(1.2rem, 3.2cqi, 1.8rem)',
           }),
+          marginBottom: 'max(2rem, env(safe-area-inset-bottom, 0px))',
         }}
       >
         Hire me!
@@ -313,7 +319,7 @@ export const Home: React.FC = () => {
     (state) => state.preferences
   );
   const isMobile = useIsMobile();
-  const [isLoading, setIsLoading] = React.useState(true);
+  const [isLoading, setIsLoading] = React.useState(false);
   const navigate = useNavigate();
 
   React.useEffect(() => {
