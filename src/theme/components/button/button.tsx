@@ -85,7 +85,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
       case 'error':
         return theme.themeMode === 'protanopia'
           ? theme.palette.neutralQuaternary
-          : theme.semanticColors.errorBackground;
+          : theme.semanticColors.errorText;
       case 'warning':
         return theme.semanticColors.warningText;
       case 'info':
@@ -120,9 +120,13 @@ export const FluentButton: React.FC<ButtonProps> = ({
           ? theme.palette.neutralDark
           : theme.palette.neutralDark;
       case 'error':
-        return theme.themeMode === 'protanopia'
-          ? theme.palette.neutralDark
-          : theme.palette.neutralDark;
+        if (theme.themeMode === 'protanopia') {
+          return theme.palette.neutralDark;
+        }
+        if (theme.themeMode === 'light' || theme.themeMode === 'dark') {
+          return theme.semanticColors.errorBackground;
+        }
+        return theme.palette.neutralDark;
       case 'warning':
         return theme.palette.neutralDark;
       case 'info':
