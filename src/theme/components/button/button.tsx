@@ -85,7 +85,9 @@ export const FluentButton: React.FC<ButtonProps> = ({
       case 'error':
         return theme.themeMode === 'protanopia'
           ? theme.palette.neutralQuaternary
-          : theme.semanticColors.errorText;
+          : theme.isInverted
+            ? theme.semanticColors.errorBackground
+            : theme.semanticColors.errorText;
       case 'warning':
         return theme.semanticColors.warningText;
       case 'info':
