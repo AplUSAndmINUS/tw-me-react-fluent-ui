@@ -220,20 +220,14 @@ export const FluentButton: React.FC<ButtonProps> = ({
   };
 
   const getDisabledStyles = () => ({
+    opacity: 0.5,
     backgroundColor: isOutlined
       ? 'transparent'
       : theme.themeMode === 'high-contrast'
         ? theme.palette.neutralTertiary
         : theme.palette.neutralLight,
-    color:
-      theme.themeMode === 'high-contrast'
-        ? theme.palette.neutralTertiary
-        : theme.palette.neutralTertiary,
-    border: isOutlined
-      ? `1px solid ${theme.palette.neutralTertiary}`
-      : theme.themeMode === 'high-contrast'
-        ? 'none'
-        : 'none',
+    color: theme.palette.neutralTertiary,
+    border: isOutlined ? `1px solid ${theme.palette.neutralTertiary}` : 'none',
     cursor: 'not-allowed',
   });
 
@@ -265,21 +259,23 @@ export const FluentButton: React.FC<ButtonProps> = ({
         nudged && !removeNudge ? 'nudgeInKeyframes 0.5s ease-in-out' : 'none',
       textTransform: 'lowercase',
       selectors: {
-        ':hover': isOutlined
-          ? {
-              backgroundColor: getStrongHoverColor(variant),
-              color: theme.palette.white,
-              border: `1px solid ${getStrongHoverColor(variant)}`,
-              animation: 'none',
-            }
-          : {
-              backgroundColor: getLighterColor(variant),
-              color: theme.isInverted
-                ? theme.palette.black
-                : theme.palette.white,
-              border: `1px solid ${getLighterColor(variant)}`,
-              animation: 'none',
-            },
+        ':hover': isDisabled
+          ? { cursor: 'not-allowed' }
+          : isOutlined
+            ? {
+                backgroundColor: getStrongHoverColor(variant),
+                color: theme.palette.white,
+                border: `1px solid ${getStrongHoverColor(variant)}`,
+                animation: 'none',
+              }
+            : {
+                backgroundColor: getLighterColor(variant),
+                color: theme.isInverted
+                  ? theme.palette.black
+                  : theme.palette.white,
+                border: `1px solid ${getLighterColor(variant)}`,
+                animation: 'none',
+              },
         ':active': {
           backgroundColor:
             theme.themeMode === 'high-contrast'

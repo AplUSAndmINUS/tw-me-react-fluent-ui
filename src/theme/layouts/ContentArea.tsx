@@ -60,12 +60,6 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
           ? { padding: '0 0 1rem 0' }
           : { padding: '0 0 2rem 0' };
     }
-    if (orientation === 'mobile-landscape') {
-      return {
-        paddingTop: 0,
-        paddingBottom: '2rem',
-      };
-    }
     return {};
   };
 

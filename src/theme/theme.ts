@@ -745,7 +745,7 @@ export const highContrastTheme: IExtendedTheme = createExtendedTheme(
       bodyText: '#F8F8F8',
       bodyBackground: '#121212',
       errorText: '#FF0000',
-      errorBackground: '#121212',
+      errorBackground: '#FF0000',
       successText: '#00FF00',
       successBackground: '#121212',
       successIcon: '#00FF00',
