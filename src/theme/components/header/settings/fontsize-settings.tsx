@@ -23,7 +23,7 @@ export const createTypographyStyles = (theme: IExtendedTheme) => ({
   modalTitle: {
     color: theme.palette.neutralPrimary,
     fontFamily: theme.typography.fonts.h2.fontFamily,
-    fontSize: 'clamp(2rem, 3vh, 4.5rem)',
+    fontSize: 'clamp(2rem, 3vh, 3rem)',
     fontWeight: theme.typography.fontWeights.thin,
     letterSpacing: theme.typography.fonts.h2.letterSpacing,
     lineHeight: theme.typography.lineHeights.tight,
@@ -51,7 +51,7 @@ export const createTypographyStyles = (theme: IExtendedTheme) => ({
   } as CSSProperties,
 
   menuText: {
-    fontSize: '0.875rem',
+    fontSize: 'clamp(0.875rem, 1vh, 1rem)',
     letterSpacing: theme.typography.letterSpacing.tight,
     fontWeight: theme.typography.fontWeights.semiBold,
     margin: '0',

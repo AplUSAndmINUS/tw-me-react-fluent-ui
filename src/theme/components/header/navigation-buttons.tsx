@@ -5,6 +5,7 @@ import { useAppTheme } from '../../hooks/useAppTheme';
 import { useHoverState } from '../../hooks/useHoverState';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { ROUTES } from '../../../routing/constants';
+import { useDeviceType, useDeviceOrientation } from '../../hooks/useMediaQuery';
 interface NavigationButtonsProps {
   onSettingsClick: () => void;
   onMenuClick: () => void;
@@ -35,6 +36,8 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
 
   const homePath = ROUTES.find((route) => route.name === 'home')?.path;
   const normalizedHomePath = homePath === '' ? '/' : `/${homePath}`;
+  const { isDesktop, isLargeDesktop } = useDeviceType();
+  const orientation = useDeviceOrientation();
 
   const getButtonColor = () => {
     if (theme.themeMode === 'high-contrast') {
@@ -56,6 +59,16 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       return theme.palette.themePrimary;
     }
     return getButtonColor();
+  };
+
+  const getIconSize = () => {
+    if (isDesktop) {
+      return 'large';
+    }
+    if (isLargeDesktop || orientation === 'large-portrait') {
+      return 'xLarge';
+    }
+    return 'medium';
   };
 
   const isLeftHanded = pendingLayout === 'left-handed';
@@ -159,7 +172,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
         >
           <FluentIcon
             iconName={theme.isInverted ? 'Contrast' : 'Light'}
-            size='large'
+            size={getIconSize()}
             color={getThemeButtonColor()}
             style={{
               ...menuStyles.menuIcon,
@@ -191,7 +204,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       >
         <FluentIcon
           iconName='Settings'
-          size='large'
+          size={getIconSize()}
           color={getButtonColor()}
           style={{
             ...menuStyles.menuIcon,
@@ -202,7 +215,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
         />
         <FluentIcon
           iconName='ChromeClose'
-          size='large'
+          size={getIconSize()}
           color={getButtonColor()}
           style={{
             ...menuStyles.menuIcon,
@@ -231,7 +244,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       >
         <FluentIcon
           iconName='GlobalNavButton'
-          size='large'
+          size={getIconSize()}
           color={getButtonColor()}
           style={{
             ...menuStyles.menuIcon,
@@ -242,7 +255,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
         />
         <FluentIcon
           iconName='ChromeClose'
-          size='large'
+          size={getIconSize()}
           color={getButtonColor()}
           style={{
             ...menuStyles.menuIcon,
