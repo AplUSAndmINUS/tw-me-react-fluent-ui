@@ -653,7 +653,7 @@ export const lightTheme: IExtendedTheme = createExtendedTheme(
       bodyText: '#323130',
       bodyBackground: '#FFFFFF',
       errorText: '#A4262C', // Red for errors
-      errorBackground: '#A91B16',
+      errorBackground: '#7A1010', // main error background
       successText: '#107C10', // Green for success
       successBackground: '#DFF6DD',
       messageText: '#C19C00', // Gold for warnings
@@ -698,7 +698,7 @@ export const darkTheme: IExtendedTheme = createExtendedTheme(
       bodyText: '#FFFFFF',
       bodyBackground: '#1F1F1F',
       errorText: '#FFB3B3',
-      errorBackground: '#A91B16',
+      errorBackground: '#B31914', // main error background
       successText: '#92C353',
       successBackground: '#393D1B',
       successIcon: '#92C353',
