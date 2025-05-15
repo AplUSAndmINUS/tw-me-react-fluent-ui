@@ -100,8 +100,8 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
         orientation === 'portrait' ? theme.spacing.s : `0 ${theme.spacing.l}`
       }
       containerQuery={{
-        minWidth: `${orientation === 'portrait' ? 90 : orientation === 'mobile-landscape' ? 80 : 40}cqi`,
-        maxWidth: `${orientation === 'portrait' ? 95 : orientation === 'mobile-landscape' ? 85 : 50}cqi`,
+        minWidth: `${orientation === 'portrait' ? 90 : orientation === 'mobile-landscape' ? 80 : orientation === 'tablet-portrait' ? 60 : 40}cqi`,
+        maxWidth: `${orientation === 'portrait' ? 95 : orientation === 'mobile-landscape' ? 85 : orientation === 'tablet-portrait' ? 70 : 50}cqi`,
         minHeight: '10cqi',
         maxHeight: `${orientation === 'mobile-landscape' ? '80cqi' : '90cqi'}`,
       }}

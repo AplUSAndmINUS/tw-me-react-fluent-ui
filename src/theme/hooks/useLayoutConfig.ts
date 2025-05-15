@@ -26,6 +26,7 @@ export const useLayoutConfig = (
   theme: IExtendedTheme,
   layoutPreference: 'left-handed' | 'right-handed'
 ): LayoutConfig => {
+  const isLeftHanded = layoutPreference === 'left-handed';
   const defaultColumns = useMemo(() => {
     if (isHomePage) {
       switch (orientation) {
@@ -33,17 +34,22 @@ export const useLayoutConfig = (
           return { left: 12, right: 12 };
         case 'square':
           return {
-            left: backgroundImage === 'one' ? 5 : 5,
-            right: backgroundImage === 'one' ? 7 : 7,
+            left: 6,
+            right: 6,
           };
         case 'tablet-portrait':
-          return {
-            left: backgroundImage === 'one' ? 2 : 10,
-            right: backgroundImage === 'one' ? 10 : 2,
-          };
+          return isLeftHanded
+            ? {
+                left: backgroundImage === 'one' ? 2 : 10,
+                right: backgroundImage === 'one' ? 10 : 2,
+              }
+            : {
+                left: backgroundImage === 'one' ? 10 : 2,
+                right: backgroundImage === 'one' ? 2 : 10,
+              };
         case 'landscape':
         case 'large-portrait':
-          if (layoutPreference === 'left-handed') {
+          if (isLeftHanded) {
             return {
               left: 6,
               right: 6,
@@ -55,7 +61,7 @@ export const useLayoutConfig = (
           };
         case 'mobile-landscape':
           // Swap columns if in left-handed mode
-          if (layoutPreference === 'left-handed') {
+          if (isLeftHanded) {
             return {
               left: backgroundImage === 'one' ? 4 : 9,
               right: backgroundImage === 'one' ? 8 : 3,
@@ -90,7 +96,7 @@ export const useLayoutConfig = (
       default:
         return { left: 6, right: 6 };
     }
-  }, [orientation, backgroundImage, isHomePage, isXLScreen, layoutPreference]);
+  }, [orientation, backgroundImage, isHomePage, isXLScreen, isLeftHanded]);
 
   const gridTemplateColumns = useMemo(() => {
     if (orientation === 'portrait') return '1fr';
