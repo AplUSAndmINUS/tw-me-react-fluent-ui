@@ -8,7 +8,6 @@ interface NavigationModalProps {
   isOpen: boolean;
   onClose: () => void;
   children: React.ReactNode;
-  title?: string;
   isMobileLandscape?: boolean;
 }
 
@@ -16,7 +15,6 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
   isOpen,
   onClose,
   children,
-  title,
   isMobileLandscape,
 }) => {
   const { theme, layoutPreference } = useAppTheme();
@@ -24,6 +22,10 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
   const [shouldShow, setShouldShow] = React.useState(false);
   const isMobile = useIsMobile();
   const isLeftHanded = layoutPreference === 'left-handed';
+  const [handedness, setHandedness] = React.useState(isLeftHanded);
+  const [fadeStage, setFadeStage] = React.useState<'in' | 'pending-in' | 'out'>(
+    'in',
+  );
 
   const modalStyles = {
     root: {
@@ -73,22 +75,32 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
     }
   }, [isOpen, isVisible]);
 
+  React.useEffect(() => {
+    if (isOpen && isLeftHanded !== handedness) {
+      setFadeStage('pending-in');
+      const timeout = setTimeout(() => {
+        setHandedness(isLeftHanded);
+        setFadeStage('in'); // match your transition duration
+      }, 800); // match your transition duration
+      return () => clearTimeout(timeout);
+    }
+  }, [isLeftHanded, isOpen, handedness]);
+
+  const modalStyle = {
+    ...modalStyles.root,
+    opacity: fadeStage === 'in' ? 1 : 0,
+    transition: 'transform 0.3s ease-in-out, opacity 0.3s ease-in-out',
+    right: handedness || isMobileLandscape ? 'auto' : 0,
+    left: handedness || isMobileLandscape ? 0 : 'auto',
+    transform: shouldShow
+      ? 'translateX(0)'
+      : `translateX(${handedness || isMobileLandscape ? '-100%' : '100%'})`,
+  };
+
   return (
     <div>
       <div style={modalStyles.backdrop} onClick={onClose} />
-      {(isOpen || isVisible) && (
-        <div
-          style={{
-            ...modalStyles.root,
-            transform: shouldShow
-              ? 'translateX(0)'
-              : `translateX(${isLeftHanded || isMobileLandscape ? '-100%' : '100%'})`,
-            transition: 'transform 0.3s ease-in-out',
-          }}
-        >
-          {children}
-        </div>
-      )}
+      {(isOpen || isVisible) && <div style={modalStyle}>{children}</div>}
     </div>
   );
 };
