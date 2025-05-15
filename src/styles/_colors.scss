@@ -578,3 +578,35 @@ $gradient-modal-grayscale: radial-gradient(
   --link: #{$grayscale-link};
   --link-hover: #{$grayscale-link-hover};
 }
+
+// Grayscale Dark Theme Colors
+$grayscale-dark-primary: #bfbfbf;
+$grayscale-dark-secondary: #a6a6a6;
+$grayscale-dark-tertiary: #808080;
+$grayscale-dark-light: #1a1a1a;
+$grayscale-dark-dark: #e0e0e0;
+$grayscale-dark-darker: #f0f0f0;
+$grayscale-dark-lighter: #333333;
+$grayscale-dark-lighter-alt: #000000;
+$grayscale-dark-neutral-primary: #ffffff;
+$grayscale-dark-neutral-secondary: #bfbfbf;
+$grayscale-dark-neutral-tertiary: #666666;
+$grayscale-dark-neutral-tertiary-alt: #404040;
+$grayscale-dark-neutral-quaternary: #262626;
+$grayscale-dark-neutral-quaternary-alt: #1a1a1a;
+$grayscale-dark-accent: #bfbfbf;
+$grayscale-dark-black: #ffffff;
+$grayscale-dark-white: #000000;
+
+// Grayscale Dark Semantic Colors
+$grayscale-dark-body-text: #ffffff;
+$grayscale-dark-body-background: #1a1a1a;
+$grayscale-dark-error-text: #bbbbbb;
+$grayscale-dark-error-background: #222222;
+$grayscale-dark-success-text: #f0f0f0;
+$grayscale-dark-success-background: #262626;
+$grayscale-dark-message-text: #bfbfbf;
+$grayscale-dark-warning-text: #bfbfbf;
+$grayscale-dark-warning-background: #222222;
+$grayscale-dark-link: #bfbfbf;
+$grayscale-dark-link-hover: #f0f0f0;

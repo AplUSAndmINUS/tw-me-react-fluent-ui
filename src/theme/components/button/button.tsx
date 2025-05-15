@@ -71,9 +71,11 @@ export const FluentButton: React.FC<ButtonProps> = ({
       case 'primary':
         return theme.themeMode === 'high-contrast'
           ? theme.palette.themePrimary
-          : theme.isInverted
+          : theme.themeMode === 'dark'
             ? theme.palette.themeDark
-            : theme.palette.themePrimary;
+            : theme.themeMode === 'grayscale-dark'
+              ? theme.palette.neutralTertiary
+              : theme.palette.themePrimary;
       case 'secondary':
         return theme.palette.themeSecondary;
       case 'tertiary':
@@ -85,8 +87,10 @@ export const FluentButton: React.FC<ButtonProps> = ({
       case 'error':
         return theme.themeMode === 'protanopia'
           ? theme.palette.neutralQuaternary
-          : theme.isInverted
+          : theme.themeMode === 'dark'
             ? theme.semanticColors.errorBackground
+            : theme.themeMode === 'grayscale-dark'
+              ? theme.palette.neutralQuaternaryAlt
             : theme.semanticColors.errorText;
       case 'warning':
         return theme.semanticColors.warningText;
@@ -107,8 +111,10 @@ export const FluentButton: React.FC<ButtonProps> = ({
       case 'primary':
         return theme.themeMode === 'high-contrast'
           ? theme.palette.themeDarker
-          : theme.isInverted
+          : theme.themeMode === 'dark'
             ? theme.palette.themeDarker
+            : theme.themeMode === 'grayscale-dark'
+              ? theme.palette.neutralQuaternary
             : theme.palette.themeDarker;
       case 'secondary':
         if (theme.themeMode === 'protanopia') {
@@ -127,6 +133,9 @@ export const FluentButton: React.FC<ButtonProps> = ({
         }
         if (theme.themeMode === 'light' || theme.themeMode === 'dark') {
           return theme.semanticColors.errorBackground;
+        }
+        if (theme.themeMode === 'grayscale-dark') {
+          return theme.palette.neutralQuaternary;
         }
         return theme.palette.neutralDark;
       case 'warning':
@@ -179,6 +188,9 @@ export const FluentButton: React.FC<ButtonProps> = ({
         return theme.isInverted
           ? theme.palette.white
           : theme.semanticColors.errorText;
+      }
+      if (theme.themeMode === 'grayscale-dark') {
+        return theme.palette.white;
       }
       return getColorFromVariant(variant);
     }

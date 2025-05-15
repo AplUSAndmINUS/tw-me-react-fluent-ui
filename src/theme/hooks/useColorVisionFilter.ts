@@ -15,6 +15,7 @@ export const useColorVisionFilter = (): ColorVisionFilter => {
 
     switch (mode) {
       case 'grayscale':
+      case 'grayscale-dark':
         // Enhanced grayscale with better contrast and brightness
         return `grayscale(100%) contrast(100%) ${darkModeBrightness}`;
       case 'protanopia':
