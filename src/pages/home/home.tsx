@@ -306,7 +306,9 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
           ...(orientation === 'mobile-landscape' && {
             fontSize: 'clamp(1.2rem, 3.2cqi, 1.8rem)',
           }),
-          marginBottom: 'max(2rem, env(safe-area-inset-bottom, 0px))',
+          ...(orientation !== 'mobile-landscape' && {
+            marginBottom: 'max(3rem, env(safe-area-inset-bottom, 0px))',
+          })
         }}
       >
         Hire me!
