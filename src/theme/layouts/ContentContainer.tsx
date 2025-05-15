@@ -99,7 +99,6 @@ export const ContentContainer: React.FC<ContentContainerProps> = ({
   onMouseEnter,
   onMouseLeave,
 }) => {
-  const { theme } = useAppTheme();
 
   // Get size-based styles
   const getSizeStyles = (size?: ContainerSize): React.CSSProperties => {

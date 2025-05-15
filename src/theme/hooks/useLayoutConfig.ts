@@ -33,13 +33,13 @@ export const useLayoutConfig = (
           return { left: 12, right: 12 };
         case 'square':
           return {
-            left: backgroundImage === 'one' ? 7 : 5,
-            right: backgroundImage === 'one' ? 5 : 7,
+            left: backgroundImage === 'one' ? 5 : 5,
+            right: backgroundImage === 'one' ? 7 : 7,
           };
         case 'tablet-portrait':
           return {
-            left: backgroundImage === 'one' ? 3 : 9,
-            right: backgroundImage === 'one' ? 9 : 3,
+            left: backgroundImage === 'one' ? 2 : 10,
+            right: backgroundImage === 'one' ? 10 : 2,
           };
         case 'landscape':
         case 'large-portrait':
