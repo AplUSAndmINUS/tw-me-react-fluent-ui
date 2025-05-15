@@ -12,7 +12,7 @@ export interface FluentIconProps {
         className?: string;
         style?: React.CSSProperties;
       }>;
-  size?: 'small' | 'medium' | 'large';
+  size?: 'small' | 'medium' | 'large' | 'xLarge';
   color?: string;
   className?: string;
   style?: IStyle;
@@ -24,6 +24,7 @@ const sizeMap = {
   small: '16px',
   medium: '24px',
   large: '32px',
+  xLarge: '48px',
 };
 
 export const FluentIcon: React.FC<FluentIconProps> = ({
