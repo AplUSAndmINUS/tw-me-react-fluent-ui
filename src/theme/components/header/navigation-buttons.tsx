@@ -210,7 +210,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       }}
     >
       {/* Theme Button */}
-      {themeMode !== 'high-contrast' && (
+      {(themeMode === 'light' || themeMode === 'dark') && (
         <NavigationButton
           iconName={theme.isInverted ? 'Contrast' : 'Light'}
           getThemeButtonColor={getThemeButtonColor}
@@ -219,7 +219,6 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
           onClick={onThemeClick}
           tooltip='Theme'
           isHovered={isThemeHovered}
-          disabled={themeMode !== 'light' && themeMode !== 'dark'}
           style={menuStyles.menuButtonWithText}
           hoverProps={themeHoverProps}
           isHomePage={isHomePage}
