@@ -89,7 +89,6 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
         transition: 'all 0.2s ease-in-out',
         boxSizing: 'border-box',
         pointerEvents: 'none',
-        overflow: 'visible',
       }}
     >
       <h2 style={pageTitleStyles}>terence</h2>

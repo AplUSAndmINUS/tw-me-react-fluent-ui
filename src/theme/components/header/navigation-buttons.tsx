@@ -173,11 +173,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
           iconSize={getIconSize()}
           color={getThemeButtonColor()}
           onClick={onThemeClick}
-          tooltip={
-            themeMode !== 'light' && themeMode !== 'dark'
-              ? 'Theme Locked'
-              : 'Toggle Theme'
-          }
+          tooltip='Theme'
           isHovered={isThemeHovered}
           disabled={themeMode !== 'light' && themeMode !== 'dark'}
           style={menuStyles.menuButtonWithText}
