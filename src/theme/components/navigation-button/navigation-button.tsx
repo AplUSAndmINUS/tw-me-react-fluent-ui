@@ -79,7 +79,7 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
     },
     tooltip: {
       position: 'absolute' as const,
-      top: '100%',
+      top: '95%',
       left: '50%',
       transform: 'translateX(-50%)',
       opacity: 0,
