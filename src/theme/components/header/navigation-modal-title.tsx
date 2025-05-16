@@ -8,7 +8,7 @@ const ModalTitle: React.FC<{ isMobileLandscape?: boolean; title: string }> = ({
   isMobileLandscape = false,
   title,
 }) => {
-  const { theme, readingDirection, layoutPreference } = useAppTheme();
+  const { theme, layoutPreference } = useAppTheme();
   const orientation = useDeviceOrientation();
   const typographyStyles = createTypographyStyles(theme);
 
