@@ -22,14 +22,19 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ onClose }) => {
   const { isHovered: isNavHovered, getHoverProps: getNavHoverProps } =
     useMultiHoverState();
   const navigate = useNavigate();
-  const onboardingDoneOrSkipped = useUserPreferencesStore((state) => state.preferences.onboardingDoneOrSkipped);
-  const setOnboardingDoneOrSkipped = useUserPreferencesStore((state) => state.setOnboardingDoneOrSkipped);
+  const onboardingDoneOrSkipped = useUserPreferencesStore(
+    (state) => state.preferences.onboardingDoneOrSkipped
+  );
+  const setOnboardingDoneOrSkipped = useUserPreferencesStore(
+    (state) => state.setOnboardingDoneOrSkipped
+  );
 
   const styles = {
     root: {
       display: 'flex',
       flexDirection: 'column' as const,
-      height: '100%',
+      height: '100dvh',
+      minHeight: '0',
     },
     contentContainer: {
       flex: '1 1 auto',
@@ -46,9 +51,11 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ onClose }) => {
     if (!onboardingDoneOrSkipped) {
       console.log('Skipping onboarding');
       setOnboardingDoneOrSkipped(true);
-      navigate(ROUTES.find((item) => item.name === 'onboarding-skip')?.path || '/');
+      navigate(
+        ROUTES.find((item) => item.name === 'onboarding-skip')?.path || '/'
+      );
     }
-    
+
     const navPath = path.startsWith('/') ? path : `/${path}`;
     console.log('Navigating to:', navPath);
     navigate(navPath);
