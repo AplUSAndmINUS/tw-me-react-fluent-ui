@@ -46,6 +46,7 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ onClose }) => {
     if (!onboardingDoneOrSkipped) {
       console.log('Skipping onboarding');
       setOnboardingDoneOrSkipped(true);
+      navigate(ROUTES.find((item) => item.name === 'onboarding-skip')?.path || '/');
     }
     
     const navPath = path.startsWith('/') ? path : `/${path}`;
