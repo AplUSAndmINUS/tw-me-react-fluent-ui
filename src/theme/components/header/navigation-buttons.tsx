@@ -47,10 +47,14 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
   );
 
   const getButtonColor = () => {
-    if (themeMode === 'dark' || isColorblindMode) {
+    if (
+      (themeMode === 'dark' && !isHomePage) ||
+      isColorblindMode ||
+      (isMenuOpen && !isSettingsOpen)
+    ) {
       return theme.palette.themePrimary;
     }
-    if (isHomePage && !isMenuOpen) {
+    if (isHomePage && !isMenuOpen && !isSettingsOpen) {
       return theme.palette.white;
     }
     return theme.palette.themePrimary;
@@ -157,6 +161,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       {themeMode !== 'high-contrast' && (
         <NavigationButton
           iconName={theme.isInverted ? 'Contrast' : 'Light'}
+          getThemeButtonColor={getThemeButtonColor}
           iconSize={getIconSize()}
           color={getThemeButtonColor()}
           onClick={onThemeClick}
@@ -173,7 +178,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
           iconStyle={{
             ...menuStyles.menuIcon,
             ...menuStyles.menuIconVisible,
-            transform: `scale(1.15) ${theme.themeMode === 'dark' && 'scale(1)'} ${isThemeHovered ? 'rotate(180deg)' : 'rotate(0)'}`,
+            transform: `${isThemeHovered ? 'rotate(180deg)' : 'rotate(0)'}`,
           }}
         />
       )}
@@ -181,6 +186,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       {/* Settings Button */}
       <NavigationButton
         iconName='Settings'
+        getThemeButtonColor={getThemeButtonColor}
         altIconName='ChromeClose'
         iconSize={getIconSize()}
         color={getButtonColor()}
@@ -207,6 +213,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       {/* Menu Button */}
       <NavigationButton
         iconName='GlobalNavButton'
+        getThemeButtonColor={getThemeButtonColor}
         altIconName='ChromeClose'
         iconSize={getIconSize()}
         color={getButtonColor()}

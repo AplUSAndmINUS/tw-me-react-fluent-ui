@@ -11,6 +11,7 @@ interface NavigationButtonProps {
   iconSize: 'small' | 'medium' | 'large' | 'xLarge';
   color: string;
   onClick: () => void;
+  getThemeButtonColor: () => string;
   tooltip: string;
   isMobile?: boolean;
   isHovered?: boolean;
@@ -28,6 +29,7 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
   iconSize,
   color,
   onClick,
+  getThemeButtonColor,
   tooltip,
   isHomePage = false,
   isMobile = false,
@@ -57,9 +59,9 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
       gap: '1rem',
       padding: theme.spacing.s,
       color:
-        theme.themeMode === 'high-contrast' || isHomePage || isMobileLandscape
-          ? theme.palette.white
-          : theme.palette.neutralPrimary,
+          theme.themeMode === 'high-contrast' || isHomePage || isMobileLandscape
+            ? theme.palette.white
+            : theme.palette.neutralPrimary,
       margin: '0 4px',
       transition: 'all 0.3s ease-in-out',
       cursor: 'pointer',
@@ -89,13 +91,7 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
       lineHeight: '1.2',
       letterSpacing: theme.typography.letterSpacing.tight,
       fontWeight: theme.typography.fontWeights.semiBold,
-      color:
-        ((isHomePage || (isMobileLandscape && !isHomePage)) &&
-          !isMenuOpen &&
-          !isSettingsOpen) ||
-        theme.themeMode === 'high-contrast'
-          ? theme.palette.white
-          : theme.palette.themePrimary,
+      color: getThemeButtonColor(),
       textTransform: 'lowercase' as const,
       backgroundColor:
         theme.themeMode === 'high-contrast'
