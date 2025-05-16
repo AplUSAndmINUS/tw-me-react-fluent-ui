@@ -70,7 +70,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
         isMobileLandscape
           ? '3rem 1.5rem 1.5rem 3rem'
           : isPortrait
-            ? '1rem'
+            ? '2rem 1rem 1rem 2rem'
             : '2.5rem 2rem 2rem 2rem'
       }
       width='100%'
@@ -89,6 +89,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
         transition: 'all 0.2s ease-in-out',
         boxSizing: 'border-box',
         pointerEvents: 'none',
+        overflow: 'visible',
       }}
     >
       <h2 style={pageTitleStyles}>terence</h2>
@@ -101,6 +102,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
           isMenuOpen={isMenuOpen}
           isMobileLandscape={isMobileLandscape}
           isSettingsOpen={isSettingsOpen}
+          isScrolledPast={isScrolledPast}
           fadeStage={fadeStage}
           pendingLayout={pendingLayout}
           style={{ pointerEvents: 'auto' }}

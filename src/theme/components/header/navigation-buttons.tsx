@@ -14,6 +14,7 @@ interface NavigationButtonsProps {
   isSettingsOpen?: boolean;
   isMobileLandscape?: boolean;
   isHomePage?: boolean;
+  isScrolledPast?: boolean;
   pendingLayout?: 'left-handed' | 'right-handed';
   style?: React.CSSProperties;
   fadeStage?: 'in' | 'out';
@@ -27,6 +28,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
   isSettingsOpen = false,
   isMobileLandscape = false,
   isHomePage = false,
+  isScrolledPast = false,
   pendingLayout = 'right-handed',
   style,
   fadeStage = 'in',
@@ -62,6 +64,9 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
 
   const getThemeButtonColor = () => {
     if (isHomePage && !isMenuOpen && !isSettingsOpen) {
+      return theme.palette.white;
+    }
+    if (!isScrolledPast && !isMenuOpen && !isSettingsOpen) {
       return theme.palette.white;
     }
     if (themeMode !== 'light' && themeMode !== 'dark') {
