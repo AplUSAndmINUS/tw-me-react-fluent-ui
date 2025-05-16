@@ -8,7 +8,6 @@ import { NavigationButtons } from './navigation-buttons';
 import { createTypographyStyles } from './settings/fontsize-settings';
 import { LayoutGrid } from '../../layouts/LayoutGrid';
 import { useDeviceOrientation } from '../../hooks/useMediaQuery';
-// import { useNavigationStore } from '../../../store/store-specs/navigationStore';
 
 interface NavigationBarProps {
   onSettingsClick: () => void;
@@ -30,10 +29,11 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
   const [pendingLayout, setPendingLayout] = React.useState(layoutPreference);
   const isLeftHanded = pendingLayout === 'left-handed';
   const isMobileLandscape = useDeviceOrientation() === 'mobile-landscape';
+  const isPortrait = useDeviceOrientation() === 'portrait';
   const isScrolledPast = useMobileScroll();
   const typographyStyles = createTypographyStyles(theme);
   const currentView = useLocation().pathname;
-
+  const isHomePage = currentView === '/';
   React.useEffect(() => {
     if (layoutPreference !== pendingLayout) {
       setFadeStage('out');
@@ -69,7 +69,9 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
       padding={
         isMobileLandscape
           ? '3rem 1.5rem 1.5rem 3rem'
-          : '2.5rem 1.5rem 1.5rem 1.5rem'
+          : isPortrait
+            ? '1rem'
+            : '2.5rem 2rem 2rem 2rem'
       }
       width='100%'
       style={{
@@ -95,10 +97,12 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
           onSettingsClick={onSettingsClick}
           onMenuClick={onMenuClick}
           onThemeClick={onThemeClick}
+          isHomePage={isHomePage}
           isMenuOpen={isMenuOpen}
           isMobileLandscape={isMobileLandscape}
           isSettingsOpen={isSettingsOpen}
           fadeStage={fadeStage}
+          pendingLayout={pendingLayout}
           style={{ pointerEvents: 'auto' }}
         />
       )}
