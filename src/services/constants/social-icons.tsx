@@ -11,7 +11,7 @@ import TiktokLogo from '../../assets/svgs/TiktokLogo';
 export const getSocialIcons = (): SocialIcon[] => [
   {
     iconName: <FacebookLogo />,
-    url: 'https://www.facebook.com/aplusandminus',
+    url: 'https://www.facebook.com/AplUSAndmINUS',
     tooltip: 'Facebook',
   },
   {
@@ -21,7 +21,7 @@ export const getSocialIcons = (): SocialIcon[] => [
   },
   {
     iconName: <ThreadsLogo />,
-    url: 'https://www.threads.net/aplusandminus',
+    url: 'https://www.threads.com/@aplusandminus',
     tooltip: 'Threads',
   },
   {
@@ -31,7 +31,7 @@ export const getSocialIcons = (): SocialIcon[] => [
   },
   {
     iconName: <YouTubeLogo />,
-    url: 'https://www.youtube.com/aplusandminus',
+    url: 'https://www.youtube.com/@terencewaters',
     tooltip: 'YouTube',
   },
   {
@@ -41,7 +41,7 @@ export const getSocialIcons = (): SocialIcon[] => [
   },
   {
     iconName: <MicrosoftLogo />,
-    url: 'https://www.xbox.com/en-us/players/profile?player=aplusandminus',
+    url: 'https://www.xbox.com/en-us/players/profile?player=AplUSAndmINUS',
     tooltip: 'Xbox',
   },
 ];
