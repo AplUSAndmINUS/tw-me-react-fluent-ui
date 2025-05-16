@@ -42,8 +42,6 @@ export const NavigationButton: React.FC<NavigationButtonProps> = ({
 }) => {
   const { theme } = useAppTheme();
   const isMobileLandscape = useDeviceOrientation() === 'mobile-landscape';
-  const isMenuOpen = false;
-  const isSettingsOpen = false;
 
   const menuStyles = {
     menuButtonWithText: {
