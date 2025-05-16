@@ -3,6 +3,7 @@ import { ProgressIndicator, IProgressIndicatorStyles } from '@fluentui/react';
 
 import { useAppTheme } from '../../hooks/useAppTheme';
 interface ProgressBarProps {
+  autoCenter?: boolean;
   label: string;
   description?: string;
   manualCompleteRate?: number;
@@ -11,6 +12,7 @@ interface ProgressBarProps {
 }
 
 export const ProgressBar: React.FC<ProgressBarProps> = ({
+  autoCenter = true,
   label,
   description = '',
   manualCompleteRate,
@@ -42,6 +44,17 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
     },
   };
 
+  const divStyles = {
+    root: {
+      ...(autoCenter && {
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: '100%',
+      }),
+    },
+  };
+
   React.useEffect(() => {
     if (manualCompleteRate) {
       setCompleteRate(intervalIncrement * manualCompleteRate);
@@ -54,12 +67,14 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   }, [completeRate, manualCompleteRate, intervalDelay, intervalIncrement]);
 
   return (
-    <ProgressIndicator
-      label={label}
-      description={description}
-      percentComplete={completeRate}
-      styles={customStyles}
-    />
+    <div style={divStyles.root}>
+      <ProgressIndicator
+        label={label}
+        description={description}
+        percentComplete={completeRate}
+        styles={customStyles}
+      />
+    </div>
   );
 };
 
