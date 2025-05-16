@@ -79,7 +79,7 @@ const Header: React.FC = () => {
             <NavigationMenu onClose={handleModalClose} />
           )}
           {activeModal === 'settings' && (
-            <NavigationSettings onClose={handleModalClose} />
+            <NavigationSettings />
           )}
         </div>
       </NavigationModal>
