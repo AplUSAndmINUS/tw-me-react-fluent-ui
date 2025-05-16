@@ -53,7 +53,7 @@ const defaultPreferences: UserPreferences = {
   highContrast: false,
   themeMode: 'light',
   isOnboarded: false,
-  layoutPreference: 'left-handed',
+  layoutPreference: 'right-handed',
   readingDirection: 'ltr',
   onboardingDoneOrSkipped: false,
   userFirstName: '',
@@ -67,12 +67,15 @@ export const unacceptableWords = [
   'cunt',
   'dick',
   'faggot',
+  'sissy',
   'nigga',
   'nigger',
   'pussy',
+  'queer',
   'whore',
-  'f@ggot',
   'fag',
+  'twat',
+  'bastard',
 ];
 
 export const unacceptableWordsRegex = new RegExp(
@@ -84,7 +87,13 @@ export const useUserPreferencesStore = create<UserPreferencesState>()(
   persist(
     (set) => ({
       preferences: defaultPreferences,
-      resetPreferences: () => set({ preferences: defaultPreferences }),
+      resetPreferences: () =>
+        set({
+          preferences: {
+            ...defaultPreferences,
+            onboardingDoneOrSkipped: true, // ensure user isn't prompted to onboard again
+          },
+        }),
       setPreference: (key, value) => {
         console.log('Setting preference:', key, value);
         set((state) => ({

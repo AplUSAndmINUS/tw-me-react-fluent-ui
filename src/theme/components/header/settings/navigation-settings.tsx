@@ -11,6 +11,7 @@ import { FontSizeSettings } from './fontsize-settings';
 import { ThemeSettings } from './theme-settings';
 import { LayoutSettings } from './layout-settings';
 import { FluentButton } from '../../button/button';
+import { useUserPreferencesStore } from '../../../../store/store-specs/userPreferencesStore';
 
 interface NavigationSettingsProps {
   onClose: () => void;
@@ -25,6 +26,7 @@ export const NavigationSettings: React.FC<NavigationSettingsProps> = ({
   const isAtBottom = useScrollToBottom<HTMLDivElement>(scrollContainerRef);
   const [isSaving, setIsSaving] = React.useState(false);
   const [showSuccess, setShowSuccess] = React.useState(false);
+  const { resetPreferences } = useUserPreferencesStore();
 
   const styles = {
     root: {
@@ -117,11 +119,9 @@ export const NavigationSettings: React.FC<NavigationSettingsProps> = ({
         </FluentButton>
         <FluentButton
           variant='error'
-          onClick={() => {
-            /* Your reset logic */
-          }}
+          onClick={resetPreferences}
         >
-          Reset Settings
+          Reset Settings and Close
         </FluentButton>
       </div>
     </div>

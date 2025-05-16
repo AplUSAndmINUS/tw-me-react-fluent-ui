@@ -81,22 +81,22 @@ export const useLayoutConfig = (
       case 'portrait':
         return { left: 12, right: 12 };
       case 'square':
-        return { left: 4, right: 8 };
+        return { left: 5, right: 7 };
       case 'tablet-portrait':
         return { left: 5, right: 7 };
       case 'large-portrait':
-        return { left: 3, right: 9 };
+        return { left: 4, right: 8 };
       case 'landscape':
         return {
-          left: isXLScreen ? 4 : 3,
-          right: isXLScreen ? 8 : 9,
+          left: 4,
+          right: 8,
         };
       case 'mobile-landscape':
         return { left: 4, right: 8 };
       default:
         return { left: 6, right: 6 };
     }
-  }, [orientation, backgroundImage, isHomePage, isXLScreen, isLeftHanded]);
+  }, [orientation, backgroundImage, isHomePage, isLeftHanded]);
 
   const gridTemplateColumns = useMemo(() => {
     if (orientation === 'portrait') return '1fr';
