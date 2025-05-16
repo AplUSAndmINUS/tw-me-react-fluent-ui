@@ -83,7 +83,6 @@ export const SocialLinks: React.FC = () => {
                     ? theme.palette.black
                     : 'transparent',
                 padding: theme.themeMode === 'high-contrast' ? '4px 8px' : '0',
-                marginTop: '4px',
                 whiteSpace: 'nowrap',
               }}
             >
