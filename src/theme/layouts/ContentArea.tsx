@@ -87,8 +87,8 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
           orientation === 'portrait'
             ? 'auto'
             : orientation === 'mobile-landscape'
-              ? 'clamp(400px, 100vh, 1200px)'
-              : 'min(100vh, 1200px)',
+              ? 'clamp(400px, 100vh, 900px)'
+              : 'min(100vh, 900px)',
         overflowY: hasCardImage
           ? 'clip'
           : orientation === 'portrait' ||

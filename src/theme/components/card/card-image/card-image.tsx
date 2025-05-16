@@ -49,7 +49,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     width: '100%',
     minWidth: '200px',
     maxWidth: orientation === 'landscape' ? '400px' : '450px',
-    aspectRatio: isMobile ? '4/5' : '4/3',
+    aspectRatio: isMobile ? '4/5' : '5/3',
     backgroundColor: theme.isInverted
       ? theme.gradients.components.card.dark
       : theme.gradients.components.card.light,

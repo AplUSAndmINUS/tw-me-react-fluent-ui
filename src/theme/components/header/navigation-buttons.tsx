@@ -3,9 +3,9 @@ import { useLocation } from 'react-router-dom';
 
 import { useAppTheme } from '../../hooks/useAppTheme';
 import { useHoverState } from '../../hooks/useHoverState';
-import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { ROUTES } from '../../../routing/constants';
 import { useDeviceType, useDeviceOrientation } from '../../hooks/useMediaQuery';
+import { NavigationButton } from '../navigation-button/navigation-button';
 interface NavigationButtonsProps {
   onSettingsClick: () => void;
   onMenuClick: () => void;
@@ -13,6 +13,8 @@ interface NavigationButtonsProps {
   isMenuOpen?: boolean;
   isSettingsOpen?: boolean;
   isMobileLandscape?: boolean;
+  isHomePage?: boolean;
+  pendingLayout?: 'left-handed' | 'right-handed';
   style?: React.CSSProperties;
   fadeStage?: 'in' | 'out';
 }
@@ -24,31 +26,31 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
   isMenuOpen = false,
   isSettingsOpen = false,
   isMobileLandscape = false,
+  isHomePage = false,
+  pendingLayout = 'right-handed',
   style,
   fadeStage = 'in',
 }) => {
-  const { theme, themeMode, layoutPreference } = useAppTheme();
+  const { theme, themeMode } = useAppTheme();
   const location = useLocation().pathname;
   const [isThemeHovered, themeHoverProps] = useHoverState();
   const [isSettingsHovered, settingsHoverProps] = useHoverState();
   const [isMenuHovered, menuHoverProps] = useHoverState();
-  const [pendingLayout, setPendingLayout] = React.useState(layoutPreference);
 
   const homePath = ROUTES.find((route) => route.name === 'home')?.path;
   const normalizedHomePath = homePath === '' ? '/' : `/${homePath}`;
-  const { isDesktop, isLargeDesktop } = useDeviceType();
+  const { isMobile, isDesktop, isLargeDesktop } = useDeviceType();
   const orientation = useDeviceOrientation();
 
+  const isColorblindMode = !['light', 'dark', 'high-contrast'].includes(
+    themeMode
+  );
+
   const getButtonColor = () => {
-    if (theme.themeMode === 'high-contrast') {
-      return theme.palette.white;
+    if (themeMode === 'dark' || isColorblindMode) {
+      return theme.palette.themePrimary;
     }
-    if (
-      (location === normalizedHomePath ||
-        (isMobileLandscape && location !== normalizedHomePath)) &&
-      !isMenuOpen &&
-      !isSettingsOpen
-    ) {
+    if (isHomePage && !isMenuOpen) {
       return theme.palette.white;
     }
     return theme.palette.themePrimary;
@@ -73,22 +75,13 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
 
   const isLeftHanded = pendingLayout === 'left-handed';
 
-  React.useEffect(() => {
-    if (layoutPreference !== pendingLayout) {
-      const timeout = setTimeout(() => {
-        setPendingLayout(layoutPreference);
-      }, 300);
-      return () => clearTimeout(timeout);
-    }
-  }, [layoutPreference, pendingLayout]);
-
   const menuStyles = {
     menuButtonWithText: {
       backgroundColor: 'transparent',
       border: 'none',
       position: 'relative' as const,
-      width: '40px',
-      height: '40px',
+      width: '48px',
+      height: '48px',
       display: 'flex',
       flexDirection: 'column' as const,
       alignItems: 'center',
@@ -112,7 +105,6 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       fontSize: '24px',
       transition: 'all 0.3s ease-in-out',
       position: 'absolute' as const,
-      opacity: 0,
       transform: 'scale(0.8)',
     },
     menuIconVisible: {
@@ -163,117 +155,81 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
     >
       {/* Theme Button */}
       {themeMode !== 'high-contrast' && (
-        <button
-          type='button'
-          style={menuStyles.menuButtonWithText}
+        <NavigationButton
+          iconName={theme.isInverted ? 'Contrast' : 'Light'}
+          iconSize={getIconSize()}
+          color={getThemeButtonColor()}
           onClick={onThemeClick}
-          {...themeHoverProps}
-          disabled={themeMode !== 'light' && themeMode !== 'dark'}
-        >
-          <FluentIcon
-            iconName={theme.isInverted ? 'Contrast' : 'Light'}
-            size={getIconSize()}
-            color={getThemeButtonColor()}
-            style={{
-              ...menuStyles.menuIcon,
-              ...menuStyles.menuIconVisible,
-              transform: `${theme.isInverted ? 'scale(1)' : 'scale(1.15)'} ${isThemeHovered ? 'rotate(90deg)' : 'rotate(0)'}`,
-              opacity: themeMode !== 'light' && themeMode !== 'dark' ? 0.5 : 1,
-            }}
-          />
-          <span
-            style={{
-              ...menuStyles.tooltip,
-              opacity: isThemeHovered ? 1 : 0,
-              visibility: isThemeHovered ? 'visible' : 'hidden',
-            }}
-          >
-            {themeMode !== 'light' && themeMode !== 'dark'
+          tooltip={
+            themeMode !== 'light' && themeMode !== 'dark'
               ? 'Theme Locked'
-              : 'Toggle Theme'}
-          </span>
-        </button>
+              : 'Toggle Theme'
+          }
+          isHovered={isThemeHovered}
+          disabled={themeMode !== 'light' && themeMode !== 'dark'}
+          style={menuStyles.menuButtonWithText}
+          hoverProps={themeHoverProps}
+          isHomePage={isHomePage}
+          iconStyle={{
+            ...menuStyles.menuIcon,
+            ...menuStyles.menuIconVisible,
+            transform: `scale(1.15) ${theme.themeMode === 'dark' && 'scale(1)'} ${isThemeHovered ? 'rotate(180deg)' : 'rotate(0)'}`,
+          }}
+        />
       )}
 
       {/* Settings Button */}
-      <button
-        type='button'
-        style={menuStyles.menuButtonWithText}
+      <NavigationButton
+        iconName='Settings'
+        altIconName='ChromeClose'
+        iconSize={getIconSize()}
+        color={getButtonColor()}
         onClick={onSettingsClick}
-        {...settingsHoverProps}
-      >
-        <FluentIcon
-          iconName='Settings'
-          size={getIconSize()}
-          color={getButtonColor()}
-          style={{
-            ...menuStyles.menuIcon,
-            ...menuStyles.menuIconVisible,
-            transform: `${isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)'} ${isSettingsOpen ? 'rotate(180deg)' : 'rotate(0)'}`,
-            opacity: isSettingsOpen ? 0 : 1,
-          }}
-        />
-        <FluentIcon
-          iconName='ChromeClose'
-          size={getIconSize()}
-          color={getButtonColor()}
-          style={{
-            ...menuStyles.menuIcon,
-            ...menuStyles.menuIconVisible,
-            transform: `${isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)'} ${isSettingsOpen ? 'rotate(0)' : 'rotate(-180deg)'}`,
-            opacity: isSettingsOpen ? 1 : 0,
-          }}
-        />
-        <span
-          style={{
-            ...menuStyles.tooltip,
-            opacity: isSettingsHovered ? 1 : 0,
-            visibility: isSettingsHovered ? 'visible' : 'hidden',
-          }}
-        >
-          {isSettingsOpen ? 'Close' : 'Settings'}
-        </span>
-      </button>
+        tooltip={isSettingsOpen ? 'Close' : 'Settings'}
+        isHovered={isSettingsHovered}
+        style={menuStyles.menuButtonWithText}
+        hoverProps={settingsHoverProps}
+        isHomePage={isHomePage}
+        iconStyle={{
+          ...menuStyles.menuIcon,
+          ...menuStyles.menuIconVisible,
+          opacity: isSettingsOpen ? 0 : 1,
+          transform: `${isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)'} ${isSettingsOpen ? 'rotate(180deg)' : 'rotate(0)'}`,
+        }}
+        altIconStyle={{
+          ...menuStyles.menuIcon,
+          ...menuStyles.menuIconVisible,
+          opacity: isSettingsOpen ? 1 : 0,
+          transform: `${isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)'} ${isSettingsOpen ? 'rotate(0)' : 'rotate(-180deg)'}`,
+        }}
+      />
 
       {/* Menu Button */}
-      <button
-        type='button'
-        style={menuStyles.menuButtonWithText}
+      <NavigationButton
+        iconName='GlobalNavButton'
+        altIconName='ChromeClose'
+        iconSize={getIconSize()}
+        color={getButtonColor()}
         onClick={onMenuClick}
-        {...menuHoverProps}
-      >
-        <FluentIcon
-          iconName='GlobalNavButton'
-          size={getIconSize()}
-          color={getButtonColor()}
-          style={{
-            ...menuStyles.menuIcon,
-            ...menuStyles.menuIconVisible,
-            transform: `${isMenuHovered ? 'scale(1.3)' : 'scale(1.15)'} ${isMenuOpen ? 'rotate(180deg)' : 'rotate(0)'}`,
-            opacity: isMenuOpen ? 0 : 1,
-          }}
-        />
-        <FluentIcon
-          iconName='ChromeClose'
-          size={getIconSize()}
-          color={getButtonColor()}
-          style={{
-            ...menuStyles.menuIcon,
-            ...menuStyles.menuIconVisible,
-            transform: `${isMenuHovered ? 'scale(1.15)' : 'scale(1)'} ${isMenuOpen ? 'rotate(0)' : 'rotate(-180deg)'}`,
-            opacity: isMenuOpen ? 1 : 0,
-          }}
-        />
-        <span
-          style={{
-            ...menuStyles.tooltip,
-            opacity: isMenuHovered ? 1 : 0,
-            visibility: isMenuHovered ? 'visible' : 'hidden',
-          }}
-        >
-          {isMenuOpen ? 'Close' : 'Menu'}
-        </span>
-      </button>
+        tooltip={isMenuOpen ? 'Close' : 'Menu'}
+        isHovered={isMenuHovered}
+        style={menuStyles.menuButtonWithText}
+        hoverProps={menuHoverProps}
+        isMobile={isMobile}
+        isHomePage={isHomePage}
+        iconStyle={{
+          ...menuStyles.menuIcon,
+          ...menuStyles.menuIconVisible,
+          opacity: isMenuOpen ? 0 : 1,
+          transform: `${isMenuHovered ? 'scale(1.3)' : 'scale(1.15)'} ${isMenuOpen ? 'rotate(180deg)' : 'rotate(0)'}`,
+        }}
+        altIconStyle={{
+          ...menuStyles.menuIcon,
+          ...menuStyles.menuIconVisible,
+          opacity: isMenuOpen ? 1 : 0,
+          transform: `${isMenuHovered ? 'scale(1.15)' : 'scale(1)'} ${isMenuOpen ? 'rotate(0)' : 'rotate(-180deg)'}`,
+        }}
+      />
     </div>
   );
 };
