@@ -4,7 +4,6 @@ import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
 import useIsTextColorLight from '../../../hooks/useIsTextColorLight';
-import LineSpinner from '../../loading-spinner/loading-spinner';
 import ProgressBar from '../../progress-bar/progress-bar';
 import { createTypographyStyles } from '../../header/settings/fontsize-settings';
 import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';

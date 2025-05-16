@@ -3,12 +3,12 @@ import { Spinner, SpinnerSize } from '@fluentui/react/lib/Spinner';
 import { LayoutGrid } from '../../layouts/LayoutGrid';
 import { useAppTheme } from '../../hooks/useAppTheme';
 
-const LineSpinner = () => {
+const FluentSpinner = () => {
   const { theme } = useAppTheme();
 
   const spinnerStyles = {
     color: theme.palette.themePrimary,
-    fontSize: '1.5rem',
+    fontSize: '4rem',
   };
 
   return (
@@ -23,4 +23,4 @@ const LineSpinner = () => {
   );
 };
 
-export default LineSpinner;
+export default FluentSpinner;
