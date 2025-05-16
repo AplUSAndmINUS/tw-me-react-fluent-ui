@@ -41,12 +41,20 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
 
   const homePath = ROUTES.find((route) => route.name === 'home')?.path;
   const normalizedHomePath = homePath === '' ? '/' : `/${homePath}`;
-  const { isMobile, isDesktop, isLargeDesktop } = useDeviceType();
+  const { isMobile, isTablet, isDesktop, isLargeDesktop } = useDeviceType();
   const orientation = useDeviceOrientation();
 
   const isColorblindMode = !['light', 'dark', 'high-contrast'].includes(
     themeMode
   );
+
+  const isNotMobile =
+    !isMobile ||
+    isTablet ||
+    orientation === 'square' ||
+    orientation === 'landscape' ||
+    orientation === 'tablet-portrait' ||
+    orientation === 'large-portrait';
 
   const getButtonColor = () => {
     if (
@@ -66,7 +74,17 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
     if (isHomePage && !isMenuOpen && !isSettingsOpen) {
       return theme.palette.white;
     }
-    if (!isScrolledPast && !isMenuOpen && !isSettingsOpen) {
+    if (
+      (isNotMobile && !isHomePage && !isMenuOpen && !isSettingsOpen) ||
+      (!isNotMobile &&
+        !isHomePage &&
+        !isMenuOpen &&
+        !isSettingsOpen &&
+        isScrolledPast)
+    ) {
+      return theme.palette.themePrimary;
+    }
+    if (!isNotMobile && !isMenuOpen && !isSettingsOpen && !isHomePage) {
       return theme.palette.white;
     }
     if (themeMode !== 'light' && themeMode !== 'dark') {
