@@ -17,23 +17,32 @@ const ModalTitle: React.FC<{ isMobileLandscape?: boolean; title: string }> = ({
       padding:
         'clamp(1.5rem, 1vh, 2rem) clamp(2rem, 1vh, 2rem) 1rem clamp(2rem, 1vh, 2rem)',
       marginTop:
-        orientation === 'mobile-landscape' ? '2rem' : 'clamp(6rem, 1vh, 5rem)',
+        orientation === 'mobile-landscape'
+          ? '2rem'
+          : 'clamp(1rem, 1vh, 5rem)',
       marginBottom: 'clamp(0.5rem, 1vh, 1rem)',
     },
     menuTitle: {
       ...typographyStyles.modalTitle,
       textAlign:
-        isMobileLandscape && title === 'Settings'
-          ? 'right'
-          : layoutPreference === 'left-handed'
-            ? title === 'menu' && 'left'
-            : readingDirection === 'rtl'
-              ? title === 'Settings'
-                ? 'right'
-                : 'left'
-              : title === 'Settings'
-                ? 'left'
-                : 'right',
+          layoutPreference === 'right-handed'
+          ? orientation === 'mobile-landscape'
+            ? 'right'
+            : 'left'
+          : 'right',
+      // : isMobileLandscape && title === 'Settings'
+      //   ? 'right'
+      //   : layoutPreference === 'left-handed'
+      //   ? title === 'menu' && 'left'
+          //   : layoutPreference === 'right-handed' && title === 'menu'
+          //     ? 'left'
+          //     : readingDirection === 'rtl'
+          //       ? title === 'Settings'
+          //         ? 'right'
+          //       : 'left'
+          //     : title === 'Settings'
+          //       ? 'left'
+          //       : 'right',
     } as React.CSSProperties,
   };
 
