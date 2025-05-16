@@ -19,7 +19,7 @@ const ModalTitle: React.FC<{ isMobileLandscape?: boolean; title: string }> = ({
       marginTop:
         orientation === 'mobile-landscape'
           ? '2rem'
-          : 'clamp(1rem, 1vh, 5rem)',
+          : 'clamp(1.25rem, 1vh, 5rem)',
       marginBottom: 'clamp(0.5rem, 1vh, 1rem)',
     },
     menuTitle: {
