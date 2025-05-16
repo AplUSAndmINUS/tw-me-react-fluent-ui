@@ -16,6 +16,7 @@ interface UserPreferences {
   readingDirection: 'ltr' | 'rtl';
   onboardingDoneOrSkipped: boolean;
   userFirstName: string;
+  isAuthenticated: boolean;
 }
 
 export interface UserPreferencesState {
@@ -57,6 +58,7 @@ const defaultPreferences: UserPreferences = {
   readingDirection: 'ltr',
   onboardingDoneOrSkipped: false,
   userFirstName: '',
+  isAuthenticated: false,
 };
 
 export const unacceptableWords = [

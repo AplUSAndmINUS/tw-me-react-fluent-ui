@@ -27,6 +27,7 @@ import GitHub from '../pages/github/github';
 import Music from '../pages/music/music';
 import Portfolio from '../pages/portfolio/portfolio';
 import ContentPost from '../pages/content-post/content-post';
+import AuthScreen from '../pages/auth-screen/auth-screen';
 
 // Lazy-load About and Blog
 const About = React.lazy(() => import('../pages/about/about'));
@@ -158,6 +159,10 @@ const routes: RouteObject[] = [
         element: <Loading>{<NotFound />}</Loading>,
       },
     ],
+  },
+  {
+    path: '/auth',
+    element: <AuthScreen />,
   },
 ];
 

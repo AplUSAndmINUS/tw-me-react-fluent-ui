@@ -1,8 +1,9 @@
 import React from 'react';
-import { useLocation, Outlet } from 'react-router-dom';
+import { useLocation, Outlet, useNavigate } from 'react-router-dom';
 
 import { useAppTheme } from '../hooks/useAppTheme';
 import Header from '../components/header/header';
+import { useUserPreferencesStore } from '../../store/store-specs/userPreferencesStore';
 
 const InitialLayout: React.FC = () => {
   console.log('[InitialLayout] RENDER');
@@ -10,11 +11,18 @@ const InitialLayout: React.FC = () => {
   const [transitionStage, setTransitionStage] = React.useState('fade-out');
   const location = useLocation();
   const nodeRef = React.useRef(null);
+  const { isAuthenticated } = useUserPreferencesStore(
+    (state) => state.preferences
+  );
+  const navigate = useNavigate();
 
   React.useEffect(() => {
+    if (!isAuthenticated) {
+      navigate('/auth');
+    }
     console.log('[InitialLayout] MOUNT');
     return () => console.log('[InitialLayout] UNMOUNT');
-  }, []);
+  }, [isAuthenticated, navigate]);
 
   React.useEffect(() => {
     // Apply background to body

@@ -26,6 +26,7 @@ interface FluentInputProps {
   autoComplete?: string;
   ariaLabel?: string;
   'aria-describedby'?: string;
+  style?: React.CSSProperties;
 }
 
 export const FluentInput: React.FC<FluentInputProps> = ({
@@ -50,6 +51,7 @@ export const FluentInput: React.FC<FluentInputProps> = ({
   ariaLabel,
   error,
   'aria-describedby': ariaDescribedBy,
+  style,
 }) => {
   const { theme } = useAppTheme();
 
@@ -158,6 +160,7 @@ export const FluentInput: React.FC<FluentInputProps> = ({
         ariaLabel={ariaLabel}
         aria-describedby={ariaDescribedBy}
         onChange={(_, newValue) => onChange(newValue || '')}
+        style={style}
       />
     </div>
   );

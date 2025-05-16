@@ -317,9 +317,8 @@ const HomeContent: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
   );
 };
 export const Home: React.FC = () => {
-  const { backgroundImage, onboardingDoneOrSkipped } = useUserPreferencesStore(
-    (state) => state.preferences
-  );
+  const { backgroundImage, onboardingDoneOrSkipped, isAuthenticated } =
+    useUserPreferencesStore((state) => state.preferences);
   const isMobile = useIsMobile();
   const [isLoading, setIsLoading] = React.useState(false);
   const navigate = useNavigate();
@@ -327,6 +326,10 @@ export const Home: React.FC = () => {
   React.useEffect(() => {
     // Remove the forced setting of onboardingDoneOrSkipped to false
     // Only navigate to onboarding if not done and not already on onboarding path
+    if (!isAuthenticated) {
+      setIsLoading(true);
+      navigate('/auth');
+    }
     if (
       !onboardingDoneOrSkipped &&
       !window.location.pathname.includes('/onboarding')
@@ -334,7 +337,7 @@ export const Home: React.FC = () => {
       setIsLoading(false);
       navigate('/onboarding');
     }
-  }, [navigate, onboardingDoneOrSkipped]);
+  }, [navigate, onboardingDoneOrSkipped, isAuthenticated]);
 
   if (isLoading) {
     return <ProgressBar label='Loading...' />;
