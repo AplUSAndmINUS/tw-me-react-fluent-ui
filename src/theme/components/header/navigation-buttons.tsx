@@ -56,7 +56,27 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
     orientation === 'tablet-portrait' ||
     orientation === 'large-portrait';
 
-  const getButtonColor = () => {
+  const getThemeButtonColor = () => {
+    if (isHomePage && !isMenuOpen && !isSettingsOpen) {
+      return theme.palette.white;
+    }
+    if (
+      (isNotMobile && !isHomePage && !isMenuOpen && !isSettingsOpen) ||
+      (!isNotMobile &&
+        !isHomePage &&
+        !isMenuOpen &&
+        !isSettingsOpen &&
+        isScrolledPast) ||
+      location.includes('onboarding')
+    ) {
+      return theme.palette.themePrimary;
+    }
+    if (!isNotMobile && !isMenuOpen && !isSettingsOpen && !isHomePage) {
+      return theme.palette.white;
+    }
+    if (themeMode !== 'light' && themeMode !== 'dark') {
+      return theme.palette.themePrimary;
+    }
     if (
       (themeMode === 'dark' && !isHomePage) ||
       isColorblindMode ||
@@ -68,29 +88,6 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       return theme.palette.white;
     }
     return theme.palette.themePrimary;
-  };
-
-  const getThemeButtonColor = () => {
-    if (isHomePage && !isMenuOpen && !isSettingsOpen) {
-      return theme.palette.white;
-    }
-    if (
-      (isNotMobile && !isHomePage && !isMenuOpen && !isSettingsOpen) ||
-      (!isNotMobile &&
-        !isHomePage &&
-        !isMenuOpen &&
-        !isSettingsOpen &&
-        isScrolledPast)
-    ) {
-      return theme.palette.themePrimary;
-    }
-    if (!isNotMobile && !isMenuOpen && !isSettingsOpen && !isHomePage) {
-      return theme.palette.white;
-    }
-    if (themeMode !== 'light' && themeMode !== 'dark') {
-      return theme.palette.themePrimary;
-    }
-    return getButtonColor();
   };
 
   const getIconSize = () => {
