@@ -56,27 +56,57 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
     orientation === 'tablet-portrait' ||
     orientation === 'large-portrait';
 
+  // this is a complicated algorithm, but it must be done in this order
+  // and with these specific conditions for the buttons to show up correctly on all the views
+  // and to avoid any bugs or unexpected behavior
   const getThemeButtonColor = () => {
+    // 1. If mobile-landscape and not home page with menu not open, show white
+    if (
+      orientation === 'mobile-landscape' &&
+      !isHomePage &&
+      !isMenuOpen &&
+      !isSettingsOpen
+    ) {
+      return theme.palette.white;
+    }
+
+    // 2. On the home page with no menu/settings open: always white
     if (isHomePage && !isMenuOpen && !isSettingsOpen) {
       return theme.palette.white;
     }
+
+    // 3. Onboarding route: always themePrimary
+    if (location.includes('onboarding')) {
+      return theme.palette.themePrimary;
+    }
+
+    // 4. Not mobile, not home, and no menu/settings open: themePrimary
+    if (isNotMobile && !isHomePage && !isMenuOpen && !isSettingsOpen) {
+      return theme.palette.themePrimary;
+    }
+
+    // 5. Mobile, not home, no menu/settings open, and scrolled past: themePrimary
     if (
-      (isNotMobile && !isHomePage && !isMenuOpen && !isSettingsOpen) ||
-      (!isNotMobile &&
-        !isHomePage &&
-        !isMenuOpen &&
-        !isSettingsOpen &&
-        isScrolledPast) ||
-      location.includes('onboarding')
+      !isNotMobile &&
+      !isHomePage &&
+      !isMenuOpen &&
+      !isSettingsOpen &&
+      isScrolledPast
     ) {
       return theme.palette.themePrimary;
     }
+
+    // 6. Mobile, not home, no menu/settings open: white
     if (!isNotMobile && !isMenuOpen && !isSettingsOpen && !isHomePage) {
       return theme.palette.white;
     }
+
+    // 7. Special theme modes: themePrimary
     if (themeMode !== 'light' && themeMode !== 'dark') {
       return theme.palette.themePrimary;
     }
+
+    // 8. Dark mode (not home), colorblind, or menu open (not settings): themePrimary
     if (
       (themeMode === 'dark' && !isHomePage) ||
       isColorblindMode ||
@@ -84,9 +114,8 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
     ) {
       return theme.palette.themePrimary;
     }
-    if (isHomePage && !isMenuOpen && !isSettingsOpen) {
-      return theme.palette.white;
-    }
+
+    // 9. Fallback: themePrimary
     return theme.palette.themePrimary;
   };
 
