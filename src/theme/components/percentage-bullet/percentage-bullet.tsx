@@ -2,7 +2,6 @@ import React from 'react';
 import { Stack, Text, mergeStyles } from '@fluentui/react';
 
 import { useAppTheme } from '../../hooks/useAppTheme';
-import { get } from 'http';
 
 interface PercentageBulletProps {
   isMobile?: boolean;
