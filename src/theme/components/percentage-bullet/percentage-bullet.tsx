@@ -5,21 +5,24 @@ import { useAppTheme } from '../../hooks/useAppTheme';
 
 interface PercentageBulletProps {
   isMobile?: boolean;
-  number: number;
-  skillText: string;
+  name: string;
+  percentage: number;
+  description: string;
 }
 
 export const PercentageBullet: React.FC<PercentageBulletProps> = ({
   isMobile = false,
-  number,
-  skillText,
+  name,
+  percentage,
+  description,
 }) => {
   const { theme } = useAppTheme();
   const circumference = 2 * Math.PI * 46;
 
   const getCircleColor = () => {
-    if (number < 50) return theme.palette.red;
-    if (number >= 50 && number < 80) return theme.palette.yellow;
+    if (percentage < 50) return theme.semanticColors.errorIcon;
+    if (percentage >= 50 && percentage < 80)
+      return theme.semanticColors.warningIcon;
     return theme.palette.themePrimary;
   };
 
@@ -41,7 +44,7 @@ export const PercentageBullet: React.FC<PercentageBulletProps> = ({
     strokeWidth: '5',
     strokeLinecap: 'round',
     strokeDasharray: circumference,
-    strokeDashoffset: `calc(${100 - number}% * ${circumference} / 100)`,
+    strokeDashoffset: `calc(${100 - percentage}% * ${circumference} / 100)`,
     transition: 'stroke-dashoffset 0.5s',
   });
 
@@ -86,12 +89,12 @@ export const PercentageBullet: React.FC<PercentageBulletProps> = ({
                   height: '100%',
                 }}
               >
-                <Text className={numberClass}>{number}</Text>
+                <Text className={numberClass}>{percentage}</Text>
               </div>
             </foreignObject>
           </svg>
         </div>
-        <Text className={textClass}>{skillText}</Text>
+        <Text className={textClass}>{name}</Text>
       </Stack>
     </Stack>
   );
