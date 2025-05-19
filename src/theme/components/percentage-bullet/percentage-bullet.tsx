@@ -4,13 +4,13 @@ import { Stack, Text, mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../hooks/useAppTheme';
 
 interface PercentageBulletProps {
-  isMobile: boolean;
+  isMobile?: boolean;
   number: number;
   skillText: string;
 }
 
 export const PercentageBullet: React.FC<PercentageBulletProps> = ({
-  isMobile,
+  isMobile = false,
   number,
   skillText,
 }) => {
