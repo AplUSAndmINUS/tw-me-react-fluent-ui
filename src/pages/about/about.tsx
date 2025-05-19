@@ -5,15 +5,38 @@ import { BulletPoint } from '../../theme/components/bullet-point/bullet-point';
 import { PercentageBullet } from '../../theme/components/percentage-bullet/percentage-bullet';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import { Container } from '../../theme/layouts/Container';
+import { Typography } from '../../theme/components/typography/typography';
 
 import ABOUT_EXPORTS from './constants';
 import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 import { useAppTheme } from '../../theme/hooks/useAppTheme';
+import { link } from 'fs';
+const linkedIn = require('./assets/images/LinkedInTerenceW1024x1536.jpeg');
+
+const H2Title = ({ name }: { name: string }) => {
+  const { theme } = useAppTheme();
+
+  return (
+    <Typography
+      variant='h2'
+      textAlign='left'
+      color={theme.palette.themePrimary}
+      margin='1rem 0'
+      fontSize={theme.typography.fontSizes.clamp7}
+      fontVariationSettings='wght 400,wdth 300,slnt 0'
+      textTransform='lowercase'
+      fontWeight={100}
+    >
+      {name}
+    </Typography>
+  );
+};
 
 export const ProfessionalSummary: React.FC = () => {
   const { theme } = useAppTheme();
   const orientation = useDeviceOrientation();
-  const isMobile = orientation === 'portrait'; // Or use your useIsMobile() hook if available
+  const isMobile =
+    orientation === 'portrait' || orientation === 'tablet-portrait'; // Or use your useIsMobile() hook if available
 
   // Group bullet points into pairs for desktop layout
   const createPairs = (items: typeof ABOUT_EXPORTS.ABOUT_BULLET_POINTS) => {
@@ -32,43 +55,54 @@ export const ProfessionalSummary: React.FC = () => {
   const bulletPairs = createPairs(ABOUT_EXPORTS.ABOUT_BULLET_POINTS);
 
   return (
-    <Container
-      display='flex'
-      flexDirection='column'
-      gap={theme.spacing.m}
-      padding={theme.spacing.l}
-      style={{ width: '100%' }}
-    >
-      {isMobile ? (
-        // Mobile layout - stack all items vertically
-        ABOUT_EXPORTS.ABOUT_BULLET_POINTS.map((point) => (
-          <BulletPoint
-            key={point.name}
-            name={point.name}
-            description={point.description}
-          />
-        ))
-      ) : (
-        // Desktop layout - display two items per row
-        bulletPairs.map((pair, rowIndex) => (
-          <Container 
-            key={rowIndex}
-            display='grid'
-            gridTemplateColumns='1fr 1fr'
-            gap={theme.spacing.m}
-            width="100%"
-          >
-            {pair.map(point => (
+    <>
+      <H2Title name='Professional Summary' />
+      <Typography
+        variant='p'
+        textAlign='left'
+        color={theme.palette.neutralPrimary}
+        marginBottom='2rem'
+      >
+        {ABOUT_EXPORTS.ABOUT_PROFESSIONAL_SUMMARY}
+      </Typography>
+      <Container
+        display='flex'
+        flexDirection='column'
+        gap={theme.spacing.m}
+        style={{ width: '100%', padding: '0 !important' }}
+      >
+        {isMobile
+          ? // Mobile layout - stack all items vertically
+            ABOUT_EXPORTS.ABOUT_BULLET_POINTS.map((point) => (
               <BulletPoint
                 key={point.name}
                 name={point.name}
                 description={point.description}
               />
+            ))
+          : // Desktop layout - display two items per row
+            bulletPairs.map((pair, rowIndex) => (
+              <div
+                key={rowIndex}
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr',
+                  gap: theme.spacing.s,
+                  width: '100%',
+                  padding: 0,
+                }}
+              >
+                {pair.map((point) => (
+                  <BulletPoint
+                    key={point.name}
+                    name={point.name}
+                    description={point.description}
+                  />
+                ))}
+              </div>
             ))}
-          </Container>
-        ))
-      )}
-    </Container>
+      </Container>
+    </>
   );
 };
 
@@ -82,23 +116,34 @@ export const PercentageCircles: React.FC<PercentageCirclesProps> = ({
   const { theme } = useAppTheme();
 
   return (
-    <Container
-      display='grid'
-      gap={theme.spacing.l}
-      padding={theme.spacing.l}
-      gridTemplateColumns='1fr 1fr'
-      className='w-100'
-    >
-      {ABOUT_EXPORTS.ABOUT_PERCENTAGE_POINTS.map((skill, index) => (
-        <PercentageBullet
-          key={skill + index.toString()}
-          percentage={skill.percentage}
-          name={skill.name}
-          description={skill.description}
-          isMobile={isMobile}
-        />
-      ))}
-    </Container>
+    <>
+      <H2Title name='Skills' />
+      <div
+        style={{
+          display: 'grid',
+          gap: theme.spacing.s,
+          padding: theme.spacing.l,
+          gridTemplateColumns: isMobile
+            ? '1fr'
+            : 'repeat(auto-fit, minmax(200px, 1fr))',
+          gridAutoRows: 'min-content', // Ensure rows only take up necessary space
+          alignItems: 'start', // Align items to the start
+          justifyItems: 'center', // Center items horizontally
+          width: '100%',
+          maxWidth: '100%',
+        }}
+      >
+        {ABOUT_EXPORTS.ABOUT_PERCENTAGE_POINTS.map((skill, index) => (
+          <PercentageBullet
+            key={skill + index.toString()}
+            percentage={skill.percentage}
+            name={skill.name}
+            description={skill.description}
+            isMobile={isMobile}
+          />
+        ))}
+      </div>
+    </>
   );
 };
 
@@ -110,7 +155,7 @@ export const About: React.FC = () => {
       leftChildren={
         <ImageCard
           orientation={orientation}
-          image={ABOUT_EXPORTS.ABOUT_CONTENT[0].image}
+          image={linkedIn}
           imageText={ABOUT_EXPORTS.ABOUT_CONTENT[0].title}
         />
       }

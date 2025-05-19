@@ -53,15 +53,29 @@ export const PercentageBullet: React.FC<PercentageBulletProps> = ({
     top: '50%',
     left: '50%',
     transform: 'translate(-50%, -50%)',
-    fontSize: '2.75rem',
     margin: '0',
-    padding: '0',
+    padding: '0.25rem',
+    color: theme.palette.themePrimary,
+    fontWeight: 600,
+    fontVariationSettings: 'wght 600,wdth 300,slnt 0',
+    fontFamily: theme.fonts.medium.fontFamily,
+    fontWidth: theme.fonts.medium.fontWidth,
+    fontStyle: theme.fonts.medium.fontStyle,
+    fontSize: theme.typography.fontSizes.clamp7,
   });
 
   const textClass = mergeStyles({
     fontSize: '1.5rem',
     textAlign: 'center',
     marginTop: '8px',
+    fontVariationSettings: 'wght 400,wdth 300,slnt 0',
+    fontWeight: 400,
+    color: theme.palette.themePrimary,
+    fontFamily: theme.fonts.medium.fontFamily,
+    fontWidth: theme.fonts.medium.fontWidth,
+    fontStyle: theme.fonts.medium.fontStyle,
+    textTransform: 'lowercase',
+    lineHeight: '1.2',
   });
 
   return (
@@ -72,7 +86,7 @@ export const PercentageBullet: React.FC<PercentageBulletProps> = ({
     >
       <Stack horizontalAlign='center' verticalAlign='center'>
         <div className={circleContainerClass}>
-          <svg width='100' height='100'>
+          <svg width='125' height='125'>
             <circle
               className={circleClass}
               cx='50'

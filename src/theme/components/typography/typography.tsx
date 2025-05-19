@@ -23,7 +23,7 @@ interface TypographyProps {
   backgroundColor?: string;
   color?: string;
   fontFamily?: string;
-  fontWeight?: string;
+  fontWeight?: string | number;
   fontWidth?: string;
   fontSize?: string;
   fontVariant?: string;

@@ -4,12 +4,15 @@ import {
   IAboutBulletPoint,
 } from './about.types';
 
+const ABOUT_PROFESSIONAL_SUMMARY =
+  'Dynamic and results-driven software engineer with expertise in web development, systems integration, and IT management. Skilled in leading strategic initiatives, building strong stakeholder relationships, and driving technical innovations with a focus on user-centric design, continuous improvement, and design thinking.';
+
 const ABOUT_CONTENT: IAboutContent[] = [
   {
     title: 'About Me',
     description:
       'I am a software engineer with a passion for building scalable and efficient systems.',
-    image: './assets/images/LinkedInTerenceW1024x1536.jpeg',
+    image: 'assets/images/LinkedInTerenceW1024x1536.jpeg',
   },
 ];
 
@@ -35,55 +38,65 @@ const ABOUT_BULLET_POINTS: IAboutBulletPoint[] = [
       'thrives in a team environment and values collaboration and communication',
   },
   {
-    name: 'Adaptable',
+    name: 'Adaptable and Innovative',
     description: 'able to adjust to new challenges and situations',
+  },
+  {
+    name: 'Creative',
+    description: 'thrives on creativity and innovation',
   },
   {
     name: 'Detail-oriented',
     description: 'meticulous attention to detail and a commitment to quality',
   },
   {
-    name: 'Creative',
-    description: 'thrives on creativity and innovation',
+    name: 'Problem solver',
+    description:
+      'enjoys tackling complex problems and finding innovative solutions',
+  },
+  {
+    name: 'Proactive',
+    description:
+      'takes initiative and is always looking for ways to improve processes and systems',
+  },
+  {
+    name: 'Results-driven',
+    description:
+      'focused on achieving results and delivering value to clients and stakeholders',
   },
 ];
 
 const ABOUT_PERCENTAGE_POINTS: IAboutPercentagePoint[] = [
   {
-    name: 'React.js',
+    name: 'React.js & MERN Stack',
     percentage: 95,
     description: 'I have a strong understanding of React and its ecosystem.',
   },
   {
-    name: 'TypeScript',
+    name: 'TypeScript & JavaScript',
     percentage: 90,
     description:
       'I have a strong understanding of TypeScript and its ecosystem.',
   },
   {
-    name: 'Node.js',
-    percentage: 85,
-    description: 'I have a strong understanding of Node.js and its ecosystem.',
-  },
-  {
-    name: 'Next.js',
+    name: 'Unit Testing & Jest.js',
     percentage: 80,
     description: 'I have a strong understanding of Next.js and its ecosystem.',
   },
   {
-    name: 'Tailwind CSS & SCSS',
+    name: 'Tailwind CSS / SCSS',
     percentage: 95,
     description:
       'I have a strong understanding of Tailwind CSS and its ecosystem.',
   },
   {
-    name: 'MongoDB and SQL',
+    name: 'MongoDB & SQL',
     percentage: 85,
     description:
       'I have a strong understanding of MongoDB and SQL and its ecosystem.',
   },
   {
-    name: 'Docker',
+    name: 'Docker & Containerization',
     percentage: 80,
     description: 'I have a strong understanding of Docker and its ecosystem.',
   },
@@ -100,13 +113,13 @@ const ABOUT_PERCENTAGE_POINTS: IAboutPercentagePoint[] = [
       'I have a strong understanding of Agile Methodologies and its ecosystem.',
   },
   {
-    name: 'Leadership',
+    name: 'Team Leadership',
     percentage: 90,
     description:
       'I have a strong understanding of Leadership and its ecosystem.',
   },
   {
-    name: 'Communication',
+    name: 'Oral/Written Communication',
     percentage: 95,
     description:
       'I have a strong understanding of Communication and its ecosystem.',
@@ -118,27 +131,27 @@ const ABOUT_PERCENTAGE_POINTS: IAboutPercentagePoint[] = [
       'I have a strong understanding of Problem Solving and its ecosystem.',
   },
   {
-    name: 'Human-Centred Design',
+    name: 'User-focused Design',
     percentage: 90,
     description:
       'I have a strong understanding of Human-Centred Design and its ecosystem.',
   },
   {
-    name: 'Adobe Suite',
+    name: 'Adobe Suite & Creative Cloud',
     percentage: 90,
     description:
       'I have a strong understanding of Adobe Suite and its ecosystem.',
   },
   {
-    name: 'Figma',
+    name: 'Figma & Prototyping',
     percentage: 90,
     description: 'I have a strong understanding of Figma and its ecosystem.',
   },
   {
-    name: 'UX/UI Design',
+    name: 'Design Thinking ',
     percentage: 90,
     description:
-      'I have a strong understanding of UX/UI Design and its ecosystem.',
+      'I have a strong understanding of Design Thinking and its ecosystem.',
   },
 ];
 
@@ -146,5 +159,6 @@ const ABOUT_EXPORTS = {
   ABOUT_CONTENT,
   ABOUT_BULLET_POINTS,
   ABOUT_PERCENTAGE_POINTS,
+  ABOUT_PROFESSIONAL_SUMMARY,
 };
 export default ABOUT_EXPORTS;

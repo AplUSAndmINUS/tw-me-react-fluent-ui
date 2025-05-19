@@ -19,20 +19,22 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
     <Container
       display='flex'
       alignItems='flex-start'
-      gap={theme.spacing.m}
-      padding='1rem 0.5rem'
+      justifyContent='baseline'
+      gap={theme.spacing.s}
     >
-      <div style={{ flexShrink: 0 }}>
+      <div
+        style={{ flexShrink: 0, marginTop: '0.25rem', padding: '0 !important' }}
+      >
         <svg
-          width='50'
-          height='50'
-          viewBox='0 0 50 50'
+          width='24'
+          height='24'
+          viewBox='0 0 24 24'
           xmlns='http://www.w3.org/2000/svg'
         >
           <circle
-            r='25'
-            cx='25'
-            cy='25'
+            r='12'
+            cx='12'
+            cy='12'
             style={{
               fill: theme.palette.themePrimary,
             }}
@@ -49,7 +51,9 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
         <Typography
           variant='h3'
           textAlign='left'
-          color={theme.palette.neutralPrimary}
+          color={theme.palette.themePrimary}
+          fontWeight={600}
+          fontSize={theme.typography.fontSizes.clamp5}
         >
           {name}
         </Typography>
