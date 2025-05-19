@@ -59,90 +59,108 @@ const ABOUT_BULLET_POINTS: IAboutBulletPoint[] = [
 
 const ABOUT_PERCENTAGE_POINTS: IAboutPercentagePoint[] = [
   {
-    name: 'React.js & MERN Stack',
-    percentage: 95,
-    description: 'I have a strong understanding of React and its ecosystem.',
-  },
-  {
-    name: 'TypeScript & JavaScript',
-    percentage: 90,
+    name: 'Problem Solving',
+    percentage: 100,
     description:
-      'I have a strong understanding of TypeScript and its ecosystem.',
-  },
-  {
-    name: 'Unit Testing & Jest.js',
-    percentage: 80,
-    description: 'I have a strong understanding of Next.js and its ecosystem.',
+      'I have a strong understanding of Problem Solving and its ecosystem.',
   },
   {
     name: 'Tailwind CSS / SCSS',
-    percentage: 95,
+    percentage: 100,
     description:
       'I have a strong understanding of Tailwind CSS and its ecosystem.',
   },
   {
-    name: 'MongoDB & SQL',
-    percentage: 85,
-    description:
-      'I have a strong understanding of MongoDB and SQL and its ecosystem.',
-  },
-  {
-    name: 'Docker & Containerization',
-    percentage: 80,
-    description: 'I have a strong understanding of Docker and its ecosystem.',
-  },
-  {
     name: 'Design Thinking',
-    percentage: 90,
+    percentage: 99,
     description:
       'I have a strong understanding of Design Thinking and its ecosystem.',
   },
   {
+    name: 'User-focused Design',
+    percentage: 99,
+    description:
+      'I have a strong understanding of Human-Centred Design and its ecosystem.',
+  },
+  {
+    name: 'Figma & Prototyping',
+    percentage: 99,
+    description: 'I have a strong understanding of Figma and its ecosystem.',
+  },
+  {
+    name: 'React.js & MERN Stack',
+    percentage: 98,
+    description: 'I have a strong understanding of React and its ecosystem.',
+  },
+  {
     name: 'Agile Methodologies',
-    percentage: 85,
+    percentage: 98,
     description:
       'I have a strong understanding of Agile Methodologies and its ecosystem.',
   },
   {
     name: 'Team Leadership',
-    percentage: 90,
+    percentage: 98,
     description:
       'I have a strong understanding of Leadership and its ecosystem.',
   },
   {
     name: 'Oral/Written Communication',
-    percentage: 95,
+    percentage: 98,
     description:
       'I have a strong understanding of Communication and its ecosystem.',
   },
   {
-    name: 'Problem Solving',
-    percentage: 90,
+    name: 'TypeScript & JavaScript',
+    percentage: 98,
     description:
-      'I have a strong understanding of Problem Solving and its ecosystem.',
-  },
-  {
-    name: 'User-focused Design',
-    percentage: 90,
-    description:
-      'I have a strong understanding of Human-Centred Design and its ecosystem.',
+      'I have a strong understanding of TypeScript and its ecosystem.',
   },
   {
     name: 'Adobe Suite & Creative Cloud',
-    percentage: 90,
+    percentage: 97,
     description:
       'I have a strong understanding of Adobe Suite and its ecosystem.',
   },
   {
-    name: 'Figma & Prototyping',
-    percentage: 90,
-    description: 'I have a strong understanding of Figma and its ecosystem.',
+    name: 'User Research & Testing',
+    percentage: 97,
+    description:
+      'I have a strong understanding of User Research and its ecosystem.',
   },
   {
-    name: 'Design Thinking ',
+    name: 'Project Management',
+    percentage: 95,
+    description:
+      'I have a strong understanding of Project Management and its ecosystem.',
+  },
+  {
+    name: 'Systems Integration',
+    percentage: 92,
+    description:
+      'I have a strong understanding of Systems Integration and its ecosystem.',
+  },
+  {
+    name: 'Microsoft Azure & Cloud',
     percentage: 90,
     description:
-      'I have a strong understanding of Design Thinking and its ecosystem.',
+      'I have a strong understanding of Microsoft Azure and its ecosystem.',
+  },
+  {
+    name: 'MongoDB & SQL',
+    percentage: 87,
+    description:
+      'I have a strong understanding of MongoDB and SQL and its ecosystem.',
+  },
+  {
+    name: 'Unit Testing & Jest.js',
+    percentage: 85,
+    description: 'I have a strong understanding of Next.js and its ecosystem.',
+  },
+  {
+    name: 'Docker & Containerization',
+    percentage: 82,
+    description: 'I have a strong understanding of Docker and its ecosystem.',
   },
 ];
 
