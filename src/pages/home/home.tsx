@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
 import { useAppTheme } from '../../theme/hooks/useAppTheme';
 import {
@@ -11,7 +11,7 @@ import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import { LayoutGrid } from '../../theme/layouts/LayoutGrid';
 import { FluentButton } from '../../theme/components/button/button';
 import { Typography } from '../../theme/components/typography/typography';
-import { ProgressBar } from '../../theme/components/progress-bar/progress-bar';
+// import { ProgressBar } from '../../theme/components/progress-bar/progress-bar';
 
 export const UnderConstruction = () => {
   const { theme } = useAppTheme();
@@ -419,11 +419,11 @@ const HomeContent: React.FC<{
 };
 
 export const Home: React.FC = () => {
-  const { backgroundImage, onboardingDoneOrSkipped, isAuthenticated } =
+  const { backgroundImage } =
     useUserPreferencesStore((state) => state.preferences);
   const isMobile = useIsMobile();
-  const [isLoading, setIsLoading] = React.useState(false);
-  const navigate = useNavigate();
+  // const [isLoading, setIsLoading] = React.useState(false);
+  // const navigate = useNavigate();
 
   // React.useEffect(() => {
   //   // Remove the forced setting of onboardingDoneOrSkipped to false
@@ -441,9 +441,9 @@ export const Home: React.FC = () => {
   //   }
   // }, [navigate, onboardingDoneOrSkipped, isAuthenticated]);
 
-  if (isLoading) {
-    return <ProgressBar label='Loading...' />;
-  }
+  // if (isLoading) {
+  //   return <ProgressBar label='Loading...' />;
+  // }
 
   return (
     <ViewportGrid
