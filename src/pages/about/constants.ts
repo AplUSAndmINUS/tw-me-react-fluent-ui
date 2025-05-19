@@ -33,16 +33,7 @@ const ABOUT_BULLET_POINTS: IAboutBulletPoint[] = [
       'always looking for new ways to improve my skills and knowledge',
   },
   {
-    name: 'Team-oriented',
-    description:
-      'thrives in a team environment and values collaboration and communication',
-  },
-  {
-    name: 'Adaptable and Innovative',
-    description: 'able to adjust to new challenges and situations',
-  },
-  {
-    name: 'Creative',
+    name: 'Creative & Innovative',
     description: 'thrives on creativity and innovation',
   },
   {

@@ -7,6 +7,7 @@ import useIsTextColorLight from '../../../hooks/useIsTextColorLight';
 import ProgressBar from '../../progress-bar/progress-bar';
 import { createTypographyStyles } from '../../header/settings/fontsize-settings';
 import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
+import useGetPageTitle from '../../header/hooks/useGetPageTitle';
 
 interface ImageCardProps {
   altText?: string;
@@ -35,6 +36,9 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   );
   const { filter } = useColorVisionFilter();
   const typographyStyles = createTypographyStyles(theme);
+  const title = useGetPageTitle();
+
+  console.log('Title:', title);
 
   const cardClass = mergeStyles({
     position: 'relative',
@@ -108,13 +112,15 @@ export const ImageCard: React.FC<ImageCardProps> = ({
         boxShadow: theme.shadows.cardImage,
       }}
     >
-      <h3 style={textStyles.root}>{imageText || 'terence'}</h3>
+      <h3 style={textStyles.root}>
+        {title !== 'home' ? title : imageText || 'terence'}
+      </h3>
       <img
         src={
           image ||
-          'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
+          'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9zci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
         }
-        alt={altText || imageText}
+        alt={title !== 'home' ? title : altText || imageText}
         className={imageClass}
       />
     </div>

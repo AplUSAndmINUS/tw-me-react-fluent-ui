@@ -8,6 +8,7 @@ import { NavigationButtons } from './navigation-buttons';
 import { createTypographyStyles } from './settings/fontsize-settings';
 import { LayoutGrid } from '../../layouts/LayoutGrid';
 import { useDeviceOrientation } from '../../hooks/useMediaQuery';
+import useGetPageTitle from './hooks/useGetPageTitle';
 
 interface NavigationBarProps {
   onSettingsClick: () => void;
@@ -34,6 +35,8 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
   const typographyStyles = createTypographyStyles(theme);
   const currentView = useLocation().pathname;
   const isHomePage = currentView === '/';
+  const title = useGetPageTitle();
+
   React.useEffect(() => {
     if (layoutPreference !== pendingLayout) {
       setFadeStage('out');
@@ -91,7 +94,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
         pointerEvents: 'none',
       }}
     >
-      <h2 style={pageTitleStyles}>terence</h2>
+      <h2 style={pageTitleStyles}>{title || 'terence'}</h2>
       {!(currentView === 'onboarding' && isMobileLandscape) && (
         <NavigationButtons
           onSettingsClick={onSettingsClick}

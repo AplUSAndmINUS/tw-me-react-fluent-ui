@@ -123,7 +123,7 @@ export const PercentageCircles: React.FC<PercentageCirclesProps> = ({
         style={{
           display: 'grid',
           gap: theme.spacing.s,
-          padding: theme.spacing.l,
+          padding: `0 ${theme.spacing.l}`,
           gridTemplateColumns: isMobile
             ? '1fr 1fr'
             : 'repeat(auto-fit, minmax(150px, 1fr))',
