@@ -55,7 +55,12 @@ export const PercentageBullet: React.FC<PercentageBulletProps> = ({
     transform: 'translate(-50%, -50%)',
     margin: '0',
     padding: '0.25rem',
-    color: theme.palette.themePrimary,
+    color:
+      theme.themeMode === 'dark' ||
+      theme.themeMode === 'grayscale-dark' ||
+      theme.themeMode === 'high-contrast'
+        ? theme.palette.white
+        : theme.palette.themePrimary,
     fontWeight: 600,
     fontVariationSettings: 'wght 600,wdth 300,slnt 0',
     fontFamily: theme.fonts.medium.fontFamily,

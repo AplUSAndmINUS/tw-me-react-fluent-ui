@@ -10,7 +10,6 @@ import { Typography } from '../../theme/components/typography/typography';
 import ABOUT_EXPORTS from './constants';
 import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 import { useAppTheme } from '../../theme/hooks/useAppTheme';
-import { link } from 'fs';
 const linkedIn = require('./assets/images/LinkedInTerenceW1024x1536.jpeg');
 
 const H2Title = ({ name }: { name: string }) => {
@@ -22,7 +21,7 @@ const H2Title = ({ name }: { name: string }) => {
       textAlign='left'
       color={theme.palette.themePrimary}
       margin='1rem 0'
-      fontSize={theme.typography.fontSizes.clamp6}
+      fontSize={theme.typography.fontSizes.clamp7}
       fontVariationSettings='wght 400,wdth 300,slnt 0'
       textTransform='lowercase'
       fontWeight={100}
@@ -36,7 +35,9 @@ export const ProfessionalSummary: React.FC = () => {
   const { theme } = useAppTheme();
   const orientation = useDeviceOrientation();
   const isMobile =
-    orientation === 'portrait' || orientation === 'tablet-portrait'; // Or use your useIsMobile() hook if available
+    orientation === 'portrait' ||
+    orientation === 'tablet-portrait' ||
+    orientation === 'large-portrait'; // Or use your useIsMobile() hook if available
 
   // Group bullet points into pairs for desktop layout
   const createPairs = (items: typeof ABOUT_EXPORTS.ABOUT_BULLET_POINTS) => {
@@ -125,7 +126,7 @@ export const PercentageCircles: React.FC<PercentageCirclesProps> = ({
           padding: theme.spacing.l,
           gridTemplateColumns: isMobile
             ? '1fr 1fr'
-            : 'repeat(auto-fit, minmax(200px, 1fr))',
+            : 'repeat(auto-fit, minmax(150px, 1fr))',
           gridAutoRows: 'min-content', // Ensure rows only take up necessary space
           alignItems: 'start', // Align items to the start
           justifyItems: 'center', // Center items horizontally
