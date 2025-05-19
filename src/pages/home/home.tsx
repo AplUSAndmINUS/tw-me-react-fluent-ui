@@ -425,21 +425,21 @@ export const Home: React.FC = () => {
   const [isLoading, setIsLoading] = React.useState(false);
   const navigate = useNavigate();
 
-  React.useEffect(() => {
-    // Remove the forced setting of onboardingDoneOrSkipped to false
-    // Only navigate to onboarding if not done and not already on onboarding path
-    if (!isAuthenticated) {
-      setIsLoading(true);
-      navigate('/auth');
-    }
-    if (
-      !onboardingDoneOrSkipped &&
-      !window.location.pathname.includes('/onboarding')
-    ) {
-      setIsLoading(false);
-      navigate('/onboarding');
-    }
-  }, [navigate, onboardingDoneOrSkipped, isAuthenticated]);
+  // React.useEffect(() => {
+  //   // Remove the forced setting of onboardingDoneOrSkipped to false
+  //   // Only navigate to onboarding if not done and not already on onboarding path
+  //   if (!isAuthenticated) {
+  //     setIsLoading(true);
+  //     navigate('/auth');
+  //   }
+  //   if (
+  //     !onboardingDoneOrSkipped &&
+  //     !window.location.pathname.includes('/onboarding')
+  //   ) {
+  //     setIsLoading(false);
+  //     navigate('/onboarding');
+  //   }
+  // }, [navigate, onboardingDoneOrSkipped, isAuthenticated]);
 
   if (isLoading) {
     return <ProgressBar label='Loading...' />;
