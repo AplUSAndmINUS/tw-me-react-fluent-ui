@@ -109,7 +109,7 @@ export const borderRadius = {
     // Use-case specific
     card: 'clamp(0.5rem, 1cqi, 0.5rem)',
     button: 'clamp(0.25rem, 0.5cqi, 0.25rem)',
-    input: 'clamp(0.5rem, 1cqi, 0.5rem)',
+    input: 'clamp(0.25rem, 0.5cqi, 0.25rem)',
     tooltip: 'clamp(0.25rem, 0.5cqi, 0.25rem)',
     tooltipArrow: 'clamp(0.25rem, 0.5cqi, 0.25rem)',
     hero: 'clamp(1.5rem, 3cqi, 1.5rem)',
@@ -411,7 +411,7 @@ export const typography = {
     widest: '0.375rem',
   },
   textShadows: {
-    h1: 'var(--text-shadow-h1)',
+    h1: '2px 4px 4px rgba(0, 0, 0, 0.5)',
     h2: '1px 2px 3px rgba(0, 0, 0, 0.5)',
     h3: '1px 2px 2px rgba(0, 0, 0, 0.4)',
     h4: '1px 1px 2px rgba(0, 0, 0, 0.3)',
@@ -423,18 +423,18 @@ export const typography = {
     text: '1px 2px 3px rgba(0, 0, 0, 0.9)',
     textBig: '2px 4px 4px rgba(0, 0, 0, 0.5)',
     card: '0px 3px 3px 0px rgba(0, 0, 0, 0.5)',
-    cardImage: '2px 2px rgba(0, 0, 0, 0.9)'
+    cardImage: '2px 2px rgba(0, 0, 0, 0.9)',
   },
 };
 
 export const getFontVariationSettings = (
-    weight: number = 400,
-    width: number = 125,
-    slant: number = 0
-  ) => {
-    return {
-      fontVariationSettings: `'wght' ${weight}, 'wdth' ${width}, 'slnt' ${slant}`,
-    };
+  weight: number = 400,
+  width: number = 125,
+  slant: number = 0
+) => {
+  return {
+    fontVariationSettings: `'wght' ${weight}, 'wdth' ${width}, 'slnt' ${slant}`,
+  };
 };
 
 // Font widths
@@ -584,6 +584,11 @@ export const getTypographyStyle = (
     ...baseStyle,
     ...(options?.width && {
       fontStretch: typography.fontWidths[options.width],
+      fontVariationSettings: getFontVariationSettings(
+        typography.fontWeights[options.weight ?? 'regular'],
+        typography.fontWidths[options.width ?? 'normal'],
+        0
+      ),
     }),
     ...(options?.weight && {
       fontWeight: typography.fontWeights[options.weight],
@@ -648,7 +653,7 @@ export const lightTheme: IExtendedTheme = createExtendedTheme(
       bodyText: '#323130',
       bodyBackground: '#FFFFFF',
       errorText: '#A4262C', // Red for errors
-      errorBackground: '#FDE7E7',
+      errorBackground: '#7A1010', // main error background
       successText: '#107C10', // Green for success
       successBackground: '#DFF6DD',
       messageText: '#C19C00', // Gold for warnings
@@ -692,8 +697,8 @@ export const darkTheme: IExtendedTheme = createExtendedTheme(
     semanticColors: {
       bodyText: '#FFFFFF',
       bodyBackground: '#1F1F1F',
-      errorText: '#F1707B',
-      errorBackground: '#442726',
+      errorText: '#FFB3B3',
+      errorBackground: '#B31914', // main error background
       successText: '#92C353',
       successBackground: '#393D1B',
       successIcon: '#92C353',
@@ -715,7 +720,7 @@ export const darkTheme: IExtendedTheme = createExtendedTheme(
 export const highContrastTheme: IExtendedTheme = createExtendedTheme(
   createTheme({
     palette: {
-      themePrimary: '#0000FF',
+      themePrimary: '#3399FF',
       themeSecondary: '#F8F8F8',
       themeTertiary: '#CCCCCC',
       themeLight: '#F8F8F8',
@@ -729,7 +734,7 @@ export const highContrastTheme: IExtendedTheme = createExtendedTheme(
       neutralTertiaryAlt: '#F8F8F8',
       neutralQuaternary: '#F8F8F8',
       neutralQuaternaryAlt: '#F8F8F8',
-      accent: '#0000FF',
+      accent: '#3399FF',
       black: '#121212',
       white: '#F8F8F8',
       neutralLight: '#F8F8F8',
@@ -740,7 +745,7 @@ export const highContrastTheme: IExtendedTheme = createExtendedTheme(
       bodyText: '#F8F8F8',
       bodyBackground: '#121212',
       errorText: '#FF0000',
-      errorBackground: '#121212',
+      errorBackground: '#FF0000',
       successText: '#00FF00',
       successBackground: '#121212',
       successIcon: '#00FF00',
@@ -817,8 +822,8 @@ export const protanopiaTheme: IExtendedTheme = createExtendedTheme(
     semanticColors: {
       bodyText: '#333333',
       bodyBackground: '#ffffff',
-      errorText: '#0E8C77', // Dark teal for error states
-      errorBackground: '#E0F2F1', // Light teal background
+      errorText: '#B34C4C', // Dark teal for error states
+      errorBackground: '#A91B16', // Light teal background
       successText: '#1B5E20', // Dark green for success states
       successBackground: '#E8F5E9', // Light green background
       messageText: '#FFB900',
@@ -925,7 +930,7 @@ export const tritanopiaTheme: IExtendedTheme = createExtendedTheme(
   }
 );
 
-// Grayscale Theme
+// Grayscale Light Theme
 export const grayscaleTheme: IExtendedTheme = createExtendedTheme(
   createTheme({
     palette: {
@@ -952,8 +957,8 @@ export const grayscaleTheme: IExtendedTheme = createExtendedTheme(
     semanticColors: {
       bodyText: '#000000',
       bodyBackground: '#FFFFFF',
-      errorText: '#4D0000', // Dark red in grayscale
-      errorBackground: '#F2F2F2',
+      errorText: '#888888', // Dark red in grayscale
+      errorBackground: '#999999',
       successText: '#1A1A1A', // Dark gray for success
       successBackground: '#E6E6E6',
       messageText: '#4D4D4D', // Mid gray for messages
@@ -967,6 +972,87 @@ export const grayscaleTheme: IExtendedTheme = createExtendedTheme(
   {
     ...baseExtendedProps,
     themeMode: 'grayscale' as ThemeMode,
+  }
+);
+
+// Grayscale Dark Theme
+export const grayscaleDarkTheme: IExtendedTheme = createExtendedTheme(
+  createTheme({
+    palette: {
+      themePrimary: '#bfbfbf', // Lighter gray for primary interactive elements
+      themeSecondary: '#a6a6a6', // Lighter gray for secondary
+      themeTertiary: '#808080', // Mid gray for tertiary
+      themeLight: '#1a1a1a', // Dark backgrounds
+      themeDark: '#e0e0e0', // Light text and borders
+      themeDarker: '#f0f0f0', // Lightest elements
+      themeLighter: '#333333', // Darker backgrounds
+      themeLighterAlt: '#000000', // Black
+      neutralPrimary: '#ffffff', // Primary text (white)
+      neutralSecondary: '#bfbfbf', // Secondary text (light gray)
+      neutralTertiary: '#666666', // Disabled text (mid gray)
+      neutralTertiaryAlt: '#404040', // Borders (darker gray)
+      neutralQuaternary: '#262626', // Very dark borders
+      neutralQuaternaryAlt: '#1a1a1a', // Very dark backgrounds
+      neutralDark: '#f0f0f0', // Light text
+      neutralLight: '#000000', // Black
+      accent: '#bfbfbf', // Accent elements (light gray)
+      black: '#000000', // White
+      white: '#ffffff', // Black
+    },
+    semanticColors: {
+      bodyText: '#ffffff',
+      bodyBackground: '#1a1a1a',
+      errorText: '#bbbbbb', // Light gray for error
+      errorBackground: '#222222',
+      successText: '#f0f0f0', // Light gray for success
+      successBackground: '#262626',
+      messageText: '#bfbfbf', // Light gray for messages
+      warningText: '#bfbfbf',
+      warningBackground: '#222222',
+      link: '#bfbfbf',
+      linkHovered: '#f0f0f0',
+    },
+    isInverted: true,
+  }),
+  {
+    ...baseExtendedProps,
+    themeMode: 'grayscale-dark' as ThemeMode,
+    gradients: {
+      light: {
+        solid: '#1F1F1F',
+        background: '#1F1F1F',
+        menu: '#1F1F1F',
+        radial: '#1F1F1F',
+        vignette: '#1F1F1F',
+        linear: '#1F1F1F',
+      },
+      dark: {
+        solid: '#1F1F1F',
+        background:
+          '#1F1F1F radial-gradient(circle at 20% 50%, #2A2A2A 0%, #2E2E2E 30%, #1C1C1C 70%, #171717 100%)',
+        menu: '#1F1F1F radial-gradient(circle at 80% 50%, #252525 0%, #2A2A2A 30%, #242424 70%, #1A1A1A 100%)',
+        radial:
+          '#1F1F1F radial-gradient(circle at center, #2A2A2A 0%, #242424 30%, #1F1F1F 70%, #1A1A1A 100%)',
+        vignette:
+          'radial-gradient(circle at center, transparent 0%, #1A1A1A 100%)',
+        linear:
+          'linear-gradient(90deg, #1F1F1F 0%, #242424 50%, #1F1F1F 100%) no-repeat center',
+      },
+      components: {
+        card: {
+          light: '#1F1F1F',
+          dark: '#1F1F1F',
+        },
+        button: {
+          light: '#1F1F1F',
+          dark: '#1F1F1F',
+        },
+        modal: {
+          light: '#1F1F1F',
+          dark: '#1F1F1F',
+        },
+      },
+    },
   }
 );
 
@@ -1090,7 +1176,8 @@ export type ThemeMode =
   | 'protanopia'
   | 'deuteranopia'
   | 'tritanopia'
-  | 'grayscale';
+  | 'grayscale'
+  | 'grayscale-dark';
 
 export type ReadingDirection = 'ltr' | 'rtl';
 export type LayoutPreference = 'right-handed' | 'left-handed';
@@ -1119,6 +1206,7 @@ export const themeMap: Record<ThemeMode, IExtendedTheme> = {
   deuteranopia: deuteranopiaTheme,
   tritanopia: tritanopiaTheme,
   grayscale: grayscaleTheme,
+  'grayscale-dark': grayscaleDarkTheme,
 };
 
 // Theme persistence key

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, mergeStyles } from '@fluentui/react';
-import { useAppTheme } from '../../../../ThemeProvider';
+import { useAppTheme } from '../../../../hooks/useAppTheme';
 
 // import { useChangeTheme } from '../../../../utils/hooks/useChangeTheme';
 
@@ -24,35 +24,35 @@ export const CalendarButton: React.FC<CalendarButtonProps> = ({
   type,
   year = 2024,
 }) => {
-  const { fluentTheme } = useAppTheme();
+  const { theme } = useAppTheme();
 
   const buttonClass = mergeStyles({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: fluentTheme.spacing.l2,
-    margin: `0 ${fluentTheme.spacing.s1}`,
+    padding: theme.spacing.l2,
+    margin: `0 ${theme.spacing.s1}`,
     cursor: 'pointer',
-    backgroundColor: fluentTheme.palette.neutralLighter,
-    borderRadius: fluentTheme.effects.roundedCorner2,
+    backgroundColor: theme.palette.neutralLighter,
+    borderRadius: theme.effects.roundedCorner2,
     transition: 'background-color 0.2s ease',
     selectors: {
       '&:hover': {
-        backgroundColor: fluentTheme.palette.neutralLight,
+        backgroundColor: theme.palette.neutralLight,
       },
     },
   });
 
   const textClass = mergeStyles({
-    fontSize: fluentTheme.fonts.xLarge.fontSize,
-    fontWeight: fluentTheme.fonts.xLarge.fontWeight,
-    color: fluentTheme.palette.neutralPrimary,
+    fontSize: theme.fonts.xLarge.fontSize,
+    fontWeight: theme.fonts.xLarge.fontWeight,
+    color: theme.palette.neutralPrimary,
     textTransform: 'lowercase',
     margin: 0,
   });
 
   return (
-    <>
+    <div>
       {type === 'month' ? (
         <div
           className={buttonClass}
@@ -70,7 +70,7 @@ export const CalendarButton: React.FC<CalendarButtonProps> = ({
           <Text className={textClass}>{year}</Text>
         </div>
       )}
-    </>
+    </div>
   );
 };
 

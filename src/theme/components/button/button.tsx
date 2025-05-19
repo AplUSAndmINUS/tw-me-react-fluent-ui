@@ -7,8 +7,12 @@ import {
   IButtonStyles,
   IIconProps,
 } from '@fluentui/react';
-import { useAppTheme } from '../../ThemeProvider';
-import { useIsMobileLandscape } from '../../hooks/useMediaQuery';
+
+// Store
+import { useAppTheme } from '../../hooks/useAppTheme';
+
+// Styles
+import './button.scss';
 
 interface ButtonProps extends Omit<IButtonProps, 'size'> {
   variant?:
@@ -32,6 +36,7 @@ interface ButtonProps extends Omit<IButtonProps, 'size'> {
   rotate?: number;
   text?: string;
   nudged?: boolean;
+  fullWidth?: boolean;
 }
 
 export const FluentButton: React.FC<ButtonProps> = ({
@@ -49,18 +54,28 @@ export const FluentButton: React.FC<ButtonProps> = ({
   isDisabled = false,
   isLoading = false,
   nudged = false,
+  fullWidth = false,
   ...props
 }) => {
   const { theme } = useAppTheme();
-  const isMobileLandscape = useIsMobileLandscape();
+  const [removeNudge, setRemoveNudge] = React.useState(false);
+
+  React.useEffect(() => {
+    if (nudged) {
+      setTimeout(() => setRemoveNudge(true), 500);
+    }
+  }, [nudged]);
+
   const getColorFromVariant = (variant: string) => {
     switch (variant) {
       case 'primary':
         return theme.themeMode === 'high-contrast'
           ? theme.palette.themePrimary
-          : theme.isInverted
+          : theme.themeMode === 'dark'
             ? theme.palette.themeDark
-            : theme.palette.themePrimary;
+            : theme.themeMode === 'grayscale-dark'
+              ? theme.palette.neutralTertiary
+              : theme.palette.themePrimary;
       case 'secondary':
         return theme.palette.themeSecondary;
       case 'tertiary':
@@ -72,7 +87,11 @@ export const FluentButton: React.FC<ButtonProps> = ({
       case 'error':
         return theme.themeMode === 'protanopia'
           ? theme.palette.neutralQuaternary
-          : theme.semanticColors.errorText;
+          : theme.themeMode === 'dark'
+            ? theme.semanticColors.errorBackground
+            : theme.themeMode === 'grayscale-dark'
+              ? theme.palette.neutralQuaternaryAlt
+            : theme.semanticColors.errorText;
       case 'warning':
         return theme.semanticColors.warningText;
       case 'info':
@@ -85,60 +104,100 @@ export const FluentButton: React.FC<ButtonProps> = ({
   };
 
   const getLighterColor = (variant: string) => {
+    if (isOutlined) {
+      return getColorFromVariant(variant);
+    }
     switch (variant) {
       case 'primary':
         return theme.themeMode === 'high-contrast'
-          ? theme.palette.themeLighter
-          : theme.isInverted
-            ? theme.palette.themeLighter
-            : theme.palette.themeLighter;
+          ? theme.palette.themeDarker
+          : theme.themeMode === 'dark'
+            ? theme.palette.themeDarker
+            : theme.themeMode === 'grayscale-dark'
+              ? theme.palette.neutralQuaternary
+            : theme.palette.themeDarker;
       case 'secondary':
-        return theme.palette.themeLighterAlt;
+        if (theme.themeMode === 'protanopia') {
+          return theme.palette.themePrimary;
+        }
+        return theme.palette.themeDarker;
       case 'tertiary':
-        return theme.palette.themeLighter;
+        return theme.palette.themeDarker;
       case 'success':
         return theme.themeMode === 'protanopia'
-          ? theme.palette.neutralLight
-          : theme.palette.neutralLight;
+          ? theme.palette.neutralDark
+          : theme.palette.neutralDark;
       case 'error':
-        return theme.themeMode === 'protanopia'
-          ? theme.palette.neutralLight
-          : theme.palette.neutralLight;
+        if (theme.themeMode === 'protanopia') {
+          return theme.palette.neutralDark;
+        }
+        if (theme.themeMode === 'light' || theme.themeMode === 'dark') {
+          return theme.semanticColors.errorBackground;
+        }
+        if (theme.themeMode === 'grayscale-dark') {
+          return theme.palette.neutralQuaternary;
+        }
+        return theme.palette.neutralDark;
       case 'warning':
-        return theme.palette.neutralLight;
+        return theme.palette.neutralDark;
       case 'info':
-        return theme.palette.themeLighter;
+        return theme.palette.themeDarker;
       default:
         return theme.isInverted
-          ? theme.palette.themeLighter
-          : theme.palette.themeLighter;
+          ? theme.palette.themeDarker
+          : theme.palette.themeDarker;
     }
   };
 
   const getBorderStyle = () => {
+    if (theme.themeMode === 'high-contrast') {
+      return `4px solid ${getColorFromVariant(variant)}`;
+    }
     if (isOutlined) {
       return `1px solid ${getColorFromVariant(variant)}`;
     }
-    return theme.themeMode === 'high-contrast'
-      ? 'none'
-      : '1px solid transparent';
+    return '1px solid transparent';
   };
 
   const getBackgroundColor = () => {
-    return isOutlined ? 'transparent' : getColorFromVariant(variant);
+    if (isOutlined) return 'transparent';
+    if (variant === 'error') {
+      if (theme.themeMode === 'protanopia') {
+        return theme.palette.neutralQuaternary;
+      }
+      if (
+        theme.themeMode === 'deuteranopia' ||
+        theme.themeMode === 'tritanopia'
+      ) {
+        return theme.semanticColors.errorText;
+      }
+      return getColorFromVariant(variant);
+    }
+    return getColorFromVariant(variant);
   };
 
   const getTextColor = () => {
-    return isOutlined ? getColorFromVariant(variant) : theme.palette.white;
+    if (isOutlined) {
+      if (
+        (variant === 'primary' || variant === 'secondary') &&
+        theme.isInverted
+      ) {
+        return theme.palette.white;
+      }
+      if (variant === 'error') {
+        return theme.isInverted
+          ? theme.palette.white
+          : theme.semanticColors.errorText;
+      }
+      if (theme.themeMode === 'grayscale-dark') {
+        return theme.palette.white;
+      }
+      return getColorFromVariant(variant);
+    }
+    return theme.palette.white;
   };
 
-  const getFontSize = () => {
-    return size === 'large'
-      ? isMobileLandscape
-        ? theme.typography.fontSizes.clamp4
-        : theme.typography.fontSizes.lg
-      : theme.typography.fonts.medium.fontSize;
-  };
+  const getFontSize = () => 'clamp(1.25rem, 2.5vw, 1.5rem)';
 
   const getPadding = () => {
     switch (size) {
@@ -149,6 +208,13 @@ export const FluentButton: React.FC<ButtonProps> = ({
       default:
         return '8px 16px';
     }
+  };
+
+  const getShadow = () => {
+    if (isOutlined) {
+      return '0 0 0 1px rgba(0, 0, 0, 0.2)';
+    }
+    return '0 2px 4px rgba(0,0,0,0.08)';
   };
 
   const getTransform = () => {
@@ -166,36 +232,28 @@ export const FluentButton: React.FC<ButtonProps> = ({
   };
 
   const getDisabledStyles = () => ({
+    opacity: 0.5,
     backgroundColor: isOutlined
       ? 'transparent'
       : theme.themeMode === 'high-contrast'
         ? theme.palette.neutralTertiary
         : theme.palette.neutralLight,
-    color:
-      theme.themeMode === 'high-contrast'
-        ? theme.palette.neutralTertiary
-        : theme.palette.neutralTertiary,
-    border: isOutlined
-      ? `1px solid ${theme.palette.neutralTertiary}`
-      : theme.themeMode === 'high-contrast'
-        ? 'none'
-        : 'none',
+    color: theme.palette.neutralTertiary,
+    border: isOutlined ? `1px solid ${theme.palette.neutralTertiary}` : 'none',
     cursor: 'not-allowed',
   });
 
-  // const nudgeInKeyframes = {
-  //   '0%': { transform: 'scale(0.95) rotate(0deg)' },
-  //   '10%': { transform: 'scale(1.05) rotate(-8deg)' },
-  //   '20%': { transform: 'scale(1.1) rotate(8deg)' },
-  //   '30%': { transform: 'scale(1.1) rotate(-8deg)' },
-  //   '40%': { transform: 'scale(1.1) rotate(8deg)' },
-  //   '50%': { transform: 'scale(1.1) rotate(-8deg)' },
-  //   '60%': { transform: 'scale(1.1) rotate(8deg)' },
-  //   '70%': { transform: 'scale(1.1) rotate(-8deg)' },
-  //   '80%': { transform: 'scale(1.05) rotate(8deg)' },
-  //   '90%': { transform: 'scale(1.02) rotate(0deg)' },
-  //   '100%': { transform: 'scale(1) rotate(0deg)' },
-  // }; // TODO: implement later as part of animation
+  const getStrongHoverColor = (variant: string) => {
+    if (
+      theme.themeMode === 'deuteranopia' ||
+      theme.themeMode === 'protanopia'
+    ) {
+      if (variant === 'error') return theme.semanticColors.errorText;
+      // For navigation/primary, use themePrimary
+      return theme.palette.themePrimary;
+    }
+    return getColorFromVariant(variant);
+  };
 
   const buttonStyles: IButtonStyles = {
     root: {
@@ -204,17 +262,32 @@ export const FluentButton: React.FC<ButtonProps> = ({
       border: getBorderStyle(),
       transition: 'all 0.2s ease-in-out',
       fontFamily: theme.typography.fonts.medium.fontFamily,
+      boxShadow: getShadow(),
+      width: fullWidth ? '100%' : 'auto',
       fontSize: getFontSize(),
       transform: getTransform(),
       padding: getPadding(),
-      animation: nudged ? 'nudgeInKeyframes 0.5s ease-in-out' : 'none',
+      animation:
+        nudged && !removeNudge ? 'nudgeInKeyframes 0.5s ease-in-out' : 'none',
       textTransform: 'lowercase',
       selectors: {
-        ':hover': {
-          backgroundColor: getLighterColor(variant),
-          color: theme.palette.black,
-          border: `1px solid ${getLighterColor(variant)}`,
-        },
+        ':hover': isDisabled
+          ? { cursor: 'not-allowed' }
+          : isOutlined
+            ? {
+                backgroundColor: getStrongHoverColor(variant),
+                color: theme.palette.white,
+                border: `1px solid ${getStrongHoverColor(variant)}`,
+                animation: 'none',
+              }
+            : {
+                backgroundColor: getLighterColor(variant),
+                color: theme.isInverted
+                  ? theme.palette.black
+                  : theme.palette.white,
+                border: `1px solid ${getLighterColor(variant)}`,
+                animation: 'none',
+              },
         ':active': {
           backgroundColor:
             theme.themeMode === 'high-contrast'
@@ -233,20 +306,35 @@ export const FluentButton: React.FC<ButtonProps> = ({
           backgroundColor: getBackgroundColor(),
           border: getBorderStyle(),
           selectors: {
-            ':hover': {
-              backgroundColor: `${getLighterColor(variant)} !important`,
-              color: `${theme.palette.black} !important`,
-              border: `1px solid ${getLighterColor(variant)} !important`,
-            },
+            ':hover': isOutlined
+              ? {
+                  backgroundColor: getStrongHoverColor(variant),
+                  color: theme.palette.white,
+                  border: `1px solid ${getStrongHoverColor(variant)}`,
+                }
+              : {
+                  backgroundColor: `${getLighterColor(variant)} !important`,
+                  color: `${theme.palette.white} !important`,
+                  border: `1px solid ${getLighterColor(variant)} !important`,
+                },
           },
         },
         '&.ms-Button': {
           selectors: {
-            ':hover': {
-              backgroundColor: `${getLighterColor(variant)} !important`,
-              color: `${theme.palette.black} !important`,
-              border: `1px solid ${getLighterColor(variant)} !important`,
-            },
+            ':hover': isOutlined
+              ? {
+                  backgroundColor: getColorFromVariant(variant),
+                  color:
+                    variant === 'warning'
+                      ? theme.palette.black
+                      : theme.palette.white,
+                  border: `1px solid ${getColorFromVariant(variant)}`,
+                }
+              : {
+                  backgroundColor: `${getLighterColor(variant)} !important`,
+                  color: `${theme.palette.white} !important`,
+                  border: `1px solid ${getLighterColor(variant)} !important`,
+                },
           },
         },
       },
@@ -255,9 +343,22 @@ export const FluentButton: React.FC<ButtonProps> = ({
       fontWeight: theme.typography.fontWeights.regular as 400,
       fontSize: 'inherit',
       color: 'inherit',
+      display: 'flex',
+      alignItems: 'center',
+      gap: '8px',
     },
     icon: {
       color: 'inherit',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontSize: 'inherit',
+    },
+    flexContainer: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '8px',
+      flexDirection: iconPosition === 'end' ? 'row-reverse' : 'row',
     },
   };
 
@@ -285,7 +386,10 @@ export const FluentButton: React.FC<ButtonProps> = ({
       className={className}
     >
       {iconPosition === 'start' && icon && (
-        <span className='ms-Button-icon'>
+        <span
+          className='ms-Button-icon'
+          style={{ width: '1em', height: '1em' }}
+        >
           <i
             className={`ms-Icon ms-Icon--${typeof icon === 'string' ? icon : (icon as IIconProps).iconName}`}
           />
@@ -296,6 +400,7 @@ export const FluentButton: React.FC<ButtonProps> = ({
         <span className='ms-Button-icon'>
           <i
             className={`ms-Icon ms-Icon--${typeof icon === 'string' ? icon : (icon as IIconProps).iconName}`}
+            style={{ width: '1em', height: '1em' }}
           />
         </span>
       )}

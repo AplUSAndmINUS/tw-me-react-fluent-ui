@@ -1,22 +1,60 @@
 import React from 'react';
-import { ProgressIndicator } from '@fluentui/react';
+import { ProgressIndicator, IProgressIndicatorStyles } from '@fluentui/react';
 
+import { useAppTheme } from '../../hooks/useAppTheme';
 interface ProgressBarProps {
+  autoCenter?: boolean;
   label: string;
-  description: string;
+  description?: string;
   manualCompleteRate?: number;
   intervalDelay?: number;
   intervalIncrement?: number;
 }
 
 export const ProgressBar: React.FC<ProgressBarProps> = ({
+  autoCenter = true,
   label,
-  description,
+  description = '',
   manualCompleteRate,
   intervalDelay = 1000,
   intervalIncrement = 1,
 }) => {
   const [completeRate, setCompleteRate] = React.useState(0);
+  const { theme } = useAppTheme();
+
+  const customStyles: Partial<IProgressIndicatorStyles> = {
+    root: {
+      width: 'auto',
+      fontFamily: theme.typography.fonts.h4.fontFamily,
+      fontSize: theme.typography.fonts.h4.fontSize,
+      padding: theme.spacing.l,
+    },
+    progressBar: {
+      background: theme.palette.themePrimary,
+      height: 6,
+      borderRadius: 3,
+    },
+    itemProgress: {
+      borderRadius: 3,
+    },
+    itemName: {
+      fontSize: theme.typography.fonts.h4.fontSize,
+      fontFamily: theme.typography.fonts.h4.fontFamily,
+      padding: theme.spacing.s1,
+    },
+  };
+
+  const divStyles = {
+    root: {
+      ...(autoCenter && {
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: '100%',
+      }),
+    },
+  };
+
   React.useEffect(() => {
     if (manualCompleteRate) {
       setCompleteRate(intervalIncrement * manualCompleteRate);
@@ -29,11 +67,14 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   }, [completeRate, manualCompleteRate, intervalDelay, intervalIncrement]);
 
   return (
-    <ProgressIndicator
-      label={label}
-      description={description}
-      percentComplete={completeRate}
-    />
+    <div style={divStyles.root}>
+      <ProgressIndicator
+        label={label}
+        description={description}
+        percentComplete={completeRate}
+        styles={customStyles}
+      />
+    </div>
   );
 };
 

@@ -26,6 +26,7 @@ export const useLayoutConfig = (
   theme: IExtendedTheme,
   layoutPreference: 'left-handed' | 'right-handed'
 ): LayoutConfig => {
+  const isLeftHanded = layoutPreference === 'left-handed';
   const defaultColumns = useMemo(() => {
     if (isHomePage) {
       switch (orientation) {
@@ -33,23 +34,34 @@ export const useLayoutConfig = (
           return { left: 12, right: 12 };
         case 'square':
           return {
-            left: backgroundImage === 'one' ? 7 : 5,
-            right: backgroundImage === 'one' ? 5 : 7,
+            left: 6,
+            right: 6,
           };
         case 'tablet-portrait':
-          return {
-            left: backgroundImage === 'one' ? 9 : 3,
-            right: backgroundImage === 'one' ? 3 : 9,
-          };
+          return isLeftHanded
+            ? {
+                left: backgroundImage === 'one' ? 2 : 10,
+                right: backgroundImage === 'one' ? 10 : 2,
+              }
+            : {
+                left: backgroundImage === 'one' ? 10 : 2,
+                right: backgroundImage === 'one' ? 2 : 10,
+              };
         case 'landscape':
         case 'large-portrait':
+          if (isLeftHanded) {
+            return {
+              left: 6,
+              right: 6,
+            };
+          }
           return {
             left: backgroundImage === 'one' ? 8 : 4,
             right: backgroundImage === 'one' ? 4 : 8,
           };
         case 'mobile-landscape':
           // Swap columns if in left-handed mode
-          if (layoutPreference === 'left-handed') {
+          if (isLeftHanded) {
             return {
               left: backgroundImage === 'one' ? 4 : 9,
               right: backgroundImage === 'one' ? 8 : 3,
@@ -70,24 +82,21 @@ export const useLayoutConfig = (
         return { left: 12, right: 12 };
       case 'square':
         return { left: 4, right: 8 };
+      case 'tablet-portrait':
+        return { left: 5, right: 7 };
       case 'large-portrait':
-        return { left: 3, right: 9 };
+        return { left: 4, right: 8 };
       case 'landscape':
         return {
-          left: isXLScreen ? 4 : 3,
-          right: isXLScreen ? 8 : 9,
+          left: 4,
+          right: 8,
         };
       case 'mobile-landscape':
-      case 'tablet-portrait':
-        // Swap columns if in left-handed mode for regular pages
-        // if (layoutPreference === 'left-handed') {
-        //   return { left: 8, right: 4 };
-        // }
         return { left: 4, right: 8 };
       default:
         return { left: 6, right: 6 };
     }
-  }, [orientation, backgroundImage, isHomePage, isXLScreen, layoutPreference]);
+  }, [orientation, backgroundImage, isHomePage, isLeftHanded]);
 
   const gridTemplateColumns = useMemo(() => {
     if (orientation === 'portrait') return '1fr';
@@ -98,6 +107,16 @@ export const useLayoutConfig = (
         return backgroundImage === 'one' ? '1fr 2fr' : '2fr 1fr';
       }
       return backgroundImage === 'one' ? '2fr 1fr' : '1fr 2fr';
+    }
+
+    // special handling for mobile landscape on non-home pages when in left-handed mode
+    // so the content is scrollable on the left side
+    if (
+      orientation === 'mobile-landscape' &&
+      !isHomePage &&
+      layoutPreference === 'left-handed'
+    ) {
+      return '1fr 2fr';
     }
 
     return `${defaultColumns.left}fr ${defaultColumns.right}fr`;
@@ -137,7 +156,15 @@ export const useLayoutConfig = (
         : theme.spacing.l,
     gridTemplateRows:
       orientation === 'portrait' && !isHomePage ? 'auto auto' : '1fr',
-    overflow: isHomePage && orientation === 'portrait' ? 'clip' : 'hidden',
+    overflow: isHomePage
+      ? orientation === 'portrait'
+        ? 'clip'
+        : orientation === 'mobile-landscape'
+          ? 'visible'
+          : 'clip'
+      : orientation === 'mobile-landscape'
+        ? 'hidden'
+        : 'clip',
     display: 'grid',
     placeItems:
       isHomePage && orientation === 'portrait' ? 'end center' : 'center',

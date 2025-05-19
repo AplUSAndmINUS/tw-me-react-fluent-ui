@@ -1,6 +1,6 @@
 import React from 'react';
 import { mergeStyles } from '@fluentui/react';
-import { useAppTheme } from '../../theme/ThemeProvider';
+import { useAppTheme } from '../../theme/hooks/useAppTheme';
 
 interface YouTubeLogoProps {
   isDarkMode?: boolean;

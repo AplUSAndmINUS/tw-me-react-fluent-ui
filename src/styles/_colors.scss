@@ -20,6 +20,7 @@ $blue-secondary-light: #557799; // Slightly lighter steel blue
 $blue-tertiary-light: #6b89a8; // Even lighter steel blue
 $success-light: #107c10; // Green for success
 $error-light: #a4262c; // Red for errors
+$error-lighter: #fde7e7; // Lighter red for errors
 $warning-light: #c19c00; // Gold for warnings
 $info-light: #445f7e; // Using primary color for info
 $text-primary-light: #323130; // Dark gray for text
@@ -36,7 +37,8 @@ $blue-tertiary-dark: #cad9f2; // Even lighter blue
 $blue-dark: #3f5fa1; // Darker steel blue
 $blue-darker-dark: #445f7e; // Much darker blue for better contrast
 $success-dark: #92c353; // Lighter green for dark theme
-$error-dark: #f1707b; // Lighter red for dark theme
+$error-dark: #be1914; // Lighter red for dark theme
+$error-darker: #a91b16; // Darker red for dark theme
 $warning-dark: #ffd335; // Brighter yellow for dark theme
 $info-dark: #a5c0e1; // Using primary color for info
 $text-primary-dark: #ffffff; // White for primary text
@@ -96,7 +98,8 @@ $protanopia-neutral-tertiary-alt: #c8c8c8;
 $protanopia-neutral-quaternary: #0e8c77;
 $protanopia-neutral-quaternary-alt: #1b5e20;
 $protanopia-accent: #0078d4;
-$protanopia-error: #0e8c77;
+$protanopia-error: #e81123; // Strong red for error
+$protanopia-error-bg: #fde7e7; // Light red for background
 $protanopia-success: #1b5e20;
 $protanopia-warning: #ffb900;
 $protanopia-link: #0078d4;
@@ -118,7 +121,8 @@ $deuteranopia-neutral-tertiary-alt: #c8c8c8;
 $deuteranopia-neutral-quaternary: #ffb900;
 $deuteranopia-neutral-quaternary-alt: #4894fe;
 $deuteranopia-accent: #4894fe;
-$deuteranopia-error: #e81123;
+$deuteranopia-error: #e81123; // Strong red for error
+$deuteranopia-error-bg: #fde7e7; // Light red for background
 $deuteranopia-success: #4894fe;
 $deuteranopia-warning: #ffb900;
 $deuteranopia-link: #0063b1;
@@ -297,21 +301,23 @@ $hc-warning: #ffff00;
 $hc-link: #0000ff;
 $hc-link-hover: #00ffff;
 
-$protanopia-error: #00aa00;
-$protanopia-success: #00ffff;
-$protanopia-warning: #ffaa00;
+$protanopia-error: #e81123; // Strong red for error
+$protanopia-error-bg: #fde7e7; // Light red for background
+$protanopia-success: #1b5e20;
+$protanopia-warning: #ffb900;
 $protanopia-link: #0044ff;
 $protanopia-link-hover: #00ffff;
 
-$deuteranopia-error: #ff0000;
-$deuteranopia-success: #00ffff;
-$deuteranopia-warning: #ff00ff;
+$deuteranopia-error: #e81123; // Strong red for error
+$deuteranopia-error-bg: #fde7e7; // Light red for background
+$deuteranopia-success: #4894fe;
+$deuteranopia-warning: #ffb900;
 $deuteranopia-link: #0000ff;
 $deuteranopia-link-hover: #00ffff;
 
-$tritanopia-error: #ff0000;
-$tritanopia-success: #00ff00;
-$tritanopia-warning: #ffff00;
+$tritanopia-error: #ff8c00;
+$tritanopia-success: #107c10;
+$tritanopia-warning: #ff8c00;
 $tritanopia-link: #ff00ff;
 $tritanopia-link-hover: #ff0000;
 
@@ -572,3 +578,35 @@ $gradient-modal-grayscale: radial-gradient(
   --link: #{$grayscale-link};
   --link-hover: #{$grayscale-link-hover};
 }
+
+// Grayscale Dark Theme Colors
+$grayscale-dark-primary: #bfbfbf;
+$grayscale-dark-secondary: #a6a6a6;
+$grayscale-dark-tertiary: #808080;
+$grayscale-dark-light: #1a1a1a;
+$grayscale-dark-dark: #e0e0e0;
+$grayscale-dark-darker: #f0f0f0;
+$grayscale-dark-lighter: #333333;
+$grayscale-dark-lighter-alt: #000000;
+$grayscale-dark-neutral-primary: #ffffff;
+$grayscale-dark-neutral-secondary: #bfbfbf;
+$grayscale-dark-neutral-tertiary: #666666;
+$grayscale-dark-neutral-tertiary-alt: #404040;
+$grayscale-dark-neutral-quaternary: #262626;
+$grayscale-dark-neutral-quaternary-alt: #1a1a1a;
+$grayscale-dark-accent: #bfbfbf;
+$grayscale-dark-black: #ffffff;
+$grayscale-dark-white: #000000;
+
+// Grayscale Dark Semantic Colors
+$grayscale-dark-body-text: #ffffff;
+$grayscale-dark-body-background: #1a1a1a;
+$grayscale-dark-error-text: #bbbbbb;
+$grayscale-dark-error-background: #222222;
+$grayscale-dark-success-text: #f0f0f0;
+$grayscale-dark-success-background: #262626;
+$grayscale-dark-message-text: #bfbfbf;
+$grayscale-dark-warning-text: #bfbfbf;
+$grayscale-dark-warning-background: #222222;
+$grayscale-dark-link: #bfbfbf;
+$grayscale-dark-link-hover: #f0f0f0;

@@ -53,7 +53,7 @@ export const FontScaleProvider: React.FC<FontScaleProviderProps> = ({
     };
   }, [preferences]);
 
-  return <>{children}</>;
+  return <div>{children}</div>;
 };
 
 export default FontScaleProvider;

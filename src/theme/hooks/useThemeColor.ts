@@ -1,4 +1,4 @@
-import { useAppTheme } from '../ThemeProvider';
+import { useAppTheme } from './useAppTheme';
 
 export const useThemeColor = () => {
   const { theme } = useAppTheme();

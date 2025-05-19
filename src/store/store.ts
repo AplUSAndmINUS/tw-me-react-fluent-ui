@@ -1,15 +1,17 @@
+
+// Store specs
+import { useApiStore } from './store-specs/apiStore';
 import { useContentStore } from './store-specs/contentStore';
-import { useNavigationStore } from './store-specs/navigationStore';
 import { useUserPreferencesStore } from './store-specs/userPreferencesStore';
 
 export const useStore = () => {
+  const api = useApiStore();
   const content = useContentStore();
-  const navigation = useNavigationStore();
   const userPreferences = useUserPreferencesStore();
 
   return {
+    ...api,
     ...content,
-    ...navigation,
     ...userPreferences,
   };
 };

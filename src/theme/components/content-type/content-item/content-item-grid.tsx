@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { useAppTheme } from '../../../ThemeProvider';
+import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
 
 interface ContentItem {
@@ -54,21 +54,15 @@ export const SmallContentGridItem: React.FC<SmallContentGridItemProps> = ({
   title,
   description,
 }) => {
-  const { fluentTheme } = useAppTheme();
+  const { theme } = useAppTheme();
   const isMobile = useIsMobile();
-
-  const itemStyles: React.CSSProperties = {
-    display: 'flex',
-    textDecoration: 'none',
-    color: 'inherit',
-  };
 
   const imageContainerStyles: React.CSSProperties = {
     position: 'relative',
     width: !isMobile ? '140px' : '125px',
     height: !isMobile ? '85px' : '60px',
-    marginLeft: fluentTheme.spacing.s1,
-    marginRight: fluentTheme.spacing.s2,
+    marginLeft: theme.spacing.s1,
+    marginRight: theme.spacing.s2,
     flexShrink: !isMobile ? 0 : 1,
   };
 
@@ -90,7 +84,7 @@ export const SmallContentGridItem: React.FC<SmallContentGridItemProps> = ({
       {isLoading ? (
         <div>Loading...</div> // Replace with your loading component
       ) : (
-        <>
+        <div>
           <div style={imageContainerStyles}>
             <img
               src={imgPostUrl || 'https://via.placeholder.com/640x480'}
@@ -102,7 +96,7 @@ export const SmallContentGridItem: React.FC<SmallContentGridItemProps> = ({
             <h4
               style={{
                 margin: 0,
-                textTransform: fluentTheme.typography.fonts.h4
+                textTransform: theme.typography.fonts.h4
                   .textTransform as React.CSSProperties['textTransform'],
               }}
             >
@@ -111,14 +105,14 @@ export const SmallContentGridItem: React.FC<SmallContentGridItemProps> = ({
             <h5
               style={{
                 margin: 0,
-                textTransform: fluentTheme.typography.fonts.h5
+                textTransform: theme.typography.fonts.h5
                   .textTransform as React.CSSProperties['textTransform'],
               }}
             >
               {description.slice(0, 50)}...
             </h5>
           </div>
-        </>
+        </div>
       )}
     </div>
   );
@@ -134,7 +128,7 @@ export const LargeContentGridItem: React.FC<LargeContentGridItemProps> = ({
   title,
   description,
 }) => {
-  const { fluentTheme } = useAppTheme();
+  const { theme } = useAppTheme();
   const isMobile = useIsMobile();
 
   const itemStyles: React.CSSProperties = {
@@ -149,7 +143,7 @@ export const LargeContentGridItem: React.FC<LargeContentGridItemProps> = ({
     position: 'relative',
     width: isMobile ? '125px' : '175px',
     height: isMobile ? '85px' : '110px',
-    marginRight: fluentTheme.spacing.s2,
+    marginRight: theme.spacing.s2,
     flexShrink: 0,
   };
 
@@ -168,14 +162,14 @@ export const LargeContentGridItem: React.FC<LargeContentGridItemProps> = ({
 
   const titleStyles: React.CSSProperties = {
     margin: 0,
-    paddingBottom: isMobile ? fluentTheme.spacing.s1 : 0,
-    textTransform: fluentTheme.typography.fonts.h4
+    paddingBottom: isMobile ? theme.spacing.s1 : 0,
+    textTransform: theme.typography.fonts.h4
       .textTransform as React.CSSProperties['textTransform'],
   };
 
   const dateStyles: React.CSSProperties = {
     marginBottom: '0.75rem',
-    textTransform: fluentTheme.typography.fonts.h5
+    textTransform: theme.typography.fonts.h5
       .textTransform as React.CSSProperties['textTransform'],
   };
 
@@ -229,7 +223,7 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
   date,
   title,
 }) => {
-  const { fluentTheme } = useAppTheme();
+  const { theme } = useAppTheme();
 
   const itemStyles: React.CSSProperties = {
     borderRadius: 0,
@@ -240,7 +234,7 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
     position: 'relative',
     width: '100%',
     height: '150px',
-    padding: fluentTheme.spacing.s2,
+    padding: theme.spacing.s2,
   };
 
   const imageStyles: React.CSSProperties = {
@@ -257,16 +251,16 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
   };
 
   const titleStyles: React.CSSProperties = {
-    marginTop: fluentTheme.spacing.s2,
+    marginTop: theme.spacing.s2,
     fontSize: '1.25rem',
-    textTransform: fluentTheme.typography.fonts.h4
+    textTransform: theme.typography.fonts.h4
       .textTransform as React.CSSProperties['textTransform'],
     textAlign: 'center',
   };
 
   const dateStyles: React.CSSProperties = {
     fontSize: '1rem',
-    textTransform: fluentTheme.typography.fonts.h5
+    textTransform: theme.typography.fonts.h5
       .textTransform as React.CSSProperties['textTransform'],
     textAlign: 'center',
   };
@@ -297,7 +291,6 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
     </div>
   );
 };
-
 
 export const ContentItemGrid: React.FC<{
   posts: ContentItem[];
