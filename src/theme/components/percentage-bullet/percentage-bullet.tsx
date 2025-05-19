@@ -2,6 +2,7 @@ import React from 'react';
 import { Stack, Text, mergeStyles } from '@fluentui/react';
 
 import { useAppTheme } from '../../hooks/useAppTheme';
+import { get } from 'http';
 
 interface PercentageBulletProps {
   isMobile?: boolean;
@@ -20,9 +21,8 @@ export const PercentageBullet: React.FC<PercentageBulletProps> = ({
   const circumference = 2 * Math.PI * 46;
 
   const getCircleColor = () => {
-    if (percentage < 50) return theme.semanticColors.errorIcon;
-    if (percentage >= 50 && percentage < 80)
-      return theme.semanticColors.warningIcon;
+    if (percentage < 50) return theme.palette.red;
+    if (percentage >= 50 && percentage < 80) return theme.palette.yellow;
     return theme.palette.themePrimary;
   };
 
@@ -56,11 +56,15 @@ export const PercentageBullet: React.FC<PercentageBulletProps> = ({
     margin: '0',
     padding: '0.25rem',
     color:
-      theme.themeMode === 'dark' ||
-      theme.themeMode === 'grayscale-dark' ||
-      theme.themeMode === 'high-contrast'
-        ? theme.palette.white
-        : theme.palette.themePrimary,
+      percentage < 50
+        ? theme.palette.red
+        : percentage >= 50 && percentage < 80
+          ? theme.palette.yellow
+          : theme.themeMode === 'dark' ||
+              theme.themeMode === 'grayscale-dark' ||
+              theme.themeMode === 'high-contrast'
+            ? theme.palette.white
+            : getCircleColor(),
     fontWeight: 600,
     fontVariationSettings: 'wght 600,wdth 300,slnt 0',
     fontFamily: theme.fonts.medium.fontFamily,
