@@ -16,6 +16,9 @@ interface ContainerProps {
   position?: React.CSSProperties['position'];
   boxSizing?: string;
   gap?: string;
+  gridRow?: string;
+  gridColumn?: string;
+  gridArea?: string;
   gridTemplateColumns?: string;
   gridTemplateRows?: string;
   gridTemplateAreas?: string;
@@ -67,6 +70,9 @@ export const Container: React.FC<ContainerProps> = ({
   position,
   boxSizing,
   gap,
+  gridRow,
+  gridColumn,
+  gridArea,
   gridTemplateColumns,
   gridTemplateRows,
   gridTemplateAreas,
@@ -145,6 +151,9 @@ export const Container: React.FC<ContainerProps> = ({
     marginLeft,
     marginRight,
     gap,
+    gridRow,
+    gridColumn,
+    gridArea,
     gridTemplateColumns,
     gridTemplateRows,
     gridTemplateAreas,
