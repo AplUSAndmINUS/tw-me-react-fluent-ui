@@ -22,7 +22,7 @@ const H2Title = ({ name }: { name: string }) => {
       textAlign='left'
       color={theme.palette.themePrimary}
       margin='1rem 0'
-      fontSize={theme.typography.fontSizes.clamp7}
+      fontSize={theme.typography.fontSizes.clamp6}
       fontVariationSettings='wght 400,wdth 300,slnt 0'
       textTransform='lowercase'
       fontWeight={100}
@@ -124,7 +124,7 @@ export const PercentageCircles: React.FC<PercentageCirclesProps> = ({
           gap: theme.spacing.s,
           padding: theme.spacing.l,
           gridTemplateColumns: isMobile
-            ? '1fr'
+            ? '1fr 1fr'
             : 'repeat(auto-fit, minmax(200px, 1fr))',
           gridAutoRows: 'min-content', // Ensure rows only take up necessary space
           alignItems: 'start', // Align items to the start
