@@ -1,168 +1,361 @@
-import React from 'react';
+// import React from 'react';
+// import { useNavigate } from 'react-router-dom';
 
-import { useAppTheme } from '../../theme/ThemeProvider';
-import { FluentButton } from '../../theme/components/button/button';
+// // Theme
+// import { Container } from '../../theme/layouts/Container';
+// import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
+// import FluentStepper from '../../theme/components/stepper/stepper';
+
+// // Store
+// import { useUserPreferencesStore } from '../../store/store-specs/userPreferencesStore';
+
+// // Views
+// import OnboardingAnimation from './onboarding-animation/onboarding-animation';
+// import OnboardingWelcome from './views/onboarding-welcome';
+// import SkipView from './views/onboarding-skip';
+
+// // Styles & Hooks
+// import './onboarding.module.scss';
+// import { useFadeInOutView, ViewType } from './hooks/useFadeInOutView';
+// import { ROUTE_PATHS } from '@/routing/route-helpers';
+
+// console.log('Onboarding render');
+import React from 'react';
+import {
+  useLocation,
+  useNavigate,
+  Routes,
+  Route,
+  Navigate,
+} from 'react-router-dom';
+
+// Theme & Components
 import { Container } from '../../theme/layouts/Container';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
-import FluentStepper from '../../theme/components/stepper/stepper';
-import { Typography } from '../../theme/components/typography/typography';
-import { IExtendedTheme } from '../../theme/theme';
+import StepperWithArrows from '../../theme/components/stepper/stepper';
 
-import OnboardingAnimation from './onboarding-animation/onboarding-animation';
+// Routing
+import { ROUTES } from '../../routing/constants';
 
-const handleShowView = (view: string) => {
-  switch (view) {
-    case 'animation':
-      return <OnboardingAnimation />;
-    case 'screenOne':
-      return (theme: IExtendedTheme) => (
-        <OnboardingContentScreenOne theme={theme} />
-      );
-    case 'screenTwo':
-      return (theme: IExtendedTheme) => (
-        <OnboardingContentScreenTwo theme={theme} />
-      );
-    case 'screenThree':
-      return (theme: IExtendedTheme) => (
-        <OnboardingContentScreenThree theme={theme} />
-      );
-    case 'screenFour':
-      return (theme: IExtendedTheme) => (
-        <OnboardingContentScreenFour theme={theme} />
-      );
-    case 'screenFive':
-      return (theme: IExtendedTheme) => (
-        <OnboardingContentScreenFive theme={theme} />
-      );
-    default:
-      return () => null;
-  }
-};
+// Hooks
+import { useDeviceType } from '../../theme/hooks/useMediaQuery';
+import { useFadeInOut } from '../../theme/hooks/useFadeInOut';
 
-export const OnboardingContentScreenOne = ({
-  theme,
-}: {
-  theme: IExtendedTheme;
-}) => {
-  return (
-    <Container display='flex' flexDirection='column' alignItems='center'>
-      <Typography
-        variant='h1'
-        textAlign='center'
-        fontSize='clamp(4rem, 4cqi, 6rem)'
-        color={
-          theme.isInverted ? theme.palette.white : theme.palette.themePrimary
-        }
-        textShadow={theme.typography.fonts.h1.textShadow}
-        marginBottom='clamp(0.5rem, 1cqi, 1rem)'
-      >
-        welcome in!
-      </Typography>
-      <Typography
-        variant='h3'
-        textAlign='center'
-        fontWeight='200'
-        fontVariationSettings='"wght" 300, "wdth" 200, "slnt" 0'
-        fontSize='clamp(1.5rem, 3cqi, 3.5rem)'
-        color={theme.palette.neutralPrimary}
-        marginBottom='clamp(1rem, 2cqi, 2rem)'
-      >
-        I'm glad you're here :)
-      </Typography>
-      <FluentButton size='large' variant='primary'>
-        Start
-      </FluentButton>
-    </Container>
-  );
-};
+// Views
+import OnboardingWelcome from './views/onboarding-welcome';
+import OnboardingName from './views/onboarding-name';
+import OnboardingLayout from './views/onboarding-layout';
+import OnboardingFontSize from './views/onboarding-fontsize';
+import OnboardingTheme from './views/onboarding-theme';
+import OnboardingAccessibility from './views/onboarding-accessibility';
+import OnboardingComplete from './views/onboarding-complete';
+import OnboardingSkip from './views/onboarding-skip';
 
-const OnboardingContentScreenTwo = ({ theme }: { theme: IExtendedTheme }) => {
-  return <div>Screen Two</div>;
-};
+// Styles
+import styles from './onboarding.module.scss';
 
-const OnboardingContentScreenThree = ({ theme }: { theme: IExtendedTheme }) => {
-  return <div>Screen Three</div>;
-};
+const onboardingPath =
+  '/' + ROUTES.find((route) => route.name === 'onboarding')?.path;
 
-const OnboardingContentScreenFour = ({ theme }: { theme: IExtendedTheme }) => {
-  return <div>Screen Four</div>;
-};
+const steps = [
+  {
+    label: 'Welcome',
+    path: ROUTES.find((route) => route.name === 'onboarding-welcome')?.path,
+  },
+  {
+    label: 'First Name',
+    path: ROUTES.find((route) => route.name === 'onboarding-name')?.path,
+  },
+  {
+    label: 'Layout',
+    path: ROUTES.find((route) => route.name === 'onboarding-layout')?.path,
+  },
+  {
+    label: 'Font Size',
+    path: ROUTES.find((route) => route.name === 'onboarding-font-size')?.path,
+  },
+  {
+    label: 'Theme',
+    path: ROUTES.find((route) => route.name === 'onboarding-theme')?.path,
+  },
+  {
+    label: 'Accessibility',
+    path: ROUTES.find((route) => route.name === 'onboarding-accessibility')
+      ?.path,
+  },
+  {
+    label: 'Complete',
+    path: ROUTES.find((route) => route.name === 'onboarding-complete')?.path,
+  },
+];
 
-const OnboardingContentScreenFive = ({ theme }: { theme: IExtendedTheme }) => {
-  return <div>Screen Five</div>;
-};
+export default function Onboarding() {
+  console.log('[Onboarding] RENDER');
+  const location = useLocation();
+  const { style, displayedPath } = useFadeInOut(location.pathname, 800);
+  const { isMobile, isTablet, isMobileLandscape } = useDeviceType();
+  const navigate = useNavigate();
 
-export const Onboarding: React.FC = () => {
-  console.log('[Onboarding] MOUNT');
-  // const [view, setView] = React.useState('animation');
-  const view = 'animation'; // TODO: remove this and replace with line 97
-
-  // Track mount vs remount
-  const didMount = React.useRef(false);
   React.useEffect(() => {
-    if (didMount.current) {
-      console.warn('[Onboarding] REMOUNT!');
-    } else {
-      console.log('[Onboarding] didMount OK');
-      didMount.current = true;
+    console.log('[Onboarding] MOUNT');
+    console.log('onboardingPath', onboardingPath);
+    if (onboardingPath === '/onboarding') {
+      navigate('/onboarding/welcome');
     }
-  }, []);
+    return () => console.log('[Onboarding] UNMOUNT');
+  }, [navigate]);
 
-  console.log('[Onboarding] render, view:', view);
+  const normalize = (path: string) => path.replace(/\/+$/, '').split('?')[0];
+  const currentStep = steps.findIndex(
+    (step) => normalize(location.pathname) === normalize(step?.path ?? '')
+  );
 
-  React.useEffect(() => {
-    console.log('[Onboarding] view changed:', view);
-  }, [view]);
-
-  const { theme } = useAppTheme();
-
-  const viewComponent = handleShowView(view);
-  const renderedView =
-    typeof viewComponent === 'function' ? viewComponent(theme) : viewComponent;
+  console.log('location.pathname:', location.pathname);
+  steps.forEach((step, idx) => {
+    console.log(`step[${idx}].path:`, step.path);
+  });
 
   return (
     <ViewportGrid
       fullscreen
-      placeItemsLeft='normal' // brings content to the center of the screen
+      placeItemsLeft='normal'
       leftChildren={
-        <React.Fragment>
-          {view !== 'animation' && (
-            <FluentStepper
-              steps={[
-                {
-                  label: 'Screen One',
-                  description: 'Screen One',
-                  completed: false,
-                },
-                {
-                  label: 'Screen Two',
-                  description: 'Screen Two',
-                  completed: false,
-                },
-                {
-                  label: 'Screen Three',
-                  description: 'Screen Three',
-                  completed: false,
-                },
-                {
-                  label: 'Screen Four',
-                  description: 'Screen Four',
-                  completed: false,
-                },
-                {
-                  label: 'Screen Five',
-                  description: 'Screen Five',
-                  completed: false,
-                },
-              ]}
-            />
-          )}
-          {renderedView}
-        </React.Fragment>
+        <>
+          {/* Place the stepper outside of the container on mobile or tablet so it doesn't bounce */}
+          {(isMobile || isTablet || isMobileLandscape) &&
+            location.pathname !== '/onboarding/welcome' &&
+            location.pathname !== '/onboarding/skip' && (
+              <div
+                style={{
+                  width: '100%',
+                  overflowX: 'auto',
+                  WebkitOverflowScrolling: 'touch',
+                  marginBottom: '2rem',
+                }}
+              >
+                <StepperWithArrows
+                  steps={steps.map((step, idx) => ({
+                    label: step.label,
+                    description: step.label,
+                    completed: currentStep > idx,
+                    currentStep: currentStep === idx,
+                  }))}
+                />
+              </div>
+            )}
+          <Container
+            display='grid'
+            gridTemplateColumns='1fr'
+            gap='1rem'
+            flexDirection='column'
+            alignItems='center'
+            justifyContent='center'
+            alignContent={
+              location.pathname === '/onboarding/welcome' ||
+              location.pathname === '/onboarding/skip'
+                ? 'center'
+                : 'normal'
+            }
+            height='100%'
+            width='100%'
+            maxWidth='100vw'
+            boxSizing='border-box'
+          >
+            {!isMobile &&
+              !isTablet &&
+              !isMobileLandscape &&
+              location.pathname !== '/onboarding/welcome' &&
+              location.pathname !== '/onboarding/skip' && (
+                <div
+                  style={{
+                    width: '100%',
+                    overflowX: 'auto',
+                    WebkitOverflowScrolling: 'touch',
+                    marginBottom: '1rem',
+                  }}
+                >
+                  <StepperWithArrows
+                    steps={steps.map((step, idx) => ({
+                      label: step.label,
+                      description: step.label,
+                      completed: currentStep > idx,
+                      currentStep: currentStep === idx,
+                    }))}
+                  />
+                </div>
+              )}
+            {location.pathname !== '/onboarding' && (
+              <div
+                key={displayedPath}
+                style={style}
+                className={
+                  location.pathname === '/onboarding/welcome' ||
+                  location.pathname === '/onboarding/skip'
+                    ? styles.onboardingContainer
+                    : undefined
+                }
+              >
+                <Routes location={{ ...location, pathname: displayedPath }}>
+                  <Route
+                    path='/onboarding'
+                    element={<Navigate to='/onboarding/welcome' />}
+                  />
+                  <Route path='welcome' element={<OnboardingWelcome />} />
+                  <Route path='name' element={<OnboardingName />} />
+                  <Route path='layout' element={<OnboardingLayout />} />
+                  <Route path='font-size' element={<OnboardingFontSize />} />
+                  <Route path='theme' element={<OnboardingTheme />} />
+                  <Route
+                    path='accessibility'
+                    element={<OnboardingAccessibility />}
+                  />
+                  <Route path='complete' element={<OnboardingComplete />} />
+                  <Route path='skip' element={<OnboardingSkip />} />
+                </Routes>
+              </div>
+            )}
+          </Container>
+        </>
       }
       rightChildren={null}
     />
   );
-};
+}
 
-export default Onboarding;
+// export const Onboarding: React.FC = () => {
+//   const { onboardingDoneOrSkipped } = useUserPreferencesStore(
+//     (state) => state.preferences
+//   );
+//   const navigate = useNavigate();
+//   const { setOnboardingDoneOrSkipped } = useUserPreferencesStore();
+
+//   const { currentView, isFading, renderedView, setCurrentView } =
+//     useFadeInOutView(
+//       ['welcome', 'start', 'welcome-done'],
+//       (doneOrSkipped: boolean) => {
+//         setOnboardingDoneOrSkipped(doneOrSkipped);
+//       },
+//       (view: string) => {
+//         setCurrentView(view as ViewType);
+//       },
+//       'welcome'
+//     );
+
+//   const handleSkipOnboarding = React.useCallback(() => {
+//     setOnboardingDoneOrSkipped(true);
+//     navigate(ROUTE_PATHS.onboardingSkip);
+//   }, [setOnboardingDoneOrSkipped, navigate]);
+
+//   React.useEffect(() => {
+//     if (onboardingDoneOrSkipped) {
+//       handleSkipOnboarding();
+//     }
+//   }, [onboardingDoneOrSkipped, handleSkipOnboarding]);
+
+//   const getCurrentStep = () => {
+//     switch (currentView) {
+//       case 'welcome':
+//       case 'start':
+//       case 'welcome-done':
+//         return 0;
+//       case 'name':
+//         return 1;
+//       case 'layout':
+//         return 2;
+//       case 'fontSize':
+//         return 3;
+//       case 'theme':
+//         return 4;
+//       case 'accessibility':
+//         return 5;
+//       case 'complete':
+//         return 6;
+//       default:
+//         return 0;
+//     }
+//   };
+
+//   return (
+//     <ViewportGrid
+//       fullscreen
+//       placeItemsLeft='normal'
+//       leftChildren={
+//         <Container
+//           display='grid'
+//           gridTemplateColumns='1fr'
+//           gap='clamp(1rem, 2cqi, 2rem)'
+//           flexDirection='column'
+//           alignItems='center'
+//           justifyContent='center'
+//           height='100%'
+//           maxWidth='clamp(60rem, 90vw, 70rem)'
+//           style={{
+//             opacity: isFading ? 0 : 1,
+//             transition: 'opacity 0.7s',
+//           }}
+//         >
+//           {currentView === ('animation' as ViewType) ? (
+//             <OnboardingAnimation />
+//           ) : currentView === 'skip' ? (
+//             <SkipView />
+//           ) : ['welcome', 'start', 'welcome-done'].includes(currentView) ? (
+//             <OnboardingWelcome />
+//           ) : (
+//             <>
+//               <FluentStepper
+//                 steps={[
+//                   {
+//                     label: 'Welcome',
+//                     description: 'Welcome',
+//                     completed: getCurrentStep() > 0,
+//                     currentStep: getCurrentStep() === 0,
+//                   },
+//                   {
+//                     label: 'First Name',
+//                     description: 'First Name',
+//                     completed: getCurrentStep() > 1,
+//                     currentStep: getCurrentStep() === 1,
+//                   },
+//                   {
+//                     label: 'Layout',
+//                     description: 'Layout',
+//                     completed: getCurrentStep() > 2,
+//                     currentStep: getCurrentStep() === 2,
+//                   },
+//                   {
+//                     label: 'Font Size',
+//                     description: 'Font Size',
+//                     completed: getCurrentStep() > 3,
+//                     currentStep: getCurrentStep() === 3,
+//                   },
+//                   {
+//                     label: 'Theme',
+//                     description: 'Theme',
+//                     completed: getCurrentStep() > 4,
+//                     currentStep: getCurrentStep() === 4,
+//                   },
+//                   {
+//                     label: 'Accessibility',
+//                     description: 'Accessibility',
+//                     completed: getCurrentStep() > 5,
+//                     currentStep: getCurrentStep() === 5,
+//                   },
+//                   {
+//                     label: 'Complete',
+//                     description: 'Complete',
+//                     completed: getCurrentStep() > 5,
+//                     currentStep: getCurrentStep() === 6,
+//                   },
+//                 ]}
+//               />
+//               {renderedView}
+//             </>
+//           )}
+//         </Container>
+//       }
+//       rightChildren={null}
+//     />
+//   );
+// };
+
+// export default Onboarding;

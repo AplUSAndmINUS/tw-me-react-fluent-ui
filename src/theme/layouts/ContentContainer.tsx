@@ -1,5 +1,5 @@
 import React from 'react';
-import { useAppTheme } from '../ThemeProvider';
+import { useAppTheme } from '../hooks/useAppTheme';
 
 /**
  * ContentContainer is a general-purpose container for content wrapping and basic layout.
@@ -99,7 +99,6 @@ export const ContentContainer: React.FC<ContentContainerProps> = ({
   onMouseEnter,
   onMouseLeave,
 }) => {
-  const { theme } = useAppTheme();
 
   // Get size-based styles
   const getSizeStyles = (size?: ContainerSize): React.CSSProperties => {

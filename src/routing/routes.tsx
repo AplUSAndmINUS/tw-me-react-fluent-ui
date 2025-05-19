@@ -1,0 +1,169 @@
+import React from 'react';
+import { RouteObject, createBrowserRouter } from 'react-router-dom';
+import ProgressBar from '../theme/components/progress-bar/progress-bar';
+
+// Onboarding
+import Onboarding from '../pages/onboarding/onboarding';
+import OnboardingAnimation from '../pages/onboarding/onboarding-animation/onboarding-animation';
+import OnboardingWelcome from '../pages/onboarding/views/onboarding-welcome';
+import OnboardingName from '../pages/onboarding/views/onboarding-name';
+import OnboardingLayout from '../pages/onboarding/views/onboarding-layout';
+import OnboardingFontSize from '../pages/onboarding/views/onboarding-fontsize';
+import OnboardingTheme from '../pages/onboarding/views/onboarding-theme';
+import OnboardingAccessibility from '../pages/onboarding/views/onboarding-accessibility';
+import OnboardingComplete from '../pages/onboarding/views/onboarding-complete';
+import OnboardingSkip from '../pages/onboarding/views/onboarding-skip';
+
+// CSS Transition
+import InitialLayout from '../theme/layouts/InitialLayout';
+
+// Pages
+import Home from '../pages/home/home';
+import NotFound from '../pages/404/404';
+import ContactMe from '../pages/contact-me/contact-me';
+import Books from '../pages/books/books';
+import Events from '../pages/events/events';
+import GitHub from '../pages/github/github';
+import Music from '../pages/music/music';
+import Portfolio from '../pages/portfolio/portfolio';
+import ContentPost from '../pages/content-post/content-post';
+import AuthScreen from '../pages/auth-screen/auth-screen';
+
+// Lazy-load About and Blog
+const About = React.lazy(() => import('../pages/about/about'));
+const Blog = React.lazy(() => import('../pages/blog/blog'));
+
+const Loading = ({ children }: { children: React.ReactNode }) => (
+  <React.Suspense
+    fallback={<ProgressBar label='Loading...' description='Loading...' />}
+  >
+    {children}
+  </React.Suspense>
+);
+
+const routes: RouteObject[] = [
+  {
+    path: '/',
+    element: <InitialLayout />,
+    children: [
+      {
+        path: '',
+        element: <Home />,
+      },
+      {
+        path: 'about',
+        element: <Loading>{<About />}</Loading>,
+      },
+      {
+        path: 'blog',
+        element: <Loading>{<Blog />}</Loading>,
+        children: [
+          {
+            path: ':id',
+            element: <ContentPost />,
+          },
+        ],
+      },
+      {
+        path: 'contact-me',
+        element: <Loading>{<ContactMe />}</Loading>,
+      },
+      {
+        path: 'my-books',
+        element: <Loading>{<Books />}</Loading>,
+        children: [
+          {
+            path: ':id',
+            element: <ContentPost />,
+          },
+        ],
+      },
+      {
+        path: 'events',
+        element: <Loading>{<Events />}</Loading>,
+      },
+      {
+        path: 'github',
+        element: <Loading>{<GitHub />}</Loading>,
+        children: [
+          {
+            path: ':id',
+            element: <ContentPost />,
+          },
+        ],
+      },
+      {
+        path: 'music',
+        element: <Loading>{<Music />}</Loading>,
+        children: [
+          {
+            path: ':id',
+            element: <ContentPost />,
+          },
+        ],
+      },
+      {
+        path: 'portfolio',
+        element: <Loading>{<Portfolio />}</Loading>,
+        children: [
+          {
+            path: ':id',
+            element: <ContentPost />,
+          },
+        ],
+      },
+      {
+        path: 'onboarding',
+        element: <Onboarding />,
+        children: [
+          {
+            path: 'animation',
+            element: <OnboardingAnimation />,
+          },
+          {
+            path: 'welcome',
+            element: <OnboardingWelcome />,
+          },
+          {
+            path: 'name',
+            element: <OnboardingName />,
+          },
+          {
+            path: 'layout',
+            element: <OnboardingLayout />,
+          },
+          {
+            path: 'font-size',
+            element: <OnboardingFontSize />,
+          },
+          {
+            path: 'theme',
+            element: <OnboardingTheme />,
+          },
+          {
+            path: 'accessibility',
+            element: <OnboardingAccessibility />,
+          },
+          {
+            path: 'complete',
+            element: <OnboardingComplete />,
+          },
+          {
+            path: 'skip',
+            element: <OnboardingSkip />,
+          },
+        ],
+      },
+      {
+        path: '*',
+        element: <Loading>{<NotFound />}</Loading>,
+      },
+    ],
+  },
+  {
+    path: '/auth',
+    element: <AuthScreen />,
+  },
+];
+
+export const router = createBrowserRouter(routes);

@@ -60,12 +60,6 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
           ? { padding: '0 0 1rem 0' }
           : { padding: '0 0 2rem 0' };
     }
-    if (orientation === 'mobile-landscape') {
-      return {
-        paddingTop: 0,
-        paddingBottom: '2rem',
-      };
-    }
     return {};
   };
 
@@ -93,8 +87,12 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
           orientation === 'portrait'
             ? 'auto'
             : orientation === 'mobile-landscape'
-              ? 'max(400px, 60vh)'
-              : 'min(100vh, 850px)',
+              ? '95dvh'
+              : orientation === 'square'
+                ? 'min(100vh, 700px)'
+                : orientation === 'large-portrait'
+                  ? 'min(100vh, 1200px)'
+                  : 'min(100vh, 900px)',
         overflowY: hasCardImage
           ? 'clip'
           : orientation === 'portrait' ||

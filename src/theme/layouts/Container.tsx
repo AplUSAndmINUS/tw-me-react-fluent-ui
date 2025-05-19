@@ -2,37 +2,43 @@ import React from 'react';
 
 export type ContainerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 export type ContainerType = 'inline-size' | 'size' | 'normal';
-export type DisplayType = 'grid' | 'flex';
-export type FlexDirection = 'row' | 'column' | 'row-reverse' | 'column-reverse';
-export type AlignItems = 'start' | 'center' | 'end' | 'stretch';
-export type JustifyContent =
-  | 'start'
-  | 'center'
-  | 'end'
-  | 'stretch'
-  | 'space-between'
-  | 'space-around'
-  | 'space-evenly';
 
 interface ContainerProps {
   children: React.ReactNode;
   className?: string;
   size?: ContainerSize;
   type?: ContainerType;
-  display?: DisplayType;
-  flexDirection?: FlexDirection;
-  alignItems?: AlignItems;
-  justifyContent?: JustifyContent;
+  display?: React.CSSProperties['display'];
+  flexDirection?: React.CSSProperties['flexDirection'];
+  alignItems?: React.CSSProperties['alignItems'];
+  justifyContent?: React.CSSProperties['justifyContent'];
+  alignContent?: React.CSSProperties['alignContent'];
+  position?: React.CSSProperties['position'];
+  boxSizing?: string;
   gap?: string;
-  padding?: string;
+  gridRow?: string;
+  gridColumn?: string;
+  gridArea?: string;
+  gridTemplateColumns?: string;
+  gridTemplateRows?: string;
+  gridTemplateAreas?: string;
+  gridTemplate?: string;
   margin?: string;
+  marginTop?: string;
+  marginBottom?: string;
+  marginLeft?: string;
+  marginRight?: string;
+  padding?: string;
+  paddingLeft?: string;
+  paddingRight?: string;
+  paddingTop?: string;
+  paddingBottom?: string;
   width?: string | number;
   height?: string | number;
   minWidth?: string;
   maxWidth?: string;
   minHeight?: string;
   maxHeight?: string;
-  position?: React.CSSProperties['position'];
   top?: number | string;
   right?: number | string;
   bottom?: number | string;
@@ -59,17 +65,34 @@ export const Container: React.FC<ContainerProps> = ({
   display = 'block',
   flexDirection = 'row',
   alignItems = 'stretch',
+  alignContent = 'normal',
   justifyContent = 'start',
+  position,
+  boxSizing,
   gap,
+  gridRow,
+  gridColumn,
+  gridArea,
+  gridTemplateColumns,
+  gridTemplateRows,
+  gridTemplateAreas,
+  gridTemplate,
   padding,
+  paddingLeft,
+  paddingRight,
+  paddingTop,
+  paddingBottom,
   margin,
+  marginTop,
+  marginBottom,
+  marginLeft,
+  marginRight,
   width,
   height,
   minWidth,
   maxWidth,
   minHeight,
   maxHeight,
-  position,
   top,
   right,
   bottom,
@@ -82,7 +105,6 @@ export const Container: React.FC<ContainerProps> = ({
   onMouseEnter,
   onMouseLeave,
 }) => {
-
   // Get size-based styles
   const getSizeStyles = (size?: ContainerSize): React.CSSProperties => {
     if (!size) return {};
@@ -110,15 +132,32 @@ export const Container: React.FC<ContainerProps> = ({
     right,
     bottom,
     left,
+    boxSizing: boxSizing as React.CSSProperties['boxSizing'],
     width: fullWidth ? '100%' : width,
     height: fullHeight ? '100%' : height,
     minWidth: containerQuery?.minWidth || minWidth,
     maxWidth: containerQuery?.maxWidth || maxWidth,
     minHeight: containerQuery?.minHeight || minHeight,
     maxHeight: containerQuery?.maxHeight || maxHeight,
+    alignContent: alignContent,
     padding,
+    paddingLeft,
+    paddingRight,
+    paddingTop,
+    paddingBottom,
     margin,
+    marginTop,
+    marginBottom,
+    marginLeft,
+    marginRight,
     gap,
+    gridRow,
+    gridColumn,
+    gridArea,
+    gridTemplateColumns,
+    gridTemplateRows,
+    gridTemplateAreas,
+    gridTemplate,
     ...getSizeStyles(size),
     ...style,
   };
@@ -128,6 +167,7 @@ export const Container: React.FC<ContainerProps> = ({
     containerStyle.flexDirection = flexDirection;
     containerStyle.alignItems = alignItems;
     containerStyle.justifyContent = justifyContent;
+    containerStyle.alignContent = alignContent;
   }
 
   // Build class names
@@ -147,6 +187,7 @@ export const Container: React.FC<ContainerProps> = ({
       onClick={onClick}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
+      {...(boxSizing ? { boxSizing } : {})}
     >
       {children}
     </div>

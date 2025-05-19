@@ -2,7 +2,7 @@ import React from 'react';
 import { Icon } from '@fluentui/react';
 import { mergeStyles, IStyle } from '@fluentui/merge-styles';
 
-import { useAppTheme } from '../../ThemeProvider';
+import { useAppTheme } from '../../hooks/useAppTheme';
 
 export interface FluentIconProps {
   iconName:
@@ -12,7 +12,7 @@ export interface FluentIconProps {
         className?: string;
         style?: React.CSSProperties;
       }>;
-  size?: 'small' | 'medium' | 'large';
+  size?: 'small' | 'medium' | 'large' | 'xLarge';
   color?: string;
   className?: string;
   style?: IStyle;
@@ -24,6 +24,7 @@ const sizeMap = {
   small: '16px',
   medium: '24px',
   large: '32px',
+  xLarge: '48px',
 };
 
 export const FluentIcon: React.FC<FluentIconProps> = ({
@@ -35,22 +36,22 @@ export const FluentIcon: React.FC<FluentIconProps> = ({
   variant,
   isDarkMode,
 }) => {
-  const { fluentTheme } = useAppTheme();
+  const { theme } = useAppTheme();
 
   const getVariantColor = () => {
     switch (variant) {
       case 'primary':
-        return fluentTheme.palette.themePrimary;
+        return theme.palette.themePrimary;
       case 'secondary':
-        return fluentTheme.palette.themeSecondary;
+        return theme.palette.themeSecondary;
       case 'success':
-        return fluentTheme.palette.green;
+        return theme.palette.green;
       case 'warning':
-        return fluentTheme.palette.yellow;
+        return theme.palette.yellow;
       case 'error':
-        return fluentTheme.palette.red;
+        return theme.palette.red;
       case 'info':
-        return fluentTheme.palette.blue;
+        return theme.palette.blue;
       default:
         return color;
     }

@@ -1,13 +1,14 @@
 import React from 'react';
 import { Toggle, IToggleStyles, TooltipHost } from '@fluentui/react';
 
-import { useAppTheme } from '../../../ThemeProvider';
+import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useThemeColor } from '../../../hooks/useThemeColor';
 
 interface ToggleProps {
   label: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
+  displayAsRow?: boolean;
   disabled?: boolean;
   disabledTooltip?: string;
   className?: string;
@@ -26,13 +27,14 @@ export const FluentToggle: React.FC<ToggleProps> = ({
   label,
   checked,
   onChange,
+  displayAsRow = false,
   disabled,
   disabledTooltip,
   className,
   style,
   variant = 'default',
 }) => {
-  const { theme } = useAppTheme();
+  const { theme, readingDirection } = useAppTheme();
   const { getThemedBackgroundColor, getThemedTextColor } = useThemeColor();
 
   const getHoverBackgroundColor = () => {
@@ -65,6 +67,13 @@ export const FluentToggle: React.FC<ToggleProps> = ({
   const toggleStyles: Partial<IToggleStyles> = {
     root: {
       backgroundColor: 'transparent',
+      ...(displayAsRow
+        ? {
+            display: 'flex',
+            flexDirection: 'row-reverse',
+            alignItems: 'center',
+          }
+        : {}),
     },
     label: {
       color: theme.palette.neutralPrimary,
@@ -73,6 +82,10 @@ export const FluentToggle: React.FC<ToggleProps> = ({
       fontWeight: theme.typography.fonts.medium.fontWeight,
       letterSpacing: theme.typography.fonts.medium.letterSpacing,
       fontFamily: theme.typography.fonts.medium.fontFamily,
+      ...(displayAsRow ? { marginLeft: '0.5em' } : {}),
+      ...((readingDirection === 'rtl' && displayAsRow)
+        ? { marginRight: '0.5em' }
+        : {}),
     },
     pill: {
       backgroundColor: checked
@@ -124,8 +137,8 @@ export const FluentToggle: React.FC<ToggleProps> = ({
   };
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center' }}>
-      {disabled && disabledTooltip ? (
+    <div style={{ display: 'flex', alignItems: 'center', minWidth: '317px' }}>
+      {disabledTooltip ? (
         <TooltipHost content={disabledTooltip}>
           <Toggle
             label={label}

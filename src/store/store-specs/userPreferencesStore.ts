@@ -14,14 +14,19 @@ interface UserPreferences {
   isOnboarded: boolean;
   layoutPreference: 'left-handed' | 'right-handed';
   readingDirection: 'ltr' | 'rtl';
+  onboardingDoneOrSkipped: boolean;
+  userFirstName: string;
+  isAuthenticated: boolean;
 }
 
-interface UserPreferencesState {
+export interface UserPreferencesState {
   preferences: UserPreferences;
   setBackgroundImage: (image: string) => void;
   resetPreferences: () => void;
   setPreference: (key: keyof UserPreferences, value: any) => void;
   toggleTheme: () => void;
+  setOnboardingDoneOrSkipped: (doneOrSkipped: boolean) => void;
+  setUserFirstName: (firstName: string) => void;
 }
 
 // Convert old fontSize string to scale number
@@ -49,37 +54,106 @@ const defaultPreferences: UserPreferences = {
   highContrast: false,
   themeMode: 'light',
   isOnboarded: false,
-  layoutPreference: 'left-handed',
+  layoutPreference: 'right-handed',
   readingDirection: 'ltr',
+  onboardingDoneOrSkipped: false,
+  userFirstName: '',
+  isAuthenticated: false,
 };
+
+export const unacceptableWords = [
+  'fuck',
+  'shit',
+  'asshole',
+  'bitch',
+  'cunt',
+  'dick',
+  'faggot',
+  'sissy',
+  'nigga',
+  'nigger',
+  'pussy',
+  'queer',
+  'whore',
+  'fag',
+  'twat',
+  'bastard',
+];
+
+export const unacceptableWordsRegex = new RegExp(
+  `(${unacceptableWords.join('|')})`,
+  'i'
+);
 
 export const useUserPreferencesStore = create<UserPreferencesState>()(
   persist(
     (set) => ({
       preferences: defaultPreferences,
-      resetPreferences: () => set({ preferences: defaultPreferences }),
-      setPreference: (key, value) =>
+      resetPreferences: () =>
+        set({
+          preferences: {
+            ...defaultPreferences,
+            onboardingDoneOrSkipped: true, // ensure user isn't prompted to onboard again
+          },
+        }),
+      setPreference: (key, value) => {
+        console.log('Setting preference:', key, value);
         set((state) => ({
           preferences: { ...state.preferences, [key]: value },
-        })),
+        }));
+      },
       setBackgroundImage: (image) => {
-        // console.log('Setting background image to:', image);
+        console.log('Setting background image to:', image);
         set((state) => {
           const newState = {
             preferences: { ...state.preferences, backgroundImage: image },
           };
-          // console.log('New preferences state:', newState.preferences);
+          console.log('New preferences state:', newState.preferences);
           return newState;
         });
       },
-      toggleTheme: () =>
+      setThemeMode: (themeMode: ThemeMode) => {
+        console.log('Setting theme mode to:', themeMode);
+        set((state) => ({
+          preferences: { ...state.preferences, themeMode },
+        }));
+      },
+      toggleTheme: () => {
+        console.log('Toggling theme');
         set((state) => ({
           preferences: {
             ...state.preferences,
             themeMode:
               state.preferences.themeMode === 'light' ? 'dark' : 'light',
           },
-        })),
+        }));
+      },
+      setOnboardingDoneOrSkipped: (doneOrSkipped: boolean) => {
+        console.log('Setting onboarding done or skipped:', doneOrSkipped);
+        set((state) => ({
+          preferences: {
+            ...state.preferences,
+            onboardingDoneOrSkipped: doneOrSkipped,
+          },
+        }));
+      },
+      setUserFirstName: (firstName: string) => {
+        console.log('Setting user first name:', firstName);
+        if (
+          firstName === '' ||
+          firstName === undefined ||
+          unacceptableWordsRegex.test(firstName)
+        ) {
+          console.log('Nah... that first name is unacceptable:');
+          return;
+        }
+        set((state) => ({
+          preferences: {
+            ...state.preferences,
+            userFirstName: firstName,
+          },
+        }));
+      },
     }),
     {
       name: 'user-preferences',
@@ -102,6 +176,9 @@ export const useUserPreferencesStore = create<UserPreferencesState>()(
               maxFontScale: defaultPreferences.maxFontScale,
               // Remove old property
               fontSize: undefined,
+              onboardingDoneOrSkipped:
+                oldPrefs.onboardingDoneOrSkipped ?? false,
+              userFirstName: oldPrefs.userFirstName ?? '',
             },
           };
         }

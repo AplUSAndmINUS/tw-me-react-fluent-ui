@@ -1,12 +1,13 @@
 import React from 'react';
 import { mergeStyles } from '@fluentui/react';
 
-import { useAppTheme } from '../../../ThemeProvider';
+import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
 import useIsTextColorLight from '../../../hooks/useIsTextColorLight';
-import LineSpinner from '../../loading-spinner/loading-spinner';
-import { createTypographyStyles } from '../../../components/navigation/settings/fontsize-settings';
+import ProgressBar from '../../progress-bar/progress-bar';
+import { createTypographyStyles } from '../../header/settings/fontsize-settings';
 import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
+import useGetPageTitle from '../../header/hooks/useGetPageTitle';
 
 interface ImageCardProps {
   altText?: string;
@@ -35,6 +36,9 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   );
   const { filter } = useColorVisionFilter();
   const typographyStyles = createTypographyStyles(theme);
+  const title = useGetPageTitle();
+
+  console.log('Title:', title);
 
   const cardClass = mergeStyles({
     position: 'relative',
@@ -49,7 +53,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     width: '100%',
     minWidth: '200px',
     maxWidth: orientation === 'landscape' ? '400px' : '450px',
-    aspectRatio: isMobile ? '4/5' : '4/3',
+    aspectRatio: isMobile ? '4/5' : '5/3',
     backgroundColor: theme.isInverted
       ? theme.gradients.components.card.dark
       : theme.gradients.components.card.light,
@@ -98,7 +102,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
 
   return isLoading ? (
     <div id='imageCard' className={loadingClass}>
-      <LineSpinner />
+      <ProgressBar label='Loading...' autoCenter={false} />
     </div>
   ) : (
     <div
@@ -108,13 +112,15 @@ export const ImageCard: React.FC<ImageCardProps> = ({
         boxShadow: theme.shadows.cardImage,
       }}
     >
-      <h3 style={textStyles.root}>{imageText || 'terence'}</h3>
+      <h3 style={textStyles.root}>
+        {title !== 'home' ? title : imageText || 'terence'}
+      </h3>
       <img
         src={
           image ||
-          'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
+          'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9zci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
         }
-        alt={altText || imageText}
+        alt={title !== 'home' ? title : altText || imageText}
         className={imageClass}
       />
     </div>

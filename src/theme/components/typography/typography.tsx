@@ -23,7 +23,7 @@ interface TypographyProps {
   backgroundColor?: string;
   color?: string;
   fontFamily?: string;
-  fontWeight?: string;
+  fontWeight?: string | number;
   fontWidth?: string;
   fontSize?: string;
   fontVariant?: string;
@@ -48,12 +48,14 @@ interface TypographyProps {
   marginLeft?: string;
   marginRight?: string;
   margin?: string;
+  maxWidth?: string;
   paddingBottom?: string;
   paddingTop?: string;
   paddingLeft?: string;
   paddingRight?: string;
   padding?: string;
   style?: React.CSSProperties;
+  className?: string;
 }
 
 export const Typography: React.FC<TypographyProps> = ({
@@ -88,12 +90,14 @@ export const Typography: React.FC<TypographyProps> = ({
   marginLeft,
   marginRight,
   margin,
+  maxWidth,
   paddingBottom,
   paddingTop,
   paddingLeft,
   paddingRight,
   padding,
   style,
+  className,
 }) => {
   // Get theme defaults for the variant, fallback to 'body' if not found
   const themeDefaults =
@@ -131,6 +135,7 @@ export const Typography: React.FC<TypographyProps> = ({
     ...(animationPlayState ? { animationPlayState } : {}),
     ...(animationIterationCount ? { animationIterationCount } : {}),
     ...(animationName ? { animationName } : {}),
+    ...(maxWidth ? { maxWidth } : {}),
     ...(marginBottom ? { marginBottom } : {}),
     ...(marginTop ? { marginTop } : {}),
     ...(marginLeft ? { marginLeft } : {}),
@@ -163,7 +168,14 @@ export const Typography: React.FC<TypographyProps> = ({
   // Fallback to 'p' if variant is not allowed
   const tag = allowedTags.includes(variant) ? variant : 'p';
 
-  return React.createElement(tag, { style: typeMergedStyles }, children);
+  return React.createElement(
+    tag,
+    {
+      style: typeMergedStyles,
+      className: className,
+    },
+    children
+  );
 };
 
 export default Typography;

@@ -10,7 +10,13 @@ import backgroundImageTwoPortrait from '../../assets/images/HomePageCover4kPortr
 interface BackgroundLayerProps {
   isHomePage: boolean;
   backgroundImage: 'one' | 'two';
-  orientation: 'portrait' | 'landscape' | 'square' | 'mobile-landscape' | 'tablet-portrait' | 'large-portrait';
+  orientation:
+    | 'portrait'
+    | 'landscape'
+    | 'square'
+    | 'mobile-landscape'
+    | 'tablet-portrait'
+    | 'large-portrait';
   themeMode: ThemeMode;
   theme: IExtendedTheme;
   layoutPreference: 'left-handed' | 'right-handed';
@@ -54,6 +60,15 @@ export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
     }
     if (orientation === 'portrait') {
       return backgroundImage === 'one' ? 'center' : '33% center';
+    }
+    if (orientation === 'tablet-portrait') {
+      return backgroundImage === 'one' ? '60% center' : '40% center';
+    }
+    if (orientation === 'large-portrait') {
+      return backgroundImage === 'one' ? '55% center' : '45% center';
+    }
+    if (orientation === 'landscape') {
+      return 'center';
     }
     return 'center';
   };
