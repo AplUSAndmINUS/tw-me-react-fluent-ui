@@ -5,6 +5,8 @@ import { FluentSlider } from '../../form-elements/slider/slider';
 import { IExtendedTheme } from '../../../theme';
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useDeviceType } from '../../../hooks/useMediaQuery';
+import { SocialLinks } from '../social-links';
+
 export const createTypographyStyles = (theme: IExtendedTheme) => ({
   pageTitle: {
     color: theme.isInverted ? theme.palette.white : theme.palette.black,
@@ -40,7 +42,7 @@ export const createTypographyStyles = (theme: IExtendedTheme) => ({
   },
 
   cardImageText: {
-    fontSize: 'clamp(4rem, 10cqw, 6rem)',
+    fontSize: 'clamp(4rem, 8cqw, 6rem)',
     fontWeight: theme.typography.fontWeights.thin,
     textTransform: 'lowercase' as const,
     fontVariationSettings: "'wght' 200, 'wdth' 100, 'slnt' 0",
@@ -95,14 +97,17 @@ export const FontSizeSettings: React.FC<{ isOnboarding?: boolean }> = ({ isOnboa
   };
 
   return (
-    <FluentSlider
-      label={`Font Size (${fontSizePercentage}%)`}
-      min={minFontSizePercentage}
-      max={maxFontSizePercentage}
-      step={5}
-      value={fontSizePercentage}
-      onChange={handleFontSizeChange}
-      styles={{ root: { width: isOnboarding && !isMobile ? '50%' : '100%' } }}
-    />
+    <>
+      <FluentSlider
+        label={`Font Size (${fontSizePercentage}%)`}
+        min={minFontSizePercentage}
+        max={maxFontSizePercentage}
+        step={5}
+        value={fontSizePercentage}
+        onChange={handleFontSizeChange}
+        styles={{ root: { width: isOnboarding && !isMobile ? '50%' : '100%' } }}
+      />
+      <SocialLinks />
+    </>
   );
 };
