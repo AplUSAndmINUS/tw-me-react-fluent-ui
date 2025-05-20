@@ -16,6 +16,62 @@
           }
         }
       }
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections",
+      "apiVersion": "2024-11-15",
+      "name": "az-tw-cosmosdb/TW-Website-CosmosDB/portfolio",
+      "properties": {
+        "resource": {
+          "id": "portfolio",
+          "partitionKey": {
+            "paths": ["/portfolioId"],
+            "kind": "Hash"
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections",
+      "apiVersion": "2024-11-15",
+      "name": "az-tw-cosmosdb/TW-Website-CosmosDB/blog",
+      "properties": {
+        "resource": {
+          "id": "blog",
+          "partitionKey": {
+            "paths": ["/blogId"],
+            "kind": "Hash"
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections",
+      "apiVersion": "2024-11-15",
+      "name": "az-tw-cosmosdb/TW-Website-CosmosDB/books",
+      "properties": {
+        "resource": {
+          "id": "books",
+          "partitionKey": {
+            "paths": ["/booksId"],
+            "kind": "Hash"
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases/collections",
+      "apiVersion": "2024-11-15",
+      "name": "az-tw-cosmosdb/TW-Website-CosmosDB/artwork",
+      "properties": {
+        "resource": {
+          "id": "artwork",
+          "partitionKey": {
+            "paths": ["/artworkId"],
+            "kind": "Hash"
+          }
+        }
+      }
     }
   ]
 }
