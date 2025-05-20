@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "resources": [
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts/mongodbDatabases",
+      "apiVersion": "2024-11-15",
+      "name": "az-tw-cosmosdb/TW-Website-CosmosDB",
+      "properties": {
+        "resource": {
+          "id": "TW-Website-CosmosDB"
+        },
+        "options": {
+          "autoscaleSettings": {
+            "maxThroughput": 1000
+          }
+        }
+      }
+    }
+  ]
+}
