@@ -108,13 +108,21 @@
 4. **Investigate the Code**: Review related code.
 5. **Propose a Solution**: Suggest a fix or improvement.
 6. **Implement the Solution**: Make necessary changes.
-7. **Test the Solution**: Ensure the fix works without introducing new issues.
-8. **Use Descriptive Commit Messages**: Clearly describe the changes made in this format:
-   - `fix: [issue number] - [short description of the fix]`
-   - `feat: [issue number] - [short description of the feature]`
-   - `docs: [issue number] - [short description of the documentation change]`
-9. **Push Changes**: Push changes to the appropriate branch.
-10. **Create a Pull Request**: Submit changes with a clear description, with this information:
+7. **Utilize Branching**: Create a new branch for the changes.
+   - Use the format `issue-[issue number]-[short description]`.
+   - Branches should be named in lowercase with hyphens separating words.
+8. **Utilize Fluent UI Theming**: Always use the Fluent UI theming system for consistent styling.
+   - Use src/theme/theme.ts for theme variables.
+   - Use src/hooks/useAppTheme.ts for theme-related hooks, breakpoints, typography, etc.
+   - Use src/styles/\_app.scss for global styles.
+   - SCSS Modules for component-specific styles and should be used sparingly.
+9. **Test the Solution**: Ensure the fix works without introducing new issues.
+10. **Use Descriptive Commit Messages**: Clearly describe the changes made in this format:
+    - `fix: [issue number] - [short description of the fix]`
+    - `feat: [issue number] - [short description of the feature]`
+    - `docs: [issue number] - [short description of the documentation change]`
+11. **Push Changes**: Push changes to the appropriate branch.
+12. **Create a Pull Request**: Submit changes with a clear description, with this information:
     - **Title**: [issue number] - [short description of the change]
     - **Description**: Include a summary of changes, issue number, and any relevant details.
     - **Labels**: Add appropriate labels (bug, enhancement, etc.).
@@ -125,13 +133,13 @@
     - **Screenshots**: Include screenshots or GIFs if applicable.
     - **Test Cases**: Mention any test cases added or modified.
     - **Storybook**: Link to the Storybook component if applicable.
-11. **Assign Reviewers**: Assign team members for review.
-12. **Review Process**: Address feedback from reviewers.
-13. **Merge and Close**: Merge the pull request and close the issue.
-14. **Monitor Changes**: Monitor for any issues related to the changes.
-15. **Follow Up**: Ensure the user's problem is resolved.
-16. **Feedback Loop**: Encourage user feedback for future improvements.
-17. **Document the Process**: Update documentation in the README.md file if necessary.
+13. **Assign Reviewers**: Assign team members for review.
+14. **Review Process**: Address feedback from reviewers.
+15. **Merge and Close**: Merge the pull request and close the issue.
+16. **Monitor Changes**: Monitor for any issues related to the changes.
+17. **Follow Up**: Ensure the user's problem is resolved.
+18. **Feedback Loop**: Encourage user feedback for future improvements.
+19. **Document the Process**: Update documentation in the README.md file if necessary.
 
 ## Integration with Azure
 
