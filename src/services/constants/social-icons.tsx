@@ -1,5 +1,5 @@
 import React from 'react';
-import { SocialIcon } from '../models/model-socialicons';
+import { SocialIcon } from '../types/model-socialicons.types';
 import FacebookLogo from '../../assets/svgs/FacebookLogo';
 import InstagramLogo from '../../assets/svgs/InstagramLogo';
 import ThreadsLogo from '../../assets/svgs/ThreadsLogo';

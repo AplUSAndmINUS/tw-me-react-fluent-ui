@@ -4,14 +4,10 @@ import dotenv from 'dotenv';
 import * as fs from 'fs';
 import * as path from 'path';
 
+import { BlogImage } from '../services/types/model-blogpost.types';
+
 // Load environment variables
 dotenv.config();
-
-interface BlogImage {
-  filename: string;
-  url: string;
-  description: string;
-}
 
 // Sample images for blog posts using Picsum Photos
 const blogImages: BlogImage[] = [
