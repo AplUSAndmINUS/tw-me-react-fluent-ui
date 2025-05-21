@@ -43,7 +43,8 @@
     "scss-types": "typed-scss-modules src/**/*.module.scss --includePaths src",
     "scss-types:watch": "typed-scss-modules src/**/*.module.scss --includePaths src --watch",
     "start": "concurrently \"yarn begin\" \"yarn scss-types:watch\"",
-    "generate:component": "node src/generate-component.js"
+    "generate:component": "node src/generate-component.js",
+    "upload:blog-images": "ts-node src/scripts/upload-blog-images.ts"
   },
   "eslintConfig": {
     "extends": [

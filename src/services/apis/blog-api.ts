@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-import { BlogPost } from '../models/model-blogpost';
+import { BlogPost } from '../types/model-blogpost.types';
 
 const axiosInstance = axios.create({
   baseURL: 'http://localhost:9278/api/blog',

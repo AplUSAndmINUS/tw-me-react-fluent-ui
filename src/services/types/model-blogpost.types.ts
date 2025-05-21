@@ -25,6 +25,19 @@ export interface BlogPost {
   dateModified: Date;
 }
 
+// Comments implementation to be done later
+export interface BlogPostComment {
+  user: string;
+  comment: string;
+  date: Date;
+}
+
+export interface BlogImage {
+  filename: string;
+  url: string;
+  description: string;
+}
+
 // Express.js model TS
 // export interface BlogPostDocument extends Document {
 //   id: string;
