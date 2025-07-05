@@ -16,6 +16,7 @@
     "bootstrap": "^5.3.6",
     "dayjs": "^1.11.13",
     "dotenv": "^16.5.0",
+    "framer-motion": "^12.23.0",
     "mongoose": "^8.15.0",
     "prettier": "^3.5.3",
     "react": "^19.1.0",

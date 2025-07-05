@@ -2,6 +2,15 @@ import React from 'react';
 
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
+// Import new card components
+import {
+  GridCard,
+  GridCardContainer,
+  LargeCard,
+  LargeCardContainer,
+  SmallCard,
+  SmallCardContainer,
+} from '../../card';
 
 interface ContentItem {
   image: string;
@@ -45,6 +54,7 @@ interface ContentSquareProps {
   title: string;
 }
 
+// Legacy components - updated to use new card system
 export const SmallContentGridItem: React.FC<SmallContentGridItemProps> = ({
   handleClick,
   imgPostUrl,
@@ -54,67 +64,16 @@ export const SmallContentGridItem: React.FC<SmallContentGridItemProps> = ({
   title,
   description,
 }) => {
-  const { theme } = useAppTheme();
-  const isMobile = useIsMobile();
-
-  const imageContainerStyles: React.CSSProperties = {
-    position: 'relative',
-    width: !isMobile ? '140px' : '125px',
-    height: !isMobile ? '85px' : '60px',
-    marginLeft: theme.spacing.s1,
-    marginRight: theme.spacing.s2,
-    flexShrink: !isMobile ? 0 : 1,
-  };
-
-  const imageStyles: React.CSSProperties = {
-    width: '100%',
-    height: '100%',
-    objectFit: 'cover',
-  };
-
-  const contentStyles: React.CSSProperties = {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-    justifyContent: 'center',
-  };
-
   return (
-    <div style={{ borderRadius: 0 }}>
-      {isLoading ? (
-        <div>Loading...</div> // Replace with your loading component
-      ) : (
-        <div>
-          <div style={imageContainerStyles}>
-            <img
-              src={imgPostUrl || 'https://via.placeholder.com/640x480'}
-              alt={imgDesc || 'Content image'}
-              style={imageStyles}
-            />
-          </div>
-          <div style={contentStyles}>
-            <h4
-              style={{
-                margin: 0,
-                textTransform: theme.typography.fonts.h4
-                  .textTransform as React.CSSProperties['textTransform'],
-              }}
-            >
-              {title}
-            </h4>
-            <h5
-              style={{
-                margin: 0,
-                textTransform: theme.typography.fonts.h5
-                  .textTransform as React.CSSProperties['textTransform'],
-              }}
-            >
-              {description.slice(0, 50)}...
-            </h5>
-          </div>
-        </div>
-      )}
-    </div>
+    <SmallCard
+      id={id}
+      title={title}
+      description={description}
+      imageUrl={imgPostUrl}
+      imageAlt={imgDesc}
+      onClick={handleClick}
+      isLoading={isLoading}
+    />
   );
 };
 
@@ -128,89 +87,17 @@ export const LargeContentGridItem: React.FC<LargeContentGridItemProps> = ({
   title,
   description,
 }) => {
-  const { theme } = useAppTheme();
-  const isMobile = useIsMobile();
-
-  const itemStyles: React.CSSProperties = {
-    display: 'flex',
-    textDecoration: 'none',
-    color: 'inherit',
-    borderRadius: 0,
-    minHeight: '150px',
-  };
-
-  const imageContainerStyles: React.CSSProperties = {
-    position: 'relative',
-    width: isMobile ? '125px' : '175px',
-    height: isMobile ? '85px' : '110px',
-    marginRight: theme.spacing.s2,
-    flexShrink: 0,
-  };
-
-  const imageStyles: React.CSSProperties = {
-    width: '100%',
-    height: '100%',
-    objectFit: 'cover',
-  };
-
-  const contentStyles: React.CSSProperties = {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-    justifyContent: 'center',
-  };
-
-  const titleStyles: React.CSSProperties = {
-    margin: 0,
-    paddingBottom: isMobile ? theme.spacing.s1 : 0,
-    textTransform: theme.typography.fonts.h4
-      .textTransform as React.CSSProperties['textTransform'],
-  };
-
-  const dateStyles: React.CSSProperties = {
-    marginBottom: '0.75rem',
-    textTransform: theme.typography.fonts.h5
-      .textTransform as React.CSSProperties['textTransform'],
-  };
-
-  const descriptionStyles: React.CSSProperties = {
-    overflow: 'hidden',
-    fontSize: '1rem',
-    letterSpacing: '0.1px',
-    lineHeight: 1.2,
-    textOverflow: 'ellipsis',
-    WebkitLineClamp: 3,
-    lineClamp: 3,
-    WebkitBoxOrient: 'vertical',
-    display: '-webkit-box',
-  };
-
   return (
-    <div style={itemStyles}>
-      {isLoading ? (
-        <div>Loading...</div> // Replace with your loading component
-      ) : (
-        <div
-          key={'link-' + id}
-          // to={`post/${id}`}
-          onClick={handleClick}
-          style={{ display: 'flex', textDecoration: 'none', color: 'inherit' }}
-        >
-          <div style={imageContainerStyles}>
-            <img
-              src={imgPostUrl || 'https://via.placeholder.com/640x480'}
-              alt={imgDesc || 'Content image'}
-              style={imageStyles}
-            />
-          </div>
-          <div style={contentStyles}>
-            <h4 style={titleStyles}>{title}</h4>
-            {!isMobile && <h5 style={dateStyles}>{date.toDateString()}</h5>}
-            <p style={descriptionStyles}>{description}</p>
-          </div>
-        </div>
-      )}
-    </div>
+    <LargeCard
+      id={id}
+      title={title}
+      description={description}
+      date={date}
+      imageUrl={imgPostUrl}
+      imageAlt={imgDesc}
+      onClick={handleClick}
+      isLoading={isLoading}
+    />
   );
 };
 
@@ -223,72 +110,16 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
   date,
   title,
 }) => {
-  const { theme } = useAppTheme();
-
-  const itemStyles: React.CSSProperties = {
-    borderRadius: 0,
-    width: '100%',
-  };
-
-  const imageContainerStyles: React.CSSProperties = {
-    position: 'relative',
-    width: '100%',
-    height: '150px',
-    padding: theme.spacing.s2,
-  };
-
-  const imageStyles: React.CSSProperties = {
-    width: '100%',
-    height: '100%',
-    objectFit: 'cover',
-  };
-
-  const contentStyles: React.CSSProperties = {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-  };
-
-  const titleStyles: React.CSSProperties = {
-    marginTop: theme.spacing.s2,
-    fontSize: '1.25rem',
-    textTransform: theme.typography.fonts.h4
-      .textTransform as React.CSSProperties['textTransform'],
-    textAlign: 'center',
-  };
-
-  const dateStyles: React.CSSProperties = {
-    fontSize: '1rem',
-    textTransform: theme.typography.fonts.h5
-      .textTransform as React.CSSProperties['textTransform'],
-    textAlign: 'center',
-  };
-
   return (
-    <div style={itemStyles}>
-      {isLoading ? (
-        <div>Loading...</div> // Replace with your loading component
-      ) : (
-        <div
-          key={'Link-' + id}
-          style={{ textDecoration: 'none', width: '100%' }}
-          onClick={handleClick}
-        >
-          <div style={imageContainerStyles}>
-            <img
-              src={imgPostUrl || 'https://via.placeholder.com/640x480'}
-              alt={imgDesc || 'Blog post image filler'}
-              style={imageStyles}
-            />
-          </div>
-          <div style={contentStyles}>
-            <h4 style={titleStyles}>{title}</h4>
-            <h5 style={dateStyles}>{date.toDateString()}</h5>
-          </div>
-        </div>
-      )}
-    </div>
+    <GridCard
+      id={id}
+      title={title}
+      date={date}
+      imageUrl={imgPostUrl}
+      imageAlt={imgDesc}
+      onClick={handleClick}
+      isLoading={isLoading}
+    />
   );
 };
 
@@ -297,32 +128,62 @@ export const ContentItemGrid: React.FC<{
   onPostClick: (id: string) => void;
   variant?: 'small' | 'large' | 'square';
 }> = ({ posts, onPostClick, variant = 'small' }) => {
-  const ContentItem = React.useMemo(() => {
-    switch (variant) {
-      case 'small':
-        return SmallContentGridItem;
-      case 'large':
-        return LargeContentGridItem;
-      case 'square':
-        return ContentSquare;
-      default:
-        return SmallContentGridItem;
-    }
-  }, [variant]);
+  // Convert string dates to Date objects
+  const processedPosts = posts.map((post) => ({
+    ...post,
+    date: new Date(post.date),
+  }));
 
+  if (variant === 'large') {
+    return (
+      <LargeCardContainer>
+        {processedPosts.map((post) => (
+          <LargeCard
+            key={post.id}
+            id={post.id}
+            title={post.title}
+            description={post.description}
+            date={post.date}
+            imageUrl={post.image}
+            onClick={() => onPostClick(post.id)}
+          />
+        ))}
+      </LargeCardContainer>
+    );
+  }
+
+  if (variant === 'small') {
+    return (
+      <SmallCardContainer>
+        {processedPosts.map((post) => (
+          <SmallCard
+            key={post.id}
+            id={post.id}
+            title={post.title}
+            description={post.description}
+            date={post.date}
+            imageUrl={post.image}
+            onClick={() => onPostClick(post.id)}
+          />
+        ))}
+      </SmallCardContainer>
+    );
+  }
+
+  // Default to grid/square variant
   return (
-    <div className='content-grid content-cards'>
-      {posts.map((post) => (
-        <ContentItem
+    <GridCardContainer>
+      {processedPosts.map((post) => (
+        <GridCard
           key={post.id}
           id={post.id}
           title={post.title}
           description={post.description}
-          imgPostUrl={post.image}
-          date={new Date(post.date)}
-          handleClick={() => onPostClick(post.id)}
+          date={post.date}
+          imageUrl={post.image}
+          onClick={() => onPostClick(post.id)}
         />
       ))}
-    </div>
+    </GridCardContainer>
   );
 };
