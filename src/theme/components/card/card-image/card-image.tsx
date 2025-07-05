@@ -8,6 +8,7 @@ import ProgressBar from '../../progress-bar/progress-bar';
 import { createTypographyStyles } from '../../header/settings/fontsize-settings';
 import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
 import useGetPageTitle from '../../header/hooks/useGetPageTitle';
+import { FadeSlideIn } from '../../animations';
 
 interface ImageCardProps {
   altText?: string;
@@ -20,6 +21,7 @@ interface ImageCardProps {
     | 'mobile-landscape'
     | 'tablet-portrait'
     | 'large-portrait';
+  delay?: number;
 }
 
 export const ImageCard: React.FC<ImageCardProps> = ({
@@ -27,6 +29,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   image,
   imageText,
   orientation,
+  delay = 0,
 }) => {
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
@@ -105,25 +108,27 @@ export const ImageCard: React.FC<ImageCardProps> = ({
       <ProgressBar label='Loading...' autoCenter={false} />
     </div>
   ) : (
-    <div
-      id='imageCard'
-      className={cardClass}
-      style={{
-        boxShadow: theme.shadows.cardImage,
-      }}
-    >
-      <h3 style={textStyles.root}>
-        {title !== 'home' ? title : imageText || 'terence'}
-      </h3>
-      <img
-        src={
-          image ||
-          'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9zci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
-        }
-        alt={title !== 'home' ? title : altText || imageText}
-        className={imageClass}
-      />
-    </div>
+    <FadeSlideIn direction='right' duration={0.4} distance={16} delay={delay}>
+      <div
+        id='imageCard'
+        className={cardClass}
+        style={{
+          boxShadow: theme.shadows.cardImage,
+        }}
+      >
+        <h3 style={textStyles.root}>
+          {title !== 'home' ? title : imageText || 'terence'}
+        </h3>
+        <img
+          src={
+            image ||
+            'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9zci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
+          }
+          alt={title !== 'home' ? title : altText || imageText}
+          className={imageClass}
+        />
+      </div>
+    </FadeSlideIn>
   );
 };
 
