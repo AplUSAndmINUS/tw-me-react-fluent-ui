@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@azure/data-tables": "^13.3.0",
+    "@azure/storage-blob": "^12.27.0",
     "@fluentui/react": "^8.122.17",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
@@ -15,6 +17,8 @@
     "axios": "^1.9.0",
     "bootstrap": "^5.3.6",
     "dayjs": "^1.11.13",
+    "dotenv": "^16.5.0",
+    "mongoose": "^8.15.0",
     "prettier": "^3.5.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
@@ -39,7 +43,8 @@
     "scss-types": "typed-scss-modules src/**/*.module.scss --includePaths src",
     "scss-types:watch": "typed-scss-modules src/**/*.module.scss --includePaths src --watch",
     "start": "concurrently \"yarn begin\" \"yarn scss-types:watch\"",
-    "generate:component": "node src/generate-component.js"
+    "generate:component": "node src/generate-component.js",
+    "upload:blog-images": "ts-node src/scripts/upload-blog-images.ts"
   },
   "eslintConfig": {
     "extends": [
@@ -66,6 +71,7 @@
   "devDependencies": {
     "@types/react-transition-group": "^4.4.12",
     "concurrently": "^9.1.2",
+    "ts-node": "^10.9.2",
     "typed-scss-modules": "^8.1.1"
   }
 }

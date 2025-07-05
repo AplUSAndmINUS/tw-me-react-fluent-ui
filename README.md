@@ -2,7 +2,8 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Prerequisites ##
+## Prerequisites
+
 Node v22 - https://www.nodejs.org/
 Yarn installed: Once Node is installed, install yarn using: `npm install -g yarn`
 For more info on Yarn, please see: https://yarnpkg.com/getting-started/install
@@ -68,12 +69,99 @@ This project uses **SCSS modules** for component-level styling. To enable TypeSc
 New components can be created via Node scaffolding. This creates a structure of a new component stored in the component's named folder, followed by these files:
 
 src/theme/components/MyComponent/
- |- MyComponent.tsx
- |- MyComponent.module.scss
- |- MyComponent.storybook.tsx
- |- MyComponent.test.ts
+|- MyComponent.tsx
+|- MyComponent.module.scss
+|- MyComponent.storybook.tsx
+|- MyComponent.test.ts
 
 To create a component this way, execute this command from bash: `yarn generate:component <component-name>` (without brackets). This runs a script from "src/generate-component.js" to create your component.
+
+## Azure Infrastructure
+
+This project uses Azure Storage for data persistence and media storage. The infrastructure is organized as follows:
+
+### Azure Storage Account
+
+- **Name**: `aztwwebsitestorage`
+- **Location**: West US 2
+- **Tier**: Standard LRS (Locally Redundant Storage)
+- **Features**:
+  - Hot access tier for frequent access
+  - Blob versioning enabled
+  - Soft delete enabled (7-day retention)
+
+### Data Storage (Tables)
+
+Each content type has both production and development (mock) tables:
+
+#### Blog System
+
+- `blog` / `mockblog` - Blog posts and metadata
+- `blogcomments` / `mockblogcomments` - Blog post comments
+
+#### Portfolio System
+
+- `portfolio` / `mockportfolio` - Portfolio projects
+- `portfoliocomments` / `mockportfoliocomments` - Project comments
+
+#### Other Content
+
+- `artwork` / `mockartwork` - Artwork entries
+- `books` / `mockbooks` - Book reviews and recommendations
+- `music` / `mockmusic` - Music content
+- `github` / `mockgithub` - GitHub project showcases
+- `events` / `mockevents` - Event listings
+- `contact` / `mockcontact` - Contact form submissions
+
+### Media Storage (Blob Containers)
+
+Media assets are stored in dedicated blob containers with environment-specific versions:
+
+#### Blog Media
+
+- `blog-images` / `mock-blog-images` - Blog post images
+- `blog-videos` - Blog video content
+
+#### Portfolio Media
+
+- `portfolio-images` / `mock-portfolio-images` - Portfolio project images
+- `portfolio-videos` - Portfolio video content
+
+#### Other Media
+
+- `artwork-images` / `mock-artwork-images` - Artwork images
+- `artwork-videos` - Artwork video content
+- `books-images` / `mock-books-images` - Book cover images
+- `music-images` - Music-related images
+- `music-videos` - Music video content
+- `github-images` / `mock-github-images` - GitHub project screenshots
+
+### Environment Configuration
+
+The project uses environment-specific configuration through `.env` files. See `.env.example` for required variables. Key configurations include:
+
+- Development/Production environment switching
+- Storage account connection details
+- Table and container names for each environment
+
+### Upload Scripts
+
+Data upload scripts are available in the `src/scripts` directory:
+
+- `upload-blog-posts.ts` - Uploads blog posts to Azure Table Storage
+- `upload-blog-images.ts` - Uploads blog images to Azure Blob Storage
+
+To run these scripts:
+
+```bash
+# For blog posts
+ts-node src/scripts/upload-blog-posts.ts
+
+# For blog images
+ts-node src/scripts/upload-blog-images.ts
+```
+
+Note: Make sure your `.env` file is properly configured before running these scripts.
 
 ## Learn More
 

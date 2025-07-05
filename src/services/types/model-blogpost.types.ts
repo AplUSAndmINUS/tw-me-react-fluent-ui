@@ -4,41 +4,59 @@
 export interface BlogPost {
   id: string;
   name: string;
-  author: string;
   title: string;
+  author: string;
   description: string;
   content: string;
   media: string;
   mediaDescription?: string;
+  category: string;
   metadata: {
     tags: string[];
     views: number;
     likes: number;
   };
+  comments: {
+    user: string;
+    comment: string;
+    date: Date;
+  }[];
   datePublished: Date;
   dateModified: Date;
-  category: string;
+}
+
+// Comments implementation to be done later
+export interface BlogPostComment {
+  user: string;
+  comment: string;
+  date: Date;
+}
+
+export interface BlogImage {
+  filename: string;
+  url: string;
+  description: string;
 }
 
 // Express.js model TS
-export interface BlogPostDocument extends Document {
-  id: string;
-  name: string;
-  author: string;
-  title: string;
-  description: string;
-  content: string;
-  media: string;
-  mediaDescription?: string;
-  metadata: {
-    tags: string[];
-    views: number;
-    likes: number;
-  };
-  datePublished: Date;
-  dateModified: Date;
-  category: string;
-}
+// export interface BlogPostDocument extends Document {
+//   id: string;
+//   name: string;
+//   author: string;
+//   title: string;
+//   description: string;
+//   content: string;
+//   media: string;
+//   mediaDescription?: string;
+//   metadata: {
+//     tags: string[];
+//     views: number;
+//     likes: number;
+//   };
+//   datePublished: Date;
+//   dateModified: Date;
+//   category: string;
+// }
 
 // Mongoose model TS
 // const blogPostSchema = new Schema<BlogPostDocument>({
