@@ -131,3 +131,4 @@ build
 
 # Ignore SCSS module type definitions (auto-generated)
 *.module.scss.d.ts
+.env
