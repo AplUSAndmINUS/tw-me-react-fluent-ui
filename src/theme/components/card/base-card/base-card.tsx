@@ -1,6 +1,7 @@
 import React from 'react';
 import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../hooks/useAppTheme';
+import { FadeUp } from '../../animations';
 
 export interface BaseCardProps {
   children: React.ReactNode;
@@ -10,6 +11,7 @@ export interface BaseCardProps {
   elevation?: 'low' | 'medium' | 'high';
   interactive?: boolean;
   selected?: boolean;
+  delay?: number;
 }
 
 export const BaseCard: React.FC<BaseCardProps> = ({
@@ -20,6 +22,7 @@ export const BaseCard: React.FC<BaseCardProps> = ({
   elevation = 'medium',
   interactive = true,
   selected = false,
+  delay = 0,
 }) => {
   const { theme } = useAppTheme();
 
@@ -66,25 +69,27 @@ export const BaseCard: React.FC<BaseCardProps> = ({
   const combinedClassName = `${baseCardClass} ${className}`;
 
   return (
-    <div
-      className={combinedClassName}
-      onClick={onClick}
-      style={style}
-      role={onClick ? 'button' : undefined}
-      tabIndex={onClick ? 0 : undefined}
-      onKeyDown={
-        onClick
-          ? (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                onClick();
+    <FadeUp duration={0.4} distance={16} delay={delay}>
+      <div
+        className={combinedClassName}
+        onClick={onClick}
+        style={style}
+        {...(onClick && { role: 'button' })}
+        tabIndex={onClick ? 0 : undefined}
+        onKeyDown={
+          onClick
+            ? (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onClick();
+                }
               }
-            }
-          : undefined
-      }
-    >
-      {children}
-    </div>
+            : undefined
+        }
+      >
+        {children}
+      </div>
+    </FadeUp>
   );
 };
 
