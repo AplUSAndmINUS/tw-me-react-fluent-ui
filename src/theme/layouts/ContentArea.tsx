@@ -52,13 +52,17 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
     return 'none';
   };
 
-  const getPadding = () => {
+  const getPadding = (): React.CSSProperties => {
     if (orientation === 'portrait') {
       return isHomePage
         ? { padding: 0 }
         : position === 'left'
           ? { padding: '0 0 1rem 0' }
-          : { padding: '0 0 2rem 0' };
+          : {
+              padding: '0 1rem 2rem 1rem', // Add horizontal padding for text content
+              maxWidth: '100%',
+              boxSizing: 'border-box' as const,
+            };
     }
     return {};
   };
@@ -83,6 +87,11 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
         placeItems: getPlaceItems(),
         maxWidth: '100%',
         width: '100%',
+        // Ensure content never overflows horizontally
+        minWidth: 0, // Allow flex shrinking
+        wordWrap: 'break-word',
+        overflowWrap: 'break-word',
+        hyphens: 'auto',
         height:
           orientation === 'portrait'
             ? 'auto'

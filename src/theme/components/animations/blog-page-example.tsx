@@ -88,7 +88,6 @@ export const BlogPageExample: React.FC = () => {
             {/* Featured Image - appears first */}
             <StaggeredContainer initialDelay={0} stagger={0}>
               <ImageCard
-                orientation='portrait'
                 imageText='featured'
                 altText='Featured blog post'
                 image='https://via.placeholder.com/400x600?text=Featured+Post'

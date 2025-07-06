@@ -67,7 +67,6 @@ export const AnimationDemo: React.FC = () => {
         <Text className={titleClass}>image card (slide in from right)</Text>
         <div style={{ maxWidth: '400px', margin: '0 auto' }}>
           <ImageCard
-            orientation='landscape'
             imageText='animated image'
             altText='Demo image with slide-in animation'
             image='https://via.placeholder.com/400x250?text=Slide+In+Right'
