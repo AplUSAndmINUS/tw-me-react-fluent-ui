@@ -40,12 +40,12 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     switch (deviceOrientation) {
       case 'portrait':
         return {
-          // height: 'min(60vh, 500px)',
+          height: 'min(60vh, 500px)',
           maxHeight: '500px',
-          aspectRatio: '4/5',
+          aspectRatio: '3/4',
           width: '100%',
           maxWidth: '100%',
-          minWidth: '280px',
+          // minWidth: '280px',
         };
       case 'tablet-portrait':
         return {
@@ -100,7 +100,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const cardClass = mergeStyles({
     position: 'relative',
     overflow: 'hidden',
-    // height: cardDimensions.height,
+    height: cardDimensions.height || 'auto',
     maxHeight: cardDimensions.maxHeight,
     width: cardDimensions.width,
     minWidth: cardDimensions.minWidth,
