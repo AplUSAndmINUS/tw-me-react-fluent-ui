@@ -219,7 +219,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           style={{
             gridColumn:
               orientation === 'portrait'
-                ? '-1 / 1'
+                ? '1 / -1' // Use full width for portrait mode
                 : // : orientation === 'mobile-landscape' &&
                   //     layoutPreference === 'left-handed'
                   //   ? '1 / 2' // Move to left side in mobile landscape + left-handed
