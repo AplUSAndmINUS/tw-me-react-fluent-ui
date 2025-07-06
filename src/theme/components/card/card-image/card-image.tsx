@@ -49,8 +49,8 @@ export const ImageCard: React.FC<ImageCardProps> = ({
         };
       case 'tablet-portrait':
         return {
-          height: 'min(55vh, 550px)',
-          maxHeight: '550px',
+          height: 'min(55vh, 400px)',
+          maxHeight: '400px',
           aspectRatio: '4/5',
           width: '100%',
           maxWidth: '100%',
@@ -67,12 +67,12 @@ export const ImageCard: React.FC<ImageCardProps> = ({
         };
       case 'square':
         return {
-          height: 'min(70vh, 450px)',
-          maxHeight: '450px',
+          height: 'min(70vh, 350px)',
+          maxHeight: '350px',
           aspectRatio: '1/1',
           width: '100%',
           maxWidth: '100%',
-          minWidth: '300px',
+          minWidth: '200px',
         };
       case 'mobile-landscape':
         return {
