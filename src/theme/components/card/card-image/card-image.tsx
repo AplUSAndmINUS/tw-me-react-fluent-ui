@@ -86,12 +86,11 @@ export const ImageCard: React.FC<ImageCardProps> = ({
       case 'landscape':
       default:
         return {
-          height: 'auto', // Let aspect ratio determine height
-          maxHeight: '70vh',
-          aspectRatio: '3/4', // Taller aspect ratio for narrow containers
+          maxHeight: '550px',
+          aspectRatio: '3/4', // Better ratio for the narrow left column
           width: '100%',
           maxWidth: '100%',
-          minWidth: '200px',
+          minWidth: '400px', // Reasonable minimum width
         };
     }
   };
