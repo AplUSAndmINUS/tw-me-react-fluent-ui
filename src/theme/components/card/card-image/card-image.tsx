@@ -40,7 +40,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     switch (deviceOrientation) {
       case 'portrait':
         return {
-          height: 'min(60vh, 500px)',
+          // height: 'min(60vh, 500px)',
           maxHeight: '500px',
           aspectRatio: '4/5',
           width: '100%',
@@ -49,16 +49,16 @@ export const ImageCard: React.FC<ImageCardProps> = ({
         };
       case 'tablet-portrait':
         return {
-          height: 'min(55vh, 400px)',
-          maxHeight: '400px',
+          // height: 'min(55vh, 400px)',
+          maxHeight: '360px',
           aspectRatio: '4/5',
           width: '100%',
           maxWidth: '100%',
-          minWidth: '320px',
+          minWidth: '280px',
         };
       case 'large-portrait':
         return {
-          height: 'min(50vh, 600px)',
+          // height: 'min(50vh, 600px)',
           maxHeight: '600px',
           aspectRatio: '3/4',
           width: '100%',
@@ -67,16 +67,16 @@ export const ImageCard: React.FC<ImageCardProps> = ({
         };
       case 'square':
         return {
-          height: 'min(70vh, 350px)',
-          maxHeight: '350px',
-          aspectRatio: '1/1',
+          // height: 'min(70vh, 350px)',
+          maxHeight: '450px',
+          aspectRatio: '3/4',
           width: '100%',
           maxWidth: '100%',
-          minWidth: '200px',
+          minWidth: '300px',
         };
       case 'mobile-landscape':
         return {
-          height: 'min(80vh, 350px)',
+          // height: 'min(80vh, 350px)',
           maxHeight: '350px',
           aspectRatio: '3/2',
           width: '100%',
@@ -100,7 +100,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const cardClass = mergeStyles({
     position: 'relative',
     overflow: 'hidden',
-    height: cardDimensions.height,
+    // height: cardDimensions.height,
     maxHeight: cardDimensions.maxHeight,
     width: cardDimensions.width,
     minWidth: cardDimensions.minWidth,
