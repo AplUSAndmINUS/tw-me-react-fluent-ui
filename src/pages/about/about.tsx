@@ -70,6 +70,8 @@ export const ProfessionalSummary: React.FC = () => {
         display='flex'
         flexDirection='column'
         gap={theme.spacing.m}
+        paddingLeft='0'
+        paddingRight='0'
         style={{ width: '100%', padding: '0 !important' }}
       >
         {isMobile

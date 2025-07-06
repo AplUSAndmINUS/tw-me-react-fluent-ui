@@ -21,6 +21,8 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
       alignItems='flex-start'
       justifyContent='baseline'
       gap={theme.spacing.s}
+      paddingLeft='0'
+      paddingRight='0'
     >
       <div
         style={{ flexShrink: 0, marginTop: '0.25rem', padding: '0 !important' }}
@@ -46,6 +48,8 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
         flexDirection='column'
         alignItems='flex-start'
         gap={theme.spacing.xs}
+        paddingLeft='0'
+        paddingRight='0'
         style={{ flexGrow: 1 }}
       >
         <Typography
