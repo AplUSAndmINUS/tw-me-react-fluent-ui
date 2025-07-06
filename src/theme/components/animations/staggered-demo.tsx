@@ -83,7 +83,6 @@ export const StaggeredDemo: React.FC = () => {
             {/* Left: Image Card (appears first) */}
             <StaggeredContainer initialDelay={0} stagger={0.15}>
               <ImageCard
-                orientation='portrait'
                 imageText='featured post'
                 altText='Featured blog post image'
                 image='https://via.placeholder.com/400x600?text=Featured+Post'
@@ -164,7 +163,6 @@ export const StaggeredDemo: React.FC = () => {
           <div className={layoutClass}>
             <StaggeredContainer initialDelay={0} stagger={0}>
               <ImageCard
-                orientation='landscape'
                 imageText='immediate'
                 altText='Shows immediately'
                 image='https://via.placeholder.com/400x300?text=Immediate'

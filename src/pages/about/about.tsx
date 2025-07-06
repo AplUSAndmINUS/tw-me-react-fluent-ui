@@ -155,7 +155,6 @@ export const About: React.FC = () => {
     <ViewportGrid
       leftChildren={
         <ImageCard
-          orientation={orientation}
           image={linkedIn}
           imageText={ABOUT_EXPORTS.ABOUT_CONTENT[0].title}
         />

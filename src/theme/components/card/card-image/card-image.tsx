@@ -2,7 +2,7 @@ import React from 'react';
 import { mergeStyles } from '@fluentui/react';
 
 import { useAppTheme } from '../../../hooks/useAppTheme';
-import { useIsMobile } from '../../../hooks/useMediaQuery';
+import { useDeviceOrientation } from '../../../hooks/useMediaQuery';
 import useIsTextColorLight from '../../../hooks/useIsTextColorLight';
 import ProgressBar from '../../progress-bar/progress-bar';
 import { createTypographyStyles } from '../../header/settings/fontsize-settings';
@@ -14,13 +14,6 @@ interface ImageCardProps {
   altText?: string;
   image?: string;
   imageText?: string;
-  orientation:
-    | 'portrait'
-    | 'landscape'
-    | 'square'
-    | 'mobile-landscape'
-    | 'tablet-portrait'
-    | 'large-portrait';
   delay?: number;
 }
 
@@ -28,11 +21,10 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   altText,
   image,
   imageText,
-  orientation,
   delay = 0,
 }) => {
   const { theme } = useAppTheme();
-  const isMobile = useIsMobile();
+  const deviceOrientation = useDeviceOrientation();
   const { isLoading, isLight } = useIsTextColorLight(
     image ||
       'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
@@ -42,32 +34,93 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const title = useGetPageTitle();
 
   console.log('Title:', title);
+  console.log('Device Orientation:', deviceOrientation);
+
+  const getCardDimensions = () => {
+    switch (deviceOrientation) {
+      case 'portrait':
+        return {
+          height: 'min(60vh, 500px)',
+          maxHeight: '500px',
+          aspectRatio: '4/5',
+          width: '100%',
+          maxWidth: '100%',
+          minWidth: '280px',
+        };
+      case 'tablet-portrait':
+        return {
+          height: 'min(55vh, 550px)',
+          maxHeight: '550px',
+          aspectRatio: '4/5',
+          width: '100%',
+          maxWidth: '100%',
+          minWidth: '320px',
+        };
+      case 'large-portrait':
+        return {
+          height: 'min(50vh, 600px)',
+          maxHeight: '600px',
+          aspectRatio: '3/4',
+          width: '100%',
+          maxWidth: '100%',
+          minWidth: '350px',
+        };
+      case 'square':
+        return {
+          height: 'min(70vh, 450px)',
+          maxHeight: '450px',
+          aspectRatio: '1/1',
+          width: '100%',
+          maxWidth: '100%',
+          minWidth: '300px',
+        };
+      case 'mobile-landscape':
+        return {
+          height: 'min(80vh, 350px)',
+          maxHeight: '350px',
+          aspectRatio: '3/2',
+          width: '100%',
+          maxWidth: '100%',
+          minWidth: '250px',
+        };
+      case 'landscape':
+      default:
+        return {
+          height: 'auto', // Let aspect ratio determine height
+          maxHeight: '70vh',
+          aspectRatio: '3/4', // Taller aspect ratio for narrow containers
+          width: '100%',
+          maxWidth: '100%',
+          minWidth: '200px',
+        };
+    }
+  };
+
+  const cardDimensions = getCardDimensions();
 
   const cardClass = mergeStyles({
     position: 'relative',
     overflow: 'hidden',
-    height: isMobile
-      ? '50vh'
-      : orientation === 'mobile-landscape'
-        ? '350px'
-        : orientation === 'landscape'
-          ? '500px'
-          : '425px',
-    width: '100%',
-    minWidth: '200px',
-    maxWidth: orientation === 'landscape' ? '400px' : '450px',
-    aspectRatio: isMobile ? '4/5' : '5/3',
+    height: cardDimensions.height,
+    maxHeight: cardDimensions.maxHeight,
+    width: cardDimensions.width,
+    minWidth: cardDimensions.minWidth,
+    maxWidth: cardDimensions.maxWidth,
+    aspectRatio: cardDimensions.aspectRatio,
     backgroundColor: theme.isInverted
       ? theme.gradients.components.card.dark
       : theme.gradients.components.card.light,
     borderRadius: 0,
     containerType: 'inline-size',
     containerName: 'card-image',
-    margin: 'auto',
+    margin: '0 auto',
     opacity: isLoading ? 0 : 1,
     transition: 'opacity 0.3s ease-in',
-    display: 'flex',
-    flexDirection: 'column',
+    display: 'block', // Change from flex to block
+    // Prevent overflow from the grid container
+    contain: 'layout size style',
+    // Force width calculation
+    boxSizing: 'border-box',
   });
 
   const loadingClass = mergeStyles({
@@ -90,16 +143,58 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     objectPosition: 'center center',
     display: 'block',
     filter: filter,
+    // Ensure image respects the card's aspect ratio
+    aspectRatio: 'inherit',
+    // Prevent image overflow and ensure centering
+    maxWidth: '100%',
+    maxHeight: '100%',
+    // Center the image within its container
+    margin: '0 auto',
   });
+
+  const getTextPosition = () => {
+    switch (deviceOrientation) {
+      case 'portrait':
+      case 'tablet-portrait':
+      case 'large-portrait':
+        return {
+          bottom: '1rem',
+          left: '1rem',
+        };
+      case 'square':
+        return {
+          bottom: '1.5rem',
+          left: '1.5rem',
+        };
+      case 'mobile-landscape':
+        return {
+          bottom: '1rem',
+          left: '1rem',
+        };
+      case 'landscape':
+      default:
+        return {
+          bottom: '2rem',
+          left: '2rem',
+        };
+    }
+  };
+
+  const textPosition = getTextPosition();
 
   const textStyles = {
     root: {
       ...typographyStyles.cardImageText,
       position: 'absolute' as const,
-      bottom: isMobile ? '1.5rem' : '2rem',
-      left: isMobile ? '1.5rem' : '2rem',
+      bottom: textPosition.bottom,
+      left: textPosition.left,
       zIndex: theme.zIndices.above,
       color: isLight ? theme.palette.black : theme.palette.white,
+      // Ensure text doesn't overflow the card
+      maxWidth: 'calc(100% - 2rem)',
+      wordWrap: 'break-word' as const,
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
     },
   };
 
