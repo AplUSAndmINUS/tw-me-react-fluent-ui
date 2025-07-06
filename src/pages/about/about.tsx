@@ -70,6 +70,8 @@ export const ProfessionalSummary: React.FC = () => {
         display='flex'
         flexDirection='column'
         gap={theme.spacing.m}
+        paddingLeft='0'
+        paddingRight='0'
         style={{ width: '100%', padding: '0 !important' }}
       >
         {isMobile
@@ -123,7 +125,7 @@ export const PercentageCircles: React.FC<PercentageCirclesProps> = ({
         style={{
           display: 'grid',
           gap: theme.spacing.s,
-          padding: `0 ${theme.spacing.l}`,
+          padding: isMobile ? '0' : `0 ${theme.spacing.l}`,
           gridTemplateColumns: isMobile
             ? '1fr 1fr'
             : 'repeat(auto-fit, minmax(150px, 1fr))',
@@ -155,7 +157,6 @@ export const About: React.FC = () => {
     <ViewportGrid
       leftChildren={
         <ImageCard
-          orientation={orientation}
           image={linkedIn}
           imageText={ABOUT_EXPORTS.ABOUT_CONTENT[0].title}
         />
