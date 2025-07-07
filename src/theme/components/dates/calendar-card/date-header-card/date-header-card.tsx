@@ -63,7 +63,6 @@ export const DateHeaderCard: React.FC<DateHeaderCardProps> = ({
   const contentClass = mergeStyles({
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'center',
     padding: theme.spacing.m,
     minHeight: '60px',
     width: '100%',
@@ -72,9 +71,9 @@ export const DateHeaderCard: React.FC<DateHeaderCardProps> = ({
   const textClass = mergeStyles({
     fontSize: theme.fonts.xLarge.fontSize,
     fontWeight: theme.fonts.xLarge.fontWeight,
-    color: theme.palette.neutralPrimary,
+    color: theme.palette.themePrimary,
     margin: 0,
-    textAlign: 'center',
+    textAlign: 'left',
     textTransform: 'lowercase',
   });
 
