@@ -11,6 +11,8 @@ export interface CalendarDayCardProps {
   hasEvents?: boolean;
   eventCount?: number;
   isDisabled?: boolean;
+  isLargeDesktop?: boolean;
+  isDesktop?: boolean;
 }
 
 export const CalendarDayCard: React.FC<CalendarDayCardProps> = ({
@@ -20,60 +22,70 @@ export const CalendarDayCard: React.FC<CalendarDayCardProps> = ({
   hasEvents = false,
   eventCount = 0,
   isDisabled = false,
+  isLargeDesktop = false,
+  isDesktop = false,
 }) => {
   const { theme } = useAppTheme();
+  const isLargeScreen = isDesktop || isLargeDesktop;
+  const minHeight = isLargeScreen ? '64px' : '40px';
 
   const getCardProps = () => {
-    switch (type) {
-      case 'inactive':
-        return {
-          interactive: false,
-          elevation: 'low' as const,
-          style: {
-            backgroundColor: theme.palette.neutralLighterAlt,
-            minHeight: '40px',
-            opacity: 0.5,
-          },
-        };
-      case 'header':
-        return {
-          interactive: false,
-          elevation: 'low' as const,
-          style: {
-            backgroundColor: theme.palette.themePrimary,
-            minHeight: '40px',
-          },
-        };
-      case 'selected':
-        return {
-          interactive: true,
-          elevation: 'medium' as const,
-          selected: true,
-          style: {
-            backgroundColor: theme.palette.themeLight,
-            minHeight: '40px',
-          },
-        };
-      case 'today':
-        return {
-          interactive: true,
-          elevation: 'medium' as const,
-          style: {
-            backgroundColor: theme.palette.themeLighter,
-            border: `2px solid ${theme.palette.themePrimary}`,
-            minHeight: '40px',
-          },
-        };
-      default: // active
-        return {
-          interactive: !isDisabled,
-          elevation: 'low' as const,
-          style: {
-            backgroundColor: theme.palette.white,
-            minHeight: '40px',
-          },
-        };
-    }
+    const baseProps = {
+      elevation: 'low' as const,
+      style: { minHeight },
+    };
+
+    const typeConfig = {
+      inactive: {
+        interactive: false,
+        style: {
+          backgroundColor: theme.palette.neutralTertiary,
+          opacity: 0.5,
+        },
+      },
+      header: {
+        interactive: false,
+        style: {
+          backgroundColor: theme.palette.themeDark,
+          height: '48px',
+          minHeight: '48px',
+        },
+      },
+      selected: {
+        interactive: true,
+        elevation: 'medium' as const,
+        selected: true,
+        style: {
+          backgroundColor: theme.palette.themeLight,
+        },
+      },
+      today: {
+        interactive: true,
+        elevation: 'medium' as const,
+        style: {
+          backgroundColor: theme.palette.themeDarker,
+          border: `2px solid ${theme.palette.themePrimary}`,
+        },
+      },
+      active: {
+        interactive: !isDisabled,
+        style: {
+          backgroundColor: theme.semanticColors.bodyBackground,
+        },
+      },
+    };
+
+    const config =
+      typeConfig[type as keyof typeof typeConfig] || typeConfig.active;
+
+    return {
+      ...baseProps,
+      ...config,
+      style: {
+        ...baseProps.style,
+        ...config.style,
+      },
+    };
   };
 
   const contentClass = mergeStyles({
@@ -82,7 +94,12 @@ export const CalendarDayCard: React.FC<CalendarDayCardProps> = ({
     alignItems: 'center',
     justifyContent: 'center',
     padding: theme.spacing.s1,
-    minHeight: '40px',
+    minHeight:
+      type === 'header'
+        ? '48px'
+        : isLargeDesktop || isDesktop
+          ? '64px'
+          : '40px',
     position: 'relative',
   });
 
@@ -100,11 +117,18 @@ export const CalendarDayCard: React.FC<CalendarDayCardProps> = ({
   const getTextColor = () => {
     if (type === 'header') return theme.palette.white;
     if (type === 'inactive') return theme.palette.neutralTertiary;
+    if (type === 'today') return theme.palette.white;
     return theme.palette.neutralPrimary;
   };
 
   const getTextVariant = () => {
-    return type === 'header' ? 'h4' : 'h5'; // Upgraded from 'p'/'span' to larger variants
+    return type === 'header'
+      ? isLargeScreen
+        ? 'h3'
+        : 'h4'
+      : isLargeScreen
+        ? 'h4'
+        : 'h5';
   };
 
   const cardProps = getCardProps();
