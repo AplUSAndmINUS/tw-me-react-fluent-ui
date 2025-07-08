@@ -126,7 +126,7 @@ export const ContentPicker: React.FC = () => {
             size='xSmall'
             color={theme.palette.themePrimary}
           />
-          <span style={{ flex: 1, textAlign: 'left', margin: `${0} ${theme.spacing.s}` }}>
+          <span style={{ flex: 1, textAlign: 'left', margin: `${0} ${theme.spacing.xs}` }}>
             {getViewLabel(viewType)}
           </span>
           <FluentIcon

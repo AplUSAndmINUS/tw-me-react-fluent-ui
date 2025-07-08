@@ -227,7 +227,9 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
                   //   ? '1 / 2' // Move to left side in mobile landscape + left-handed
                   '2 / -1', // Default position
             placeItems: placeItemsRight,
-            paddingTop: isTablet ? '6rem' : '0', // adjusts padding for tablet only
+            marginTop: isTablet ? '3rem' : '0', // adjusts marginTop for tablet only
+            paddingLeft: isTablet ? '1rem' : '0', // adjusts paddingLeft for tablet only
+            paddingRight: isTablet ? '1rem' : '0', // adjusts paddingRight for tablet only
           }}
         >
           {rightChildren}

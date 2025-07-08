@@ -61,7 +61,15 @@ export const DatePicker: React.FC<DatePickerProps> = ({ dateType }) => {
         size='xSmall'
         color={theme.palette.themePrimary}
       />
-      <span style={{ flex: 1, textAlign: 'left', margin: `${0} ${theme.spacing.s}` }}>{formattedDate}</span>
+      <span
+        style={{
+          flex: 1,
+          textAlign: 'left',
+          margin: `${0} ${theme.spacing.xxs} ${0} 0.1rem`,
+        }}
+      >
+        {formattedDate}
+      </span>
       <FluentIcon
         iconName='ChevronDown'
         size='xSmall'

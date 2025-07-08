@@ -1,39 +1,14 @@
 import React from 'react';
-import { faker } from '@faker-js/faker';
 
-// import { AnimationDemo } from '../../theme/components/animations';
 import { ImageCard } from '../../theme/components/card/card-image/card-image';
 import { FilterToolbar } from '../../theme/components/filter-toolbar/filter-toolbar';
+import { ContentDisplay } from '../../theme/components/content-display/content-display';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
-import { DateHeaderCard } from '../../theme/components/dates/calendar-card';
-import { GridCard, LargeCard, SmallCard } from '../../theme/components/card';
-import Typography from '../../theme/components/typography/typography';
 import Calendar from '../../theme/components/dates/calendar/calendar';
-import { LayoutGrid } from '../../theme/layouts/LayoutGrid';
-import {
-  useDeviceOrientation,
-  useIsLargeDesktop,
-  useIsMobile,
-  useIsTablet,
-} from '../../theme/hooks/useMediaQuery';
-import { useAppTheme } from '../../theme/hooks/useAppTheme';
+import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 
 export const Blog: React.FC = () => {
-  const isMobile = useIsMobile();
-  const isTablet = useIsTablet();
-  const isMobileLandscape = useDeviceOrientation() === 'mobile-landscape';
-  const isTabletPortrait = useDeviceOrientation() === 'tablet-portrait';
   const isLargeTabletPortrait = useDeviceOrientation() === 'large-portrait';
-  const isLargeScreen = useIsLargeDesktop();
-  const isSquare = useDeviceOrientation() === 'square';
-  const { theme } = useAppTheme();
-  const columnsGrid = isMobile ? 1 : isTablet ? 2 : !isLargeScreen ? 3 : 4;
-  const columns =
-    isMobile || isTabletPortrait
-      ? 1
-      : isTablet || isSquare || isMobileLandscape
-        ? 2
-        : 3;
 
   return (
     <ViewportGrid
@@ -43,14 +18,11 @@ export const Blog: React.FC = () => {
         <div
           style={{
             width: 'auto',
-            paddingRight: isLargeTabletPortrait
-              ? '2rem'
-              // : isTabletPortrait
-              //   ? '3rem' TODO: fix the content so that it stretches on tabletPortrait and stays within the grid
-                : '0',
+            paddingRight: isLargeTabletPortrait ? '2rem' : '0',
           }}
         >
           <FilterToolbar />
+          <ContentDisplay />
           <Calendar />
         </div>
       }
