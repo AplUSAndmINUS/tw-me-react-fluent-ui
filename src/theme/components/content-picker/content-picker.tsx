@@ -104,8 +104,9 @@ export const ContentPicker: React.FC = () => {
     fontSize: theme.typography.fonts.small.fontSize,
     textTransform: 'lowercase',
     ':hover': {
-      backgroundColor: theme.palette.neutralLighter,
+      backgroundColor: theme.palette.neutralQuaternary,
       borderColor: theme.palette.neutralQuaternaryAlt,
+      color: theme.palette.themePrimary,
     },
     ':focus': {
       outline: `2px solid ${theme.palette.themePrimary}`,

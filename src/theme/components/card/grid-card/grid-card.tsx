@@ -6,6 +6,7 @@ import { LayoutGrid } from '../../../layouts/LayoutGrid';
 import { BaseCard } from '../base-card/base-card';
 import { Typography } from '../../typography/typography';
 import { ProgressBar } from '../../progress-bar/progress-bar';
+import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
 
 export interface GridCardProps {
   id: string;
@@ -33,6 +34,7 @@ export const GridCard: React.FC<GridCardProps> = ({
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
+  const { filter } = useColorVisionFilter();
 
   const imageContainerClass = mergeStyles({
     width: '100%',
@@ -47,6 +49,7 @@ export const GridCard: React.FC<GridCardProps> = ({
     height: '100%',
     objectFit: 'cover',
     display: 'block',
+    filter: filter, // Apply color vision filter if available
   });
 
   const contentClass = mergeStyles({
@@ -119,9 +122,19 @@ export const GridCard: React.FC<GridCardProps> = ({
         </div>
       )}
       <div className={contentClass}>
-        <Typography variant='h4' className={titleClass}>{title}</Typography>
-        {description && <Typography variant='label' className={descriptionClass}>{description}</Typography>}
-        {date && <Typography variant='caption' className={dateClass}>{formatDate(date)}</Typography>}
+        <Typography variant='h4' className={titleClass}>
+          {title}
+        </Typography>
+        {description && (
+          <Typography variant='label' className={descriptionClass}>
+            {description}
+          </Typography>
+        )}
+        {date && (
+          <Typography variant='caption' className={dateClass}>
+            {formatDate(date)}
+          </Typography>
+        )}
       </div>
     </BaseCard>
   );

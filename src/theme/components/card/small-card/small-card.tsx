@@ -6,6 +6,7 @@ import { LayoutGrid } from '../../../layouts/LayoutGrid';
 import { BaseCard } from '../base-card/base-card';
 import { Typography } from '../../typography/typography';
 import { ProgressBar } from '../../progress-bar/progress-bar';
+import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
 
 export interface SmallCardProps {
   id: string;
@@ -32,6 +33,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
 }) => {
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
+  const filter = useColorVisionFilter().filter;
 
   const containerClass = mergeStyles({
     display: 'flex',
@@ -41,7 +43,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
   });
 
   const imageContainerClass = mergeStyles({
-    width: isMobile ? '80px' : '120px',
+    width: isMobile ? '100px' : '120px',
     height: '100%', // Use full height to match content
     minHeight: isMobile ? '60px' : '80px', // Minimum height for consistency
     flexShrink: 0,
@@ -56,6 +58,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
     height: '100%',
     objectFit: 'cover',
     display: 'block',
+    filter: filter, // Apply color vision filter if available
   });
 
   const contentClass = mergeStyles({

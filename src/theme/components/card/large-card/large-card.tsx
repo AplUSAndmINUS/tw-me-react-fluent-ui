@@ -5,6 +5,7 @@ import { useIsMobile } from '../../../hooks/useMediaQuery';
 import { BaseCard } from '../base-card/base-card';
 import { Typography } from '../../typography/typography';
 import { ProgressBar } from '../../progress-bar/progress-bar';
+import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
 
 export interface LargeCardProps {
   id: string;
@@ -31,6 +32,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
 }) => {
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
+  const { filter } = useColorVisionFilter();
 
   const containerClass = mergeStyles({
     display: 'flex',
@@ -54,6 +56,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
     height: '100%',
     objectFit: 'cover',
     display: 'block',
+    filter: filter // Apply color vision filter if available
   });
 
   const contentClass = mergeStyles({

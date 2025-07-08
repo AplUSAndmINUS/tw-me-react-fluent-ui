@@ -15,6 +15,7 @@ import {
   useIsMobile,
   useIsTablet,
 } from '../../theme/hooks/useMediaQuery';
+import { useAppTheme } from '../../theme/hooks/useAppTheme';
 
 export const Blog: React.FC = () => {
   const isMobile = useIsMobile();
@@ -23,12 +24,14 @@ export const Blog: React.FC = () => {
   const isTabletPortrait = useDeviceOrientation() === 'tablet-portrait';
   const isLargeScreen = useIsLargeDesktop();
   const isSquare = useDeviceOrientation() === 'square';
+  const { theme } = useAppTheme();
   const columnsGrid = isMobile ? 1 : isTablet ? 2 : !isLargeScreen ? 3 : 4;
-  const columns = isMobile || isTabletPortrait
-    ? 1
-    : isTablet || isSquare || isMobileLandscape
-      ? 2
-      : 3;
+  const columns =
+    isMobile || isTabletPortrait
+      ? 1
+      : isTablet || isSquare || isMobileLandscape
+        ? 2
+        : 3;
 
   return (
     <ViewportGrid
@@ -41,7 +44,11 @@ export const Blog: React.FC = () => {
           <DateHeaderCard date={new Date()} format='month' />
           <DateHeaderCard date={new Date()} format='full' />
           <div>
-            <Typography variant='h3' style={{ margin: '20px 0' }}>
+            <Typography
+              color={theme.palette.themePrimary}
+              variant='h3'
+              style={{ margin: '20px 0' }}
+            >
               Grid View
             </Typography>
             <LayoutGrid columns={columnsGrid} gap='1rem'>
@@ -84,7 +91,11 @@ export const Blog: React.FC = () => {
             </LayoutGrid>
           </div>
           <div>
-            <Typography variant='h3' style={{ margin: '20px 0' }}>
+            <Typography
+              color={theme.palette.themePrimary}
+              variant='h3'
+              style={{ margin: '20px 0' }}
+            >
               large card View
             </Typography>
             <LayoutGrid
@@ -131,7 +142,11 @@ export const Blog: React.FC = () => {
             </LayoutGrid>
           </div>
           <div>
-            <Typography variant='h3' style={{ margin: '20px 0' }}>
+            <Typography
+              color={theme.palette.themePrimary}
+              variant='h3'
+              style={{ margin: '20px 0' }}
+            >
               small card View
             </Typography>
             <LayoutGrid
