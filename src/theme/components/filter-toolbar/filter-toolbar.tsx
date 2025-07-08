@@ -23,7 +23,7 @@ export const FilterToolbar: React.FC = () => {
     <LayoutGrid
       className={toolbarStyles}
       columns={3}
-      gap={isMobile || isTablet ? theme.spacing.xxs : theme.spacing.m}
+      gap={isMobile || isTablet ? theme.spacing.xxs : '0.75rem'}
     >
       <DatePicker dateType='start' />
       <DatePicker dateType='end' />
