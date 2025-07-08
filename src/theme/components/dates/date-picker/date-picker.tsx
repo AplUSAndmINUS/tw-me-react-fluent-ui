@@ -20,7 +20,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({ dateType }) => {
   const formattedDate = format(currentDate, 'dd MMM, yyyy');
 
   const handleOpenCalendar = () => {
-    toggleCalendar();
+    toggleCalendar(dateType);
   };
 
   const buttonStyles = mergeStyles({
