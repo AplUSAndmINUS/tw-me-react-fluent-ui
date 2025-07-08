@@ -397,6 +397,49 @@ export const typography = {
       fontVariationSettings: '"wght" 400, "wdth" 125, "slnt" 0',
       textTransform: 'lowercase' as const,
     },
+    label: {
+      fontFamily:
+        '"Roboto Flex", "San Francisco", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
+      fontSize: 'clamp(0.875rem, 1.75cqi, 0.875rem)',
+      fontWeight: '500' as '500',
+      fontVariationSettings: '"wght" 500, "wdth" 100, "slnt" 0',
+      letterSpacing: '0.1px',
+      lineHeight: '1.3',
+    },
+    quote: {
+      fontFamily:
+        '"Roboto Flex", "San Francisco", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
+      fontSize: 'clamp(1.25rem, 2.5cqi, 1.25rem)',
+      fontWeight: '400' as '400',
+      fontVariationSettings: '"wght" 400, "wdth" 100, "slnt" 0',
+      letterSpacing: '0.1px',
+      lineHeight: '1.75',
+    },
+    pre: {
+      fontFamily: 'Roboto Mono, monospace',
+      fontSize: 'clamp(0.875rem, 1.75cqi, 0.875rem)',
+      fontWeight: '400' as '400',
+      fontVariationSettings: '"wght" 400, "wdth" 100, "slnt" 0',
+      letterSpacing: '0.1px',
+      lineHeight: '1.2',
+    },
+    code: {
+      fontFamily: 'Roboto Mono, monospace',
+      fontSize: 'clamp(0.875rem, 1.75cqi, 0.875rem)',
+      fontWeight: '400' as '400',
+      fontVariationSettings: '"wght" 400, "wdth" 100, "slnt" 0',
+      letterSpacing: '0.1px',
+      lineHeight: '1.2',
+    },
+    caption: {
+      fontFamily:
+        '"Roboto Flex", "San Francisco", -apple-system, BlinkMacSystemFont, Helvetica, "Helvetica Neue", Arial, sans-serif',
+      fontSize: 'clamp(0.75rem, 1.5cqi, 0.75rem)',
+      fontWeight: '400' as '400',
+      fontVariationSettings: '"wght" 400, "wdth" 100, "slnt" 0',
+      letterSpacing: '0.1px',
+      lineHeight: '1.2',
+    },
   },
   lineHeights: {
     tight: 1.2,

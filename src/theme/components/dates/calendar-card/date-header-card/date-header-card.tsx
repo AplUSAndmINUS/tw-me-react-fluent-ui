@@ -78,7 +78,7 @@ export const DateHeaderCard: React.FC<DateHeaderCardProps> = ({
   });
 
   const cardStyle: React.CSSProperties = {
-    backgroundColor: theme.palette.neutralLighterAlt,
+    backgroundColor: theme.semanticColors.bodyBackground,
     width: '100%',
     marginBottom: theme.spacing.m,
     ...style,
