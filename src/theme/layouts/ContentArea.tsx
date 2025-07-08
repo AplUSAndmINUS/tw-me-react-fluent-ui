@@ -102,7 +102,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
               : orientation === 'square'
                 ? 'min(100vh, 700px)'
                 : orientation === 'large-portrait'
-                  ? 'min(100vh, 1200px)'
+                  ? 'min(100vh, 1100px)'
                   : 'min(100vh, 900px)',
         overflowY: hasCardImage
           ? 'clip'
