@@ -101,7 +101,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
             : orientation === 'mobile-landscape'
               ? '95dvh'
               : orientation === 'square'
-                ? 'min(100vh, 700px)'
+                ? 'min(100vh, 800px)'
                 : orientation === 'large-portrait'
                   ? 'min(100vh, 1100px)'
                   : 'min(100vh, 900px)',
