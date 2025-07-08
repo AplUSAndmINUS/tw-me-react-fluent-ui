@@ -1,9 +1,12 @@
 import React from 'react';
-import { Text, mergeStyles } from '@fluentui/react';
+import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useIsMobile, useIsTablet } from '../../../hooks/useMediaQuery';
 import { LayoutGrid } from '../../../layouts/LayoutGrid';
 import { BaseCard } from '../base-card/base-card';
+import { Typography } from '../../typography/typography';
+import { ProgressBar } from '../../progress-bar/progress-bar';
+import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
 
 export interface GridCardProps {
   id: string;
@@ -31,10 +34,11 @@ export const GridCard: React.FC<GridCardProps> = ({
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
+  const { filter } = useColorVisionFilter();
 
   const imageContainerClass = mergeStyles({
     width: '100%',
-    height: isMobile ? '120px' : isTablet ? '140px' : '160px',
+    height: isMobile ? '120px' : isTablet ? '130px' : '160px',
     position: 'relative',
     overflow: 'hidden',
     backgroundColor: theme.palette.neutralLighter,
@@ -45,6 +49,7 @@ export const GridCard: React.FC<GridCardProps> = ({
     height: '100%',
     objectFit: 'cover',
     display: 'block',
+    filter: filter, // Apply color vision filter if available
   });
 
   const contentClass = mergeStyles({
@@ -58,7 +63,7 @@ export const GridCard: React.FC<GridCardProps> = ({
   const titleClass = mergeStyles({
     fontSize: theme.fonts.medium.fontSize,
     fontWeight: theme.fonts.medium.fontWeight,
-    color: theme.palette.neutralPrimary,
+    color: theme.palette.themePrimary,
     margin: 0,
     lineHeight: '1.3',
     textTransform: 'lowercase',
@@ -104,9 +109,7 @@ export const GridCard: React.FC<GridCardProps> = ({
   if (isLoading) {
     return (
       <BaseCard elevation={elevation}>
-        <div className={loadingClass}>
-          <Text>Loading...</Text>
-        </div>
+        <ProgressBar className={loadingClass} />
       </BaseCard>
     );
   }
@@ -119,9 +122,19 @@ export const GridCard: React.FC<GridCardProps> = ({
         </div>
       )}
       <div className={contentClass}>
-        <Text className={titleClass}>{title}</Text>
-        {description && <Text className={descriptionClass}>{description}</Text>}
-        {date && <Text className={dateClass}>{formatDate(date)}</Text>}
+        <Typography variant='h4' className={titleClass}>
+          {title}
+        </Typography>
+        {description && (
+          <Typography variant='label' className={descriptionClass}>
+            {description}
+          </Typography>
+        )}
+        {date && (
+          <Typography variant='caption' className={dateClass}>
+            {formatDate(date)}
+          </Typography>
+        )}
       </div>
     </BaseCard>
   );
