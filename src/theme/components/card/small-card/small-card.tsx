@@ -1,9 +1,11 @@
 import React from 'react';
-import { Text, mergeStyles } from '@fluentui/react';
+import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
 import { LayoutGrid } from '../../../layouts/LayoutGrid';
 import { BaseCard } from '../base-card/base-card';
+import { Typography } from '../../typography/typography';
+import { ProgressBar } from '../../progress-bar/progress-bar';
 
 export interface SmallCardProps {
   id: string;
@@ -39,12 +41,12 @@ export const SmallCard: React.FC<SmallCardProps> = ({
   });
 
   const imageContainerClass = mergeStyles({
-    width: isMobile ? '80px' : '100px',
-    height: isMobile ? '60px' : '80px',
+    width: isMobile ? '80px' : '120px',
+    height: isMobile ? '60px' : '110px',
     flexShrink: 0,
     position: 'relative',
     overflow: 'hidden',
-    backgroundColor: theme.palette.neutralLighter,
+    backgroundColor: theme.semanticColors.bodyBackground,
     marginRight: theme.spacing.s2,
   });
 
@@ -56,7 +58,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
   });
 
   const contentClass = mergeStyles({
-    padding: theme.spacing.s2,
+    padding: theme.spacing.m,
     display: 'flex',
     flexDirection: 'column',
     gap: theme.spacing.s1,
@@ -68,7 +70,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
   const titleClass = mergeStyles({
     fontSize: theme.fonts.medium.fontSize,
     fontWeight: theme.fonts.medium.fontWeight,
-    color: theme.palette.neutralPrimary,
+    color: theme.palette.themePrimary,
     margin: 0,
     lineHeight: '1.3',
     textTransform: 'lowercase',
@@ -91,7 +93,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
   });
 
   const dateClass = mergeStyles({
-    fontSize: theme.fonts.xSmall.fontSize,
+    fontSize: theme.fonts.tiny.fontSize,
     color: theme.palette.neutralTertiary,
     margin: 0,
     textTransform: 'lowercase',
@@ -106,7 +108,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    color: theme.palette.neutralSecondary,
+    color: theme.palette.themePrimary,
   });
 
   const formatDate = (dateValue?: string | Date): string => {
@@ -119,9 +121,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
   if (isLoading) {
     return (
       <BaseCard elevation={elevation}>
-        <div className={loadingClass}>
-          <Text>Loading...</Text>
-        </div>
+        <ProgressBar className={loadingClass} />
       </BaseCard>
     );
   }
@@ -139,11 +139,19 @@ export const SmallCard: React.FC<SmallCardProps> = ({
           </div>
         )}
         <div className={contentClass}>
-          <Text className={titleClass}>{title}</Text>
+          <Typography variant='h4' className={titleClass}>
+            {title}
+          </Typography>
           {description && (
-            <Text className={descriptionClass}>{description}</Text>
+            <Typography variant='label' className={descriptionClass}>
+              {description}
+            </Typography>
           )}
-          {date && <Text className={dateClass}>{formatDate(date)}</Text>}
+          {date && (
+            <Typography variant='caption' className={dateClass}>
+              {formatDate(date)}
+            </Typography>
+          )}
         </div>
       </div>
     </BaseCard>

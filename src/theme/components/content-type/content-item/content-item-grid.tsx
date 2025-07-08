@@ -1,7 +1,5 @@
 import React from 'react';
 
-import { useAppTheme } from '../../../hooks/useAppTheme';
-import { useIsMobile } from '../../../hooks/useMediaQuery';
 // Import new card components
 import {
   GridCard,

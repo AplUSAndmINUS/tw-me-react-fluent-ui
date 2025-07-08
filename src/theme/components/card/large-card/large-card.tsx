@@ -1,8 +1,10 @@
 import React from 'react';
-import { Text, mergeStyles } from '@fluentui/react';
+import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
 import { BaseCard } from '../base-card/base-card';
+import { Typography } from '../../typography/typography';
+import { ProgressBar } from '../../progress-bar/progress-bar';
 
 export interface LargeCardProps {
   id: string;
@@ -38,7 +40,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
   });
 
   const imageContainerClass = mergeStyles({
-    width: isMobile ? '100%' : '200px',
+    width: isMobile ? '100%' : '160px',
     height: isMobile ? '160px' : '120px',
     flexShrink: 0,
     position: 'relative',
@@ -65,7 +67,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
   const titleClass = mergeStyles({
     fontSize: theme.fonts.large.fontSize,
     fontWeight: theme.fonts.large.fontWeight,
-    color: theme.palette.neutralPrimary,
+    color: theme.palette.themePrimary,
     margin: 0,
     lineHeight: '1.3',
     textTransform: 'lowercase',
@@ -111,9 +113,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
   if (isLoading) {
     return (
       <BaseCard elevation={elevation}>
-        <div className={loadingClass}>
-          <Text>Loading...</Text>
-        </div>
+        <ProgressBar className={loadingClass} />
       </BaseCard>
     );
   }
@@ -131,11 +131,11 @@ export const LargeCard: React.FC<LargeCardProps> = ({
           </div>
         )}
         <div className={contentClass}>
-          <Text className={titleClass}>{title}</Text>
+          <Typography variant='h4' className={titleClass}>{title}</Typography>
           {description && (
-            <Text className={descriptionClass}>{description}</Text>
+            <Typography variant='label' className={descriptionClass}>{description}</Typography>
           )}
-          {date && <Text className={dateClass}>{formatDate(date)}</Text>}
+          {date && <Typography variant='caption' className={dateClass}>{formatDate(date)}</Typography>}
         </div>
       </div>
     </BaseCard>
