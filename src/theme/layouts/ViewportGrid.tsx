@@ -4,6 +4,7 @@ import { useAppTheme } from '../hooks/useAppTheme';
 import {
   useDeviceOrientation,
   useIsLargeDesktop,
+  useIsTablet,
 } from '../hooks/useMediaQuery';
 import { useLayoutConfig } from '../hooks/useLayoutConfig';
 import { BackgroundLayer } from './BackgroundLayer';
@@ -50,6 +51,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   const [isEntering, setIsEntering] = React.useState(false);
   const orientation = useDeviceOrientation();
   const isXLScreen = useIsLargeDesktop();
+  const isTablet = useIsTablet();
 
   // console.log('ViewportGrid Props:', {
   //   isHomePage,
@@ -225,6 +227,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
                   //   ? '1 / 2' // Move to left side in mobile landscape + left-handed
                   '2 / -1', // Default position
             placeItems: placeItemsRight,
+            paddingTop: isTablet ? '6rem' : '0', // adjusts padding for tablet only
           }}
         >
           {rightChildren}
