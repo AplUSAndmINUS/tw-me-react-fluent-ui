@@ -7,12 +7,14 @@ interface ContentFilterState {
   startDate: Date;
   endDate: Date;
   isCalendarOpen: boolean;
+  activeCalendar: 'start' | 'end' | null; // Track which calendar is active
   setViewType: (viewType: ContentViewType) => void;
   setStartDate: (date: Date) => void;
   setEndDate: (date: Date) => void;
   setDateRange: (startDate: Date, endDate: Date) => void;
-  toggleCalendar: () => void;
-  setCalendarOpen: (isOpen: boolean) => void;
+  toggleCalendar: (dateType?: 'start' | 'end') => void;
+  setCalendarOpen: (isOpen: boolean, dateType?: 'start' | 'end') => void;
+  selectDate: (date: Date) => void; // Handle date selection from calendar
 }
 
 const defaultStartDate = new Date();
@@ -25,6 +27,7 @@ export const useContentFilterStore = create<ContentFilterState>((set) => ({
   startDate: defaultStartDate,
   endDate: defaultEndDate,
   isCalendarOpen: false,
+  activeCalendar: null,
 
   setViewType: (viewType) => set({ viewType }),
 
@@ -34,8 +37,31 @@ export const useContentFilterStore = create<ContentFilterState>((set) => ({
 
   setDateRange: (startDate, endDate) => set({ startDate, endDate }),
 
-  toggleCalendar: () =>
-    set((state) => ({ isCalendarOpen: !state.isCalendarOpen })),
+  toggleCalendar: (dateType) =>
+    set((state) => ({
+      isCalendarOpen: !state.isCalendarOpen,
+      activeCalendar: !state.isCalendarOpen ? dateType || null : null,
+    })),
 
-  setCalendarOpen: (isCalendarOpen) => set({ isCalendarOpen }),
+  setCalendarOpen: (isCalendarOpen, dateType) =>
+    set({
+      isCalendarOpen,
+      activeCalendar: isCalendarOpen ? dateType || null : null,
+    }),
+
+  selectDate: (date) =>
+    set((state) => {
+      const updates: Partial<ContentFilterState> = {
+        isCalendarOpen: false,
+        activeCalendar: null,
+      };
+
+      if (state.activeCalendar === 'start') {
+        updates.startDate = date;
+      } else if (state.activeCalendar === 'end') {
+        updates.endDate = date;
+      }
+
+      return updates;
+    }),
 }));
