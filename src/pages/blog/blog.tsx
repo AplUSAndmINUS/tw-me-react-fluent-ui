@@ -45,8 +45,8 @@ export const Blog: React.FC = () => {
             width: 'auto',
             paddingRight: isLargeTabletPortrait
               ? '2rem'
-              : isTabletPortrait
-                ? '3rem'
+              // : isTabletPortrait
+              //   ? '3rem' TODO: fix the content so that it stretches on tabletPortrait and stays within the grid
                 : '0',
           }}
         >

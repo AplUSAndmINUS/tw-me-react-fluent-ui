@@ -4,6 +4,7 @@ import { LayoutGrid } from '../../../layouts/LayoutGrid';
 import { Container } from '../../../layouts/Container';
 import { CalendarDayCard } from './calendar-day-card/calendar-day-card';
 import { DatePickerCard } from './date-picker-card/date-picker-card';
+import { useIsLargeDesktop, useIsDesktop } from '../../../hooks/useMediaQuery';
 
 export interface CalendarCardProps {
   selectedDate?: Date;
@@ -49,6 +50,9 @@ export const CalendarCard: React.FC<CalendarCardProps> = ({
   const currentMonth = currentDate.getMonth();
   const currentYear = currentDate.getFullYear();
   const today = new Date();
+
+  const isLargeDesktop = useIsLargeDesktop();
+  const isDesktop = useIsDesktop();
 
   const handleMonthClick = () => {
     setView('months');
@@ -133,7 +137,7 @@ export const CalendarCard: React.FC<CalendarCardProps> = ({
           display='flex'
           flexDirection='row'
           alignItems='center'
-          justifyContent='center'
+          justifyContent={isDesktop || isLargeDesktop ? 'flex-start' : 'center'}
           gap={theme.spacing.s2}
         >
           <DatePickerCard
@@ -155,13 +159,26 @@ export const CalendarCard: React.FC<CalendarCardProps> = ({
         >
           {/* Header row with days of week */}
           {daysOfWeek.map((day) => (
-            <CalendarDayCard key={day} day={day} type='header' />
+            <CalendarDayCard
+              key={day}
+              day={day}
+              type='header'
+              isLargeDesktop={isLargeDesktop}
+              isDesktop={isDesktop}
+            />
           ))}
 
           {/* Calendar days */}
           {calendarDays.map((dayData, index) => {
             if (!dayData.day) {
-              return <CalendarDayCard key={`empty-${index}`} type='inactive' />;
+              return (
+                <CalendarDayCard
+                  key={`empty-${index}`}
+                  type='inactive'
+                  isLargeDesktop={isLargeDesktop}
+                  isDesktop={isDesktop}
+                />
+              );
             }
 
             const dayDate = new Date(currentYear, currentMonth, dayData.day);
@@ -187,6 +204,8 @@ export const CalendarCard: React.FC<CalendarCardProps> = ({
                 hasEvents={eventCount > 0}
                 eventCount={eventCount}
                 isDisabled={isDisabled}
+                isLargeDesktop={isLargeDesktop}
+                isDesktop={isDesktop}
               />
             );
           })}
