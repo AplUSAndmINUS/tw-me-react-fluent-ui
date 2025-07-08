@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../hooks/useAppTheme';
+import { LayoutGrid } from '../../../layouts/LayoutGrid';
+import { Container } from '../../../layouts/Container';
 import { CalendarDayCard } from './calendar-day-card/calendar-day-card';
 import { DatePickerCard } from './date-picker-card/date-picker-card';
 
@@ -115,51 +116,26 @@ export const CalendarCard: React.FC<CalendarCardProps> = ({
     return Array.from({ length: 12 }, (_, i) => startYear + i);
   };
 
-  const calendarGridClass = mergeStyles({
-    display: 'grid',
-    gridTemplateColumns: 'repeat(7, 1fr)',
-    gap: theme.spacing.s1,
-    width: '100%',
-    maxWidth: '400px',
-  });
-
-  const monthsGridClass = mergeStyles({
-    display: 'grid',
-    gridTemplateColumns: 'repeat(3, 1fr)',
-    gap: theme.spacing.s2,
-    width: '100%',
-    maxWidth: '400px',
-  });
-
-  const yearsGridClass = mergeStyles({
-    display: 'grid',
-    gridTemplateColumns: 'repeat(3, 1fr)',
-    gap: theme.spacing.s2,
-    width: '100%',
-    maxWidth: '400px',
-  });
-
-  const containerClass = mergeStyles({
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: theme.spacing.m,
-    padding: theme.spacing.m,
-  });
-
-  const headerClass = mergeStyles({
-    display: 'flex',
-    gap: theme.spacing.s2,
-    marginBottom: theme.spacing.m,
-  });
-
   // Calendar view
   if (view === 'calendar') {
     const calendarDays = getCalendarDays();
 
     return (
-      <div className={`${containerClass} ${className}`}>
-        <div className={headerClass}>
+      <Container
+        display='flex'
+        flexDirection='column'
+        alignItems='stretch'
+        fullWidth
+        gap={theme.spacing.m}
+        className={className}
+      >
+        <LayoutGrid
+          display='flex'
+          flexDirection='row'
+          alignItems='center'
+          justifyContent='center'
+          gap={theme.spacing.s2}
+        >
           <DatePickerCard
             value={months[currentMonth].toLowerCase()}
             type='month'
@@ -170,9 +146,13 @@ export const CalendarCard: React.FC<CalendarCardProps> = ({
             type='year'
             onClick={handleYearClick}
           />
-        </div>
+        </LayoutGrid>
 
-        <div className={calendarGridClass}>
+        <LayoutGrid
+          columns={7}
+          gap={theme.spacing.s1}
+          style={{ width: '100%' }}
+        >
           {/* Header row with days of week */}
           {daysOfWeek.map((day) => (
             <CalendarDayCard key={day} day={day} type='header' />
@@ -210,24 +190,41 @@ export const CalendarCard: React.FC<CalendarCardProps> = ({
               />
             );
           })}
-        </div>
-      </div>
+        </LayoutGrid>
+      </Container>
     );
   }
 
   // Months view
   if (view === 'months') {
     return (
-      <div className={`${containerClass} ${className}`}>
-        <div className={headerClass}>
+      <Container
+        display='flex'
+        flexDirection='column'
+        alignItems='stretch'
+        fullWidth
+        gap={theme.spacing.m}
+        className={className}
+      >
+        <LayoutGrid
+          display='flex'
+          flexDirection='row'
+          alignItems='center'
+          justifyContent='center'
+          gap={theme.spacing.s2}
+        >
           <DatePickerCard
             value={currentYear}
             type='year'
             onClick={handleYearClick}
           />
-        </div>
+        </LayoutGrid>
 
-        <div className={monthsGridClass}>
+        <LayoutGrid
+          columns={3}
+          gap={theme.spacing.s1}
+          style={{ width: '100%' }}
+        >
           {months.map((month, index) => (
             <DatePickerCard
               key={month}
@@ -237,8 +234,8 @@ export const CalendarCard: React.FC<CalendarCardProps> = ({
               isSelected={index === currentMonth}
             />
           ))}
-        </div>
-      </div>
+        </LayoutGrid>
+      </Container>
     );
   }
 
@@ -247,8 +244,19 @@ export const CalendarCard: React.FC<CalendarCardProps> = ({
     const yearRange = getYearRange();
 
     return (
-      <div className={`${containerClass} ${className}`}>
-        <div className={yearsGridClass}>
+      <Container
+        display='flex'
+        flexDirection='column'
+        alignItems='stretch'
+        fullWidth
+        gap={theme.spacing.m}
+        className={className}
+      >
+        <LayoutGrid
+          columns={3}
+          gap={theme.spacing.s1}
+          style={{ width: '100%' }}
+        >
           {yearRange.map((year) => (
             <DatePickerCard
               key={year}
@@ -258,8 +266,8 @@ export const CalendarCard: React.FC<CalendarCardProps> = ({
               isSelected={year === currentYear}
             />
           ))}
-        </div>
-      </div>
+        </LayoutGrid>
+      </Container>
     );
   }
 

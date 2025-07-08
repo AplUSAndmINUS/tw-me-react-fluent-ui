@@ -1,7 +1,8 @@
 import React from 'react';
-import { Text, mergeStyles } from '@fluentui/react';
+import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../../hooks/useAppTheme';
 import { BaseCard } from '../../../card/base-card/base-card';
+import { Typography } from '../../../typography/typography';
 
 export interface CalendarDayCardProps {
   day?: number | string;
@@ -85,23 +86,6 @@ export const CalendarDayCard: React.FC<CalendarDayCardProps> = ({
     position: 'relative',
   });
 
-  const dayTextClass = mergeStyles({
-    fontSize: theme.fonts.medium.fontSize,
-    fontWeight:
-      type === 'header'
-        ? theme.fonts.medium.fontWeight
-        : theme.fonts.small.fontWeight,
-    color:
-      type === 'header'
-        ? theme.palette.white
-        : type === 'inactive'
-          ? theme.palette.neutralTertiary
-          : theme.palette.neutralPrimary,
-    margin: 0,
-    textAlign: 'center',
-    textTransform: type === 'header' ? 'lowercase' : 'none',
-  });
-
   const eventIndicatorClass = mergeStyles({
     position: 'absolute',
     bottom: '2px',
@@ -110,14 +94,18 @@ export const CalendarDayCard: React.FC<CalendarDayCardProps> = ({
     height: '6px',
     borderRadius: '50%',
     backgroundColor: theme.palette.themePrimary,
+    color: theme.semanticColors.bodyBackground,
   });
 
-  const eventCountClass = mergeStyles({
-    fontSize: theme.fonts.tiny.fontSize,
-    color: theme.palette.neutralSecondary,
-    margin: 0,
-    marginTop: '2px',
-  });
+  const getTextColor = () => {
+    if (type === 'header') return theme.palette.white;
+    if (type === 'inactive') return theme.palette.neutralTertiary;
+    return theme.palette.neutralPrimary;
+  };
+
+  const getTextVariant = () => {
+    return type === 'header' ? 'h4' : 'h5'; // Upgraded from 'p'/'span' to larger variants
+  };
 
   const cardProps = getCardProps();
 
@@ -135,12 +123,27 @@ export const CalendarDayCard: React.FC<CalendarDayCardProps> = ({
       onClick={onClick && !isDisabled ? onClick : undefined}
     >
       <div className={contentClass}>
-        <Text className={dayTextClass}>{day}</Text>
+        <Typography
+          variant={getTextVariant()}
+          color={getTextColor()}
+          textAlign='center'
+          textTransform={type === 'header' ? 'lowercase' : 'none'}
+          margin='0'
+        >
+          {day}
+        </Typography>
         {hasEvents && type !== 'header' && type !== 'inactive' && (
           <>
             <div className={eventIndicatorClass} />
             {eventCount > 0 && (
-              <Text className={eventCountClass}>{eventCount}</Text>
+              <Typography
+                variant='caption'
+                color={theme.palette.neutralSecondary}
+                margin='0'
+                marginTop='2px'
+              >
+                {eventCount}
+              </Typography>
             )}
           </>
         )}

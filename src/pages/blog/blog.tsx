@@ -8,6 +8,7 @@ import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import { DateHeaderCard } from '../../theme/components/dates/calendar-card';
 import { GridCard, LargeCard, SmallCard } from '../../theme/components/card';
 import Typography from '../../theme/components/typography/typography';
+import Calendar from '../../theme/components/dates/calendar/calendar';
 import { LayoutGrid } from '../../theme/layouts/LayoutGrid';
 import {
   useDeviceOrientation,
@@ -50,7 +51,20 @@ export const Blog: React.FC = () => {
           }}
         >
           <FilterToolbar />
-          <DateHeaderCard date={new Date()} format='year' />
+          <Calendar />
+        </div>
+      }
+    />
+    // <AnimationDemo /> commenting out the AnimationDemo in case I need to see it later
+  );
+};
+
+export default Blog;
+
+// eslint-disable-next-line no-lone-blocks
+{
+  /* TODO: Remove when no longer needed
+  <DateHeaderCard date={new Date()} format='year' />
           <DateHeaderCard date={new Date()} format='month' />
           <DateHeaderCard date={new Date()} format='full' />
           <div>
@@ -200,13 +214,5 @@ export const Blog: React.FC = () => {
                 date={new Date()}
                 onClick={() => console.log('Blog Post Clicked')}
               />
-            </LayoutGrid>
-          </div>
-        </div>
-      } // Blog content goes here
-    />
-    // <AnimationDemo /> commenting out the AnimationDemo in case I need to see it later
-  );
-};
-
-export default Blog;
+            </LayoutGrid> */
+}
