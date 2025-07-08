@@ -38,7 +38,7 @@ export const GridCard: React.FC<GridCardProps> = ({
 
   const imageContainerClass = mergeStyles({
     width: '100%',
-    height: isMobile ? '120px' : isTablet ? '140px' : '160px',
+    height: isMobile ? '120px' : isTablet ? '130px' : '160px',
     position: 'relative',
     overflow: 'hidden',
     backgroundColor: theme.palette.neutralLighter,

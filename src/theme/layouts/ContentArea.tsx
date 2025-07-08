@@ -63,6 +63,8 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
               maxWidth: '100%',
               boxSizing: 'border-box' as const,
             };
+    } else if (orientation === 'tablet-portrait') {
+      return !isHomePage ? { padding: '1rem 0.1rem' } : {};
     }
     return {};
   };
