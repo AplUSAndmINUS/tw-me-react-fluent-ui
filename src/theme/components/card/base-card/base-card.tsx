@@ -40,7 +40,7 @@ export const BaseCard: React.FC<BaseCardProps> = ({
   };
 
   const baseCardClass = mergeStyles({
-    backgroundColor: theme.palette.white,
+    backgroundColor: theme.semanticColors.bodyBackground,
     borderRadius: 0, // Hard edges as requested
     boxShadow: getElevation(elevation),
     border: selected ? `2px solid ${theme.palette.themePrimary}` : 'none',

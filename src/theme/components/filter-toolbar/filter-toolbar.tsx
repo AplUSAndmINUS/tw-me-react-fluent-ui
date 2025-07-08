@@ -33,9 +33,9 @@ export const FilterToolbar: React.FC = () => {
   return (
     <div className={toolbarStyles}>
       <div className={gridContainerStyles}>
-        <ContentPicker />
         <DatePicker dateType='start' />
         <DatePicker dateType='end' />
+        <ContentPicker />
       </div>
     </div>
   );
