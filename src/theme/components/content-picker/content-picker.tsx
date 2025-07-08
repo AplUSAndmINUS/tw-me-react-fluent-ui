@@ -17,9 +17,9 @@ import {
 
 export const ContentPicker: React.FC = () => {
   const [isDropdownVisible, setIsDropdownVisible] = React.useState(false);
-  const [targetElement, setTargetElement] = React.useState<HTMLElement | null>(
-    null
-  );
+  // const [targetElement, setTargetElement] = React.useState<HTMLElement | null>(
+  //   null
+  // );
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
   const { viewType, setViewType } = useContentFilterStore();
