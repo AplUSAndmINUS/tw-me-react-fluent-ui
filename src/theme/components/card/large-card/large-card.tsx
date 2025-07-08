@@ -40,8 +40,9 @@ export const LargeCard: React.FC<LargeCardProps> = ({
   });
 
   const imageContainerClass = mergeStyles({
-    width: isMobile ? '100%' : '160px',
-    height: isMobile ? '160px' : '120px',
+    width: isMobile ? '100%' : '150px',
+    height: isMobile ? '160px' : '100%', // Use full height for desktop, fixed for mobile
+    minHeight: isMobile ? '160px' : '120px', // Ensure minimum height
     flexShrink: 0,
     position: 'relative',
     overflow: 'hidden',
@@ -84,6 +85,8 @@ export const LargeCard: React.FC<LargeCardProps> = ({
     WebkitBoxOrient: 'vertical',
     textOverflow: 'ellipsis',
     textTransform: 'lowercase',
+    // Fallback for browsers that don't support WebkitLineClamp
+    maxHeight: isMobile ? '2.8em' : '4.2em', // Approximately 2-3 lines
   });
 
   const dateClass = mergeStyles({
@@ -131,11 +134,19 @@ export const LargeCard: React.FC<LargeCardProps> = ({
           </div>
         )}
         <div className={contentClass}>
-          <Typography variant='h4' className={titleClass}>{title}</Typography>
+          <Typography variant='h4' className={titleClass}>
+            {title}
+          </Typography>
           {description && (
-            <Typography variant='label' className={descriptionClass}>{description}</Typography>
+            <Typography variant='label' className={descriptionClass}>
+              {description}
+            </Typography>
           )}
-          {date && <Typography variant='caption' className={dateClass}>{formatDate(date)}</Typography>}
+          {date && (
+            <Typography variant='caption' className={dateClass}>
+              {formatDate(date)}
+            </Typography>
+          )}
         </div>
       </div>
     </BaseCard>

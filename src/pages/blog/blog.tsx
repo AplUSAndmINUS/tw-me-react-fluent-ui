@@ -20,10 +20,11 @@ export const Blog: React.FC = () => {
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const isMobileLandscape = useDeviceOrientation() === 'mobile-landscape';
+  const isTabletPortrait = useDeviceOrientation() === 'tablet-portrait';
   const isLargeScreen = useIsLargeDesktop();
   const isSquare = useDeviceOrientation() === 'square';
   const columnsGrid = isMobile ? 1 : isTablet ? 2 : !isLargeScreen ? 3 : 4;
-  const columns = isMobile
+  const columns = isMobile || isTabletPortrait
     ? 1
     : isTablet || isSquare || isMobileLandscape
       ? 2

@@ -42,7 +42,8 @@ export const SmallCard: React.FC<SmallCardProps> = ({
 
   const imageContainerClass = mergeStyles({
     width: isMobile ? '80px' : '120px',
-    height: isMobile ? '60px' : '110px',
+    height: '100%', // Use full height to match content
+    minHeight: isMobile ? '60px' : '80px', // Minimum height for consistency
     flexShrink: 0,
     position: 'relative',
     overflow: 'hidden',
@@ -90,6 +91,8 @@ export const SmallCard: React.FC<SmallCardProps> = ({
     WebkitBoxOrient: 'vertical',
     textOverflow: 'ellipsis',
     textTransform: 'lowercase',
+    // Fallback for browsers that don't support WebkitLineClamp
+    maxHeight: '1.4em', // Approximately one line
   });
 
   const dateClass = mergeStyles({
