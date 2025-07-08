@@ -97,7 +97,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
         hyphens: 'auto',
         height:
           orientation === 'portrait'
-            ? 'auto'
+            ? '80dvh'
             : orientation === 'mobile-landscape'
               ? '95dvh'
               : orientation === 'square'
