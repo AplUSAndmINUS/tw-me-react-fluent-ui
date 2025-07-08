@@ -1,7 +1,8 @@
 import React from 'react';
-import { Text, mergeStyles } from '@fluentui/react';
+import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../../hooks/useAppTheme';
 import { BaseCard } from '../../../card/base-card/base-card';
+import { Typography } from '../../../typography/typography';
 
 export interface CalendarDayCardProps {
   day?: number | string;
@@ -10,6 +11,8 @@ export interface CalendarDayCardProps {
   hasEvents?: boolean;
   eventCount?: number;
   isDisabled?: boolean;
+  isLargeDesktop?: boolean;
+  isDesktop?: boolean;
 }
 
 export const CalendarDayCard: React.FC<CalendarDayCardProps> = ({
@@ -19,60 +22,70 @@ export const CalendarDayCard: React.FC<CalendarDayCardProps> = ({
   hasEvents = false,
   eventCount = 0,
   isDisabled = false,
+  isLargeDesktop = false,
+  isDesktop = false,
 }) => {
   const { theme } = useAppTheme();
+  const isLargeScreen = isDesktop || isLargeDesktop;
+  const minHeight = isLargeScreen ? '64px' : '40px';
 
   const getCardProps = () => {
-    switch (type) {
-      case 'inactive':
-        return {
-          interactive: false,
-          elevation: 'low' as const,
-          style: {
-            backgroundColor: theme.palette.neutralLighterAlt,
-            minHeight: '40px',
-            opacity: 0.5,
-          },
-        };
-      case 'header':
-        return {
-          interactive: false,
-          elevation: 'low' as const,
-          style: {
-            backgroundColor: theme.palette.themePrimary,
-            minHeight: '40px',
-          },
-        };
-      case 'selected':
-        return {
-          interactive: true,
-          elevation: 'medium' as const,
-          selected: true,
-          style: {
-            backgroundColor: theme.palette.themeLight,
-            minHeight: '40px',
-          },
-        };
-      case 'today':
-        return {
-          interactive: true,
-          elevation: 'medium' as const,
-          style: {
-            backgroundColor: theme.palette.themeLighter,
-            border: `2px solid ${theme.palette.themePrimary}`,
-            minHeight: '40px',
-          },
-        };
-      default: // active
-        return {
-          interactive: !isDisabled,
-          elevation: 'low' as const,
-          style: {
-            backgroundColor: theme.palette.white,
-            minHeight: '40px',
-          },
-        };
-    }
+    const baseProps = {
+      elevation: 'low' as const,
+      style: { minHeight },
+    };
+
+    const typeConfig = {
+      inactive: {
+        interactive: false,
+        style: {
+          backgroundColor: theme.palette.neutralTertiary,
+          opacity: 0.5,
+        },
+      },
+      header: {
+        interactive: false,
+        style: {
+          backgroundColor: theme.palette.themeDark,
+          height: '48px',
+          minHeight: '48px',
+        },
+      },
+      selected: {
+        interactive: true,
+        elevation: 'medium' as const,
+        selected: true,
+        style: {
+          backgroundColor: theme.palette.themeLight,
+        },
+      },
+      today: {
+        interactive: true,
+        elevation: 'medium' as const,
+        style: {
+          backgroundColor: theme.palette.themeDarker,
+          border: `2px solid ${theme.palette.themePrimary}`,
+        },
+      },
+      active: {
+        interactive: !isDisabled,
+        style: {
+          backgroundColor: theme.semanticColors.bodyBackground,
+        },
+      },
+    };
+
+    const config =
+      typeConfig[type as keyof typeof typeConfig] || typeConfig.active;
+
+    return {
+      ...baseProps,
+      ...config,
+      style: {
+        ...baseProps.style,
+        ...config.style,
+      },
+    };
   };
 
   const contentClass = mergeStyles({
@@ -81,25 +94,13 @@ export const CalendarDayCard: React.FC<CalendarDayCardProps> = ({
     alignItems: 'center',
     justifyContent: 'center',
     padding: theme.spacing.s1,
-    minHeight: '40px',
+    minHeight:
+      type === 'header'
+        ? '48px'
+        : isLargeDesktop || isDesktop
+          ? '64px'
+          : '40px',
     position: 'relative',
-  });
-
-  const dayTextClass = mergeStyles({
-    fontSize: theme.fonts.medium.fontSize,
-    fontWeight:
-      type === 'header'
-        ? theme.fonts.medium.fontWeight
-        : theme.fonts.small.fontWeight,
-    color:
-      type === 'header'
-        ? theme.palette.white
-        : type === 'inactive'
-          ? theme.palette.neutralTertiary
-          : theme.palette.neutralPrimary,
-    margin: 0,
-    textAlign: 'center',
-    textTransform: type === 'header' ? 'lowercase' : 'none',
   });
 
   const eventIndicatorClass = mergeStyles({
@@ -110,14 +111,25 @@ export const CalendarDayCard: React.FC<CalendarDayCardProps> = ({
     height: '6px',
     borderRadius: '50%',
     backgroundColor: theme.palette.themePrimary,
+    color: theme.semanticColors.bodyBackground,
   });
 
-  const eventCountClass = mergeStyles({
-    fontSize: theme.fonts.tiny.fontSize,
-    color: theme.palette.neutralSecondary,
-    margin: 0,
-    marginTop: '2px',
-  });
+  const getTextColor = () => {
+    if (type === 'header') return theme.palette.white;
+    if (type === 'inactive') return theme.palette.neutralTertiary;
+    if (type === 'today') return theme.palette.white;
+    return theme.palette.neutralPrimary;
+  };
+
+  const getTextVariant = () => {
+    return type === 'header'
+      ? isLargeScreen
+        ? 'h3'
+        : 'h4'
+      : isLargeScreen
+        ? 'h4'
+        : 'h5';
+  };
 
   const cardProps = getCardProps();
 
@@ -135,12 +147,27 @@ export const CalendarDayCard: React.FC<CalendarDayCardProps> = ({
       onClick={onClick && !isDisabled ? onClick : undefined}
     >
       <div className={contentClass}>
-        <Text className={dayTextClass}>{day}</Text>
+        <Typography
+          variant={getTextVariant()}
+          color={getTextColor()}
+          textAlign='center'
+          textTransform={type === 'header' ? 'lowercase' : 'none'}
+          margin='0'
+        >
+          {day}
+        </Typography>
         {hasEvents && type !== 'header' && type !== 'inactive' && (
           <>
             <div className={eventIndicatorClass} />
             {eventCount > 0 && (
-              <Text className={eventCountClass}>{eventCount}</Text>
+              <Typography
+                variant='caption'
+                color={theme.palette.neutralSecondary}
+                margin='0'
+                marginTop='2px'
+              >
+                {eventCount}
+              </Typography>
             )}
           </>
         )}

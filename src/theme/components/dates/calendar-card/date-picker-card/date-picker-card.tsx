@@ -1,7 +1,8 @@
 import React from 'react';
-import { Text, mergeStyles } from '@fluentui/react';
+import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../../hooks/useAppTheme';
 import { BaseCard } from '../../../card/base-card/base-card';
+import { Typography } from '../../../typography/typography';
 
 export interface DatePickerCardProps {
   value: string | number;
@@ -24,7 +25,7 @@ export const DatePickerCard: React.FC<DatePickerCardProps> = ({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: theme.spacing.m,
+    padding: theme.spacing.s,
     minHeight: '48px',
     minWidth: type === 'month' ? '120px' : '80px',
   });
@@ -35,10 +36,10 @@ export const DatePickerCard: React.FC<DatePickerCardProps> = ({
       ? theme.fonts.large.fontWeight
       : theme.fonts.medium.fontWeight,
     color: isSelected
-      ? theme.palette.themePrimary
+      ? theme.palette.white
       : isDisabled
         ? theme.palette.neutralTertiary
-        : theme.palette.neutralPrimary,
+        : theme.palette.themePrimary,
     margin: 0,
     textAlign: 'center',
     textTransform: 'lowercase',
@@ -46,8 +47,8 @@ export const DatePickerCard: React.FC<DatePickerCardProps> = ({
 
   const cardStyle: React.CSSProperties = {
     backgroundColor: isSelected
-      ? theme.palette.themeLighter
-      : theme.palette.white,
+      ? theme.palette.themeDarker
+      : theme.semanticColors.bodyBackground,
     border: isSelected ? `2px solid ${theme.palette.themePrimary}` : undefined,
   };
 
@@ -60,7 +61,12 @@ export const DatePickerCard: React.FC<DatePickerCardProps> = ({
       selected={isSelected}
     >
       <div className={contentClass}>
-        <Text className={textClass}>{value}</Text>
+        <Typography
+          variant='h4'
+          className={textClass}
+        >
+          {value}
+        </Typography>
       </div>
     </BaseCard>
   );

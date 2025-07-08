@@ -1,8 +1,11 @@
 import React from 'react';
-import { Text, mergeStyles } from '@fluentui/react';
+import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
 import { BaseCard } from '../base-card/base-card';
+import { Typography } from '../../typography/typography';
+import { ProgressBar } from '../../progress-bar/progress-bar';
+import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
 
 export interface LargeCardProps {
   id: string;
@@ -29,6 +32,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
 }) => {
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
+  const { filter } = useColorVisionFilter();
 
   const containerClass = mergeStyles({
     display: 'flex',
@@ -38,8 +42,9 @@ export const LargeCard: React.FC<LargeCardProps> = ({
   });
 
   const imageContainerClass = mergeStyles({
-    width: isMobile ? '100%' : '200px',
-    height: isMobile ? '160px' : '120px',
+    width: isMobile ? '100%' : '150px',
+    height: isMobile ? '160px' : '100%', // Use full height for desktop, fixed for mobile
+    minHeight: isMobile ? '160px' : '120px', // Ensure minimum height
     flexShrink: 0,
     position: 'relative',
     overflow: 'hidden',
@@ -51,6 +56,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
     height: '100%',
     objectFit: 'cover',
     display: 'block',
+    filter: filter // Apply color vision filter if available
   });
 
   const contentClass = mergeStyles({
@@ -65,7 +71,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
   const titleClass = mergeStyles({
     fontSize: theme.fonts.large.fontSize,
     fontWeight: theme.fonts.large.fontWeight,
-    color: theme.palette.neutralPrimary,
+    color: theme.palette.themePrimary,
     margin: 0,
     lineHeight: '1.3',
     textTransform: 'lowercase',
@@ -82,6 +88,8 @@ export const LargeCard: React.FC<LargeCardProps> = ({
     WebkitBoxOrient: 'vertical',
     textOverflow: 'ellipsis',
     textTransform: 'lowercase',
+    // Fallback for browsers that don't support WebkitLineClamp
+    maxHeight: isMobile ? '2.8em' : '4.2em', // Approximately 2-3 lines
   });
 
   const dateClass = mergeStyles({
@@ -111,9 +119,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
   if (isLoading) {
     return (
       <BaseCard elevation={elevation}>
-        <div className={loadingClass}>
-          <Text>Loading...</Text>
-        </div>
+        <ProgressBar className={loadingClass} />
       </BaseCard>
     );
   }
@@ -131,11 +137,19 @@ export const LargeCard: React.FC<LargeCardProps> = ({
           </div>
         )}
         <div className={contentClass}>
-          <Text className={titleClass}>{title}</Text>
+          <Typography variant='h4' className={titleClass}>
+            {title}
+          </Typography>
           {description && (
-            <Text className={descriptionClass}>{description}</Text>
+            <Typography variant='label' className={descriptionClass}>
+              {description}
+            </Typography>
           )}
-          {date && <Text className={dateClass}>{formatDate(date)}</Text>}
+          {date && (
+            <Typography variant='caption' className={dateClass}>
+              {formatDate(date)}
+            </Typography>
+          )}
         </div>
       </div>
     </BaseCard>

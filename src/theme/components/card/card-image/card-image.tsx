@@ -9,6 +9,7 @@ import { createTypographyStyles } from '../../header/settings/fontsize-settings'
 import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
 import useGetPageTitle from '../../header/hooks/useGetPageTitle';
 import { FadeSlideIn } from '../../animations';
+import placeholderImage from './assets/placeholder.jpg';
 
 interface ImageCardProps {
   altText?: string;
@@ -19,16 +20,13 @@ interface ImageCardProps {
 
 export const ImageCard: React.FC<ImageCardProps> = ({
   altText,
-  image,
+  image = '',
   imageText,
   delay = 0,
 }) => {
   const { theme } = useAppTheme();
   const deviceOrientation = useDeviceOrientation();
-  const { isLoading, isLight } = useIsTextColorLight(
-    image ||
-      'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
-  );
+  const { isLoading, isLight } = useIsTextColorLight(image || placeholderImage);
   const { filter } = useColorVisionFilter();
   const typographyStyles = createTypographyStyles(theme);
   const title = useGetPageTitle();
@@ -54,7 +52,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
           aspectRatio: '4/5',
           width: '100%',
           maxWidth: '100%',
-          minWidth: '280px',
+          minWidth: '275px'
         };
       case 'large-portrait':
         return {
@@ -216,7 +214,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
         <img
           src={
             image ||
-            'https://images.rawpixel.com/image_1100/cHJpdmF0ZS9zci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtMTExLWJiLTctam9iNTk3LmpwZw.jpg'
+            placeholderImage // Fallback to placeholder if no image is provided
           }
           alt={title !== 'home' ? title : altText || imageText}
           className={imageClass}

@@ -53,13 +53,16 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
   };
 
   const getPadding = (): React.CSSProperties => {
+    if (orientation === 'tablet-portrait') {
+      return { padding: '1rem 0.1rem' };
+    }
     if (orientation === 'portrait') {
       return isHomePage
         ? { padding: 0 }
         : position === 'left'
           ? { padding: '0 0 1rem 0' }
           : {
-              padding: '0 1rem 2rem 1rem', // Add horizontal padding for text content
+              padding: '0 0 2rem', // Add horizontal padding for text content
               maxWidth: '100%',
               boxSizing: 'border-box' as const,
             };
@@ -94,13 +97,13 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
         hyphens: 'auto',
         height:
           orientation === 'portrait'
-            ? 'auto'
+            ? '80dvh'
             : orientation === 'mobile-landscape'
               ? '95dvh'
               : orientation === 'square'
-                ? 'min(100vh, 700px)'
+                ? 'min(100vh, 800px)'
                 : orientation === 'large-portrait'
-                  ? 'min(100vh, 1200px)'
+                  ? 'min(100vh, 1100px)'
                   : 'min(100vh, 900px)',
         overflowY: hasCardImage
           ? 'clip'
