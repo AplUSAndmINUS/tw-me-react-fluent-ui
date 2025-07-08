@@ -22,6 +22,7 @@ export const Blog: React.FC = () => {
   const isTablet = useIsTablet();
   const isMobileLandscape = useDeviceOrientation() === 'mobile-landscape';
   const isTabletPortrait = useDeviceOrientation() === 'tablet-portrait';
+  const isLargeTabletPortrait = useDeviceOrientation() === 'large-portrait';
   const isLargeScreen = useIsLargeDesktop();
   const isSquare = useDeviceOrientation() === 'square';
   const { theme } = useAppTheme();
@@ -38,7 +39,16 @@ export const Blog: React.FC = () => {
       placeItemsRight='normal'
       leftChildren={<ImageCard />} // blog card goes here, which shouldn't be changed
       rightChildren={
-        <div>
+        <div
+          style={{
+            width: 'auto',
+            paddingRight: isLargeTabletPortrait
+              ? '2rem'
+              : isTabletPortrait
+                ? '3rem'
+                : '0',
+          }}
+        >
           <FilterToolbar />
           <DateHeaderCard date={new Date()} format='year' />
           <DateHeaderCard date={new Date()} format='month' />
