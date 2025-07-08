@@ -58,11 +58,14 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({
 
   // Grid columns configuration
   const getGridColumns = () => {
-    if (viewType === 'grid') {
+    if (viewType === 'large-tile') {
+      // Large tiles always use single column layout
+      return isMobile ? 1 : !isLargeScreen ? 2 : 3;
+    } else if (viewType === 'grid') {
       // columnsGrid logic
       return isMobile ? 1 : isTablet ? 2 : !isLargeScreen ? 3 : 4;
     } else {
-      // columns logic for small-tile and large-tile
+      // columns logic for small-tile
       return isMobile || isTabletPortrait
         ? 1
         : isTablet || isSquare || isMobileLandscape
@@ -97,30 +100,8 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({
   };
 
   const getContainerStyle = () => {
-    const baseStyle = { marginBottom: '20px' };
-
-    if (viewType === 'large-tile') {
-      // LargeCard uses flex column layout, not grid
-      return {
-        ...baseStyle,
-        display: 'flex',
-        flexDirection: 'column' as const,
-        gap: '1rem',
-        width: '100%',
-      };
-    }
-
-    return baseStyle;
+    return { marginBottom: '20px' };
   };
-
-  // For large-tile view, we don't use LayoutGrid since LargeCard has its own container
-  if (viewType === 'large-tile') {
-    return (
-      <div className={className} style={getContainerStyle()}>
-        {displayPosts.map(renderCard)}
-      </div>
-    );
-  }
 
   return (
     <LayoutGrid

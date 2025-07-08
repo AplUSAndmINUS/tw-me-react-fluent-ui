@@ -36,10 +36,10 @@ export const DatePickerCard: React.FC<DatePickerCardProps> = ({
       ? theme.fonts.large.fontWeight
       : theme.fonts.medium.fontWeight,
     color: isSelected
-      ? theme.palette.themePrimary
+      ? theme.palette.white
       : isDisabled
         ? theme.palette.neutralTertiary
-        : theme.palette.neutralPrimary,
+        : theme.palette.themePrimary,
     margin: 0,
     textAlign: 'center',
     textTransform: 'lowercase',
@@ -47,8 +47,8 @@ export const DatePickerCard: React.FC<DatePickerCardProps> = ({
 
   const cardStyle: React.CSSProperties = {
     backgroundColor: isSelected
-      ? theme.palette.themeLighter
-      : theme.palette.white,
+      ? theme.palette.themeDarker
+      : theme.semanticColors.bodyBackground,
     border: isSelected ? `2px solid ${theme.palette.themePrimary}` : undefined,
   };
 
@@ -63,7 +63,6 @@ export const DatePickerCard: React.FC<DatePickerCardProps> = ({
       <div className={contentClass}>
         <Typography
           variant='h4'
-          color={theme.palette.themePrimary}
           className={textClass}
         >
           {value}
