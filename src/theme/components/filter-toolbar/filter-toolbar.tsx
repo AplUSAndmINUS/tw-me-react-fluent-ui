@@ -2,7 +2,7 @@ import React from 'react';
 import { mergeStyles } from '@fluentui/react';
 
 import { useAppTheme } from '../../hooks/useAppTheme';
-import { useIsMobile } from '../../hooks/useMediaQuery';
+import { useIsTablet, useIsMobile } from '../../hooks/useMediaQuery';
 import { ContentPicker } from '../content-picker/content-picker';
 import { DatePicker } from '../dates/date-picker/date-picker';
 import { LayoutGrid } from '../../layouts/LayoutGrid';
@@ -10,6 +10,7 @@ import { LayoutGrid } from '../../layouts/LayoutGrid';
 export const FilterToolbar: React.FC = () => {
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
+  const isTablet = useIsTablet();
 
   const toolbarStyles = mergeStyles({
     padding: `${theme.spacing.m} 0`,
@@ -19,7 +20,11 @@ export const FilterToolbar: React.FC = () => {
   });
 
   return (
-    <LayoutGrid className={toolbarStyles} columns={3}>
+    <LayoutGrid
+      className={toolbarStyles}
+      columns={3}
+      gap={isMobile || isTablet ? theme.spacing.xxs : theme.spacing.m}
+    >
       <DatePicker dateType='start' />
       <DatePicker dateType='end' />
       <ContentPicker />
