@@ -9,12 +9,11 @@ import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 export const Portfolio: React.FC = () => {
   const isLargeTabletPortrait = useDeviceOrientation() === 'large-portrait';
   // You can add a portfolio-specific image here
-  const portfolioImage =
-    'https://via.placeholder.com/400x600/333/fff?text=Portfolio';
+  const portfolioImage = 'https://picsum.photos/400/600?random=portfolio';
 
   return (
     <ViewportGrid
-      leftChildren={<ImageCard image={portfolioImage} />}
+      leftChildren={<ImageCard image={portfolioImage} imageText='portfolio' />}
       rightChildren={
         <div
           style={{

@@ -9,6 +9,7 @@ import { createTypographyStyles } from '../../header/settings/fontsize-settings'
 import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
 import useGetPageTitle from '../../header/hooks/useGetPageTitle';
 import { useContentFilterStore } from '../../../../store/store-specs/contentFilterStore';
+import { useParams } from 'react-router-dom';
 import { FadeSlideIn } from '../../animations';
 import placeholderImage from './assets/placeholder.jpg';
 
@@ -28,6 +29,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const { theme } = useAppTheme();
   const deviceOrientation = useDeviceOrientation();
   const { overrideImage } = useContentFilterStore();
+  const { id } = useParams<{ id: string }>();
 
   // Use override image if available, otherwise fall back to provided image or placeholder
   const finalImage = overrideImage || image || placeholderImage;
@@ -37,9 +39,8 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const typographyStyles = createTypographyStyles(theme);
   const title = useGetPageTitle();
 
-  console.log('Title:', title);
-  console.log('Device Orientation:', deviceOrientation);
-  console.log('Override Image:', overrideImage);
+  // Don't show title when on detail view (when there's an ID in the URL)
+  const showTitle = !id;
 
   const getCardDimensions = (isSwitchLandscape: boolean = false) => {
     if (isSwitchLandscape) {
@@ -226,12 +227,10 @@ export const ImageCard: React.FC<ImageCardProps> = ({
           boxShadow: theme.shadows.cardImage,
         }}
       >
-        <h3 style={textStyles.root}>
-          {title !== 'home' ? title : imageText || 'terence'}
-        </h3>
+        {showTitle && <h3 style={textStyles.root}>{imageText || title}</h3>}
         <img
           src={finalImage}
-          alt={title !== 'home' ? title : altText || imageText}
+          alt={altText || imageText || title}
           className={imageClass}
         />
       </div>

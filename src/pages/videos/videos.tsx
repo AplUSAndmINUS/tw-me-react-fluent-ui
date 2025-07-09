@@ -1,0 +1,34 @@
+import React from 'react';
+
+import { ImageCard } from '../../theme/components/card/card-image/card-image';
+import { FilterToolbar } from '../../theme/components/filter-toolbar/filter-toolbar';
+import { UnifiedContentManager } from '../../theme/components/unified-content-manager/unified-content-manager';
+import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
+import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
+
+export const Videos: React.FC = () => {
+  const isLargeTabletPortrait = useDeviceOrientation() === 'large-portrait';
+  // You can add a videos-specific image here
+  const videosImage = 'https://picsum.photos/800/450?random=videos';
+
+  return (
+    <ViewportGrid
+      leftChildren={<ImageCard image={videosImage} imageText='videos' />}
+      rightChildren={
+        <div
+          style={{
+            width: '100%',
+            maxWidth: '62dvw',
+            paddingRight: isLargeTabletPortrait ? '2rem' : '0',
+          }}
+        >
+          <FilterToolbar />
+          <UnifiedContentManager contentType='videos' />
+        </div>
+      }
+      respectLayoutPreference={true}
+    />
+  );
+};
+
+export default Videos;

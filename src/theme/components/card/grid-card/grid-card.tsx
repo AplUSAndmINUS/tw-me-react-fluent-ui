@@ -131,7 +131,7 @@ export const GridCard: React.FC<GridCardProps> = ({
           </Typography>
         )}
         {date && (
-          <Typography variant='caption' className={dateClass}>
+          <Typography variant='p' className={dateClass}>
             {formatDate(date)}
           </Typography>
         )}

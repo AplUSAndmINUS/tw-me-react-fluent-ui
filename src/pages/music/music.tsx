@@ -9,11 +9,11 @@ import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 export const Music: React.FC = () => {
   const isLargeTabletPortrait = useDeviceOrientation() === 'large-portrait';
   // You can add a music-specific image here
-  const musicImage = 'https://via.placeholder.com/400x600/555/fff?text=Music';
+  const musicImage = 'https://picsum.photos/400/600?random=music';
 
   return (
     <ViewportGrid
-      leftChildren={<ImageCard image={musicImage} />}
+      leftChildren={<ImageCard image={musicImage} imageText='music' />}
       rightChildren={
         <div
           style={{

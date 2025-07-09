@@ -26,6 +26,8 @@ import Events from '../pages/events/events';
 import GitHub from '../pages/github/github';
 import Music from '../pages/music/music';
 import Portfolio from '../pages/portfolio/portfolio';
+import Videos from '../pages/videos/videos';
+import Livestreams from '../pages/livestreams/livestreams';
 import { UnifiedContentRoute } from '../theme/components/unified-content-route/unified-content-route';
 import AuthScreen from '../pages/auth-screen/auth-screen';
 
@@ -69,7 +71,7 @@ const routes: RouteObject[] = [
         element: <Loading>{<ContactMe />}</Loading>,
       },
       {
-        path: 'my-books',
+        path: 'books',
         element: <Loading>{<Books />}</Loading>,
         children: [
           {
@@ -105,6 +107,26 @@ const routes: RouteObject[] = [
       {
         path: 'portfolio',
         element: <Loading>{<Portfolio />}</Loading>,
+        children: [
+          {
+            path: ':id',
+            element: <UnifiedContentRoute />,
+          },
+        ],
+      },
+      {
+        path: 'videos',
+        element: <Loading>{<Videos />}</Loading>,
+        children: [
+          {
+            path: ':id',
+            element: <UnifiedContentRoute />,
+          },
+        ],
+      },
+      {
+        path: 'livestreams',
+        element: <Loading>{<Livestreams />}</Loading>,
         children: [
           {
             path: ':id',

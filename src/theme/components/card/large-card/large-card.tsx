@@ -56,7 +56,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
     height: '100%',
     objectFit: 'cover',
     display: 'block',
-    filter: filter // Apply color vision filter if available
+    filter: filter, // Apply color vision filter if available
   });
 
   const contentClass = mergeStyles({
@@ -147,7 +147,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
             </Typography>
           )}
           {date && (
-            <Typography variant='caption' className={dateClass}>
+            <Typography variant='p' className={dateClass}>
               {formatDate(date)}
             </Typography>
           )}

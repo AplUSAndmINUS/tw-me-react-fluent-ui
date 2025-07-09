@@ -7,7 +7,6 @@ import { GridCard } from '../card/grid-card/grid-card';
 import { LargeCard } from '../card/large-card/large-card';
 import { SmallCard } from '../card/small-card/small-card';
 import { Calendar } from '../dates/calendar/calendar';
-import { ContentView } from '../content-view/content-view';
 import { useContentFilterStore } from '../../../store/store-specs/contentFilterStore';
 import {
   useDeviceOrientation,
@@ -120,6 +119,40 @@ const generateMockContent = (
           author: 'Terence Waters',
         };
 
+      case 'livestreams':
+        return {
+          id,
+          title: `Livestream ${index + 1}`,
+          description: `A live streaming session covering various topics and interactions.`,
+          date: faker.date.past(),
+          imageUrl: faker.image.urlPicsumPhotos({ width: 800, height: 450 }),
+          imageAlt: `Livestream ${index + 1} Thumbnail`,
+          category: faker.helpers.arrayElement([
+            'Live Coding',
+            'Q&A',
+            'Tutorial',
+            'Discussion',
+          ]),
+          author: 'Terence Waters',
+        };
+
+      case 'github':
+        return {
+          id,
+          title: `GitHub Project ${index + 1}`,
+          description: `An open source project showcasing development skills and contributions.`,
+          date: faker.date.past(),
+          imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
+          imageAlt: `GitHub Project ${index + 1} Image`,
+          category: faker.helpers.arrayElement([
+            'Web Development',
+            'Mobile App',
+            'Library',
+            'Tool',
+          ]),
+          author: 'Terence Waters',
+        };
+
       default: // 'blog' and others
         return {
           id,
@@ -150,14 +183,8 @@ export const UnifiedContentManager: React.FC<UnifiedContentManagerProps> = ({
 }) => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const {
-    viewType,
-    viewState,
-    selectedPost,
-    isCalendarOpen,
-    selectPost,
-    goBackToList,
-  } = useContentFilterStore();
+  const { viewType, viewState, isCalendarOpen, goBackToList } =
+    useContentFilterStore();
 
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
@@ -174,46 +201,12 @@ export const UnifiedContentManager: React.FC<UnifiedContentManagerProps> = ({
     return generateMockContent(contentType);
   }, [posts, contentType]);
 
-  // Handle URL-based post selection
+  // Reset to list view when there's no ID (user navigated back to main page)
   useEffect(() => {
-    if (id) {
-      // Find the post by ID
-      const findPost =
-        customPostFinder ||
-        ((posts: ContentItem[], id: string) => posts.find((p) => p.id === id));
-
-      const post = findPost(displayPosts, id);
-      if (post) {
-        selectPost(post, navigate);
-      } else {
-        // Post not found, redirect back to main content list
-        const basePath = window.location.pathname
-          .split('/')
-          .slice(0, -1)
-          .join('/');
-        navigate(basePath || `/${contentType}`);
-      }
-    } else {
-      // No ID in URL, ensure we're in list view
-      if (viewState === 'detail') {
-        goBackToList(navigate);
-      }
+    if (!id && viewState === 'detail') {
+      goBackToList();
     }
-  }, [
-    id,
-    displayPosts,
-    selectPost,
-    navigate,
-    contentType,
-    customPostFinder,
-    viewState,
-    goBackToList,
-  ]);
-
-  // If a post is selected via URL or click, show the content view
-  if (viewState === 'detail' && selectedPost && id) {
-    return <ContentView post={selectedPost} />;
-  }
+  }, [id, viewState, goBackToList]);
 
   // If calendar is open, show calendar instead of content
   if (isCalendarOpen) {
@@ -245,7 +238,14 @@ export const UnifiedContentManager: React.FC<UnifiedContentManagerProps> = ({
       imageUrl: post.imageUrl || post.media, // Support both imageUrl and media properties
       imageAlt: post.imageAlt,
       date: post.date,
-      onClick: () => selectPost(post, navigate),
+      onClick: () => {
+        // Navigate to the post detail URL - let the nested route handle the state
+        const currentPath = window.location.pathname;
+        const pathParts = currentPath.split('/').filter((part) => part);
+        const basePath =
+          pathParts.length > 0 ? `/${pathParts[0]}` : `/${contentType}`;
+        navigate(`${basePath}/${post.id}`);
+      },
     };
 
     switch (viewType) {
@@ -266,14 +266,16 @@ export const UnifiedContentManager: React.FC<UnifiedContentManagerProps> = ({
 
   return (
     <>
-      <LayoutGrid
-        columns={columns}
-        gap={viewType === 'small-tile' ? '1rem 2rem' : '1rem'}
-        className={className}
-        style={getContainerStyle()}
-      >
-        {displayPosts.map(renderCard)}
-      </LayoutGrid>
+      {!id && (
+        <LayoutGrid
+          columns={columns}
+          gap={viewType === 'small-tile' ? '1rem 2rem' : '1rem'}
+          className={className}
+          style={getContainerStyle()}
+        >
+          {displayPosts.map(renderCard)}
+        </LayoutGrid>
+      )}
 
       {/* Render nested route content (for detail views) */}
       <Outlet />
