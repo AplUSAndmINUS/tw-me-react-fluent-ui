@@ -17,7 +17,6 @@ export const FilterToolbar: React.FC = () => {
     width: isMobile ? '100%' : 'auto',
     maxWidth: isMobile ? '100%' : '450px',
     marginLeft: isMobile ? '0' : 'auto',
-    marginRight: isMobile ? '0' : '1.5rem',
   });
 
   return (

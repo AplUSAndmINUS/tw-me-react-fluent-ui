@@ -55,7 +55,7 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({
   const isSquare = useDeviceOrientation() === 'square';
 
   // Use mock data if no posts provided
-  const displayPosts = posts || generateMockPosts(12);
+  const displayPosts = posts || generateMockPosts(18);
 
   // If a post is selected, show the content view
   if (viewState === 'detail' && selectedPost) {
@@ -71,7 +71,7 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({
   const getGridColumns = () => {
     if (viewType === 'large-tile') {
       // Large tiles always use single column layout
-      return isMobile ? 1 : !isLargeScreen ? 2 : 3;
+      return isMobile ? 1 : 2;
     } else if (viewType === 'grid') {
       // columnsGrid logic
       return isMobile ? 1 : isTablet ? 2 : !isLargeScreen ? 3 : 4;

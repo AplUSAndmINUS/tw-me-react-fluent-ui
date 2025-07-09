@@ -21,7 +21,7 @@ export const ContentView: React.FC<{
 
   // Content container styles that apply the layout
   const contentContainerStyles = {
-    maxWidth: isMobile ? '100%' : isTablet ? '600px' : '55dvw',
+    maxWidth: isMobile ? '100%' : isTablet ? '600px' : '58dvw',
     margin: '0 auto',
     padding: theme.spacing.m,
     borderRadius: theme.effects.roundedCorner4,
@@ -36,24 +36,11 @@ export const ContentView: React.FC<{
 
   return (
     <Container style={contentContainerStyles}>
-      <FluentButton
-        variant='secondary'
-        size='small'
-        onClick={goBackToList}
-        style={{
-          marginBottom: theme.spacing.m,
-          display: 'flex',
-          alignItems: 'center',
-          gap: theme.spacing.s1,
-        }}
-      >
-        <FluentIcon iconName='ChevronLeft' size='xSmall' />
-        Go Back
-      </FluentButton>
       <BaseCard
         style={contentViewStyles}
         elevation='medium'
         interactive={false}
+        padding={isMobile ? theme.spacing.m : theme.spacing.xl}
       >
         <Typography
           variant='h3'
@@ -97,6 +84,22 @@ export const ContentView: React.FC<{
           {post.description}
         </Typography>
       </BaseCard>
+      <Container marginLeft='1rem'>
+        <FluentButton
+          variant='secondary'
+          size='small'
+          onClick={goBackToList}
+          style={{
+            marginBottom: theme.spacing.m,
+            display: 'flex',
+            alignItems: 'center',
+            gap: theme.spacing.s1,
+          }}
+        >
+          <FluentIcon iconName='ChevronLeft' size='small' color={theme.isInverted ? 'black' : 'white'} />
+          <Typography variant='h4' color={theme.semanticColors.bodyBackground} padding='0.5rem'>Go Back</Typography>
+        </FluentButton>
+      </Container>
     </Container>
   );
 };

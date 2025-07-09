@@ -68,18 +68,20 @@ export const BaseCard: React.FC<BaseCardProps> = ({
     border: selected ? `2px solid ${theme.palette.themePrimary}` : 'none',
     overflow: 'hidden',
     position: 'relative',
-    padding: padding || theme.spacing.m,
-    margin: margin || theme.spacing.m,
-    maxWidth: fullWidth ? '100%' : maxWidth || '45dvw',
-    maxHeight: isMobile || isTablet ? 'auto' : maxHeight || '60dvh',
-    minWidth: minWidth || '250px',
-    minHeight: minHeight || '50dvh',
+    padding: padding || '0', // Default to no padding for content cards
+    margin: margin || '0', // Default to no margin for content cards
+    maxWidth: fullWidth ? '100%' : maxWidth,
+    maxHeight: maxHeight,
+    minWidth: minWidth,
+    minHeight: minHeight,
     width: width || '100%',
     height: height || 'auto',
     overflowY: 'auto',
     overflowX: 'hidden',
     cursor: interactive && onClick ? 'pointer' : 'default',
     transition: 'all 0.2s ease-in-out',
+    display: 'flex',
+    flexDirection: 'column',
     selectors: {
       '&:hover':
         interactive && onClick
