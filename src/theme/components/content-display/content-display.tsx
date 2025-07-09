@@ -25,9 +25,7 @@ export interface BlogPost {
 }
 
 export interface ContentDisplayProps {
-  post?: BlogPost; // Optional post for ContentView
   posts?: BlogPost[];
-  onPostClick?: (post: BlogPost) => void;
   className?: string;
 }
 
@@ -35,34 +33,20 @@ export interface ContentDisplayProps {
 const generateMockPosts = (count: number): BlogPost[] => {
   return Array.from({ length: count }, (_, index) => ({
     id: `blog-post-${index + 1}`,
-    title: 'Blog Posts',
+    title: `Blog Post ${index + 1}`,
     date: faker.date.past(),
-    description: 'A collection of recent blog posts.',
-    imageUrl: faker.image.avatar(),
-    imageAlt: 'Blog Post Image',
+    description: `This is the description for blog post ${index + 1}. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`,
+    imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
+    imageAlt: `Blog Post ${index + 1} Image`,
   }));
-};
-
-// Mock blog post for ContentView
-const mockPost: BlogPost = {
-  id: 'blog-post-1',
-  title: 'Blog Post Title',
-  date: faker.date.past(),
-  description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ' +
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ' +
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ',
-  // Optional fields',
-  imageUrl: faker.image.avatar(),
-  imageAlt: 'Sample Blog Post Image',
 };
 
 export const ContentDisplay: React.FC<ContentDisplayProps> = ({
   posts,
-  post = mockPost, // Use mock post if not provided
-  onPostClick = (post) => console.log('Blog Post Clicked:', post.id),
   className = '',
 }) => {
-  const { viewType, isCalendarOpen } = useContentFilterStore();
+  const { viewType, viewState, selectedPost, isCalendarOpen, selectPost } =
+    useContentFilterStore();
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const isMobileLandscape = useDeviceOrientation() === 'mobile-landscape';
@@ -73,8 +57,9 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({
   // Use mock data if no posts provided
   const displayPosts = posts || generateMockPosts(12);
 
-  if (post && post.id) {
-    return <ContentView post={post} />
+  // If a post is selected, show the content view
+  if (viewState === 'detail' && selectedPost) {
+    return <ContentView post={selectedPost} />;
   }
 
   // If calendar is open, show calendar instead of content
@@ -86,7 +71,7 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({
   const getGridColumns = () => {
     if (viewType === 'large-tile') {
       // Large tiles always use single column layout
-      return isMobile ? 1 : !isLargeScreen ? 2 : 3;
+      return isMobile ? 1 : 2;
     } else if (viewType === 'grid') {
       // columnsGrid logic
       return isMobile ? 1 : isTablet ? 2 : !isLargeScreen ? 3 : 4;
@@ -110,7 +95,7 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({
       imageUrl: post.imageUrl,
       imageAlt: post.imageAlt,
       date: post.date,
-      onClick: () => onPostClick(post),
+      onClick: () => selectPost(post),
     };
 
     switch (viewType) {

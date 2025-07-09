@@ -8,11 +8,12 @@ import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 
 export const Blog: React.FC = () => {
   const isLargeTabletPortrait = useDeviceOrientation() === 'large-portrait';
+  const blogImage = require('./assets/Blog1280x1815.jpg');
 
   return (
     <ViewportGrid
       placeItemsRight='normal'
-      leftChildren={<ImageCard />} // blog card goes here, which shouldn't be changed
+      leftChildren={<ImageCard image={blogImage} />} // blog card goes here, which shouldn't be changed
       rightChildren={
         <div
           style={{
@@ -24,6 +25,7 @@ export const Blog: React.FC = () => {
           <ContentDisplay />
         </div>
       }
+      respectLayoutPreference={true}
     />
     // <AnimationDemo /> commenting out the AnimationDemo in case I need to see it later
   );
