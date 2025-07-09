@@ -57,6 +57,14 @@ export const ImageCard: React.FC<ImageCardProps> = ({
       const img = new Image();
       img.onload = () => {
         const isImageLandscape = img.naturalWidth > img.naturalHeight;
+        console.log(
+          'Image dimensions:',
+          img.naturalWidth,
+          'x',
+          img.naturalHeight,
+          'isLandscape:',
+          isImageLandscape
+        );
         setIsLandscape(isImageLandscape);
       };
       img.src = currentImage;
@@ -99,6 +107,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const getCardDimensions = (): {
     height?: string;
     maxHeight?: string;
+    minHeight?: string;
     aspectRatio?: string;
     width?: string;
     maxWidth?: string;
@@ -161,12 +170,49 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     // If the image is landscape, remove aspectRatio and apply scale
     if (isLandscape) {
       const { aspectRatio, ...dimensionsWithoutAspectRatio } = baseDimensions;
-      return {
+
+      // Ensure landscape images have proper dimensions even without aspectRatio
+      const landscapeDimensions = {
         ...dimensionsWithoutAspectRatio,
+        // For landscape images, we want them to maintain their width but be flexible in height
+        // If there's no explicit height, provide a fallback based on device orientation
+        height:
+          dimensionsWithoutAspectRatio.height ||
+          (() => {
+            switch (deviceOrientation) {
+              case 'portrait':
+                return 'min(40vh, 250px)';
+              case 'tablet-portrait':
+              case 'large-portrait':
+                return 'auto';
+              case 'square':
+                return 'min(50vh, 300px)';
+              case 'mobile-landscape':
+                return 'min(60vh, 250px)';
+              case 'landscape':
+              default:
+                return 'auto';
+            }
+          })(),
+        minHeight: '200px', // Prevent total collapse
         transform: 'scale(1.3)',
       };
+
+      console.log(
+        'Landscape dimensions:',
+        landscapeDimensions,
+        'deviceOrientation:',
+        deviceOrientation
+      );
+      return landscapeDimensions;
     }
 
+    console.log(
+      'Portrait dimensions:',
+      baseDimensions,
+      'deviceOrientation:',
+      deviceOrientation
+    );
     return baseDimensions;
   };
 
@@ -177,6 +223,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     overflow: 'hidden',
     height: cardDimensions.height || 'auto',
     maxHeight: cardDimensions.maxHeight,
+    minHeight: cardDimensions.minHeight,
     width: cardDimensions.width,
     minWidth: cardDimensions.minWidth,
     maxWidth: cardDimensions.maxWidth,
