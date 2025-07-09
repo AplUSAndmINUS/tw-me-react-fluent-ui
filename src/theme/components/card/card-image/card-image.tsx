@@ -59,11 +59,8 @@ export const ImageCard: React.FC<ImageCardProps> = ({
       case 'portrait':
         return {
           height: 'min(60vh, 350px)',
-          maxHeight: '500px',
           aspectRatio: '1/1',
-          width: '100%',
-          maxWidth: '100%',
-          // minWidth: '280px',
+          width: '90dvw',
         };
       case 'tablet-portrait':
         return {
