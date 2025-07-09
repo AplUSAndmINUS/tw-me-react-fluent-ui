@@ -117,7 +117,7 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({
   return (
     <LayoutGrid
       columns={columns}
-      gap='1rem'
+      gap={viewType === 'small-tile' ? '1rem 2rem' : '1rem'}
       className={className}
       style={getContainerStyle()}
     >
