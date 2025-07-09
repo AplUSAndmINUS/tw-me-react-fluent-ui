@@ -10,6 +10,17 @@ export interface BaseCardProps {
   style?: React.CSSProperties;
   elevation?: 'low' | 'medium' | 'high';
   interactive?: boolean;
+  padding?: string;
+  margin?: string;
+  maxWidth?: string | number;
+  maxHeight?: string | number;
+  minWidth?: string | number;
+  minHeight?: string | number;
+  width?: string | number;
+  height?: string | number;
+  fullWidth?: boolean;
+  isMobile?: boolean; // Optional prop to handle mobile-specific styles
+  isTablet?: boolean; // Optional prop to handle tablet-specific styles
   selected?: boolean;
   delay?: number;
 }
@@ -21,6 +32,17 @@ export const BaseCard: React.FC<BaseCardProps> = ({
   style,
   elevation = 'medium',
   interactive = true,
+  padding,
+  margin,
+  maxWidth,
+  maxHeight,
+  minWidth,
+  minHeight,
+  width,
+  height,
+  isMobile,
+  isTablet,
+  fullWidth = true,
   selected = false,
   delay = 0,
 }) => {
@@ -46,6 +68,16 @@ export const BaseCard: React.FC<BaseCardProps> = ({
     border: selected ? `2px solid ${theme.palette.themePrimary}` : 'none',
     overflow: 'hidden',
     position: 'relative',
+    padding: padding || theme.spacing.m,
+    margin: margin || theme.spacing.m,
+    maxWidth: fullWidth ? '100%' : maxWidth || '45dvw',
+    maxHeight: isMobile || isTablet ? 'auto' : maxHeight || '60dvh',
+    minWidth: minWidth || '250px',
+    minHeight: minHeight || '50dvh',
+    width: width || '100%',
+    height: height || 'auto',
+    overflowY: 'auto',
+    overflowX: 'hidden',
     cursor: interactive && onClick ? 'pointer' : 'default',
     transition: 'all 0.2s ease-in-out',
     selectors: {

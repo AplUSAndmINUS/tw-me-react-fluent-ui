@@ -34,13 +34,26 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   console.log('Title:', title);
   console.log('Device Orientation:', deviceOrientation);
 
-  const getCardDimensions = () => {
+  const getCardDimensions = (isSwitchLandscape: boolean = false) => {
+    if (isSwitchLandscape) {
+      // If the image needs to be landscaped, adjust dimensions accordingly
+      return {
+        height: 'min(60vh, 350px)',
+        maxHeight: '500px',
+        aspectRatio: '3/4',
+        width: '100%',
+        maxWidth: '100%',
+        minWidth: '400px', // Reasonable minimum width for landscape
+      };
+    }
+    
+    // Default dimensions based on device orientation
     switch (deviceOrientation) {
       case 'portrait':
         return {
-          height: 'min(60vh, 500px)',
+          height: 'min(60vh, 350px)',
           maxHeight: '500px',
-          aspectRatio: '3/4',
+          aspectRatio: '1/1',
           width: '100%',
           maxWidth: '100%',
           // minWidth: '280px',

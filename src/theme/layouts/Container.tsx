@@ -194,6 +194,8 @@ export const Container: React.FC<ContainerProps> = ({
   );
 };
 
+export default Container;
+
 // Example usage:
 /*
 <Container

@@ -1,0 +1,57 @@
+import React from 'react';
+
+import { useAppTheme } from '../../hooks/useAppTheme';
+import { Container } from '../../layouts/Container';
+import { Typography } from '../typography/typography';
+import { SocialLinks } from '../header/social-links';
+
+export interface AuthorTaglineProps {
+  author: string;
+  tagline?: string;
+  socialIcons?: React.ReactNode;
+}
+
+export const AuthorTagline: React.FC<AuthorTaglineProps> = ({
+  author,
+  tagline,
+  socialIcons,
+}) => {
+  const { theme } = useAppTheme();
+
+  return (
+    <Container
+      display='flex'
+      flexDirection='column'
+      alignItems='flex-start'
+      marginTop='1rem'
+      marginRight='0'
+      marginLeft='0'
+      marginBottom='1rem'
+      padding='0'
+      paddingLeft='0'
+      paddingRight='0'
+      gap={theme.spacing.xs}
+      maxWidth='20dvw'
+    >
+      <Typography
+        variant='h5'
+        fontSize={theme.typography.fontSizes.clamp4}
+        color={theme.palette.themePrimary}
+      >
+        {author}
+      </Typography>
+      {tagline && (
+        <Typography
+          variant='p'
+          fontSize={theme.typography.fontSizes.clamp3}
+          color={theme.palette.themeSecondary}
+        >
+          {tagline}
+        </Typography>
+      )}
+      {socialIcons ? <div>{socialIcons}</div> : <SocialLinks />}
+    </Container>
+  );
+};
+
+export default AuthorTagline;
