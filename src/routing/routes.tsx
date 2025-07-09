@@ -26,7 +26,7 @@ import Events from '../pages/events/events';
 import GitHub from '../pages/github/github';
 import Music from '../pages/music/music';
 import Portfolio from '../pages/portfolio/portfolio';
-import { ContentRouteWrapper } from '../theme/components/content-route-wrapper/content-route-wrapper';
+import { UnifiedContentRoute } from '../theme/components/unified-content-route/unified-content-route';
 import AuthScreen from '../pages/auth-screen/auth-screen';
 
 // Lazy-load About and Blog
@@ -60,7 +60,7 @@ const routes: RouteObject[] = [
         children: [
           {
             path: ':id',
-            element: <ContentRouteWrapper />,
+            element: <UnifiedContentRoute />,
           },
         ],
       },
@@ -74,7 +74,7 @@ const routes: RouteObject[] = [
         children: [
           {
             path: ':id',
-            element: <ContentRouteWrapper />,
+            element: <UnifiedContentRoute />,
           },
         ],
       },
@@ -88,7 +88,7 @@ const routes: RouteObject[] = [
         children: [
           {
             path: ':id',
-            element: <ContentRouteWrapper />,
+            element: <UnifiedContentRoute />,
           },
         ],
       },
@@ -98,7 +98,7 @@ const routes: RouteObject[] = [
         children: [
           {
             path: ':id',
-            element: <ContentRouteWrapper />,
+            element: <UnifiedContentRoute />,
           },
         ],
       },
@@ -108,7 +108,7 @@ const routes: RouteObject[] = [
         children: [
           {
             path: ':id',
-            element: <ContentRouteWrapper />,
+            element: <UnifiedContentRoute />,
           },
         ],
       },

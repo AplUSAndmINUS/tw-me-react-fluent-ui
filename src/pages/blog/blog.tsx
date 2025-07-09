@@ -2,7 +2,7 @@ import React from 'react';
 
 import { ImageCard } from '../../theme/components/card/card-image/card-image';
 import { FilterToolbar } from '../../theme/components/filter-toolbar/filter-toolbar';
-import { ContentDisplay } from '../../theme/components/content-display/content-display';
+import { UnifiedContentManager } from '../../theme/components/unified-content-manager/unified-content-manager';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 
@@ -22,7 +22,7 @@ export const Blog: React.FC = () => {
           }}
         >
           <FilterToolbar />
-          <ContentDisplay />
+          <UnifiedContentManager contentType='blog' />
         </div>
       }
       respectLayoutPreference={true}
