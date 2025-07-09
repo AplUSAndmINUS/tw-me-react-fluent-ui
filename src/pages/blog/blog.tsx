@@ -4,10 +4,11 @@ import { ImageCard } from '../../theme/components/card/card-image/card-image';
 import { FilterToolbar } from '../../theme/components/filter-toolbar/filter-toolbar';
 import { UnifiedContentManager } from '../../theme/components/unified-content-manager/unified-content-manager';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
-import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
+import { useDeviceOrientation, useIsMobile } from '../../theme/hooks/useMediaQuery';
 
 export const Blog: React.FC = () => {
   const isLargeTabletPortrait = useDeviceOrientation() === 'large-portrait';
+  const isMobile = useIsMobile();
   const blogImage = require('./assets/Blog1280x1815.jpg');
 
   return (
@@ -17,7 +18,7 @@ export const Blog: React.FC = () => {
         <div
           style={{
             width: '100%',
-            maxWidth: '62dvw',
+            maxWidth: isMobile ? '100%' : '62dvw',
             paddingRight: isLargeTabletPortrait ? '2rem' : '0',
           }}
         >

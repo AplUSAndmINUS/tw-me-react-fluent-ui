@@ -41,6 +41,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const [currentImage, setCurrentImage] = useState(finalImage);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [isLandscape, setIsLandscape] = useState(false);
 
   const { isLoading, isLight } = useIsTextColorLight(currentImage);
   const { filter } = useColorVisionFilter();
@@ -50,15 +51,31 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   // Don't show title when on detail view (when there's an ID in the URL)
   const showTitle = !id;
 
+  // Initial landscape detection for the current image
+  useEffect(() => {
+    if (currentImage) {
+      const img = new Image();
+      img.onload = () => {
+        const isImageLandscape = img.naturalWidth > img.naturalHeight;
+        setIsLandscape(isImageLandscape);
+      };
+      img.src = currentImage;
+    }
+  }, [currentImage]);
+
   // Handle image changes with transition effect
   useEffect(() => {
     if (finalImage !== currentImage) {
       setIsTransitioning(true);
       setImageLoaded(false);
-      
+
       // Preload the new image
       const img = new Image();
       img.onload = () => {
+        // Detect if the image is landscape
+        const isImageLandscape = img.naturalWidth > img.naturalHeight;
+        setIsLandscape(isImageLandscape);
+
         // Small delay to show loading state briefly for better UX
         setTimeout(() => {
           setCurrentImage(finalImage);
@@ -68,6 +85,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
       };
       img.onerror = () => {
         // If image fails to load, still update to show placeholder or fallback
+        setIsLandscape(false); // Default to portrait on error
         setTimeout(() => {
           setCurrentImage(finalImage);
           setImageLoaded(true);
@@ -78,73 +96,78 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     }
   }, [finalImage, currentImage]);
 
-  const getCardDimensions = (isSwitchLandscape: boolean = false) => {
-    if (isSwitchLandscape) {
-      // If the image needs to be landscaped, adjust dimensions accordingly
+  const getCardDimensions = (): {
+    height?: string;
+    maxHeight?: string;
+    aspectRatio?: string;
+    width?: string;
+    maxWidth?: string;
+    minWidth?: string;
+    transform?: string;
+  } => {
+    // Base dimensions for each device orientation
+    const baseDimensions = (() => {
+      switch (deviceOrientation) {
+        case 'portrait':
+          return {
+            height: 'min(60vh, 350px)',
+            aspectRatio: '1/1',
+            width: '90dvw',
+          };
+        case 'tablet-portrait':
+          return {
+            maxHeight: '360px',
+            aspectRatio: '4/5',
+            width: '100%',
+            maxWidth: '100%',
+            minWidth: '275px',
+          };
+        case 'large-portrait':
+          return {
+            maxHeight: '600px',
+            aspectRatio: '3/4',
+            width: '100%',
+            maxWidth: '100%',
+            minWidth: '350px',
+          };
+        case 'square':
+          return {
+            maxHeight: '450px',
+            aspectRatio: '3/4',
+            width: '100%',
+            maxWidth: '100%',
+            minWidth: '300px',
+          };
+        case 'mobile-landscape':
+          return {
+            maxHeight: '350px',
+            aspectRatio: '3/2',
+            width: '100%',
+            maxWidth: '100%',
+            minWidth: '250px',
+          };
+        case 'landscape':
+        default:
+          return {
+            maxHeight: '550px',
+            aspectRatio: '3/4', // Better ratio for the narrow left column
+            width: '100%',
+            maxWidth: '100%',
+            minWidth: '400px', // Reasonable minimum width
+          };
+      }
+    })();
+
+    // If the image is landscape, remove aspectRatio and apply scale
+    if (isLandscape) {
+      const { aspectRatio, ...dimensionsWithoutAspectRatio } = baseDimensions;
       return {
-        height: 'min(60vh, 350px)',
-        maxHeight: '500px',
-        aspectRatio: '3/4',
-        width: '100%',
-        maxWidth: '100%',
-        minWidth: '400px', // Reasonable minimum width for landscape
+        ...dimensionsWithoutAspectRatio,
+        transform: 'scale(1.3)',
       };
     }
 
-    // Default dimensions based on device orientation
-    switch (deviceOrientation) {
-      case 'portrait':
-        return {
-          height: 'min(60vh, 350px)',
-          aspectRatio: '1/1',
-          width: '90dvw',
-        };
-      case 'tablet-portrait':
-        return {
-          // height: 'min(55vh, 400px)',
-          maxHeight: '360px',
-          aspectRatio: '4/5',
-          width: '100%',
-          maxWidth: '100%',
-          minWidth: '275px',
-        };
-      case 'large-portrait':
-        return {
-          // height: 'min(50vh, 600px)',
-          maxHeight: '600px',
-          aspectRatio: '3/4',
-          width: '100%',
-          maxWidth: '100%',
-          minWidth: '350px',
-        };
-      case 'square':
-        return {
-          // height: 'min(70vh, 350px)',
-          maxHeight: '450px',
-          aspectRatio: '3/4',
-          width: '100%',
-          maxWidth: '100%',
-          minWidth: '300px',
-        };
-      case 'mobile-landscape':
-        return {
-          // height: 'min(80vh, 350px)',
-          maxHeight: '350px',
-          aspectRatio: '3/2',
-          width: '100%',
-          maxWidth: '100%',
-          minWidth: '250px',
-        };
-      case 'landscape':
-      default:
-        return {
-          maxHeight: '550px',
-          aspectRatio: '3/4', // Better ratio for the narrow left column
-          width: '100%',
-          maxWidth: '100%',
-          minWidth: '400px', // Reasonable minimum width
-        };
-    }
+    return baseDimensions;
   };
 
   const cardDimensions = getCardDimensions();
@@ -172,6 +195,8 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     contain: 'layout size style',
     // Force width calculation
     boxSizing: 'border-box',
+    // Apply transform if specified (for landscape images)
+    transform: cardDimensions.transform || 'none',
   });
 
   const loadingClass = mergeStyles({
@@ -250,10 +275,14 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     },
   };
 
-  return (isLoading || isTransitioning) ? (
+  return isLoading || isTransitioning ? (
     <div id='imageCard' className={loadingClass}>
       {useSpinner ? (
-        <ImageLoadingSpinner size="medium" label="Loading image..." showLabel={false} />
+        <ImageLoadingSpinner
+          size='medium'
+          label='Loading image...'
+          showLabel={false}
+        />
       ) : (
         <ProgressBar label='Loading...' autoCenter={false} />
       )}
