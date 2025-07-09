@@ -209,6 +209,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
       wordWrap: 'break-word' as const,
       overflow: 'hidden',
       textOverflow: 'ellipsis',
+      textShadow: isLight ? 'none' : theme.typography.textShadows.cardImage,
     },
   };
 

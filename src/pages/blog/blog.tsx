@@ -12,12 +12,11 @@ export const Blog: React.FC = () => {
 
   return (
     <ViewportGrid
-      placeItemsRight='normal'
       leftChildren={<ImageCard image={blogImage} />} // blog card goes here, which shouldn't be changed
       rightChildren={
         <div
           style={{
-            width: 'auto',
+            width: '100%',
             paddingRight: isLargeTabletPortrait ? '2rem' : '0',
           }}
         >
