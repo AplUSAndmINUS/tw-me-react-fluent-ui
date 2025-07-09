@@ -1,16 +1,17 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { mergeStyles } from '@fluentui/react';
 
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useDeviceOrientation } from '../../../hooks/useMediaQuery';
 import useIsTextColorLight from '../../../hooks/useIsTextColorLight';
 import ProgressBar from '../../progress-bar/progress-bar';
+import ImageLoadingSpinner from '../../loading-spinner/image-loading-spinner';
 import { createTypographyStyles } from '../../header/settings/fontsize-settings';
 import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
 import useGetPageTitle from '../../header/hooks/useGetPageTitle';
 import { useContentFilterStore } from '../../../../store/store-specs/contentFilterStore';
 import { useParams } from 'react-router-dom';
-import { FadeSlideIn } from '../../animations';
+import { FadeSlideIn, FadeIn } from '../../animations';
 import placeholderImage from './assets/placeholder.jpg';
 
 interface ImageCardProps {
@@ -18,6 +19,7 @@ interface ImageCardProps {
   image?: string;
   imageText?: string;
   delay?: number;
+  useSpinner?: boolean; // Option to use the new spinner instead of progress bar
 }
 
 export const ImageCard: React.FC<ImageCardProps> = ({
@@ -25,6 +27,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   image = '',
   imageText,
   delay = 0,
+  useSpinner = false,
 }) => {
   const { theme } = useAppTheme();
   const deviceOrientation = useDeviceOrientation();
@@ -34,13 +37,46 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   // Use override image if available, otherwise fall back to provided image or placeholder
   const finalImage = overrideImage || image || placeholderImage;
 
-  const { isLoading, isLight } = useIsTextColorLight(finalImage);
+  // State for handling image transitions
+  const [currentImage, setCurrentImage] = useState(finalImage);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
+
+  const { isLoading, isLight } = useIsTextColorLight(currentImage);
   const { filter } = useColorVisionFilter();
   const typographyStyles = createTypographyStyles(theme);
   const title = useGetPageTitle();
 
   // Don't show title when on detail view (when there's an ID in the URL)
   const showTitle = !id;
+
+  // Handle image changes with transition effect
+  useEffect(() => {
+    if (finalImage !== currentImage) {
+      setIsTransitioning(true);
+      setImageLoaded(false);
+      
+      // Preload the new image
+      const img = new Image();
+      img.onload = () => {
+        // Small delay to show loading state briefly for better UX
+        setTimeout(() => {
+          setCurrentImage(finalImage);
+          setImageLoaded(true);
+          setIsTransitioning(false);
+        }, 300);
+      };
+      img.onerror = () => {
+        // If image fails to load, still update to show placeholder or fallback
+        setTimeout(() => {
+          setCurrentImage(finalImage);
+          setImageLoaded(true);
+          setIsTransitioning(false);
+        }, 300);
+      };
+      img.src = finalImage;
+    }
+  }, [finalImage, currentImage]);
 
   const getCardDimensions = (isSwitchLandscape: boolean = false) => {
     if (isSwitchLandscape) {
@@ -214,9 +250,13 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     },
   };
 
-  return isLoading ? (
+  return (isLoading || isTransitioning) ? (
     <div id='imageCard' className={loadingClass}>
-      <ProgressBar label='Loading...' autoCenter={false} />
+      {useSpinner ? (
+        <ImageLoadingSpinner size="medium" label="Loading image..." showLabel={false} />
+      ) : (
+        <ProgressBar label='Loading...' autoCenter={false} />
+      )}
     </div>
   ) : (
     <FadeSlideIn direction='right' duration={0.4} distance={16} delay={delay}>
@@ -228,11 +268,18 @@ export const ImageCard: React.FC<ImageCardProps> = ({
         }}
       >
         {showTitle && <h3 style={textStyles.root}>{imageText || title}</h3>}
-        <img
-          src={finalImage}
-          alt={altText || imageText || title}
-          className={imageClass}
-        />
+        <FadeIn duration={0.5} delay={0.1}>
+          <img
+            src={currentImage}
+            alt={altText || imageText || title}
+            className={imageClass}
+            style={{
+              opacity: imageLoaded ? 1 : 0,
+              transition: 'opacity 0.3s ease-in-out',
+            }}
+            onLoad={() => setImageLoaded(true)}
+          />
+        </FadeIn>
       </div>
     </FadeSlideIn>
   );
