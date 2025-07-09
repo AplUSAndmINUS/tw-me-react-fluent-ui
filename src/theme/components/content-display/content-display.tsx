@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { faker } from '@faker-js/faker';
 
 import { LayoutGrid } from '../../layouts/LayoutGrid';
@@ -45,6 +46,7 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({
   posts,
   className = '',
 }) => {
+  const navigate = useNavigate();
   const { viewType, viewState, selectedPost, isCalendarOpen, selectPost } =
     useContentFilterStore();
   const isMobile = useIsMobile();
@@ -95,7 +97,7 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({
       imageUrl: post.imageUrl,
       imageAlt: post.imageAlt,
       date: post.date,
-      onClick: () => selectPost(post),
+      onClick: () => selectPost(post, navigate),
     };
 
     switch (viewType) {

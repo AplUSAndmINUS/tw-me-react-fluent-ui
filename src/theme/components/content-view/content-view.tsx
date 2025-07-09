@@ -1,5 +1,6 @@
 import React from 'react';
 import { isDayjs } from 'dayjs';
+import { useNavigate } from 'react-router-dom';
 
 import { BaseCard } from '../card/base-card/base-card';
 import { useAppTheme } from '../../hooks/useAppTheme';
@@ -15,6 +16,7 @@ export const ContentView: React.FC<{
   post: any; // Replace 'any' with the actual type of post
 }> = ({ post }) => {
   const { theme } = useAppTheme();
+  const navigate = useNavigate();
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const { goBackToList } = useContentFilterStore();
@@ -95,7 +97,7 @@ export const ContentView: React.FC<{
         <FluentButton
           variant='secondary'
           size='small'
-          onClick={goBackToList}
+          onClick={() => goBackToList(navigate)}
           style={{
             marginBottom: theme.spacing.m,
             display: 'flex',

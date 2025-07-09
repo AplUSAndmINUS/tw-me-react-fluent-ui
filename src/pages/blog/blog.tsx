@@ -17,6 +17,7 @@ export const Blog: React.FC = () => {
         <div
           style={{
             width: '100%',
+            maxWidth: '62dvw',
             paddingRight: isLargeTabletPortrait ? '2rem' : '0',
           }}
         >
