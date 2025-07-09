@@ -6,6 +6,9 @@ import { useAppTheme } from '../../hooks/useAppTheme';
 import { Container } from '../../layouts/Container';
 import { Typography } from '../typography/typography';
 import { AuthorTagline } from '../author-tagline/author-tagline';
+import { FluentButton } from '../button/button';
+import { FluentIcon } from '../fluent-icon/fluent-icon';
+import { useContentFilterStore } from '../../../store/store-specs/contentFilterStore';
 import { useIsMobile, useIsTablet } from '../../hooks/useMediaQuery';
 
 export const ContentView: React.FC<{
@@ -14,10 +17,11 @@ export const ContentView: React.FC<{
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
+  const { goBackToList } = useContentFilterStore();
 
   // Content container styles that apply the layout
   const contentContainerStyles = {
-    maxWidth: isMobile ? '100%' : isTablet ? '600px' : '55dvw',
+    maxWidth: isMobile ? '100%' : isTablet ? '600px' : '58dvw',
     margin: '0 auto',
     padding: theme.spacing.m,
     borderRadius: theme.effects.roundedCorner4,
@@ -36,12 +40,16 @@ export const ContentView: React.FC<{
         style={contentViewStyles}
         elevation='medium'
         interactive={false}
+        padding={isMobile ? theme.spacing.m : theme.spacing.xl}
       >
         <Typography
           variant='h3'
           fontSize={theme.typography.fontSizes.xl}
           color={theme.palette.themePrimary}
-          style={{ marginBottom: theme.spacing.s }}
+          style={{
+            marginTop: isMobile ? theme.spacing.m : theme.spacing.s,
+            marginBottom: isMobile ? theme.spacing.xxs : theme.spacing.s,
+          }}
         >
           {post.title}
         </Typography>
@@ -51,7 +59,7 @@ export const ContentView: React.FC<{
             fontSize={theme.typography.fontSizes.clamp4}
             color={theme.palette.themeTertiary}
             style={{
-              marginBottom: theme.spacing.s,
+              marginBottom: isMobile ? 0 : theme.spacing.s,
               display: 'block',
             }}
           >
@@ -67,6 +75,7 @@ export const ContentView: React.FC<{
           </Typography>
         )}
         <AuthorTagline
+          isMobile={isMobile}
           author={post.author || 'Terence Waters'}
           tagline={post.tagline}
         />
@@ -74,23 +83,40 @@ export const ContentView: React.FC<{
           variant='p'
           style={{ lineHeight: '1.6' }}
           color={theme.palette.neutralPrimary}
-          margin='1rem 0 2rem 0'
+          margin={isMobile ? '0 0 1rem 0' : '1rem 0 2rem 0'}
         >
           {post.description}
         </Typography>
-        {post.imageUrl && (
-          <img
-            src={post.imageUrl}
-            alt={post.imageAlt || post.title}
-            style={{
-              width: '100%',
-              height: 'auto',
-              borderRadius: theme.effects.roundedCorner4,
-              marginBottom: theme.spacing.xs,
-            }}
-          />
-        )}
       </BaseCard>
+      <Container
+        marginLeft={isMobile ? '0' : theme.spacing.xl}
+        padding={isMobile ? '1rem 0' : theme.spacing.xl}
+      >
+        <FluentButton
+          variant='secondary'
+          size='small'
+          onClick={goBackToList}
+          style={{
+            marginBottom: theme.spacing.m,
+            display: 'flex',
+            alignItems: 'center',
+            gap: theme.spacing.s1,
+          }}
+        >
+          <FluentIcon
+            iconName='ChevronLeft'
+            size='small'
+            color={theme.isInverted ? 'black' : 'white'}
+          />
+          <Typography
+            variant='h4'
+            color={theme.semanticColors.bodyBackground}
+            padding='0.5rem'
+          >
+            Go Back
+          </Typography>
+        </FluentButton>
+      </Container>
     </Container>
   );
 };

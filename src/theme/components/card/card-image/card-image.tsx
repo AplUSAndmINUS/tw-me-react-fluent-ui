@@ -8,6 +8,7 @@ import ProgressBar from '../../progress-bar/progress-bar';
 import { createTypographyStyles } from '../../header/settings/fontsize-settings';
 import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
 import useGetPageTitle from '../../header/hooks/useGetPageTitle';
+import { useContentFilterStore } from '../../../../store/store-specs/contentFilterStore';
 import { FadeSlideIn } from '../../animations';
 import placeholderImage from './assets/placeholder.jpg';
 
@@ -26,13 +27,19 @@ export const ImageCard: React.FC<ImageCardProps> = ({
 }) => {
   const { theme } = useAppTheme();
   const deviceOrientation = useDeviceOrientation();
-  const { isLoading, isLight } = useIsTextColorLight(image || placeholderImage);
+  const { overrideImage } = useContentFilterStore();
+
+  // Use override image if available, otherwise fall back to provided image or placeholder
+  const finalImage = overrideImage || image || placeholderImage;
+
+  const { isLoading, isLight } = useIsTextColorLight(finalImage);
   const { filter } = useColorVisionFilter();
   const typographyStyles = createTypographyStyles(theme);
   const title = useGetPageTitle();
 
   console.log('Title:', title);
   console.log('Device Orientation:', deviceOrientation);
+  console.log('Override Image:', overrideImage);
 
   const getCardDimensions = (isSwitchLandscape: boolean = false) => {
     if (isSwitchLandscape) {
@@ -46,17 +53,14 @@ export const ImageCard: React.FC<ImageCardProps> = ({
         minWidth: '400px', // Reasonable minimum width for landscape
       };
     }
-    
+
     // Default dimensions based on device orientation
     switch (deviceOrientation) {
       case 'portrait':
         return {
           height: 'min(60vh, 350px)',
-          maxHeight: '500px',
           aspectRatio: '1/1',
-          width: '100%',
-          maxWidth: '100%',
-          // minWidth: '280px',
+          width: '90dvw',
         };
       case 'tablet-portrait':
         return {
@@ -65,7 +69,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
           aspectRatio: '4/5',
           width: '100%',
           maxWidth: '100%',
-          minWidth: '275px'
+          minWidth: '275px',
         };
       case 'large-portrait':
         return {
@@ -225,10 +229,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
           {title !== 'home' ? title : imageText || 'terence'}
         </h3>
         <img
-          src={
-            image ||
-            placeholderImage // Fallback to placeholder if no image is provided
-          }
+          src={finalImage}
           alt={title !== 'home' ? title : altText || imageText}
           className={imageClass}
         />
