@@ -15,7 +15,7 @@ export const FilterToolbar: React.FC = () => {
   const toolbarStyles = mergeStyles({
     padding: `${theme.spacing.m} 0`,
     width: isMobile ? '100%' : 'auto',
-    maxWidth: isMobile ? '100%' : '450px',
+    maxWidth: isMobile ? '100%' : '425px',
     marginLeft: isMobile ? '0' : 'auto',
   });
 
