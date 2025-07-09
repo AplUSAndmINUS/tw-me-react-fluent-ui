@@ -9,11 +9,11 @@ import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 export const Books: React.FC = () => {
   const isLargeTabletPortrait = useDeviceOrientation() === 'large-portrait';
   // You can add a books-specific image here
-  const booksImage = 'https://via.placeholder.com/400x600/444/fff?text=Books';
+  const booksImage = 'https://picsum.photos/400/600?random=books';
 
   return (
     <ViewportGrid
-      leftChildren={<ImageCard image={booksImage} />}
+      leftChildren={<ImageCard image={booksImage} imageText='books' />}
       rightChildren={
         <div
           style={{

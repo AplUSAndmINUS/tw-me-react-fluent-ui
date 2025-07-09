@@ -154,7 +154,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
             </Typography>
           )}
           {date && (
-            <Typography variant='caption' className={dateClass}>
+            <Typography variant='p' className={dateClass}>
               {formatDate(date)}
             </Typography>
           )}

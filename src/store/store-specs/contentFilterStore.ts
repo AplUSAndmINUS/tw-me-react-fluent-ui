@@ -57,8 +57,11 @@ export const useContentFilterStore = create<ContentFilterState>((set) => ({
     // If navigate function is provided, update the URL
     if (navigate && post.id) {
       const currentPath = window.location.pathname;
-      // Navigate to the post detail URL while staying in the same section
-      navigate(`${currentPath}/${post.id}`);
+      // Get the base path (e.g., '/blog' from '/blog' or '/blog/some-post')
+      const pathParts = currentPath.split('/').filter((part) => part);
+      const basePath = pathParts.length > 0 ? `/${pathParts[0]}` : '/';
+      // Navigate to the post detail URL
+      navigate(`${basePath}/${post.id}`);
     }
   },
 

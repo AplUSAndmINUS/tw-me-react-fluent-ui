@@ -12,7 +12,7 @@ export const Blog: React.FC = () => {
 
   return (
     <ViewportGrid
-      leftChildren={<ImageCard image={blogImage} />} // blog card goes here, which shouldn't be changed
+      leftChildren={<ImageCard image={blogImage} imageText='blog' />} // blog card goes here, which shouldn't be changed
       rightChildren={
         <div
           style={{
