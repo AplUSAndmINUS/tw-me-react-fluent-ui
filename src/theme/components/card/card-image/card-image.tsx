@@ -38,9 +38,9 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     switch (deviceOrientation) {
       case 'portrait':
         return {
-          height: 'min(60vh, 500px)',
+          height: 'min(60vh, 350px)',
           maxHeight: '500px',
-          aspectRatio: '3/4',
+          aspectRatio: '1/1',
           width: '100%',
           maxWidth: '100%',
           // minWidth: '280px',
