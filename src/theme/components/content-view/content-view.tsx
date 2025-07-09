@@ -6,6 +6,9 @@ import { useAppTheme } from '../../hooks/useAppTheme';
 import { Container } from '../../layouts/Container';
 import { Typography } from '../typography/typography';
 import { AuthorTagline } from '../author-tagline/author-tagline';
+import { FluentButton } from '../button/button';
+import { FluentIcon } from '../fluent-icon/fluent-icon';
+import { useContentFilterStore } from '../../../store/store-specs/contentFilterStore';
 import { useIsMobile, useIsTablet } from '../../hooks/useMediaQuery';
 
 export const ContentView: React.FC<{
@@ -14,6 +17,7 @@ export const ContentView: React.FC<{
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
+  const { goBackToList } = useContentFilterStore();
 
   // Content container styles that apply the layout
   const contentContainerStyles = {
@@ -32,6 +36,20 @@ export const ContentView: React.FC<{
 
   return (
     <Container style={contentContainerStyles}>
+      <FluentButton
+        variant='secondary'
+        size='small'
+        onClick={goBackToList}
+        style={{
+          marginBottom: theme.spacing.m,
+          display: 'flex',
+          alignItems: 'center',
+          gap: theme.spacing.s1,
+        }}
+      >
+        <FluentIcon iconName='ChevronLeft' size='xSmall' />
+        Go Back
+      </FluentButton>
       <BaseCard
         style={contentViewStyles}
         elevation='medium'
@@ -78,18 +96,6 @@ export const ContentView: React.FC<{
         >
           {post.description}
         </Typography>
-        {post.imageUrl && (
-          <img
-            src={post.imageUrl}
-            alt={post.imageAlt || post.title}
-            style={{
-              width: '100%',
-              height: 'auto',
-              borderRadius: theme.effects.roundedCorner4,
-              marginBottom: theme.spacing.xs,
-            }}
-          />
-        )}
       </BaseCard>
     </Container>
   );
