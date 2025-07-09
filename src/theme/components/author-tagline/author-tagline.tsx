@@ -9,12 +9,14 @@ export interface AuthorTaglineProps {
   author: string;
   tagline?: string;
   socialIcons?: React.ReactNode;
+  isMobile?: boolean; // Optional prop to handle mobile-specific styles
 }
 
 export const AuthorTagline: React.FC<AuthorTaglineProps> = ({
   author,
   tagline,
   socialIcons,
+  isMobile
 }) => {
   const { theme } = useAppTheme();
 
@@ -31,7 +33,7 @@ export const AuthorTagline: React.FC<AuthorTaglineProps> = ({
       paddingLeft='0'
       paddingRight='0'
       gap={theme.spacing.xs}
-      maxWidth='20dvw'
+      maxWidth={isMobile ? '100%' : '20dvw'}
     >
       <Typography
         variant='h5'
@@ -49,7 +51,7 @@ export const AuthorTagline: React.FC<AuthorTaglineProps> = ({
           {tagline}
         </Typography>
       )}
-      {socialIcons ? <div>{socialIcons}</div> : <SocialLinks />}
+      {socialIcons ? <div>{socialIcons}</div> : <SocialLinks isAuthorTagline={true} />}
     </Container>
   );
 };
