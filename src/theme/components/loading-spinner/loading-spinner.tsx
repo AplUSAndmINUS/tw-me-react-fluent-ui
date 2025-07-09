@@ -10,10 +10,10 @@ interface FluentSpinnerProps {
   showLabel?: boolean;
 }
 
-const FluentSpinner: React.FC<FluentSpinnerProps> = ({ 
-  size = SpinnerSize.large, 
-  label = 'Loading...', 
-  showLabel = false 
+const FluentSpinner: React.FC<FluentSpinnerProps> = ({
+  size = SpinnerSize.large,
+  label = 'Loading...',
+  showLabel = false,
 }) => {
   const { theme } = useAppTheme();
 

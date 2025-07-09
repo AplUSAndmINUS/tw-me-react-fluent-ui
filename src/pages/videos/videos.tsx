@@ -4,10 +4,11 @@ import { ImageCard } from '../../theme/components/card/card-image/card-image';
 import { FilterToolbar } from '../../theme/components/filter-toolbar/filter-toolbar';
 import { UnifiedContentManager } from '../../theme/components/unified-content-manager/unified-content-manager';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
-import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
+import { useDeviceOrientation, useIsMobile } from '../../theme/hooks/useMediaQuery';
 
 export const Videos: React.FC = () => {
   const isLargeTabletPortrait = useDeviceOrientation() === 'large-portrait';
+  const isMobile = useIsMobile();
   // You can add a videos-specific image here
   const videosImage = 'https://picsum.photos/800/450?random=videos';
 
@@ -18,7 +19,7 @@ export const Videos: React.FC = () => {
         <div
           style={{
             width: '100%',
-            maxWidth: '62dvw',
+            maxWidth: isMobile ? '100%' : '62dvw',
             paddingRight: isLargeTabletPortrait ? '2rem' : '0',
           }}
         >

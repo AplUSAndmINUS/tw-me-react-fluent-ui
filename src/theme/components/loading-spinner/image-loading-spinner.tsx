@@ -76,7 +76,7 @@ export const ImageLoadingSpinner: React.FC<ImageLoadingSpinnerProps> = ({
     transition: {
       duration: 2,
       repeat: Infinity,
-      ease: "easeInOut" as const,
+      ease: 'easeInOut' as const,
     },
   };
 

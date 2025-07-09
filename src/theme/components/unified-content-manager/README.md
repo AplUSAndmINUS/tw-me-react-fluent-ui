@@ -137,13 +137,16 @@ import { ImageCard } from '../../theme/components/card/card-image/card-image';
 import { FilterToolbar } from '../../theme/components/filter-toolbar/filter-toolbar';
 import { UnifiedContentManager } from '../../theme/components/unified-content-manager/unified-content-manager';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
+import { useIsMobile } from '../../hooks/useMediaQuery';
 
 export const MyContentPage: React.FC = () => {
+  const isMobile = useIsMobile();
+
   return (
     <ViewportGrid
       leftChildren={<ImageCard image='/my-content-image.jpg' />}
       rightChildren={
-        <div style={{ width: '100%', maxWidth: '62dvw' }}>
+        <div style={{ width: '100%', maxWidth: isMobile ? '100%' : '62dvw' }}>
           <FilterToolbar />
           <UnifiedContentManager contentType='my-content' />
         </div>

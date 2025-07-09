@@ -21,13 +21,13 @@ export const ImageCardTransitionExample: React.FC = () => {
   return (
     <div style={{ padding: '2rem' }}>
       <h2>Image Card with Transition Effects</h2>
-      
+
       {/* Image Card with transition effects */}
       <div style={{ marginBottom: '2rem', maxWidth: '400px' }}>
         <ImageCard
           image={currentImage}
-          imageText="Dynamic Image Card"
-          altText="Example image with transitions"
+          imageText='Dynamic Image Card'
+          altText='Example image with transitions'
           useSpinner={true} // Use the new spinner for better visual feedback
           delay={0}
         />
@@ -58,8 +58,8 @@ export const ImageCardTransitionExample: React.FC = () => {
         <h3>With Progress Bar (original)</h3>
         <ImageCard
           image={currentImage}
-          imageText="With Progress Bar"
-          altText="Example with progress bar loading"
+          imageText='With Progress Bar'
+          altText='Example with progress bar loading'
           useSpinner={false} // Use the original progress bar
           delay={0.2}
         />
