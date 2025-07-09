@@ -1,14 +1,23 @@
 import { create } from 'zustand';
 
 export type ContentViewType = 'grid' | 'small-tile' | 'large-tile';
+export type ViewState = 'list' | 'detail';
 
 interface ContentFilterState {
   viewType: ContentViewType;
+  viewState: ViewState;
+  selectedPost: any | null; // Replace 'any' with actual post type
+  overrideImage: string | null; // Image URL to override the card-image component
   startDate: Date;
   endDate: Date;
   isCalendarOpen: boolean;
   activeCalendar: 'start' | 'end' | null; // Track which calendar is active
   setViewType: (viewType: ContentViewType) => void;
+  setViewState: (viewState: ViewState) => void;
+  setSelectedPost: (post: any | null) => void;
+  selectPost: (post: any) => void; // Helper to select post and change view
+  goBackToList: () => void; // Helper to go back to list view
+  setOverrideImage: (imageUrl: string | null) => void;
   setStartDate: (date: Date) => void;
   setEndDate: (date: Date) => void;
   setDateRange: (startDate: Date, endDate: Date) => void;
@@ -24,12 +33,35 @@ const defaultEndDate = new Date(); // Today
 
 export const useContentFilterStore = create<ContentFilterState>((set) => ({
   viewType: 'grid',
+  viewState: 'list',
+  selectedPost: null,
+  overrideImage: null,
   startDate: defaultStartDate,
   endDate: defaultEndDate,
   isCalendarOpen: false,
   activeCalendar: null,
 
   setViewType: (viewType) => set({ viewType }),
+
+  setViewState: (viewState) => set({ viewState }),
+
+  setSelectedPost: (selectedPost) => set({ selectedPost }),
+
+  selectPost: (post) =>
+    set({
+      selectedPost: post,
+      viewState: 'detail',
+      overrideImage: post.imageUrl || null,
+    }),
+
+  goBackToList: () =>
+    set({
+      selectedPost: null,
+      viewState: 'list',
+      overrideImage: null,
+    }),
+
+  setOverrideImage: (overrideImage) => set({ overrideImage }),
 
   setStartDate: (startDate) => set({ startDate }),
 
