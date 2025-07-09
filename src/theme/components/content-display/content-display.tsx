@@ -5,6 +5,7 @@ import { LayoutGrid } from '../../layouts/LayoutGrid';
 import { GridCard } from '../card/grid-card/grid-card';
 import { LargeCard } from '../card/large-card/large-card';
 import { SmallCard } from '../card/small-card/small-card';
+import { Calendar } from '../dates/calendar/calendar';
 import { useContentFilterStore } from '../../../store/store-specs/contentFilterStore';
 import {
   useDeviceOrientation,
@@ -45,7 +46,7 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({
   onPostClick = (post) => console.log('Blog Post Clicked:', post.id),
   className = '',
 }) => {
-  const { viewType } = useContentFilterStore();
+  const { viewType, isCalendarOpen } = useContentFilterStore();
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const isMobileLandscape = useDeviceOrientation() === 'mobile-landscape';
@@ -55,6 +56,11 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({
 
   // Use mock data if no posts provided
   const displayPosts = posts || generateMockPosts(8);
+
+  // If calendar is open, show calendar instead of content
+  if (isCalendarOpen) {
+    return <Calendar className={className} />;
+  }
 
   // Grid columns configuration
   const getGridColumns = () => {
