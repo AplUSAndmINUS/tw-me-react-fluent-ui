@@ -8,7 +8,6 @@ import {
 } from '@fluentui/react';
 
 import { useAppTheme } from '../../hooks/useAppTheme';
-import { useIsMobile } from '../../hooks/useMediaQuery';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
 import {
   useContentFilterStore,
@@ -21,7 +20,6 @@ export const ContentPicker: React.FC = () => {
   //   null
   // );
   const { theme } = useAppTheme();
-  const isMobile = useIsMobile();
   const { viewType, setViewType } = useContentFilterStore();
 
   const buttonRef = React.useRef<HTMLDivElement>(null);

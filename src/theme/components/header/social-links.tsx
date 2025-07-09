@@ -5,7 +5,11 @@ import { useMultiHoverState } from '../../hooks/useHoverState';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { getSocialIcons } from '../../../services/constants/social-icons';
 
-export const SocialLinks: React.FC = () => {
+interface SocialLinksProps {
+  isAuthorTagline?: boolean;
+}
+
+export const SocialLinks: React.FC<SocialLinksProps> = ({ isAuthorTagline = false }) => {
   const { theme } = useAppTheme();
   const { isHovered: isSocialHovered, getHoverProps: getSocialHoverProps } =
     useMultiHoverState();
@@ -16,8 +20,8 @@ export const SocialLinks: React.FC = () => {
       flexDirection: 'row' as const,
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: '1rem',
-      padding: 'clamp(1rem, 2vh, 2rem)',
+      gap: isAuthorTagline ? '0.1rem' : '1rem',
+      padding: isAuthorTagline ? '0' : 'clamp(1rem, 2vh, 2rem)',
       backgroundColor:
         theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
       borderTop: `1px solid ${theme.palette.themeSecondary}`,
@@ -39,8 +43,8 @@ export const SocialLinks: React.FC = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              width: '24px',
-              height: '24px',
+              width: isAuthorTagline ? '16px' : '24px',
+              height: isAuthorTagline ? '16px' : '24px',
             }}
           >
             {typeof item.iconName === 'string' ? (
@@ -63,31 +67,32 @@ export const SocialLinks: React.FC = () => {
               })
             )}
             {/* Social link tooltip */}
-            <span
-              style={{
-                position: 'absolute',
-                top: '100%',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                opacity: isSocialHovered(item.url) ? 1 : 0,
-                visibility: isSocialHovered(item.url) ? 'visible' : 'hidden',
-                transition:
-                  'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
-                fontSize: theme.typography.fontSizes.clamp3,
-                letterSpacing: theme.typography.letterSpacing.tight,
-                fontWeight: theme.typography.fontWeights.semiBold,
-                color: theme.palette.themePrimary,
-                textTransform: 'lowercase',
-                backgroundColor:
-                  theme.themeMode === 'high-contrast'
-                    ? theme.palette.black
-                    : 'transparent',
-                padding: theme.themeMode === 'high-contrast' ? '4px 8px' : '0',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {item.tooltip}
-            </span>
+              <span
+                style={{
+                  position: 'absolute',
+                  top: '100%',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  opacity: isSocialHovered(item.url) ? 1 : 0,
+                  visibility: isSocialHovered(item.url) ? 'visible' : 'hidden',
+                  transition:
+                    'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
+                  fontSize: theme.typography.fontSizes.clamp3,
+                  letterSpacing: theme.typography.letterSpacing.tight,
+                  fontWeight: theme.typography.fontWeights.semiBold,
+                  color: theme.palette.themePrimary,
+                  textTransform: 'lowercase',
+                  backgroundColor:
+                    theme.themeMode === 'high-contrast'
+                      ? theme.palette.black
+                      : 'transparent',
+                  padding:
+                    theme.themeMode === 'high-contrast' ? '4px 8px' : '0',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {isAuthorTagline ? '' : item.tooltip}
+              </span>
           </a>
         </div>
       ))}
