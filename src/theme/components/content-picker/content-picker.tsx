@@ -99,7 +99,7 @@ export const ContentPicker: React.FC = () => {
     backgroundColor: theme.semanticColors.bodyBackground,
     color: theme.palette.themePrimary,
     cursor: 'pointer',
-    minWidth: isMobile ? '100px' : '120px',
+    minWidth: '120px',
     height: '40px',
     fontSize: theme.typography.fonts.small.fontSize,
     textTransform: 'lowercase',
