@@ -38,13 +38,13 @@ export const LargeCard: React.FC<LargeCardProps> = ({
     display: 'flex',
     flexDirection: isMobile ? 'column' : 'row',
     width: '100%',
-    minHeight: isMobile ? 'auto' : '120px',
+    minHeight: 'auto', // Remove forced minimum height to prevent extra spacing
   });
 
   const imageContainerClass = mergeStyles({
-    width: isMobile ? '100%' : '150px',
-    height: isMobile ? '160px' : '100%', // Use full height for desktop, fixed for mobile
-    minHeight: isMobile ? '160px' : '120px', // Ensure minimum height
+    width: isMobile ? '100%' : '160px',
+    height: isMobile ? '160px' : 'auto', // Use full height to match content on desktop
+    minHeight: isMobile ? '160px' : 'auto', // Reduce minimum height on desktop
     flexShrink: 0,
     position: 'relative',
     overflow: 'hidden',
@@ -66,6 +66,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
     gap: theme.spacing.s1,
     flex: 1,
     minWidth: 0, // Allows text truncation
+    justifyContent: 'flex-start', // Align content to top to prevent spacing issues
   });
 
   const titleClass = mergeStyles({
@@ -84,12 +85,12 @@ export const LargeCard: React.FC<LargeCardProps> = ({
     lineHeight: '1.4',
     overflow: 'hidden',
     display: '-webkit-box',
-    WebkitLineClamp: isMobile ? 2 : 3,
+    WebkitLineClamp: isMobile ? 2 : 3, // Allow more lines on desktop for better fit
     WebkitBoxOrient: 'vertical',
     textOverflow: 'ellipsis',
     textTransform: 'lowercase',
     // Fallback for browsers that don't support WebkitLineClamp
-    maxHeight: isMobile ? '2.8em' : '4.2em', // Approximately 2-3 lines
+    maxHeight: isMobile ? '2.8em' : '4.2em', // Keep the same heights
   });
 
   const dateClass = mergeStyles({

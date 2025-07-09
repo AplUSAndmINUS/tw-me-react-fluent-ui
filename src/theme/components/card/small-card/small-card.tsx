@@ -43,9 +43,9 @@ export const SmallCard: React.FC<SmallCardProps> = ({
   });
 
   const imageContainerClass = mergeStyles({
-    width: isMobile ? '100px' : '120px',
+    width: isMobile ? '100px' : '150px',
     height: '100%', // Use full height to match content
-    minHeight: isMobile ? '60px' : '80px', // Minimum height for consistency
+    minHeight: isMobile ? '60px' : '90px', // Minimum height for consistency
     flexShrink: 0,
     position: 'relative',
     overflow: 'hidden',
@@ -62,7 +62,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
   });
 
   const contentClass = mergeStyles({
-    padding: theme.spacing.m,
+    padding: `${theme.spacing.m} ${theme.spacing.s}`,
     display: 'flex',
     flexDirection: 'column',
     gap: theme.spacing.s1,
