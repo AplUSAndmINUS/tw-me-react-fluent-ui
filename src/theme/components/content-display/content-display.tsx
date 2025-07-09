@@ -48,7 +48,10 @@ const mockPost: BlogPost = {
   id: 'blog-post-1',
   title: 'Blog Post Title',
   date: faker.date.past(),
-  description: 'This is a sample blog post description.',
+  description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ' +
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ' +
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ',
+  // Optional fields',
   imageUrl: faker.image.avatar(),
   imageAlt: 'Sample Blog Post Image',
 };
