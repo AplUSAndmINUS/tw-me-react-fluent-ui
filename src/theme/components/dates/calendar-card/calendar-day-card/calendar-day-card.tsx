@@ -117,7 +117,8 @@ export const CalendarDayCard: React.FC<CalendarDayCardProps> = ({
   const getTextColor = () => {
     if (type === 'header') return theme.palette.white;
     if (type === 'inactive') return theme.palette.neutralTertiary;
-    if (type === 'today') return theme.palette.white;
+    if (type === 'today') return theme.palette.themeTertiary;
+    if (type === 'selected') return theme.semanticColors.bodyBackground;
     return theme.palette.neutralPrimary;
   };
 
