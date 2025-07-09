@@ -55,7 +55,7 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({
   const isSquare = useDeviceOrientation() === 'square';
 
   // Use mock data if no posts provided
-  const displayPosts = posts || generateMockPosts(18);
+  const displayPosts = posts || generateMockPosts(12);
 
   // If a post is selected, show the content view
   if (viewState === 'detail' && selectedPost) {

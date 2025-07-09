@@ -46,7 +46,10 @@ export const ContentView: React.FC<{
           variant='h3'
           fontSize={theme.typography.fontSizes.xl}
           color={theme.palette.themePrimary}
-          style={{ marginBottom: theme.spacing.s }}
+          style={{
+            marginTop: isMobile ? theme.spacing.m : theme.spacing.s,
+            marginBottom: isMobile ? theme.spacing.xxs : theme.spacing.s,
+          }}
         >
           {post.title}
         </Typography>
@@ -56,7 +59,7 @@ export const ContentView: React.FC<{
             fontSize={theme.typography.fontSizes.clamp4}
             color={theme.palette.themeTertiary}
             style={{
-              marginBottom: theme.spacing.s,
+              marginBottom: isMobile ? 0 : theme.spacing.s,
               display: 'block',
             }}
           >
@@ -72,6 +75,7 @@ export const ContentView: React.FC<{
           </Typography>
         )}
         <AuthorTagline
+          isMobile={isMobile}
           author={post.author || 'Terence Waters'}
           tagline={post.tagline}
         />
@@ -79,12 +83,15 @@ export const ContentView: React.FC<{
           variant='p'
           style={{ lineHeight: '1.6' }}
           color={theme.palette.neutralPrimary}
-          margin='1rem 0 2rem 0'
+          margin={isMobile ? '0 0 1rem 0' : '1rem 0 2rem 0'}
         >
           {post.description}
         </Typography>
       </BaseCard>
-      <Container marginLeft='1rem'>
+      <Container
+        marginLeft={isMobile ? '0' : theme.spacing.xl}
+        padding={isMobile ? '1rem 0' : theme.spacing.xl}
+      >
         <FluentButton
           variant='secondary'
           size='small'
@@ -96,8 +103,18 @@ export const ContentView: React.FC<{
             gap: theme.spacing.s1,
           }}
         >
-          <FluentIcon iconName='ChevronLeft' size='small' color={theme.isInverted ? 'black' : 'white'} />
-          <Typography variant='h4' color={theme.semanticColors.bodyBackground} padding='0.5rem'>Go Back</Typography>
+          <FluentIcon
+            iconName='ChevronLeft'
+            size='small'
+            color={theme.isInverted ? 'black' : 'white'}
+          />
+          <Typography
+            variant='h4'
+            color={theme.semanticColors.bodyBackground}
+            padding='0.5rem'
+          >
+            Go Back
+          </Typography>
         </FluentButton>
       </Container>
     </Container>
