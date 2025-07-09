@@ -4,7 +4,6 @@ import { ImageCard } from '../../theme/components/card/card-image/card-image';
 import { FilterToolbar } from '../../theme/components/filter-toolbar/filter-toolbar';
 import { ContentDisplay } from '../../theme/components/content-display/content-display';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
-import Calendar from '../../theme/components/dates/calendar/calendar';
 import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 
 export const Blog: React.FC = () => {
@@ -23,7 +22,6 @@ export const Blog: React.FC = () => {
         >
           <FilterToolbar />
           <ContentDisplay />
-          <Calendar />
         </div>
       }
     />

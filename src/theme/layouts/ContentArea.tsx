@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { useIsLargeDesktop } from '../hooks/useMediaQuery';
+
 interface ContentAreaProps {
   children: React.ReactNode;
   position: 'left' | 'right';
@@ -29,6 +31,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
   nested,
   style,
 }) => {
+  const isLargeDesktop = useIsLargeDesktop();
   // Check if children contain ImageCard component by ID
   const hasCardImage = React.Children.toArray(children).some(
     (child) =>
@@ -88,7 +91,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
             : 'left',
         display: 'grid',
         placeItems: getPlaceItems(),
-        maxWidth: '100%',
+        maxWidth: isLargeDesktop ? '60dvw' : '100%',
         width: '100%',
         // Ensure content never overflows horizontally
         minWidth: 0, // Allow flex shrinking
@@ -97,11 +100,11 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
         hyphens: 'auto',
         height:
           orientation === 'portrait'
-            ? '80dvh'
+            ? 'auto'
             : orientation === 'mobile-landscape'
               ? '95dvh'
               : orientation === 'square'
-                ? 'min(100vh, 800px)'
+                ? 'min(90vh, 900px)'
                 : orientation === 'large-portrait'
                   ? 'min(100vh, 1100px)'
                   : 'min(100vh, 900px)',

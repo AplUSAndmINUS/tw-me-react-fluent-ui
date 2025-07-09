@@ -5,6 +5,8 @@ import { LayoutGrid } from '../../layouts/LayoutGrid';
 import { GridCard } from '../card/grid-card/grid-card';
 import { LargeCard } from '../card/large-card/large-card';
 import { SmallCard } from '../card/small-card/small-card';
+import { Calendar } from '../dates/calendar/calendar';
+import { ContentView } from '../content-view/content-view';
 import { useContentFilterStore } from '../../../store/store-specs/contentFilterStore';
 import {
   useDeviceOrientation,
@@ -23,6 +25,7 @@ export interface BlogPost {
 }
 
 export interface ContentDisplayProps {
+  post?: BlogPost; // Optional post for ContentView
   posts?: BlogPost[];
   onPostClick?: (post: BlogPost) => void;
   className?: string;
@@ -33,19 +36,33 @@ const generateMockPosts = (count: number): BlogPost[] => {
   return Array.from({ length: count }, (_, index) => ({
     id: `blog-post-${index + 1}`,
     title: 'Blog Posts',
+    date: faker.date.past(),
     description: 'A collection of recent blog posts.',
     imageUrl: faker.image.avatar(),
     imageAlt: 'Blog Post Image',
-    date: new Date(),
   }));
+};
+
+// Mock blog post for ContentView
+const mockPost: BlogPost = {
+  id: 'blog-post-1',
+  title: 'Blog Post Title',
+  date: faker.date.past(),
+  description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ' +
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ' +
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ',
+  // Optional fields',
+  imageUrl: faker.image.avatar(),
+  imageAlt: 'Sample Blog Post Image',
 };
 
 export const ContentDisplay: React.FC<ContentDisplayProps> = ({
   posts,
+  post = mockPost, // Use mock post if not provided
   onPostClick = (post) => console.log('Blog Post Clicked:', post.id),
   className = '',
 }) => {
-  const { viewType } = useContentFilterStore();
+  const { viewType, isCalendarOpen } = useContentFilterStore();
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const isMobileLandscape = useDeviceOrientation() === 'mobile-landscape';
@@ -54,7 +71,16 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({
   const isSquare = useDeviceOrientation() === 'square';
 
   // Use mock data if no posts provided
-  const displayPosts = posts || generateMockPosts(8);
+  const displayPosts = posts || generateMockPosts(12);
+
+  if (post && post.id) {
+    return <ContentView post={post} />
+  }
+
+  // If calendar is open, show calendar instead of content
+  if (isCalendarOpen) {
+    return <Calendar className={className} />;
+  }
 
   // Grid columns configuration
   const getGridColumns = () => {
