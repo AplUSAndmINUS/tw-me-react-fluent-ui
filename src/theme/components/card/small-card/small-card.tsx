@@ -43,8 +43,8 @@ export const SmallCard: React.FC<SmallCardProps> = ({
   });
 
   const imageContainerClass = mergeStyles({
-    width: isMobile ? '100px' : '150px',
-    height: '100%', // Use full height to match content
+    width: isMobile ? '110px' : '125px',
+    height: 'auto', // Use full height to match content
     minHeight: isMobile ? '60px' : '90px', // Minimum height for consistency
     flexShrink: 0,
     position: 'relative',
