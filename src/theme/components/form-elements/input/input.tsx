@@ -64,7 +64,7 @@ export const FluentInput: React.FC<FluentInputProps> = ({
     },
     field: {
       backgroundColor: theme.semanticColors.bodyBackground,
-      color: theme.palette.black,
+      color: theme.palette.neutralPrimary,
       fontFamily: theme.typography.fonts.body.fontFamily,
       fontSize: theme.typography.fonts.medium.fontSize,
 

@@ -78,17 +78,22 @@ const ContactForm: React.FC = () => {
 
   return (
     <Container>
-      <Typography variant='p' color={theme.palette.neutralPrimary}>
-        Feel free to contact me via social media or the form below. I can also
-        offer estimates for your design projects and tutoring sessions. Simply
-        enquire below!
-      </Typography>
       <Typography
         variant='h3'
         color={theme.palette.themePrimary}
+        marginBottom={theme.spacing.s}
         style={{ marginTop: '1rem' }}
       >
         Contact Me
+      </Typography>
+      <Typography
+        variant='p'
+        color={theme.palette.neutralPrimary}
+        marginBottom={theme.spacing.m}
+      >
+        Feel free to contact me via social media or the form below. I can also
+        offer estimates for your design projects and tutoring sessions. Simply
+        enquire below!
       </Typography>
       <form onSubmit={handleSubmit}>
         <FluentInput
@@ -142,6 +147,8 @@ export const ContactMe: React.FC = () => {
     <ViewportGrid
       leftChildren={<ImageCard image={contactMe} />}
       rightChildren={<ContactForm />}
+      respectLayoutPreference={true}
+      rightMaxWidth='800px'
     />
   );
 };

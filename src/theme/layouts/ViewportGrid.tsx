@@ -27,6 +27,7 @@ interface ViewportGridProps {
   layout?: string;
   fullscreen?: boolean;
   nested?: boolean;
+  rightMaxWidth?: string | number;
   isHomePage?: boolean;
   backgroundImage?: 'one' | 'two';
 }
@@ -41,6 +42,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   placeItemsLeft = 'center',
   placeItemsRight = 'center',
   columns,
+  rightMaxWidth,
   fullscreen = false,
   nested = false,
   isHomePage = false,
@@ -219,6 +221,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           isEntering={isEntering}
           nested={nested}
           style={{
+            maxWidth: rightMaxWidth || '100%',
             gridColumn:
               orientation === 'portrait'
                 ? '1 / -1' // Use full width for portrait mode
