@@ -15,8 +15,8 @@ interface ContentFilterState {
   setViewType: (viewType: ContentViewType) => void;
   setViewState: (viewState: ViewState) => void;
   setSelectedPost: (post: any | null) => void;
-  selectPost: (post: any) => void; // Helper to select post and change view
-  goBackToList: () => void; // Helper to go back to list view
+  selectPost: (post: any, navigate?: (path: string) => void) => void; // Updated to handle navigation
+  goBackToList: (navigate?: (path: string) => void) => void; // Helper to go back to list view
   setOverrideImage: (imageUrl: string | null) => void;
   setStartDate: (date: Date) => void;
   setEndDate: (date: Date) => void;
@@ -47,19 +47,36 @@ export const useContentFilterStore = create<ContentFilterState>((set) => ({
 
   setSelectedPost: (selectedPost) => set({ selectedPost }),
 
-  selectPost: (post) =>
+  selectPost: (post, navigate) => {
     set({
       selectedPost: post,
       viewState: 'detail',
       overrideImage: post.imageUrl || null,
-    }),
+    });
 
-  goBackToList: () =>
+    // If navigate function is provided, update the URL
+    if (navigate && post.id) {
+      const currentPath = window.location.pathname;
+      // Navigate to the post detail URL while staying in the same section
+      navigate(`${currentPath}/${post.id}`);
+    }
+  },
+
+  goBackToList: (navigate) => {
     set({
       selectedPost: null,
       viewState: 'list',
       overrideImage: null,
-    }),
+    });
+
+    // If navigate function is provided, update the URL to go back to the main section
+    if (navigate) {
+      const currentPath = window.location.pathname;
+      // Remove the post ID from the URL to go back to the main section
+      const basePath = currentPath.split('/').slice(0, -1).join('/');
+      navigate(basePath || '/');
+    }
+  },
 
   setOverrideImage: (overrideImage) => set({ overrideImage }),
 
