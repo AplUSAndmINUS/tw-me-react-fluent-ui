@@ -5,7 +5,6 @@ import { FluentSlider } from '../../form-elements/slider/slider';
 import { IExtendedTheme } from '../../../theme';
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useDeviceType } from '../../../hooks/useMediaQuery';
-import { SocialLinks } from '../social-links';
 
 export const createTypographyStyles = (theme: IExtendedTheme) => ({
   pageTitle: {
