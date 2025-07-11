@@ -1,21 +1,24 @@
-import React, { useEffect } from 'react';
-import { useParams, useNavigate, Outlet } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { useParams, useLocation, useNavigate, Outlet } from 'react-router-dom';
 import { faker } from '@faker-js/faker';
-
-import { LayoutGrid } from '../../layouts/LayoutGrid';
-import { GridCard } from '../card/grid-card/grid-card';
-import { LargeCard } from '../card/large-card/large-card';
-import { SmallCard } from '../card/small-card/small-card';
-import { Calendar } from '../dates/calendar/calendar';
-import { useContentFilterStore } from '../../../store/store-specs/contentFilterStore';
+import ProgressBar from '../../theme/components/progress-bar/progress-bar';
+import PageWrapper from '../page-wrapper/page-wrapper';
+import { FilterToolbar } from '../../theme/components/filter-toolbar/filter-toolbar';
+import { LayoutGrid } from '../../theme/layouts/LayoutGrid';
+import { GridCard } from '../../theme/components/card/grid-card/grid-card';
+import { LargeCard } from '../../theme/components/card/large-card/large-card';
+import { SmallCard } from '../../theme/components/card/small-card/small-card';
+import { Calendar } from '../../theme/components/dates/calendar/calendar';
+import { ContentView } from '../../theme/components/content-view/content-view';
+import { useContentFilterStore } from '../../store/store-specs/contentFilterStore';
 import {
   useDeviceOrientation,
   useIsLargeDesktop,
   useIsMobile,
   useIsTablet,
-} from '../../hooks/useMediaQuery';
+} from '../../theme/hooks/useMediaQuery';
 
-// Generic content item interface - flexible for any content type
+// Generic content item interface
 export interface ContentItem {
   id: string;
   title: string;
@@ -27,22 +30,21 @@ export interface ContentItem {
   category?: string;
   content?: string;
   media?: string;
-  [key: string]: any; // Allow additional properties for different content types
+  [key: string]: any;
 }
 
-export interface UnifiedContentManagerProps {
-  contentType: string; // 'blog', 'portfolio', 'books', 'videos', etc.
-  posts?: ContentItem[];
-  className?: string;
-  showToolbar?: boolean;
-  customDataFetcher?: (contentType: string) => Promise<ContentItem[]>;
-  customPostFinder?: (
-    posts: ContentItem[],
-    id: string
-  ) => ContentItem | undefined;
+interface UnifiedContentPageProps {
+  contentType:
+    | 'blog'
+    | 'music'
+    | 'videos'
+    | 'books'
+    | 'github'
+    | 'livestreams'
+    | 'portfolio';
 }
 
-// Mock data generators for different content types
+// Consolidated mock data generator
 const generateMockContent = (
   contentType: string,
   count: number = 12
@@ -50,13 +52,18 @@ const generateMockContent = (
   return Array.from({ length: count }, (_, index) => {
     const id = `${contentType}-${index + 1}`;
 
+    const baseContent = {
+      id,
+      date: faker.date.past(),
+      author: 'Terence Waters',
+    };
+
     switch (contentType) {
       case 'portfolio':
         return {
-          id,
+          ...baseContent,
           title: `Portfolio Project ${index + 1}`,
-          description: `This is a ${contentType} project showcasing my skills in development and design.`,
-          date: faker.date.past(),
+          description: `This is a portfolio project showcasing my skills in development and design.`,
           imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
           imageAlt: `Portfolio Project ${index + 1} Image`,
           category: faker.helpers.arrayElement([
@@ -65,15 +72,13 @@ const generateMockContent = (
             'Design',
             'Full-Stack',
           ]),
-          author: 'Terence Waters',
         };
 
       case 'books':
         return {
-          id,
+          ...baseContent,
           title: `Book Title ${index + 1}`,
           description: `An engaging book about various topics and insights.`,
-          date: faker.date.past(),
           imageUrl: faker.image.urlPicsumPhotos({ width: 400, height: 600 }),
           imageAlt: `Book ${index + 1} Cover`,
           category: faker.helpers.arrayElement([
@@ -82,15 +87,13 @@ const generateMockContent = (
             'Technical',
             'Biography',
           ]),
-          author: 'Terence Waters',
         };
 
       case 'videos':
         return {
-          id,
+          ...baseContent,
           title: `Video Content ${index + 1}`,
           description: `An informative video covering interesting topics.`,
-          date: faker.date.past(),
           imageUrl: faker.image.urlPicsumPhotos({ width: 800, height: 450 }),
           imageAlt: `Video ${index + 1} Thumbnail`,
           category: faker.helpers.arrayElement([
@@ -99,15 +102,13 @@ const generateMockContent = (
             'Review',
             'Documentary',
           ]),
-          author: 'Terence Waters',
         };
 
       case 'music':
         return {
-          id,
+          ...baseContent,
           title: `Music Track ${index + 1}`,
           description: `A musical composition with unique style and creativity.`,
-          date: faker.date.past(),
           imageUrl: faker.image.urlPicsumPhotos({ width: 500, height: 500 }),
           imageAlt: `Music Track ${index + 1} Cover`,
           category: faker.helpers.arrayElement([
@@ -116,15 +117,13 @@ const generateMockContent = (
             'Jazz',
             'Classical',
           ]),
-          author: 'Terence Waters',
         };
 
       case 'livestreams':
         return {
-          id,
+          ...baseContent,
           title: `Livestream ${index + 1}`,
           description: `A live streaming session covering various topics and interactions.`,
-          date: faker.date.past(),
           imageUrl: faker.image.urlPicsumPhotos({ width: 800, height: 450 }),
           imageAlt: `Livestream ${index + 1} Thumbnail`,
           category: faker.helpers.arrayElement([
@@ -133,15 +132,13 @@ const generateMockContent = (
             'Tutorial',
             'Discussion',
           ]),
-          author: 'Terence Waters',
         };
 
       case 'github':
         return {
-          id,
+          ...baseContent,
           title: `GitHub Project ${index + 1}`,
           description: `An open source project showcasing development skills and contributions.`,
-          date: faker.date.past(),
           imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
           imageAlt: `GitHub Project ${index + 1} Image`,
           category: faker.helpers.arrayElement([
@@ -150,15 +147,13 @@ const generateMockContent = (
             'Library',
             'Tool',
           ]),
-          author: 'Terence Waters',
         };
 
       default: // 'blog' and others
         return {
-          id,
+          ...baseContent,
           title: `${contentType.charAt(0).toUpperCase() + contentType.slice(1)} Post ${index + 1}`,
           description: `This is a ${contentType} post with interesting content and insights.`,
-          date: faker.date.past(),
           imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
           imageAlt: `${contentType} Post ${index + 1} Image`,
           category: faker.helpers.arrayElement([
@@ -167,24 +162,32 @@ const generateMockContent = (
             'Tutorial',
             'News',
           ]),
-          author: 'Terence Waters',
         };
     }
   });
 };
 
-export const UnifiedContentManager: React.FC<UnifiedContentManagerProps> = ({
-  contentType,
-  posts,
-  className = '',
-  showToolbar = false,
-  customDataFetcher,
-  customPostFinder,
-}) => {
+const Loading = ({ children }: { children: React.ReactNode }) => (
+  <React.Suspense
+    fallback={<ProgressBar label='Loading...' description='Loading...' />}
+  >
+    {children}
+  </React.Suspense>
+);
+
+const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   const { id } = useParams<{ id: string }>();
+  const location = useLocation();
   const navigate = useNavigate();
-  const { viewType, viewState, isCalendarOpen, goBackToList } =
-    useContentFilterStore();
+  const {
+    viewType,
+    viewState,
+    isCalendarOpen,
+    goBackToList,
+    selectedPost,
+    selectPost,
+  } = useContentFilterStore();
+  const [post, setPost] = useState<ContentItem | null>(null);
 
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
@@ -193,24 +196,49 @@ export const UnifiedContentManager: React.FC<UnifiedContentManagerProps> = ({
   const isLargeScreen = useIsLargeDesktop();
   const isSquare = useDeviceOrientation() === 'square';
 
-  // Use provided posts, fetch custom data, or generate mock data
-  const displayPosts = React.useMemo(() => {
-    if (posts) return posts;
-    // In the future, if customDataFetcher is provided, use it
-    // For now, use mock data
-    return generateMockContent(contentType);
-  }, [posts, contentType]);
+  // Generate mock data
+  const displayPosts = React.useMemo(
+    () => generateMockContent(contentType),
+    [contentType]
+  );
 
-  // Reset to list view when there's no ID (user navigated back to main page)
+  // Handle detail view logic
   useEffect(() => {
-    if (!id && viewState === 'detail') {
+    if (id) {
+      const foundPost = displayPosts.find((p) => p.id === id);
+      if (foundPost) {
+        setPost(foundPost);
+        selectPost(foundPost);
+      } else {
+        navigate(`/${contentType}`);
+      }
+    } else if (viewState === 'detail') {
       goBackToList();
+      setPost(null);
     }
-  }, [id, viewState, goBackToList]);
+  }, [
+    id,
+    location.pathname,
+    selectPost,
+    navigate,
+    contentType,
+    displayPosts,
+    viewState,
+    goBackToList,
+  ]);
 
-  // If calendar is open, show calendar instead of content
+  // If we have an ID, show the detail view
+  if (id) {
+    const displayPost = post || selectedPost;
+    if (!displayPost) {
+      return <div>Loading...</div>;
+    }
+    return <ContentView post={displayPost} />;
+  }
+
+  // If calendar is open, show calendar
   if (isCalendarOpen) {
-    return <Calendar className={className} />;
+    return <Calendar />;
   }
 
   // Grid columns configuration
@@ -235,11 +263,10 @@ export const UnifiedContentManager: React.FC<UnifiedContentManagerProps> = ({
       id: post.id,
       title: post.title,
       description: post.description,
-      imageUrl: post.imageUrl || post.media, // Support both imageUrl and media properties
+      imageUrl: post.imageUrl || post.media,
       imageAlt: post.imageAlt,
       date: post.date,
       onClick: () => {
-        // Navigate to the post detail URL - let the nested route handle the state
         const currentPath = window.location.pathname;
         const pathParts = currentPath.split('/').filter((part) => part);
         const basePath =
@@ -260,27 +287,32 @@ export const UnifiedContentManager: React.FC<UnifiedContentManagerProps> = ({
     }
   };
 
-  const getContainerStyle = () => {
-    return { marginBottom: '20px' };
-  };
-
+  // Show list view
   return (
     <>
-      {!id && (
-        <LayoutGrid
-          columns={columns}
-          gap={viewType === 'small-tile' ? '1rem 2rem' : '1rem'}
-          className={className}
-          style={getContainerStyle()}
-        >
-          {displayPosts.map(renderCard)}
-        </LayoutGrid>
-      )}
-
-      {/* Render nested route content (for detail views) */}
+      <FilterToolbar />
+      <LayoutGrid
+        columns={columns}
+        gap={viewType === 'small-tile' ? '1rem 2rem' : '1rem'}
+        style={{ marginBottom: '20px' }}
+      >
+        {displayPosts.map(renderCard)}
+      </LayoutGrid>
       <Outlet />
     </>
   );
 };
 
-export default UnifiedContentManager;
+export const UnifiedContentPage: React.FC<UnifiedContentPageProps> = ({
+  contentType,
+}) => {
+  return (
+    <Loading>
+      <PageWrapper>
+        <ContentManager contentType={contentType} />
+      </PageWrapper>
+    </Loading>
+  );
+};
+
+export default UnifiedContentPage;

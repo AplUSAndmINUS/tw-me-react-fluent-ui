@@ -23,11 +23,10 @@ import NotFound from '../pages/404/404';
 import ContactMe from '../pages/contact-me/contact-me';
 import Events from '../pages/events/events';
 import Portfolio from '../pages/portfolio/portfolio';
-import { UnifiedContentRoute } from '../theme/components/unified-content-route/unified-content-route';
 import AuthScreen from '../pages/auth-screen/auth-screen';
 import Services from '../pages/services/services';
 import PageWrapper from '../pages/page-wrapper/page-wrapper';
-import { GenericContentPage } from '../pages/generic-content-page/generic-content-page';
+import { UnifiedContentPage } from '../pages/unified-content-page/unified-content-page';
 
 const Loading = ({ children }: { children: React.ReactNode }) => (
   <React.Suspense
@@ -102,17 +101,11 @@ const routes: RouteObject[] = [
       },
       {
         path: 'blog',
-        element: (
-          <Loading>
-            <PageWrapper>
-              <GenericContentPage contentType='blog' />
-            </PageWrapper>
-          </Loading>
-        ),
+        element: <UnifiedContentPage contentType='blog' />,
         children: [
           {
             path: ':id',
-            element: <UnifiedContentRoute />,
+            element: <></>, // Content is handled by UnifiedContentPage
           },
         ],
       },
@@ -128,17 +121,11 @@ const routes: RouteObject[] = [
       },
       {
         path: 'books',
-        element: (
-          <Loading>
-            <PageWrapper>
-              <GenericContentPage contentType='books' />
-            </PageWrapper>
-          </Loading>
-        ),
+        element: <UnifiedContentPage contentType='books' />,
         children: [
           {
             path: ':id',
-            element: <UnifiedContentRoute />,
+            element: <></>, // Content is handled by UnifiedContentPage
           },
         ],
       },
@@ -154,33 +141,21 @@ const routes: RouteObject[] = [
       },
       {
         path: 'github',
-        element: (
-          <Loading>
-            <PageWrapper>
-              <GenericContentPage contentType='github' />
-            </PageWrapper>
-          </Loading>
-        ),
+        element: <UnifiedContentPage contentType='github' />,
         children: [
           {
             path: ':id',
-            element: <UnifiedContentRoute />,
+            element: <></>, // Content is handled by UnifiedContentPage
           },
         ],
       },
       {
         path: 'music',
-        element: (
-          <Loading>
-            <PageWrapper>
-              <GenericContentPage contentType='music' />
-            </PageWrapper>
-          </Loading>
-        ),
+        element: <UnifiedContentPage contentType='music' />,
         children: [
           {
             path: ':id',
-            element: <UnifiedContentRoute />,
+            element: <></>, // Content is handled by UnifiedContentPage
           },
         ],
       },
@@ -206,39 +181,27 @@ const routes: RouteObject[] = [
         children: [
           {
             path: ':id',
-            element: <UnifiedContentRoute />,
+            element: <></>, // Portfolio handles its own routing
           },
         ],
       },
       {
         path: 'videos',
-        element: (
-          <Loading>
-            <PageWrapper>
-              <GenericContentPage contentType='videos' />
-            </PageWrapper>
-          </Loading>
-        ),
+        element: <UnifiedContentPage contentType='videos' />,
         children: [
           {
             path: ':id',
-            element: <UnifiedContentRoute />,
+            element: <></>, // Content is handled by UnifiedContentPage
           },
         ],
       },
       {
         path: 'livestreams',
-        element: (
-          <Loading>
-            <PageWrapper>
-              <GenericContentPage contentType='livestreams' />
-            </PageWrapper>
-          </Loading>
-        ),
+        element: <UnifiedContentPage contentType='livestreams' />,
         children: [
           {
             path: ':id',
-            element: <UnifiedContentRoute />,
+            element: <></>, // Content is handled by UnifiedContentPage
           },
         ],
       },

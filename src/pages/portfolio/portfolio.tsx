@@ -1,7 +1,6 @@
 import React from 'react';
 
-import { FilterToolbar } from '../../theme/components/filter-toolbar/filter-toolbar';
-import { UnifiedContentManager } from '../../theme/components/unified-content-manager/unified-content-manager';
+import { UnifiedContentPage } from '../unified-content-page/unified-content-page';
 import { ContentSquare } from '../../theme/components/content-square/content-square';
 import { LayoutGrid } from '../../theme/layouts/LayoutGrid';
 import { ROUTES } from '../../routing/constants';
@@ -50,10 +49,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ isContentScreen }) => {
           })}
         </LayoutGrid>
       ) : (
-        <>
-          <FilterToolbar />
-          <UnifiedContentManager contentType='portfolio' />
-        </>
+        <UnifiedContentPage contentType='portfolio' />
       )}
     </>
   );
