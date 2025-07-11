@@ -100,12 +100,6 @@ const HomeContent: React.FC<{
     false,
   ]);
 
-  const bookingsButton = () => {
-    const url =
-      'https://outlook.office.com/owa/calendar/Bookings@terencewaters.com/bookings/';
-    window.open(url, '_blank');
-  };
-
   React.useEffect(() => {
     // First line animation
     setTimeout(() => {
