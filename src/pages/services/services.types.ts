@@ -13,6 +13,7 @@ interface IAboutPercentagePoint {
 interface IAboutBulletPoint {
   name: string;
   description: string;
+  route?: string; // Optional route for navigation
 }
 
 export type { IAboutContent, IAboutPercentagePoint, IAboutBulletPoint };

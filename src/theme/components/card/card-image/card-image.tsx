@@ -142,7 +142,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
         case 'square':
           return {
             maxHeight: '450px',
-            aspectRatio: '3/4',
+            aspectRatio: '4/5  ',
             width: '100%',
             maxWidth: '100%',
             minWidth: '300px',
@@ -159,7 +159,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
         default:
           return {
             maxHeight: '550px',
-            aspectRatio: '3/4', // Better ratio for the narrow left column
+            aspectRatio: '4/5', // Better ratio for most portrait images
             width: '100%',
             maxWidth: '100%',
             minWidth: '400px', // Reasonable minimum width
@@ -266,11 +266,9 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     objectPosition: 'center center',
     display: 'block',
     filter: filter,
-    // Ensure image respects the card's aspect ratio
-    aspectRatio: 'inherit',
-    // Prevent image overflow and ensure centering
-    maxWidth: '100%',
-    maxHeight: '100%',
+    // Ensure image fills the entire container without white space
+    minWidth: '100%',
+    minHeight: '100%',
     // Center the image within its container
     margin: '0 auto',
   });
