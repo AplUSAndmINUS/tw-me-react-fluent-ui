@@ -325,7 +325,7 @@ export const typography = {
     h2: {
       fontFamily:
         '"Helvetica Neue Light", "Roboto Flex", "Arial Light", sans-serif',
-      fontSize: 'clamp(2cqi, min(4cqi, 4cqh), min(6cqi, 6cqh))',
+      fontSize: 'clamp(2cqi, min(5cqi, 5cqh), min(7cqi, 7cqh))',
       fontWeight: '600' as '600',
       fontVariationSettings: '"wght" 600, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
@@ -335,7 +335,7 @@ export const typography = {
     h3: {
       fontFamily:
         '"Roboto Flex", "San Francisco", -apple-system, BlinkMacSystemFont, Helvetica, "Helvetica Neue", Arial, sans-serif',
-      fontSize: 'clamp(1.5rem, 3cqi, 1.5rem)',
+      fontSize: 'clamp(1.25rem, 3cqi, 2rem)',
       fontWeight: '500' as '500',
       fontVariationSettings: '"wght" 500, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
