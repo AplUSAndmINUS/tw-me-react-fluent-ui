@@ -30,9 +30,9 @@ import Videos from '../pages/videos/videos';
 import Livestreams from '../pages/livestreams/livestreams';
 import { UnifiedContentRoute } from '../theme/components/unified-content-route/unified-content-route';
 import AuthScreen from '../pages/auth-screen/auth-screen';
+import Services from '../pages/services/services';
 
-// Lazy-load About and Blog
-const About = React.lazy(() => import('../pages/about/about'));
+// Lazy-load Blog
 const Blog = React.lazy(() => import('../pages/blog/blog'));
 
 const Loading = ({ children }: { children: React.ReactNode }) => (
@@ -54,7 +54,29 @@ const routes: RouteObject[] = [
       },
       {
         path: 'about',
-        element: <Loading>{<About />}</Loading>,
+        element: <Loading>{<Services currentView='about' />}</Loading>,
+      },
+      {
+        path: 'services',
+        element: <Loading>{<Services currentView='services' />}</Loading>,
+        children: [
+          {
+            path: 'training',
+            element: <Loading><Services currentView='training' /></Loading>,
+          },
+          {
+            path: 'consulting',
+            element: <Loading><Services currentView='consulting' /></Loading>,
+          },
+          {
+            path: 'development',
+            element: <Loading><Services currentView='development' /></Loading>,
+          },
+          {
+            path: 'design',
+            element: <Loading><Services currentView='design' /></Loading>,
+          },
+        ],
       },
       {
         path: 'blog',
