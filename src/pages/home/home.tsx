@@ -356,7 +356,7 @@ const HomeContent: React.FC<{
           </div>
         </Typography>
       </div>
-      <BookingsButton animateSubHeader={animateSubHeader} />
+      <BookingsButton animateSubHeader={animateSubHeader} willAnimate={true} />
     </LayoutGrid>
   );
 };

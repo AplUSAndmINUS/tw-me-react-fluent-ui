@@ -3,9 +3,13 @@ import { useDeviceOrientation } from '../../../hooks/useMediaQuery';
 
 interface BookingsButtonProps {
   animateSubHeader?: boolean;
+  willAnimate?: boolean; // Add this to indicate if animation will happen
 }
 
-export const BookingsButton = ({ animateSubHeader }: BookingsButtonProps) => {
+export const BookingsButton = ({
+  animateSubHeader,
+  willAnimate,
+}: BookingsButtonProps) => {
   const orientation = useDeviceOrientation();
 
   const bookingsButton = () => {
@@ -19,18 +23,31 @@ export const BookingsButton = ({ animateSubHeader }: BookingsButtonProps) => {
       variant='primary'
       onClick={bookingsButton}
       style={{
-        width: animateSubHeader ? '100%' : '20dvw',
+        marginBottom: '0 !important',
+        width:
+          animateSubHeader || orientation === 'portrait' ? '100%' : '20dvw',
         fontSize: `${orientation === 'mobile-landscape'} ? theme.typography.fonts.h6.fontSize : theme.typography.fonts.h3.fontSize}`,
-        ...(animateSubHeader && {
+        ...(willAnimate &&
+          !animateSubHeader && {
+            opacity: 0,
+            transform: 'translateY(20px)',
+          }),
+        ...(animateSubHeader === true && {
           opacity: 0,
           transform: 'translateY(20px)',
           animation: 'slideInUp 0.4s ease-in-out forwards',
           animationDelay: '1.5s',
         }),
-        ...(!animateSubHeader && {
-          opacity: 1,
-          transform: 'translateY(0)',
-        }),
+        ...(animateSubHeader === false &&
+          !willAnimate && {
+            opacity: 1,
+            transform: 'translateY(0)',
+          }),
+        ...(animateSubHeader === undefined &&
+          !willAnimate && {
+            opacity: 1,
+            transform: 'translateY(0)',
+          }),
         ...(orientation === 'portrait' && {
           fontSize: 'clamp(1.2rem, 3.2cqi, 1.8rem)',
         }),
@@ -42,9 +59,6 @@ export const BookingsButton = ({ animateSubHeader }: BookingsButtonProps) => {
         }),
         ...(orientation === 'mobile-landscape' && {
           fontSize: 'clamp(1.2rem, 3.2cqi, 1.5rem)',
-        }),
-        ...(orientation !== 'mobile-landscape' && {
-          marginBottom: 'max(3rem, env(safe-area-inset-bottom, 0px))',
         }),
       }}
     >
