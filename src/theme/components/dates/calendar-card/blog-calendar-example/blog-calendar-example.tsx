@@ -3,7 +3,7 @@ import { Text, mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../../hooks/useAppTheme';
 import { ContentContainer } from '../../../../layouts/ContentContainer';
 import { DateHeaderCard, CalendarCard } from '../index';
-import { GridCard, GridCardContainer } from '../../../card';
+import { GridCard, GridCardContainer } from '../../../card/grid-card/grid-card';
 
 // Sample blog data organized by date
 const sampleBlogData = {

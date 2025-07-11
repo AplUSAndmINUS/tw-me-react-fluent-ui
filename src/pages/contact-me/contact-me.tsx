@@ -3,8 +3,6 @@ import React from 'react';
 import { useAppTheme } from '../../theme/hooks/useAppTheme';
 import { Typography } from '../../theme/components/typography/typography';
 import { Container } from '../../theme/layouts/Container';
-import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
-import { ImageCard } from '../../theme/components/card/card-image/card-image';
 import { FluentInput } from '../../theme/components/form-elements/input/input';
 import { FluentButton } from '../../theme/components/button/button';
 
@@ -141,16 +139,7 @@ const ContactForm: React.FC = () => {
 };
 
 export const ContactMe: React.FC = () => {
-  const contactMe = require('./assets/ContactMe1280x1815.jpg');
-
-  return (
-    <ViewportGrid
-      leftChildren={<ImageCard image={contactMe} />}
-      rightChildren={<ContactForm />}
-      respectLayoutPreference={true}
-      rightMaxWidth='800px'
-    />
-  );
+  return <ContactForm />;
 };
 
 export default ContactMe;

@@ -3,7 +3,7 @@ import { Text, mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../hooks/useAppTheme';
 import { BaseCard } from '../card/base-card/base-card';
 import { ImageCard } from '../card/card-image/card-image';
-import { GridCard } from '../card';
+import { GridCard } from '../card/grid-card/grid-card';
 import { StaggeredContainer, StaggeredGrid } from './staggered-container';
 import { ContentContainer } from '../../layouts/ContentContainer';
 

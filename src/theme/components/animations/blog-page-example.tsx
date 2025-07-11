@@ -4,7 +4,7 @@ import { useAppTheme } from '../../hooks/useAppTheme';
 import { ViewportGrid } from '../../layouts/ViewportGrid';
 import { ImageCard } from '../card/card-image/card-image';
 import { StaggeredContainer } from './staggered-container';
-import { GridCard } from '../card';
+import { GridCard } from '../card/grid-card/grid-card';
 
 // Sample blog data
 const blogPosts = [

@@ -1,16 +1,13 @@
 import React from 'react';
 
-import { ImageCard } from '../../theme/components/card/card-image/card-image';
 import { BulletPoint } from '../../theme/components/bullet-point/bullet-point';
 import { PercentageBullet } from '../../theme/components/percentage-bullet/percentage-bullet';
-import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import { Container } from '../../theme/layouts/Container';
 import { Typography } from '../../theme/components/typography/typography';
 
 import SERVICES_EXPORTS from './constants';
 import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 import { useAppTheme } from '../../theme/hooks/useAppTheme';
-const linkedIn = require('./assets/images/LinkedInTerenceW1024x1536.jpeg');
 
 const H2Title = ({ name }: { name: string }) => {
   const { theme } = useAppTheme();
@@ -231,39 +228,14 @@ export const Services: React.FC<ServicesProps> = ({
 }) => {
   const orientation = useDeviceOrientation();
 
-  const getImageText = () => {
-    switch (currentView) {
-      case 'about':
-        return SERVICES_EXPORTS.ABOUT_CONTENT[0].title;
-      case 'services':
-        return 'Our Services';
-      case 'training':
-        return 'Training Programs';
-      case 'consulting':
-        return 'Consulting';
-      case 'development':
-        return 'Development';
-      case 'design':
-        return 'Design Services';
-      default:
-        return 'Services';
-    }
-  };
-
   return (
-    <ViewportGrid
-      leftChildren={<ImageCard image={linkedIn} imageText={getImageText()} />}
-      rightChildren={
-        <div>
-          <ProfessionalSummary currentView={currentView} />
-          <PercentageCircles
-            isMobile={orientation === 'portrait'}
-            currentView={currentView}
-          />
-        </div>
-      }
-      respectLayoutPreference={true}
-    />
+    <div>
+      <ProfessionalSummary currentView={currentView} />
+      <PercentageCircles
+        isMobile={orientation === 'portrait'}
+        currentView={currentView}
+      />
+    </div>
   );
 };
 
