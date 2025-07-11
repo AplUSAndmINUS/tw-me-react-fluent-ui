@@ -32,7 +32,7 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
       style={{
         cursor: onClick ? 'pointer' : 'default',
         boxShadow: isHovered && onClick ? theme.shadows.card : 'none',
-        padding: theme.spacing.s,
+        padding: `${theme.spacing.s1} 0 ${theme.spacing.s1} ${theme.spacing.s}`,
         transition: 'all 0.2s ease-in-out',
         transform: isHovered && onClick ? 'translateY(-2px)' : 'translateY(0)',
       }}
