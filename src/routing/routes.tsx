@@ -173,9 +173,7 @@ const routes: RouteObject[] = [
         path: 'portfolio',
         element: (
           <Loading>
-            <PageWrapper>
-              <Portfolio isContentScreen={false} />
-            </PageWrapper>
+            <Portfolio isContentScreen={false} />
           </Loading>
         ),
         children: [
