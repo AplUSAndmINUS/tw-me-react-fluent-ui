@@ -105,8 +105,12 @@ const routes: RouteObject[] = [
         ],
       },
       {
+        path: 'my-content',
+        element: <Loading>{<Portfolio isContentScreen={true} />}</Loading>,
+      },
+      {
         path: 'portfolio',
-        element: <Loading>{<Portfolio />}</Loading>,
+        element: <Loading>{<Portfolio isContentScreen={false} />}</Loading>,
         children: [
           {
             path: ':id',

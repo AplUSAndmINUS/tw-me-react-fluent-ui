@@ -3,63 +3,73 @@ interface Routes {
   name: string;
   path: string;
   isMenuItem: boolean;
+  isContentScreen: boolean;
 }
 
 export const ROUTES: Routes[] = [
-  { name: 'home', path: '', isMenuItem: true },
-  { name: 'about', path: 'about', isMenuItem: true },
-  { name: 'blog', path: 'blog', isMenuItem: true },
-  { name: 'portfolio', path: 'portfolio', isMenuItem: true },
-  { name: 'events', path: 'events', isMenuItem: true },
-  { name: 'contact', path: 'contact-me', isMenuItem: true },
-  { name: 'books', path: 'my-books', isMenuItem: false },
-  { name: 'github', path: 'github', isMenuItem: false },
-  { name: 'music', path: 'music', isMenuItem: false },
-  { name: 'onboarding', path: 'onboarding', isMenuItem: false },
+  { name: 'home', path: '', isMenuItem: true, isContentScreen: false },
+  { name: 'about', path: 'about', isMenuItem: true, isContentScreen: false },
+  { name: 'blog', path: 'blog', isMenuItem: true, isContentScreen: true },
+  { name: 'portfolio', path: 'my-content', isMenuItem: true, isContentScreen: true },
+  { name: 'events', path: 'events', isMenuItem: true, isContentScreen: true },
+  { name: 'contact', path: 'contact-me', isMenuItem: true, isContentScreen: false },
+  { name: 'books', path: 'my-books', isMenuItem: false, isContentScreen: true },
+  { name: 'github', path: 'github', isMenuItem: false, isContentScreen: true },
+  { name: 'music', path: 'music', isMenuItem: false, isContentScreen: true },
+  { name: 'onboarding', path: 'onboarding', isMenuItem: false, isContentScreen: false },
   {
     name: 'onboarding-welcome',
     path: '/onboarding/welcome',
     isMenuItem: false,
+    isContentScreen: false,
   },
   {
     name: 'onboarding-skip',
     path: '/onboarding/skip',
     isMenuItem: false,
+    isContentScreen: false,
   },
   {
     name: 'onboarding-animation',
     path: '/onboarding/animation',
     isMenuItem: false,
+    isContentScreen: false,
   },
   {
     name: 'onboarding-name',
     path: '/onboarding/name',
     isMenuItem: false,
+    isContentScreen: false,
   },
   {
     name: 'onboarding-layout',
     path: '/onboarding/layout',
     isMenuItem: false,
+    isContentScreen: false,
   },
   {
     name: 'onboarding-font-size',
     path: '/onboarding/font-size',
     isMenuItem: false,
+    isContentScreen: false,
   },
   {
     name: 'onboarding-theme',
     path: '/onboarding/theme',
     isMenuItem: false,
+    isContentScreen: false,
   },
   {
     name: 'onboarding-accessibility',
     path: '/onboarding/accessibility',
     isMenuItem: false,
+    isContentScreen: false,
   },
   {
     name: 'onboarding-complete',
     path: '/onboarding/complete',
     isMenuItem: false,
+    isContentScreen: false,
   },
   // Add more as needed
 ];
