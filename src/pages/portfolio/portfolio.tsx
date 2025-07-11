@@ -60,7 +60,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ isContentScreen }) => {
                       key={route.path}
                       name={route.name}
                       date={new Date().toString()}
-                      onClick={() => navigate(route.path)}
+                      onClick={() => navigate(`/${route.path}`)}
                     />
                   );
                 }
