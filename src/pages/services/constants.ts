@@ -283,6 +283,14 @@ const DEVELOPMENT_BULLET_POINTS: IAboutBulletPoint[] = [
     description: 'Node.js, APIs, and database integration',
   },
   {
+    name: 'API Development',
+    description: 'Building and integrating RESTful APIs',
+  },
+  {
+    name: 'UI/UX Design and Prototyping',
+    description: 'Creating user-friendly interfaces and interactive prototypes',
+  },
+  {
     name: 'Cloud Solutions',
     description: 'Azure, AWS deployment and cloud architecture',
   },

@@ -12,8 +12,9 @@ import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 import { useAppTheme } from '../../theme/hooks/useAppTheme';
 import { useNavigate } from 'react-router-dom';
 import { FluentIcon } from '../../theme/components/fluent-icon/fluent-icon';
+import { BookingsButton } from '../../theme/components/button/bookings-button/bookings-button';
 
-const H2Title = ({ name }: { name: string }) => {
+const H2Title = ({ name, style }: { name: string, style?: React.CSSProperties }) => {
   const { theme } = useAppTheme();
 
   return (
@@ -26,6 +27,7 @@ const H2Title = ({ name }: { name: string }) => {
       fontVariationSettings='wght 400,wdth 300,slnt 0'
       textTransform='lowercase'
       fontWeight={100}
+      style={style}
     >
       {name}
     </Typography>
@@ -42,6 +44,25 @@ interface ServicesProps {
     | 'development'
     | 'design';
 }
+
+export const GetStarted: React.FC = () => {
+  const { theme } = useAppTheme();
+  
+  return (
+    <>
+      <H2Title name='ready to get started?' style={{ marginTop: '2rem' }}/>
+      <Typography
+        variant='p'
+        textAlign='left'
+        color={theme.palette.neutralPrimary}
+        marginBottom='2rem'
+      >
+        I'd love to help you with your next project! Book a free consultation below.
+      </Typography>
+      <BookingsButton />
+    </>
+  );
+};
 
 export const ProfessionalSummary: React.FC<{
   currentView: ServicesProps['currentView'];
@@ -173,7 +194,7 @@ export const ProfessionalSummary: React.FC<{
                 e.currentTarget.style.transform = 'translateX(-4px)';
               }}
             >
-              <FluentIcon iconName='ChevronLeft' />
+              <FluentIcon iconName='ChevronLeft' color={theme.palette.themePrimary} />
             </div>
             <H2Title name={getTitle()} />
           </Container>
@@ -221,6 +242,7 @@ export const ProfessionalSummary: React.FC<{
                     name={point.name}
                     description={point.description}
                     onClick={() => point.route && navigate(point.route)}
+                    isHoverable={!!point.route}
                   />
                 ))}
               </div>
@@ -310,6 +332,7 @@ export const Services: React.FC<ServicesProps> = ({
           isMobile={orientation === 'portrait'}
           currentView={actualView}
         />
+        <GetStarted />
       </div>
     </FadeUp>
   );

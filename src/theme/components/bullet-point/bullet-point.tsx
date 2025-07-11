@@ -8,12 +8,14 @@ interface BulletPointProps {
   name: string;
   description: string;
   onClick?: () => void;
+  isHoverable?: boolean;
 }
 
 export const BulletPoint: React.FC<BulletPointProps> = ({
   name,
   description,
   onClick,
+  isHoverable = false,
 }) => {
   const { theme } = useAppTheme();
   const [isHovered, setIsHovered] = useState(false);
@@ -30,11 +32,11 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       style={{
-        cursor: onClick ? 'pointer' : 'default',
-        boxShadow: isHovered && onClick ? theme.shadows.card : 'none',
+        cursor: isHoverable ? 'pointer' : 'default',
+        boxShadow: isHovered && isHoverable ? theme.shadows.card : 'none',
         padding: `${theme.spacing.s1} 0 ${theme.spacing.s1} ${theme.spacing.s}`,
         transition: 'all 0.2s ease-in-out',
-        transform: isHovered && onClick ? 'translateY(-2px)' : 'translateY(0)',
+        transform: isHovered && isHoverable ? 'translateY(-2px)' : 'translateY(0)',
       }}
     >
       <div
