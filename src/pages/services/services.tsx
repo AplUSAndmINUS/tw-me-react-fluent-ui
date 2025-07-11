@@ -1,14 +1,17 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 
 import { BulletPoint } from '../../theme/components/bullet-point/bullet-point';
 import { PercentageBullet } from '../../theme/components/percentage-bullet/percentage-bullet';
 import { Container } from '../../theme/layouts/Container';
 import { Typography } from '../../theme/components/typography/typography';
+import { FadeUp } from '../../theme/components/animations/fade-animations';
 
 import SERVICES_EXPORTS from './constants';
 import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 import { useAppTheme } from '../../theme/hooks/useAppTheme';
 import { useNavigate } from 'react-router-dom';
+import { FluentIcon } from '../../theme/components/fluent-icon/fluent-icon';
 
 const H2Title = ({ name }: { name: string }) => {
   const { theme } = useAppTheme();
@@ -84,11 +87,11 @@ export const ProfessionalSummary: React.FC<{
       case 'education-training':
         return 'Education & Training';
       case 'consulting':
-        return 'Consulting Services';
+        return 'Consulting';
       case 'development':
-        return 'Development Services';
+        return 'Development';
       case 'design':
-        return 'Design Services';
+        return 'Design';
       default:
         return 'Professional Summary';
     }
@@ -134,15 +137,56 @@ export const ProfessionalSummary: React.FC<{
 
   return (
     <>
-      <H2Title name={getTitle()} />
-      <Typography
-        variant='p'
-        textAlign='left'
-        color={theme.palette.neutralPrimary}
-        marginBottom='2rem'
-      >
-        {getSummary()}
-      </Typography>
+      {currentView === 'services' ? (
+        <>
+          <H2Title name={getTitle()} />
+          <Typography
+            variant='p'
+            textAlign='left'
+            color={theme.palette.neutralPrimary}
+            marginBottom='2rem'
+          >
+            {getSummary()}
+          </Typography>
+        </>
+      ) : (
+        <>
+          <Container
+            display='flex'
+            flexDirection='row'
+            justifyContent='flex-start'
+            alignItems='center'
+            gap={theme.spacing.s}
+          >
+            <div
+              onClick={() => navigate('/services')}
+              style={{
+                cursor: 'pointer',
+                transform: 'translateX(-4px)',
+                display: 'inline-block',
+                transition: 'transform 0.2s ease-in-out',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateX(-8px)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateX(-4px)';
+              }}
+            >
+              <FluentIcon iconName='ChevronLeft' />
+            </div>
+            <H2Title name={getTitle()} />
+          </Container>
+          <Typography
+            variant='p'
+            textAlign='left'
+            color={theme.palette.neutralPrimary}
+            marginBottom='2rem'
+          >
+            {getSummary()}
+          </Typography>
+        </>
+      )}
       <Container
         display='flex'
         flexDirection='column'
@@ -168,7 +212,7 @@ export const ProfessionalSummary: React.FC<{
                   gridTemplateColumns: '1fr 1fr',
                   gap: theme.spacing.s,
                   width: '100%',
-                  padding: 0,
+                  padding: '0 0 0.5rem 0',
                 }}
               >
                 {pair.map((point) => (
@@ -238,15 +282,36 @@ export const Services: React.FC<ServicesProps> = ({
   currentView = 'services',
 }) => {
   const orientation = useDeviceOrientation();
+  const location = useLocation();
+
+  // Automatically detect current view from URL if not explicitly provided
+  const getViewFromPath = (): ServicesProps['currentView'] => {
+    const path = location.pathname;
+
+    // Split path and get the part after /services/
+    const pathParts = path.split('/').filter((part) => part);
+
+    if (pathParts[0] === 'about') return 'about';
+    if (pathParts[0] === 'services' && pathParts[1]) {
+      return pathParts[1] as ServicesProps['currentView'];
+    }
+    if (pathParts[0] === 'services') return 'services';
+
+    return currentView;
+  };
+
+  const actualView = getViewFromPath();
 
   return (
-    <div>
-      <ProfessionalSummary currentView={currentView} />
-      <PercentageCircles
-        isMobile={orientation === 'portrait'}
-        currentView={currentView}
-      />
-    </div>
+    <FadeUp key={actualView} duration={0.3} delay={0}>
+      <div>
+        <ProfessionalSummary currentView={actualView} />
+        <PercentageCircles
+          isMobile={orientation === 'portrait'}
+          currentView={actualView}
+        />
+      </div>
+    </FadeUp>
   );
 };
 

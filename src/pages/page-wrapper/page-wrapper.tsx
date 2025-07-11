@@ -16,23 +16,23 @@ const PAGE_CONFIGS = {
   },
   '/services/education-training': {
     image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
-    imageText: 'Training',
+    imageText: 'training',
   },
   '/services/personal-training': {
     image: require('../../assets/images/TrainingPortrait.jpg'),
-    imageText: 'Personal Training',
+    imageText: 'personal training',
   },
   '/services/consulting': {
     image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
-    imageText: 'Consulting',
+    imageText: 'consulting',
   },
   '/services/development': {
     image: require('../../assets/images/GitHubPortrait.jpg'),
-    imageText: 'Development',
+    imageText: 'web development',
   },
   '/services/design': {
     image: require('../portfolio/assets/Portfolio1280x1815.jpg'),
-    imageText: 'Design Services',
+    imageText: 'ui/ux design',
   },
   '/blog': {
     image: require('../../assets/images/Blog1280x1815.jpg'),
