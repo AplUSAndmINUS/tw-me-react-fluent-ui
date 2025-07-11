@@ -21,19 +21,13 @@ import InitialLayout from '../theme/layouts/InitialLayout';
 import Home from '../pages/home/home';
 import NotFound from '../pages/404/404';
 import ContactMe from '../pages/contact-me/contact-me';
-import Books from '../pages/books/books';
 import Events from '../pages/events/events';
-import GitHub from '../pages/github/github';
-import Music from '../pages/music/music';
 import Portfolio from '../pages/portfolio/portfolio';
-import Videos from '../pages/videos/videos';
-import Livestreams from '../pages/livestreams/livestreams';
 import { UnifiedContentRoute } from '../theme/components/unified-content-route/unified-content-route';
 import AuthScreen from '../pages/auth-screen/auth-screen';
 import Services from '../pages/services/services';
-
-// Lazy-load Blog
-const Blog = React.lazy(() => import('../pages/blog/blog'));
+import PageWrapper from '../pages/page-wrapper/page-wrapper';
+import { GenericContentPage } from '../pages/generic-content-page/generic-content-page';
 
 const Loading = ({ children }: { children: React.ReactNode }) => (
   <React.Suspense
@@ -54,33 +48,67 @@ const routes: RouteObject[] = [
       },
       {
         path: 'about',
-        element: <Loading>{<Services currentView='about' />}</Loading>,
+        element: (
+          <Loading>
+            <PageWrapper>
+              <Services currentView='about' />
+            </PageWrapper>
+          </Loading>
+        ),
       },
       {
         path: 'services',
-        element: <Loading>{<Services currentView='services' />}</Loading>,
+        element: (
+          <Loading>
+            <PageWrapper>
+              <Services currentView='services' />
+            </PageWrapper>
+          </Loading>
+        ),
         children: [
           {
             path: 'training',
-            element: <Loading><Services currentView='training' /></Loading>,
+            element: (
+              <PageWrapper>
+                <Services currentView='training' />
+              </PageWrapper>
+            ),
           },
           {
             path: 'consulting',
-            element: <Loading><Services currentView='consulting' /></Loading>,
+            element: (
+              <PageWrapper>
+                <Services currentView='consulting' />
+              </PageWrapper>
+            ),
           },
           {
             path: 'development',
-            element: <Loading><Services currentView='development' /></Loading>,
+            element: (
+              <PageWrapper>
+                <Services currentView='development' />
+              </PageWrapper>
+            ),
           },
           {
             path: 'design',
-            element: <Loading><Services currentView='design' /></Loading>,
+            element: (
+              <PageWrapper>
+                <Services currentView='design' />
+              </PageWrapper>
+            ),
           },
         ],
       },
       {
         path: 'blog',
-        element: <Loading>{<Blog />}</Loading>,
+        element: (
+          <Loading>
+            <PageWrapper>
+              <GenericContentPage contentType='blog' />
+            </PageWrapper>
+          </Loading>
+        ),
         children: [
           {
             path: ':id',
@@ -90,11 +118,23 @@ const routes: RouteObject[] = [
       },
       {
         path: 'contact-me',
-        element: <Loading>{<ContactMe />}</Loading>,
+        element: (
+          <Loading>
+            <PageWrapper>
+              <ContactMe />
+            </PageWrapper>
+          </Loading>
+        ),
       },
       {
         path: 'books',
-        element: <Loading>{<Books />}</Loading>,
+        element: (
+          <Loading>
+            <PageWrapper>
+              <GenericContentPage contentType='books' />
+            </PageWrapper>
+          </Loading>
+        ),
         children: [
           {
             path: ':id',
@@ -104,11 +144,23 @@ const routes: RouteObject[] = [
       },
       {
         path: 'events',
-        element: <Loading>{<Events />}</Loading>,
+        element: (
+          <Loading>
+            <PageWrapper>
+              <Events />
+            </PageWrapper>
+          </Loading>
+        ),
       },
       {
         path: 'github',
-        element: <Loading>{<GitHub />}</Loading>,
+        element: (
+          <Loading>
+            <PageWrapper>
+              <GenericContentPage contentType='github' />
+            </PageWrapper>
+          </Loading>
+        ),
         children: [
           {
             path: ':id',
@@ -118,7 +170,13 @@ const routes: RouteObject[] = [
       },
       {
         path: 'music',
-        element: <Loading>{<Music />}</Loading>,
+        element: (
+          <Loading>
+            <PageWrapper>
+              <GenericContentPage contentType='music' />
+            </PageWrapper>
+          </Loading>
+        ),
         children: [
           {
             path: ':id',
@@ -128,11 +186,23 @@ const routes: RouteObject[] = [
       },
       {
         path: 'my-content',
-        element: <Loading>{<Portfolio isContentScreen={true} />}</Loading>,
+        element: (
+          <Loading>
+            <PageWrapper>
+              <Portfolio isContentScreen={true} />
+            </PageWrapper>
+          </Loading>
+        ),
       },
       {
         path: 'portfolio',
-        element: <Loading>{<Portfolio isContentScreen={false} />}</Loading>,
+        element: (
+          <Loading>
+            <PageWrapper>
+              <Portfolio isContentScreen={false} />
+            </PageWrapper>
+          </Loading>
+        ),
         children: [
           {
             path: ':id',
@@ -142,7 +212,13 @@ const routes: RouteObject[] = [
       },
       {
         path: 'videos',
-        element: <Loading>{<Videos />}</Loading>,
+        element: (
+          <Loading>
+            <PageWrapper>
+              <GenericContentPage contentType='videos' />
+            </PageWrapper>
+          </Loading>
+        ),
         children: [
           {
             path: ':id',
@@ -152,7 +228,13 @@ const routes: RouteObject[] = [
       },
       {
         path: 'livestreams',
-        element: <Loading>{<Livestreams />}</Loading>,
+        element: (
+          <Loading>
+            <PageWrapper>
+              <GenericContentPage contentType='livestreams' />
+            </PageWrapper>
+          </Loading>
+        ),
         children: [
           {
             path: ':id',

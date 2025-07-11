@@ -1,0 +1,129 @@
+import React from 'react';
+import { useLocation } from 'react-router-dom';
+import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
+import { ImageCard } from '../../theme/components/card/card-image/card-image';
+import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
+
+// Define page configurations
+const PAGE_CONFIGS = {
+  '/about': {
+    image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
+    imageText: 'About Me',
+  },
+  '/services': {
+    image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
+    imageText: 'Our Services',
+  },
+  '/services/training': {
+    image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
+    imageText: 'Training Programs',
+  },
+  '/services/consulting': {
+    image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
+    imageText: 'Consulting',
+  },
+  '/services/development': {
+    image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
+    imageText: 'Development',
+  },
+  '/services/design': {
+    image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
+    imageText: 'Design Services',
+  },
+  '/blog': {
+    image: require('../blog/assets/Blog1280x1815.jpg'),
+    imageText: 'blog',
+  },
+  '/contact-me': {
+    image: require('../contact-me/assets/ContactMe1280x1815.jpg'),
+    imageText: 'Contact Me',
+  },
+  '/books': {
+    image: 'https://picsum.photos/400/600?random=books',
+    imageText: 'books',
+  },
+  '/events': {
+    image: 'https://picsum.photos/400/600?random=events',
+    imageText: 'events',
+  },
+  '/github': {
+    image: 'https://picsum.photos/600/400?random=github',
+    imageText: 'github',
+  },
+  '/music': {
+    image: 'https://picsum.photos/400/600?random=music',
+    imageText: 'music',
+  },
+  '/my-content': {
+    image: require('../portfolio/assets/Portfolio1280x1815.jpg'),
+    imageText: 'my content',
+  },
+  '/portfolio': {
+    image: require('../portfolio/assets/Portfolio1280x1815.jpg'),
+    imageText: 'portfolio',
+  },
+  '/videos': {
+    image: 'https://picsum.photos/800/450?random=videos',
+    imageText: 'videos',
+  },
+  '/livestreams': {
+    image: 'https://picsum.photos/800/450?random=livestreams',
+    imageText: 'livestreams',
+  },
+} as const;
+
+// Pages that should NOT use the wrapper (like home page)
+const EXCLUDED_PAGES = ['/'];
+
+interface PageWrapperProps {
+  children: React.ReactNode;
+}
+
+export const PageWrapper: React.FC<PageWrapperProps> = ({ children }) => {
+  const location = useLocation();
+  const orientation = useDeviceOrientation();
+
+  // Check if current path should use the wrapper
+  const shouldUseWrapper = !EXCLUDED_PAGES.includes(location.pathname);
+
+  // Get configuration for current page
+  const currentConfig =
+    PAGE_CONFIGS[location.pathname as keyof typeof PAGE_CONFIGS];
+
+  // If this page doesn't use the wrapper, render children directly
+  if (!shouldUseWrapper) {
+    return <>{children}</>;
+  }
+
+  // Default fallback config for pages not explicitly defined
+  const config = currentConfig || {
+    image: 'https://picsum.photos/400/600?random=default',
+    imageText: 'Content',
+  };
+
+  return (
+    <ViewportGrid
+      leftChildren={
+        <ImageCard image={config.image} imageText={config.imageText} />
+      }
+      rightChildren={
+        <div
+          style={{
+            width: '100%',
+            maxWidth: orientation === 'portrait' ? '100%' : '62dvw',
+            paddingRight:
+              orientation === 'large-portrait' ||
+              orientation === 'tablet-portrait'
+                ? '2rem'
+                : '0',
+          }}
+        >
+          {children}
+        </div>
+      }
+      respectLayoutPreference={true}
+    />
+  );
+};
+
+export default PageWrapper;
