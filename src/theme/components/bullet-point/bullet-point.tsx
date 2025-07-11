@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { useAppTheme } from '../../hooks/useAppTheme';
 import { Container } from '../../../theme/layouts/Container';
@@ -7,13 +7,16 @@ import { Typography } from '../../../theme/components/typography/typography';
 interface BulletPointProps {
   name: string;
   description: string;
+  onClick?: () => void;
 }
 
 export const BulletPoint: React.FC<BulletPointProps> = ({
   name,
   description,
+  onClick,
 }) => {
   const { theme } = useAppTheme();
+  const [isHovered, setIsHovered] = useState(false);
 
   return (
     <Container
@@ -23,6 +26,16 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
       gap={theme.spacing.s}
       paddingLeft='0'
       paddingRight='0'
+      onClick={onClick}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      style={{
+        cursor: onClick ? 'pointer' : 'default',
+        boxShadow: isHovered && onClick ? theme.shadows.card : 'none',
+        padding: theme.spacing.s,
+        transition: 'all 0.2s ease-in-out',
+        transform: isHovered && onClick ? 'translateY(-2px)' : 'translateY(0)',
+      }}
     >
       <div
         style={{ flexShrink: 0, marginTop: '0.25rem', padding: '0 !important' }}

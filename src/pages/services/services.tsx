@@ -8,6 +8,7 @@ import { Typography } from '../../theme/components/typography/typography';
 import SERVICES_EXPORTS from './constants';
 import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 import { useAppTheme } from '../../theme/hooks/useAppTheme';
+import { useNavigate } from 'react-router-dom';
 
 const H2Title = ({ name }: { name: string }) => {
   const { theme } = useAppTheme();
@@ -32,7 +33,8 @@ interface ServicesProps {
   currentView?:
     | 'about'
     | 'services'
-    | 'training'
+    | 'education-training'
+    | 'personal-training'
     | 'consulting'
     | 'development'
     | 'design';
@@ -42,6 +44,7 @@ export const ProfessionalSummary: React.FC<{
   currentView: ServicesProps['currentView'];
 }> = ({ currentView }) => {
   const { theme } = useAppTheme();
+  const navigate = useNavigate();
   const orientation = useDeviceOrientation();
   const isMobile =
     orientation === 'portrait' ||
@@ -55,8 +58,10 @@ export const ProfessionalSummary: React.FC<{
         return SERVICES_EXPORTS.ABOUT_BULLET_POINTS;
       case 'services':
         return SERVICES_EXPORTS.SERVICES_BULLET_POINTS;
-      case 'training':
-        return SERVICES_EXPORTS.TRAINING_BULLET_POINTS;
+      case 'personal-training':
+        return SERVICES_EXPORTS.PERSONAL_TRAINING_BULLET_POINTS;
+      case 'education-training':
+        return SERVICES_EXPORTS.EDUCATION_TRAINING_BULLET_POINTS;
       case 'consulting':
         return SERVICES_EXPORTS.CONSULTING_BULLET_POINTS;
       case 'development':
@@ -73,9 +78,11 @@ export const ProfessionalSummary: React.FC<{
       case 'about':
         return 'Professional Summary';
       case 'services':
-        return 'Our Services';
-      case 'training':
-        return 'Training Programs';
+        return 'My Services';
+      case 'personal-training':
+        return 'Personal Training';
+      case 'education-training':
+        return 'Education & Training';
       case 'consulting':
         return 'Consulting Services';
       case 'development':
@@ -92,9 +99,11 @@ export const ProfessionalSummary: React.FC<{
       case 'about':
         return SERVICES_EXPORTS.ABOUT_PROFESSIONAL_SUMMARY;
       case 'services':
-        return 'We offer a comprehensive range of professional services designed to help your business grow and succeed in the digital landscape.';
-      case 'training':
-        return "Enhance your team's skills with our comprehensive training programs designed for modern web development and design practices.";
+        return 'I offer a comprehensive range of professional services designed to help your business grow and succeed in the digital landscape.';
+      case 'education-training':
+        return "Enhance your team's skills with my comprehensive training programs designed for modern web development and design practices.";
+      case 'personal-training':
+        return 'Tailored fitness programs and coaching to help you achieve your personal health and fitness goals.';
       case 'consulting':
         return 'Get expert guidance and strategic insights to optimize your technology stack and development processes.';
       case 'development':
@@ -148,6 +157,7 @@ export const ProfessionalSummary: React.FC<{
                 key={point.name}
                 name={point.name}
                 description={point.description}
+                onClick={() => point.route && navigate(point.route)}
               />
             ))
           : bulletPairs.map((pair, rowIndex) => (
@@ -166,6 +176,7 @@ export const ProfessionalSummary: React.FC<{
                     key={point.name}
                     name={point.name}
                     description={point.description}
+                    onClick={() => point.route && navigate(point.route)}
                   />
                 ))}
               </div>

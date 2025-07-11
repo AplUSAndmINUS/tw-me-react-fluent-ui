@@ -169,22 +169,31 @@ const SERVICES_BULLET_POINTS: IAboutBulletPoint[] = [
   {
     name: 'Web Development',
     description: 'Full-stack web applications using modern technologies',
+    route: '/services/development',
   },
   {
     name: 'UI/UX Design',
     description: 'User-centered design solutions for digital products',
+    route: '/services/design',
+  },
+  {
+    name: 'Education & Training',
+    description: 'Educational workshops and mentoring programs',
+    route: '/services/education-training',
+  },
+  {
+    name: 'Personal Training',
+    description: 'Tailored fitness programs and coaching',
+    route: '/services/personal-training',
   },
   {
     name: 'Consulting',
     description: 'Technical consultation and strategic planning',
-  },
-  {
-    name: 'Training',
-    description: 'Educational workshops and mentoring programs',
+    route: '/services/consulting',
   },
 ];
 
-const TRAINING_BULLET_POINTS: IAboutBulletPoint[] = [
+const EDUCATION_TRAINING_BULLET_POINTS: IAboutBulletPoint[] = [
   {
     name: 'React Development',
     description: 'Comprehensive training on React.js and its ecosystem',
@@ -200,6 +209,48 @@ const TRAINING_BULLET_POINTS: IAboutBulletPoint[] = [
   {
     name: 'User Experience Design',
     description: 'UX principles and practical application workshops',
+  },
+  {
+    name: 'Agile Methodologies',
+    description: 'Understanding Agile principles and practices',
+  },
+  {
+    name: 'Figma Prototyping',
+    description: 'Hands-on training in Figma for UI/UX design',
+  },
+  {
+    name: 'Web Performance Optimization',
+    description: 'Techniques to enhance web application performance',
+  },
+  {
+    name: 'Accessibility Best Practices',
+    description: 'Creating inclusive digital experiences for all users',
+  },
+];
+
+const PERSONAL_TRAINING_BULLET_POINTS: IAboutBulletPoint[] = [
+  {
+    name: 'Personalized Fitness Plans',
+    description:
+      'Custom workout and nutrition plans tailored to individual goals',
+  },
+  {
+    name: 'One-on-One Coaching',
+    description:
+      'Dedicated coaching sessions for personalized guidance and support',
+  },
+  {
+    name: 'Health and Wellness',
+    description:
+      'Comprehensive programs focusing on physical and mental well-being',
+  },
+  {
+    name: 'Nutrition Advice',
+    description: 'Guidance on healthy eating habits and meal planning',
+  },
+  {
+    name: 'Online Training Programs',
+    description: 'Flexible online training options for remote clients',
   },
 ];
 
@@ -266,7 +317,8 @@ const SERVICES_EXPORTS = {
   ABOUT_PERCENTAGE_POINTS,
   ABOUT_PROFESSIONAL_SUMMARY,
   SERVICES_BULLET_POINTS,
-  TRAINING_BULLET_POINTS,
+  PERSONAL_TRAINING_BULLET_POINTS,
+  EDUCATION_TRAINING_BULLET_POINTS,
   CONSULTING_BULLET_POINTS,
   DEVELOPMENT_BULLET_POINTS,
   DESIGN_BULLET_POINTS,

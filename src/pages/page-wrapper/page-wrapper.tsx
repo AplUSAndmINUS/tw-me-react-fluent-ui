@@ -12,26 +12,30 @@ const PAGE_CONFIGS = {
   },
   '/services': {
     image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
-    imageText: 'Our Services',
+    imageText: 'My Services',
   },
-  '/services/training': {
+  '/services/education-training': {
     image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
-    imageText: 'Training Programs',
+    imageText: 'Training',
+  },
+  '/services/personal-training': {
+    image: require('../../assets/images/TrainingPortrait.jpg'),
+    imageText: 'Personal Training',
   },
   '/services/consulting': {
     image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
     imageText: 'Consulting',
   },
   '/services/development': {
-    image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
+    image: require('../../assets/images/GitHubPortrait.jpg'),
     imageText: 'Development',
   },
   '/services/design': {
-    image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
+    image: require('../portfolio/assets/Portfolio1280x1815.jpg'),
     imageText: 'Design Services',
   },
   '/blog': {
-    image: require('../blog/assets/Blog1280x1815.jpg'),
+    image: require('../../assets/images/Blog1280x1815.jpg'),
     imageText: 'blog',
   },
   '/contact-me': {
@@ -47,7 +51,7 @@ const PAGE_CONFIGS = {
     imageText: 'events',
   },
   '/github': {
-    image: 'https://picsum.photos/600/400?random=github',
+    image: require('../../assets/images/GitHubPortrait.jpg'),
     imageText: 'github',
   },
   '/music': {

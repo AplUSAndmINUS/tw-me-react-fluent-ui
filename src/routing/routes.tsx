@@ -66,10 +66,18 @@ const routes: RouteObject[] = [
         ),
         children: [
           {
-            path: 'training',
+            path: 'personal-training',
             element: (
               <PageWrapper>
-                <Services currentView='training' />
+                <Services currentView='personal-training' />
+              </PageWrapper>
+            ),
+          },
+          {
+            path: 'education-training',
+            element: (
+              <PageWrapper>
+                <Services currentView='education-training' />
               </PageWrapper>
             ),
           },
