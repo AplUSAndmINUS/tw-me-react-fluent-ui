@@ -75,7 +75,7 @@ const ContactForm: React.FC = () => {
   };
 
   return (
-    <Container>
+    <Container maxWidth='800px'>
       <Typography
         variant='h3'
         color={theme.palette.themePrimary}

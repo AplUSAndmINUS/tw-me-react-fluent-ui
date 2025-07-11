@@ -58,7 +58,7 @@ export const NavigationSettings: React.FC = () => {
           </SettingsSection>
         </div>
       </div>
-      <NavigationSaveResetButtons />
+      {/* <NavigationSaveResetButtons /> **not using **/}
     </div>
   );
 };

@@ -107,7 +107,6 @@ export const FontSizeSettings: React.FC<{ isOnboarding?: boolean }> = ({ isOnboa
         onChange={handleFontSizeChange}
         styles={{ root: { width: isOnboarding && !isMobile ? '50%' : '100%' } }}
       />
-      <SocialLinks />
     </>
   );
 };
