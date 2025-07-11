@@ -10,9 +10,9 @@ import {
 import { useUserPreferencesStore } from '../../store/store-specs/userPreferencesStore';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import { LayoutGrid } from '../../theme/layouts/LayoutGrid';
-import { FluentButton } from '../../theme/components/button/button';
 import { Typography } from '../../theme/components/typography/typography';
 import { ProgressBar } from '../../theme/components/progress-bar/progress-bar';
+import { BookingsButton } from '../../theme/components/button/bookings-button/bookings-button';
 
 export const UnderConstruction = () => {
   const { theme } = useAppTheme();
@@ -356,37 +356,7 @@ const HomeContent: React.FC<{
           </div>
         </Typography>
       </div>
-      <FluentButton
-        variant='primary'
-        onClick={bookingsButton}
-        style={{
-          width: '100%',
-          opacity: 0,
-          transform: 'translateY(20px)',
-          fontSize: `${orientation === 'mobile-landscape'} ? theme.typography.fonts.h6.fontSize : theme.typography.fonts.h3.fontSize}`,
-          ...(animateSubHeader && {
-            animation: 'slideInUp 0.4s ease-in-out forwards',
-            animationDelay: '1.5s',
-          }),
-          ...(orientation === 'portrait' && {
-            fontSize: 'clamp(1.2rem, 3.2cqi, 1.8rem)',
-          }),
-          ...(orientation === 'square' && {
-            fontSize: 'clamp(1.5rem, 3.7cqi, 2rem)',
-          }),
-          ...(orientation === 'landscape' && {
-            fontSize: 'clamp(1.8rem, 2.2cqi, 2.5rem)',
-          }),
-          ...(orientation === 'mobile-landscape' && {
-            fontSize: 'clamp(1.2rem, 3.2cqi, 1.8rem)',
-          }),
-          ...(orientation !== 'mobile-landscape' && {
-            marginBottom: 'max(3rem, env(safe-area-inset-bottom, 0px))',
-          }),
-        }}
-      >
-        Hire me!
-      </FluentButton>
+      <BookingsButton animateSubHeader={animateSubHeader} />
     </LayoutGrid>
   );
 };
