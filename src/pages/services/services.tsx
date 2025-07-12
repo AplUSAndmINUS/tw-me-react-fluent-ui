@@ -14,7 +14,13 @@ import { useNavigate } from 'react-router-dom';
 import { FluentIcon } from '../../theme/components/fluent-icon/fluent-icon';
 import { BookingsButton } from '../../theme/components/button/bookings-button/bookings-button';
 
-const H2Title = ({ name, style }: { name: string, style?: React.CSSProperties }) => {
+const H2Title = ({
+  name,
+  style,
+}: {
+  name: string;
+  style?: React.CSSProperties;
+}) => {
   const { theme } = useAppTheme();
 
   return (
@@ -46,21 +52,30 @@ interface ServicesProps {
 }
 
 export const GetStarted: React.FC = () => {
+  const orientation = useDeviceOrientation();
   const { theme } = useAppTheme();
-  
+
   return (
-    <>
-      <H2Title name='ready to get started?' style={{ marginTop: '2rem' }}/>
+    <div
+      style={{
+        marginTop:
+          orientation === 'portrait' || orientation === 'mobile-landscape'
+            ? '2rem'
+            : '3rem',
+      }}
+    >
+      <H2Title name='ready to get started?' />
       <Typography
         variant='p'
         textAlign='left'
         color={theme.palette.neutralPrimary}
         marginBottom='2rem'
       >
-        I'd love to help you with your next project! Book a free consultation below.
+        I'd love to help you with your next project! Book a free consultation
+        below.
       </Typography>
       <BookingsButton />
-    </>
+    </div>
   );
 };
 
@@ -194,7 +209,10 @@ export const ProfessionalSummary: React.FC<{
                 e.currentTarget.style.transform = 'translateX(-4px)';
               }}
             >
-              <FluentIcon iconName='ChevronLeft' color={theme.palette.themePrimary} />
+              <FluentIcon
+                iconName='ChevronLeft'
+                color={theme.palette.themePrimary}
+              />
             </div>
             <H2Title name={getTitle()} />
           </Container>

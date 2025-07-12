@@ -7,7 +7,7 @@ import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 // Define page configurations
 const PAGE_CONFIGS = {
   '/about': {
-    image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
+    image: require('../../assets/images/AboutMePortrait.jpg'),
     imageText: 'About Me',
   },
   '/services': {
@@ -15,15 +15,15 @@ const PAGE_CONFIGS = {
     imageText: 'My Services',
   },
   '/services/education-training': {
-    image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
+    image: require('../../assets/images/EducationTrainingPortrait.jpg'),
     imageText: 'training',
   },
   '/services/personal-training': {
-    image: require('../../assets/images/TrainingPortrait.jpg'),
+    image: require('../../assets/images/PersonalTrainingPortrait.jpg'),
     imageText: 'personal training',
   },
   '/services/consulting': {
-    image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
+    image: require('../../assets/images/ConsultingPortrait.jpg'),
     imageText: 'consulting',
   },
   '/services/development': {
