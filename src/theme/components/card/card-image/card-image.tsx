@@ -1,16 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { mergeStyles } from '@fluentui/react';
+import { useParams } from 'react-router-dom';
 
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useDeviceOrientation } from '../../../hooks/useMediaQuery';
 import useIsTextColorLight from '../../../hooks/useIsTextColorLight';
+import useGetPageTitle from '../../header/hooks/useGetPageTitle';
+import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
+import { useContentFilterStore } from '../../../../store/store-specs/contentFilterStore';
+
 import ProgressBar from '../../progress-bar/progress-bar';
 import ImageLoadingSpinner from '../../loading-spinner/image-loading-spinner';
 import { createTypographyStyles } from '../../header/settings/fontsize-settings';
-import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
-import useGetPageTitle from '../../header/hooks/useGetPageTitle';
-import { useContentFilterStore } from '../../../../store/store-specs/contentFilterStore';
-import { useParams } from 'react-router-dom';
 import { FadeSlideIn, FadeIn } from '../../animations';
 import placeholderImage from './assets/placeholder.jpg';
 
@@ -38,10 +39,10 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const finalImage = overrideImage || image || placeholderImage;
 
   // State for handling image transitions
-  const [currentImage, setCurrentImage] = useState(finalImage);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const [imageLoaded, setImageLoaded] = useState(false);
-  const [isLandscape, setIsLandscape] = useState(false);
+  const [currentImage, setCurrentImage] = React.useState(finalImage);
+  const [isTransitioning, setIsTransitioning] = React.useState(false);
+  const [imageLoaded, setImageLoaded] = React.useState(false);
+  const [isLandscape, setIsLandscape] = React.useState(false);
 
   const { isLoading, isLight } = useIsTextColorLight(currentImage);
   const { filter } = useColorVisionFilter();
@@ -52,7 +53,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const showTitle = !id;
 
   // Initial landscape detection for the current image
-  useEffect(() => {
+ React.useEffect(() => {
     if (currentImage) {
       const img = new Image();
       img.onload = () => {
@@ -72,7 +73,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   }, [currentImage]);
 
   // Handle image changes with transition effect
-  useEffect(() => {
+ React.useEffect(() => {
     if (finalImage !== currentImage) {
       setIsTransitioning(true);
       setImageLoaded(false);
