@@ -113,7 +113,7 @@ export const GridCard: React.FC<GridCardProps> = ({
 
   const loadingClass = mergeStyles({
     width: '100%',
-    height: isMobile ? '200px' : isTablet ? '230px' : '260px',
+    height: '100%',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -121,7 +121,7 @@ export const GridCard: React.FC<GridCardProps> = ({
     position: 'absolute',
     top: 0,
     left: 0,
-    backgroundColor: 'transparent',
+    backgroundColor: theme.semanticColors.bodyBackground,
     zIndex: 1,
   });
 
