@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
@@ -6,6 +6,7 @@ import { BaseCard } from '../base-card/base-card';
 import { Typography } from '../../typography/typography';
 import { ProgressBar } from '../../progress-bar/progress-bar';
 import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
+import { FadeIn } from '../../animations/fade-animations';
 
 export interface LargeCardProps {
   id: string;
@@ -34,6 +35,24 @@ export const LargeCard: React.FC<LargeCardProps> = ({
   const isMobile = useIsMobile();
   const { filter } = useColorVisionFilter();
 
+  // Loading state management
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [contentReady, setContentReady] = useState(false);
+
+  // Content is ready when we have the required text data
+  useEffect(() => {
+    if (title) {
+      // Small delay to simulate content processing
+      const timer = setTimeout(() => {
+        setContentReady(true);
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, [title]);
+
+  // Both image and content must be ready for card to show
+  const isCardReady = !isLoading && imageLoaded && contentReady;
+
   const containerClass = mergeStyles({
     display: 'flex',
     flexDirection: isMobile ? 'column' : 'row',
@@ -57,6 +76,8 @@ export const LargeCard: React.FC<LargeCardProps> = ({
     objectFit: 'cover',
     display: 'block',
     filter: filter, // Apply color vision filter if available
+    opacity: imageLoaded ? 1 : 0,
+    transition: 'opacity 0.3s ease-in-out',
   });
 
   const contentClass = mergeStyles({
@@ -108,6 +129,11 @@ export const LargeCard: React.FC<LargeCardProps> = ({
     alignItems: 'center',
     justifyContent: 'center',
     color: theme.palette.neutralSecondary,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    backgroundColor: 'transparent',
+    zIndex: 1,
   });
 
   const formatDate = (dateValue?: string | Date): string => {
@@ -126,33 +152,49 @@ export const LargeCard: React.FC<LargeCardProps> = ({
   }
 
   return (
-    <BaseCard elevation={elevation} onClick={onClick}>
-      <div className={containerClass}>
-        {imageUrl && (
-          <div className={imageContainerClass}>
-            <img
-              src={imageUrl}
-              alt={imageAlt || title}
-              className={imageClass}
-            />
-          </div>
-        )}
-        <div className={contentClass}>
-          <Typography variant='h4' className={titleClass}>
-            {title}
-          </Typography>
-          {description && (
-            <Typography variant='label' className={descriptionClass}>
-              {description}
-            </Typography>
-          )}
-          {date && (
-            <Typography variant='p' className={dateClass}>
-              {formatDate(date)}
-            </Typography>
-          )}
+    <BaseCard
+      elevation={elevation}
+      onClick={onClick}
+      style={{ position: 'relative' }}
+    >
+      {/* Loading overlay - shows when content is not ready */}
+      {!isCardReady && (
+        <div className={loadingClass}>
+          <ProgressBar label='Loading...' autoCenter={false} />
         </div>
-      </div>
+      )}
+
+      {/* Card content with fade in when ready */}
+      <FadeIn duration={0.3} delay={0}>
+        <div className={containerClass}>
+          {imageUrl && (
+            <div className={imageContainerClass}>
+              <img
+                src={imageUrl}
+                alt={imageAlt || title}
+                className={imageClass}
+                onLoad={() => setImageLoaded(true)}
+                onError={() => setImageLoaded(true)} // Consider loaded even on error to prevent infinite loading
+              />
+            </div>
+          )}
+          <div className={contentClass}>
+            <Typography variant='h4' className={titleClass}>
+              {title}
+            </Typography>
+            {description && (
+              <Typography variant='label' className={descriptionClass}>
+                {description}
+              </Typography>
+            )}
+            {date && (
+              <Typography variant='p' className={dateClass}>
+                {formatDate(date)}
+              </Typography>
+            )}
+          </div>
+        </div>
+      </FadeIn>
     </BaseCard>
   );
 };

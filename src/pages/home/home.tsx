@@ -359,7 +359,7 @@ const HomeContent: React.FC<{
 export const Home: React.FC = () => {
   // Background image management
   useBackgroundImage();
-  
+
   const { backgroundImage, onboardingDoneOrSkipped } = useUserPreferencesStore(
     (state) => state.preferences
   );
