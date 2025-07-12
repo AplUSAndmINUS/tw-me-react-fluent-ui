@@ -357,12 +357,10 @@ const HomeContent: React.FC<{
 };
 
 export const Home: React.FC = () => {
-  // Background image management
-  useBackgroundImage();
-
-  const { backgroundImage, onboardingDoneOrSkipped } = useUserPreferencesStore(
+  const { onboardingDoneOrSkipped } = useUserPreferencesStore(
     (state) => state.preferences
   );
+  const { backgroundImage } = useBackgroundImage(); // Much simpler now!
   const isMobile = useIsMobile();
   const [isLoading, setIsLoading] = React.useState(false);
   const navigate = useNavigate();
