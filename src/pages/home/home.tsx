@@ -8,6 +8,7 @@ import {
   useIsMobile,
 } from '../../theme/hooks/useMediaQuery';
 import { useUserPreferencesStore } from '../../store/store-specs/userPreferencesStore';
+import useBackgroundImage from '../../theme/hooks/useBackgroundImage';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import { LayoutGrid } from '../../theme/layouts/LayoutGrid';
 import { Typography } from '../../theme/components/typography/typography';
@@ -356,6 +357,9 @@ const HomeContent: React.FC<{
 };
 
 export const Home: React.FC = () => {
+  // Background image management
+  useBackgroundImage();
+  
   const { backgroundImage, onboardingDoneOrSkipped } = useUserPreferencesStore(
     (state) => state.preferences
   );
