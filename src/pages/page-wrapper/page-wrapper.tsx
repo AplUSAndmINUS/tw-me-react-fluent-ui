@@ -11,7 +11,7 @@ const PAGE_CONFIGS = {
     imageText: 'About Me',
   },
   '/services': {
-    image: require('../services/assets/images/LinkedInTerenceW1024x1536.jpeg'),
+    image: require('../../assets/images/LinkedInTerenceW1024x1536.jpeg'),
     imageText: 'My Services',
   },
   '/services/education-training': {
@@ -31,7 +31,7 @@ const PAGE_CONFIGS = {
     imageText: 'web development',
   },
   '/services/design': {
-    image: require('../portfolio/assets/Portfolio1280x1815.jpg'),
+    image: require('../../assets/images/Portfolio1280x1815.jpg'),
     imageText: 'ui/ux design',
   },
   '/blog': {
@@ -59,11 +59,11 @@ const PAGE_CONFIGS = {
     imageText: 'music',
   },
   '/my-content': {
-    image: require('../portfolio/assets/Portfolio1280x1815.jpg'),
+    image: require('../../assets/images/Content1280x1815.jpg'),
     imageText: 'my content',
   },
   '/portfolio': {
-    image: require('../portfolio/assets/Portfolio1280x1815.jpg'),
+    image: require('../../assets/images/Portfolio1280x1815.jpg'),
     imageText: 'portfolio',
   },
   '/videos': {
