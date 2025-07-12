@@ -343,7 +343,7 @@ export const Services: React.FC<ServicesProps> = ({
   const actualView = getViewFromPath();
 
   return (
-    <FadeUp key={actualView} duration={0.3} delay={0}>
+    <FadeUp key={actualView} delay={0}>
       <div>
         <ProfessionalSummary currentView={actualView} />
         <PercentageCircles
