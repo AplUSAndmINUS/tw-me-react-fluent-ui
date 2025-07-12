@@ -33,7 +33,7 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({ isAuthorTagline = fals
   return (
     <div style={styles.footer}>
       {getSocialIcons().map((item) => {
-        if (!item.isAuthorTagline) return null;
+        if (!item.isTagline && isAuthorTagline) return null;
         return (
           <div style={{ position: 'relative' }} key={item.url}>
             <a
