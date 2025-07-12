@@ -1,6 +1,6 @@
 import React from 'react';
 import { RouteObject, createBrowserRouter } from 'react-router-dom';
-import ProgressBar from '../theme/components/progress-bar/progress-bar';
+import { mergeStyles } from '@fluentui/react';
 
 // Onboarding
 import Onboarding from '../pages/onboarding/onboarding';
@@ -27,14 +27,37 @@ import AuthScreen from '../pages/auth-screen/auth-screen';
 import Services from '../pages/services/services';
 import PageWrapper from '../pages/page-wrapper/page-wrapper';
 import { UnifiedContentPage } from '../pages/unified-content-page/unified-content-page';
+import ProgressBar from '../theme/components/progress-bar/progress-bar';
+import { useAppTheme } from '../theme/hooks/useAppTheme';
 
-const Loading = ({ children }: { children: React.ReactNode }) => (
-  <React.Suspense
-    fallback={<ProgressBar label='Loading...' description='Loading...' />}
-  >
-    {children}
-  </React.Suspense>
-);
+const Loading = ({ children }: { children: React.ReactNode }) => {
+  const { theme } = useAppTheme();
+
+  const styles = mergeStyles({
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '100vh',
+    backgroundColor: 'transparent',
+    color: theme.palette.neutralPrimary,
+  });
+
+  return (
+    <div className={styles}>
+      <React.Suspense
+        fallback={
+          <ProgressBar
+            label='Loading...'
+            description='Loading...'
+          />
+        }
+      >
+        {children}
+      </React.Suspense>
+    </div>
+  );
+}
 
 const routes: RouteObject[] = [
   {

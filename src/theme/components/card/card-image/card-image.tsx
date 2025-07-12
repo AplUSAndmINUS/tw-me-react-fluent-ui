@@ -252,11 +252,10 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     justifyContent: 'center',
     width: '100%',
     height: '100%',
-    backgroundColor: theme.palette.neutralLighter,
+    backgroundColor: 'transparent',
     borderRadius: 0,
     containerType: 'inline-size',
     margin: 'auto',
-    border: `1px solid ${theme.palette.neutralLighter}`,
   });
 
   const imageClass = mergeStyles({
