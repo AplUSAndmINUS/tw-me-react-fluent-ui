@@ -1,21 +1,33 @@
 import React from 'react';
+import { useReducedMotion } from '../../../../theme/hooks/useReducedMotion';
 
 const useLineByLineTyping = (text: string, speed = 125) => {
-  const [count, setCount] = React.useState(0);
+  const { shouldReduceMotion } = useReducedMotion();
+  const [count, setCount] = React.useState(
+    shouldReduceMotion ? text.length : 0
+  );
 
   React.useEffect(() => {
+    if (shouldReduceMotion) {
+      setCount(text.length);
+      return;
+    }
+
     if (count < text.length) {
       const timeout = setTimeout(() => setCount(count + 1), speed);
       return () => clearTimeout(timeout);
     }
-  }, [count, text, speed]);
+  }, [count, text, speed, shouldReduceMotion]);
 
   return text.slice(0, count);
 };
 
 const useTypewriter = (text: string, baseSpeed = 150, minSpeed = 40) => {
   console.log('[useTypewriter] MOUNT');
-  const [count, setCount] = React.useState(0);
+  const { shouldReduceMotion } = useReducedMotion();
+  const [count, setCount] = React.useState(
+    shouldReduceMotion ? text.length : 0
+  );
   const [speed, setSpeed] = React.useState(baseSpeed);
 
   // Reset count and speed when text changes
@@ -24,13 +36,20 @@ const useTypewriter = (text: string, baseSpeed = 150, minSpeed = 40) => {
       '[useTypewriter] RESET: text changed to',
       text,
       'baseSpeed:',
-      baseSpeed
+      baseSpeed,
+      'shouldReduceMotion:',
+      shouldReduceMotion
     );
-    setCount(0);
+    setCount(shouldReduceMotion ? text.length : 0);
     setSpeed(baseSpeed);
-  }, [text, baseSpeed]);
+  }, [text, baseSpeed, shouldReduceMotion]);
 
   React.useEffect(() => {
+    if (shouldReduceMotion) {
+      setCount(text.length);
+      return;
+    }
+
     if (count < text.length) {
       const progress = count / text.length;
       // Human typing profile: slow at start, fast in middle, slow at end
@@ -60,7 +79,7 @@ const useTypewriter = (text: string, baseSpeed = 150, minSpeed = 40) => {
     } else {
       console.log('[useTypewriter] Done typing:', { count, text });
     }
-  }, [count, text, speed, baseSpeed, minSpeed]);
+  }, [count, text, speed, baseSpeed, minSpeed, shouldReduceMotion]);
 
   console.log('[useTypewriter] RETURN:', {
     count,
@@ -75,6 +94,7 @@ const useTypewriter = (text: string, baseSpeed = 150, minSpeed = 40) => {
 
 const useBackspace = (text: string, speed = 120) => {
   console.log('[useBackspace] MOUNT');
+  const { shouldReduceMotion } = useReducedMotion();
   const [typed, setTyped] = React.useState(text);
 
   // Reset when text changes
@@ -83,6 +103,11 @@ const useBackspace = (text: string, speed = 120) => {
   }, [text]);
 
   React.useEffect(() => {
+    if (shouldReduceMotion) {
+      setTyped(''); // Instantly clear when reduced motion is enabled
+      return;
+    }
+
     console.log('[useBackspace] BACKSPACE', { typed, speed });
     if (typed.length > 0) {
       const timeout = setTimeout(
@@ -91,7 +116,7 @@ const useBackspace = (text: string, speed = 120) => {
       );
       return () => clearTimeout(timeout);
     }
-  }, [typed, speed]);
+  }, [typed, speed, shouldReduceMotion]);
 
   console.log('[useBackspace] RETURN:', { typed });
   return typed;

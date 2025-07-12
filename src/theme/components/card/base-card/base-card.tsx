@@ -1,6 +1,7 @@
 import React from 'react';
 import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../hooks/useAppTheme';
+import { useReducedMotion } from '../../../hooks/useReducedMotion';
 import { FadeUp } from '../../animations';
 
 export interface BaseCardProps {
@@ -47,6 +48,7 @@ export const BaseCard: React.FC<BaseCardProps> = ({
   delay = 0,
 }) => {
   const { theme } = useAppTheme();
+  const { shouldReduceMotion } = useReducedMotion();
 
   const getElevation = (level: 'low' | 'medium' | 'high') => {
     switch (level) {
@@ -79,19 +81,19 @@ export const BaseCard: React.FC<BaseCardProps> = ({
     overflowY: 'auto',
     overflowX: 'hidden',
     cursor: interactive && onClick ? 'pointer' : 'default',
-    transition: 'all 0.2s ease-in-out',
+    transition: shouldReduceMotion ? 'none' : 'all 0.2s ease-in-out',
     display: 'flex',
     flexDirection: 'column',
     selectors: {
       '&:hover':
-        interactive && onClick
+        interactive && onClick && !shouldReduceMotion
           ? {
               boxShadow: theme.effects.elevation16,
               transform: 'translateY(-2px)',
             }
           : {},
       '&:active':
-        interactive && onClick
+        interactive && onClick && !shouldReduceMotion
           ? {
               transform: 'translateY(0)',
               boxShadow: getElevation(elevation),

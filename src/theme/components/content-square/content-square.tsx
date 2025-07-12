@@ -20,7 +20,7 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
 
   return (
     <BaseCard
-      padding='3rem 2rem'
+      padding='4rem 2rem'
       onClick={onClick}
       elevation='medium'
       fullWidth
