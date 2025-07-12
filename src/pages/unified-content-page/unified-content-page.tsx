@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useParams, useLocation, useNavigate, Outlet } from 'react-router-dom';
 import { faker } from '@faker-js/faker';
 import ProgressBar from '../../theme/components/progress-bar/progress-bar';
@@ -187,7 +187,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     selectedPost,
     selectPost,
   } = useContentFilterStore();
-  const [post, setPost] = useState<ContentItem | null>(null);
+  const [post, setPost] = React.useState<ContentItem | null>(null);
 
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
@@ -203,7 +203,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   );
 
   // Handle detail view logic
-  useEffect(() => {
+  React.useEffect(() => {
     if (id) {
       const foundPost = displayPosts.find((p) => p.id === id);
       if (foundPost) {

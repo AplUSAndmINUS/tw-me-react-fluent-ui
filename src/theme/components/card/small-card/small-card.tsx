@@ -1,7 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { mergeStyles } from '@fluentui/react';
+
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
+import { useDateFormatter } from '../../../hooks/useDateFormatter';
+
 import { LayoutGrid } from '../../../layouts/LayoutGrid';
 import { BaseCard } from '../base-card/base-card';
 import { Typography } from '../../typography/typography';
@@ -35,13 +38,14 @@ export const SmallCard: React.FC<SmallCardProps> = ({
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
   const filter = useColorVisionFilter().filter;
+  const formattedDate = useDateFormatter(date || '');
 
   // Loading state management
-  const [imageLoaded, setImageLoaded] = useState(false);
-  const [contentReady, setContentReady] = useState(false);
+  const [imageLoaded, setImageLoaded] = React.useState(false);
+  const [contentReady, setContentReady] = React.useState(false);
 
   // Content is ready when we have the required text data
-  useEffect(() => {
+ React.useEffect(() => {
     if (title) {
       // Small delay to simulate content processing
       const timer = setTimeout(() => {
@@ -121,7 +125,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
 
   const dateClass = mergeStyles({
     fontSize: theme.fonts.tiny.fontSize,
-    color: theme.palette.neutralTertiary,
+    color: theme.palette.themeTertiary,
     margin: 0,
     textTransform: 'lowercase',
     overflow: 'hidden',
@@ -142,13 +146,6 @@ export const SmallCard: React.FC<SmallCardProps> = ({
     backgroundColor: theme.semanticColors.bodyBackground,
     zIndex: 1,
   });
-
-  const formatDate = (dateValue?: string | Date): string => {
-    if (!dateValue) return '';
-    const date =
-      typeof dateValue === 'string' ? new Date(dateValue) : dateValue;
-    return date.toLocaleDateString();
-  };
 
   if (isLoading) {
     return (
@@ -196,7 +193,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
             )}
             {date && (
               <Typography variant='p' className={dateClass}>
-                {formatDate(date)}
+                {formattedDate}
               </Typography>
             )}
           </div>
