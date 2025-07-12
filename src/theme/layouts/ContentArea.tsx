@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { useIsLargeDesktop } from '../hooks/useMediaQuery';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 
 interface ContentAreaProps {
   children: React.ReactNode;
@@ -32,6 +33,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
   style,
 }) => {
   const isLargeDesktop = useIsLargeDesktop();
+  const { shouldReduceMotion } = useReducedMotion();
   // Check if children contain ImageCard component by ID
   const hasCardImage = React.Children.toArray(children).some(
     (child) =>
@@ -78,7 +80,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
       className={`viewport-${position}`}
       style={{
         ...(nested ? { padding: 0 } : {}),
-        ...(isEntering
+        ...(isEntering && !shouldReduceMotion
           ? {
               animation: 'fadeIn 0.3s ease-in-out',
               animationFillMode: 'forwards',

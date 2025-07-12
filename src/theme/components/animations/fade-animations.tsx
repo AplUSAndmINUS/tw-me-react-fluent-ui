@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useIsMobile } from '../../hooks/useMediaQuery';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 export interface FadeSlideInProps {
   children: React.ReactNode;
@@ -20,11 +21,17 @@ export const FadeSlideIn: React.FC<FadeSlideInProps> = ({
   className = '',
 }) => {
   const isMobile = useIsMobile();
+  const { shouldReduceMotion } = useReducedMotion();
 
   // Adjust distance for mobile if needed
   const adjustedDistance = isMobile ? Math.min(distance, 10) : distance;
 
   const getInitialPosition = () => {
+    // If reduced motion is enabled, start at final position
+    if (shouldReduceMotion) {
+      return { opacity: 1, x: 0, y: 0 };
+    }
+
     switch (direction) {
       case 'right':
         return { opacity: 0, x: adjustedDistance, y: 0 };
@@ -39,16 +46,27 @@ export const FadeSlideIn: React.FC<FadeSlideInProps> = ({
     }
   };
 
+  const getTransition = () => {
+    if (shouldReduceMotion) {
+      return {
+        duration: 0,
+        delay: 0,
+      };
+    }
+
+    return {
+      duration,
+      delay,
+      ease: 'easeOut' as const,
+    };
+  };
+
   return (
     <motion.div
       className={className}
       initial={getInitialPosition()}
       animate={{ opacity: 1, x: 0, y: 0 }}
-      transition={{
-        duration,
-        delay,
-        ease: 'easeOut',
-      }}
+      transition={getTransition()}
     >
       {children}
     </motion.div>
@@ -69,20 +87,38 @@ export const FadeUp: React.FC<FadeUpProps> = ({
   duration = 0.5,
   delay = 0,
   className = '',
-}) => (
-  <motion.div
-    className={className}
-    initial={{ opacity: 0, y: distance }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{
+}) => {
+  const { shouldReduceMotion } = useReducedMotion();
+
+  const getInitial = () => {
+    if (shouldReduceMotion) {
+      return { opacity: 1, y: 0 };
+    }
+    return { opacity: 0, y: distance };
+  };
+
+  const getTransition = () => {
+    if (shouldReduceMotion) {
+      return { duration: 0, delay: 0 };
+    }
+    return {
       duration,
       delay,
-      ease: 'easeOut',
-    }}
-  >
-    {children}
-  </motion.div>
-);
+      ease: 'easeOut' as const,
+    };
+  };
+
+  return (
+    <motion.div
+      className={className}
+      initial={getInitial()}
+      animate={{ opacity: 1, y: 0 }}
+      transition={getTransition()}
+    >
+      {children}
+    </motion.div>
+  );
+};
 
 export interface FadeInProps {
   children: React.ReactNode;
@@ -96,20 +132,38 @@ export const FadeIn: React.FC<FadeInProps> = ({
   duration = 0.3,
   delay = 0,
   className = '',
-}) => (
-  <motion.div
-    className={className}
-    initial={{ opacity: 0 }}
-    animate={{ opacity: 1 }}
-    transition={{
+}) => {
+  const { shouldReduceMotion } = useReducedMotion();
+
+  const getInitial = () => {
+    if (shouldReduceMotion) {
+      return { opacity: 1 };
+    }
+    return { opacity: 0 };
+  };
+
+  const getTransition = () => {
+    if (shouldReduceMotion) {
+      return { duration: 0, delay: 0 };
+    }
+    return {
       duration,
       delay,
-      ease: 'easeOut',
-    }}
-  >
-    {children}
-  </motion.div>
-);
+      ease: 'easeOut' as const,
+    };
+  };
+
+  return (
+    <motion.div
+      className={className}
+      initial={getInitial()}
+      animate={{ opacity: 1 }}
+      transition={getTransition()}
+    >
+      {children}
+    </motion.div>
+  );
+};
 
 const FadeAnimations = { FadeSlideIn, FadeUp, FadeIn };
 export default FadeAnimations;

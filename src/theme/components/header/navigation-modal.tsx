@@ -3,6 +3,7 @@ import React from 'react';
 
 import { useAppTheme } from '../../hooks/useAppTheme';
 import { useIsMobile } from '../../hooks/useMediaQuery';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 interface NavigationModalProps {
   isOpen: boolean;
@@ -18,13 +19,14 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
   isMobileLandscape,
 }) => {
   const { theme, layoutPreference } = useAppTheme();
+  const { shouldReduceMotion } = useReducedMotion();
   const [isVisible, setIsVisible] = React.useState(isOpen);
   const [shouldShow, setShouldShow] = React.useState(false);
   const isMobile = useIsMobile();
   const isLeftHanded = layoutPreference === 'left-handed';
   const [handedness, setHandedness] = React.useState(isLeftHanded);
   const [fadeStage, setFadeStage] = React.useState<'in' | 'pending-in' | 'out'>(
-    'in',
+    'in'
   );
 
   const modalStyles = {
@@ -36,7 +38,7 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
       transform: isOpen
         ? 'translateX(0)'
         : `translateX(${isLeftHanded || isMobileLandscape ? '-100%' : '100%'})`,
-      transition: 'transform 0.3s ease-in-out',
+      transition: shouldReduceMotion ? 'none' : 'transform 0.3s ease-in-out',
       background: theme.gradients[theme.isInverted ? 'dark' : 'light'].menu,
       zIndex: theme.zIndices.menu,
       boxShadow: theme.shadows.menu,
@@ -59,7 +61,7 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
       zIndex: theme.zIndices.menu - 1,
       display: 'block',
       cursor: 'pointer',
-      transition: 'opacity 0.4s ease-in-out',
+      transition: shouldReduceMotion ? 'none' : 'opacity 0.4s ease-in-out',
       pointerEvents: isOpen ? ('auto' as const) : ('none' as const),
     },
   };
@@ -67,29 +69,38 @@ export const NavigationModal: React.FC<NavigationModalProps> = ({
   React.useEffect(() => {
     if (isOpen) {
       setIsVisible(true);
-      setTimeout(() => setShouldShow(true), 10);
+      const delay = shouldReduceMotion ? 1 : 10;
+      setTimeout(() => setShouldShow(true), delay);
     } else if (isVisible) {
       setShouldShow(false);
-      const timeout = setTimeout(() => setIsVisible(false), 300);
+      const timeout = setTimeout(
+        () => setIsVisible(false),
+        shouldReduceMotion ? 1 : 300
+      );
       return () => clearTimeout(timeout);
     }
-  }, [isOpen, isVisible]);
+  }, [isOpen, isVisible, shouldReduceMotion]);
 
   React.useEffect(() => {
     if (isOpen && isLeftHanded !== handedness) {
       setFadeStage('pending-in');
-      const timeout = setTimeout(() => {
-        setHandedness(isLeftHanded);
-        setFadeStage('in'); // match your transition duration
-      }, 800); // match your transition duration
+      const timeout = setTimeout(
+        () => {
+          setHandedness(isLeftHanded);
+          setFadeStage('in'); // match your transition duration
+        },
+        shouldReduceMotion ? 1 : 800
+      ); // match your transition duration
       return () => clearTimeout(timeout);
     }
-  }, [isLeftHanded, isOpen, handedness]);
+  }, [isLeftHanded, isOpen, handedness, shouldReduceMotion]);
 
   const modalStyle = {
     ...modalStyles.root,
     opacity: fadeStage === 'in' ? 1 : 0,
-    transition: 'transform 0.3s ease-in-out, opacity 0.3s ease-in-out',
+    transition: shouldReduceMotion
+      ? 'none'
+      : 'transform 0.3s ease-in-out, opacity 0.3s ease-in-out',
     right: handedness || isMobileLandscape ? 'auto' : 0,
     left: handedness || isMobileLandscape ? 0 : 'auto',
     transform: shouldShow

@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { useColorVisionFilter } from '../hooks/useColorVisionFilter';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import { IExtendedTheme, ThemeMode } from '../theme';
 import backgroundImageOneLandscape from '../../assets/images/HomePageCover4kLandscape.jpg';
 import backgroundImageOnePortrait from '../../assets/images/HomePageCover4kPortrait.jpeg';
@@ -31,6 +32,7 @@ export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
   layoutPreference,
 }) => {
   const { filter } = useColorVisionFilter();
+  const { shouldReduceMotion } = useReducedMotion();
 
   const getBackgroundImage = (
     backgroundImage: 'one' | 'two',
@@ -131,7 +133,7 @@ export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
             : 'none',
         filter: filter,
         zIndex: -1,
-        transition: 'all 0.5s ease-in-out',
+        transition: shouldReduceMotion ? 'none' : 'all 0.5s ease-in-out',
         opacity: 1,
         willChange: 'background-image, opacity',
       }}

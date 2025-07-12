@@ -30,7 +30,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ isContentScreen }) => {
       {showContentScreen ? (
         <LayoutGrid
           columns={isMobile || isTablet ? 2 : 3}
-          maxWidth='700px'
+          maxWidth='900px'
           margin='0 auto'
           gap='1.5rem'
         >

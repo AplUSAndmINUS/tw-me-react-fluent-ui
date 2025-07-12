@@ -2,6 +2,7 @@ import React from 'react';
 import { useLocation, Outlet } from 'react-router-dom';
 
 import { useAppTheme } from '../hooks/useAppTheme';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import useBackgroundImage from '../hooks/useBackgroundImage';
 import Header from '../components/header/header';
 // import { useUserPreferencesStore } from '../../store/store-specs/userPreferencesStore';
@@ -9,6 +10,7 @@ import Header from '../components/header/header';
 const InitialLayout: React.FC = () => {
   console.log('[InitialLayout] RENDER');
   const { theme, themeMode } = useAppTheme();
+  const { shouldReduceMotion } = useReducedMotion();
   const [transitionStage, setTransitionStage] = React.useState('fade-out');
   const location = useLocation();
   const nodeRef = React.useRef(null);
@@ -39,12 +41,17 @@ const InitialLayout: React.FC = () => {
 
   React.useEffect(() => {
     console.log('[InitialLayout] location changed:', location.pathname);
+    if (shouldReduceMotion) {
+      setTransitionStage('fade-in');
+      return;
+    }
+
     setTransitionStage('fade-out');
     const timeout = setTimeout(() => {
       setTransitionStage('fade-in');
     }, 800);
     return () => clearTimeout(timeout);
-  }, [location.pathname]);
+  }, [location.pathname, shouldReduceMotion]);
 
   return (
     <div>

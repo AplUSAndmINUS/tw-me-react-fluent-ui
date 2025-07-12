@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { useAppTheme } from '../hooks/useAppTheme';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import {
   useDeviceOrientation,
   useIsLargeDesktop,
@@ -50,6 +51,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
 }) => {
   const { layoutPreference, readingDirection, theme, themeMode } =
     useAppTheme();
+  const { shouldReduceMotion } = useReducedMotion();
   const [isEntering, setIsEntering] = React.useState(false);
   const orientation = useDeviceOrientation();
   const isXLScreen = useIsLargeDesktop();
@@ -71,9 +73,12 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
     //   orientation,
     // });
     setIsEntering(true);
-    const timer = setTimeout(() => setIsEntering(false), 200);
+    const timer = setTimeout(
+      () => setIsEntering(false),
+      shouldReduceMotion ? 1 : 200
+    );
     return () => clearTimeout(timer);
-  }, [isHomePage, backgroundImage, orientation]);
+  }, [isHomePage, backgroundImage, orientation, shouldReduceMotion]);
 
   // Handle scroll behavior
   React.useEffect(() => {

@@ -1,6 +1,7 @@
 import { Text, mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
+import { useReducedMotion } from '../../../hooks/useReducedMotion';
 
 interface ContentCardProps {
   date?: string;
@@ -15,6 +16,7 @@ export const ContentCard: React.FC<ContentCardProps> = ({
 }) => {
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
+  const { shouldReduceMotion } = useReducedMotion();
 
   const cardClass = mergeStyles({
     display: 'flex',
@@ -26,11 +28,13 @@ export const ContentCard: React.FC<ContentCardProps> = ({
     borderRadius: theme.effects.roundedCorner2,
     boxShadow: theme.effects.elevation4,
     cursor: 'pointer',
-    transition: 'box-shadow 0.3s ease',
+    transition: shouldReduceMotion ? 'none' : 'box-shadow 0.3s ease',
     selectors: {
-      '&:hover': {
-        boxShadow: theme.effects.elevation8,
-      },
+      '&:hover': shouldReduceMotion
+        ? {}
+        : {
+            boxShadow: theme.effects.elevation8,
+          },
     },
   });
 
