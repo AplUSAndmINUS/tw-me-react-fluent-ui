@@ -131,7 +131,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
 
   const loadingClass = mergeStyles({
     width: '100%',
-    height: '80px',
+    height: '100%',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -139,7 +139,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
     position: 'absolute',
     top: 0,
     left: 0,
-    backgroundColor: 'transparent',
+    backgroundColor: theme.semanticColors.bodyBackground,
     zIndex: 1,
   });
 

@@ -124,7 +124,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
 
   const loadingClass = mergeStyles({
     width: '100%',
-    height: '120px',
+    height: '100%',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -132,7 +132,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
     position: 'absolute',
     top: 0,
     left: 0,
-    backgroundColor: 'transparent',
+    backgroundColor: theme.semanticColors.bodyBackground,
     zIndex: 1,
   });
 
