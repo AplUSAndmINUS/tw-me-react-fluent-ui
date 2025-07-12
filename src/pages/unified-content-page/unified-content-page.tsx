@@ -5,9 +5,7 @@ import ProgressBar from '../../theme/components/progress-bar/progress-bar';
 import PageWrapper from '../page-wrapper/page-wrapper';
 import { FilterToolbar } from '../../theme/components/filter-toolbar/filter-toolbar';
 import { LayoutGrid } from '../../theme/layouts/LayoutGrid';
-import { GridCard } from '../../theme/components/card/grid-card/grid-card';
-import { LargeCard } from '../../theme/components/card/large-card/large-card';
-import { SmallCard } from '../../theme/components/card/small-card/small-card';
+import { UnifiedCard } from '../../theme/components/card/unified-card/unified-card';
 import { Calendar } from '../../theme/components/dates/calendar/calendar';
 import { ContentView } from '../../theme/components/content-view/content-view';
 import { useContentFilterStore } from '../../store/store-specs/contentFilterStore';
@@ -275,16 +273,27 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
       },
     };
 
-    switch (viewType) {
-      case 'grid':
-        return <GridCard key={post.id} {...commonProps} />;
-      case 'small-tile':
-        return <SmallCard key={post.id} {...commonProps} />;
-      case 'large-tile':
-        return <LargeCard key={post.id} {...commonProps} />;
-      default:
-        return <GridCard key={post.id} {...commonProps} />;
-    }
+    // Map view types to unified card view types
+    const getCardViewType = () => {
+      switch (viewType) {
+        case 'grid':
+          return 'grid' as const;
+        case 'small-tile':
+          return 'small' as const;
+        case 'large-tile':
+          return 'large' as const;
+        default:
+          return 'grid' as const;
+      }
+    };
+
+    return (
+      <UnifiedCard
+        key={post.id}
+        {...commonProps}
+        viewType={getCardViewType()}
+      />
+    );
   };
 
   // Show list view

@@ -1,0 +1,417 @@
+import React from 'react';
+import { mergeStyles } from '@fluentui/react';
+
+import { useAppTheme } from '../../../hooks/useAppTheme';
+import { useIsMobile, useIsTablet } from '../../../hooks/useMediaQuery';
+import { useDateFormatter } from '../../../hooks/useDateFormatter';
+import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
+
+import { BaseCard } from '../base-card/base-card';
+import { Typography } from '../../typography/typography';
+import { ProgressBar } from '../../progress-bar/progress-bar';
+import { FadeIn } from '../../animations/fade-animations';
+
+export type CardViewType = 'grid' | 'small' | 'large' | 'image';
+
+export interface UnifiedCardProps {
+  id: string;
+  title: string;
+  description?: string;
+  date?: string | Date;
+  imageUrl?: string;
+  imageAlt?: string;
+  onClick?: () => void;
+  isLoading?: boolean;
+  elevation?: 'low' | 'medium' | 'high';
+  viewType: CardViewType;
+  // Image card specific props
+  imageText?: string;
+  delay?: number;
+  useSpinner?: boolean;
+  altText?: string;
+}
+
+export const UnifiedCard: React.FC<UnifiedCardProps> = ({
+  id,
+  title,
+  description,
+  date,
+  imageUrl,
+  imageAlt,
+  onClick,
+  isLoading = false,
+  elevation = 'medium',
+  viewType,
+  imageText,
+  delay = 0,
+  useSpinner = false,
+  altText,
+}) => {
+  const { theme } = useAppTheme();
+  const isMobile = useIsMobile();
+  const isTablet = useIsTablet();
+  const { filter } = useColorVisionFilter();
+  const formattedDate = useDateFormatter(date || '');
+
+  // Loading state management
+  const [imageLoaded, setImageLoaded] = React.useState(false);
+  const [contentReady, setContentReady] = React.useState(false);
+
+  // Content is ready when we have the required text data
+  React.useEffect(() => {
+    if (title || viewType === 'image') {
+      const timer = setTimeout(() => {
+        setContentReady(true);
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, [title, viewType]);
+
+  // Both image and content must be ready for card to show
+  const isCardReady =
+    !isLoading &&
+    (viewType === 'image' ? imageLoaded : imageLoaded && contentReady);
+
+  // Handle image card view
+  if (viewType === 'image') {
+    const imageContainerStyle = {
+      position: 'relative' as const,
+      overflow: 'hidden' as const,
+      width: '100%',
+      height: '100%',
+      minHeight: '400px',
+      backgroundColor: theme.isInverted
+        ? theme.gradients.components.card.dark
+        : theme.gradients.components.card.light,
+    };
+
+    const imageStyle = {
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover' as const,
+      display: 'block' as const,
+      filter: filter,
+      opacity: imageLoaded ? 1 : 0,
+      transition: 'opacity 0.3s ease-in-out',
+      minWidth: '100%',
+      minHeight: '100%',
+    };
+
+    const loadingStyle = {
+      width: '100%',
+      height: '100%',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      position: 'absolute' as const,
+      top: 0,
+      left: 0,
+      backgroundColor: theme.semanticColors.bodyBackground,
+      zIndex: 1,
+    };
+
+    if (isLoading || !isCardReady) {
+      return (
+        <div style={imageContainerStyle}>
+          <div style={loadingStyle}>
+            {useSpinner ? (
+              <ProgressBar label='Loading image...' autoCenter={false} />
+            ) : (
+              <ProgressBar label='Loading...' autoCenter={false} />
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <FadeIn duration={0.5} delay={delay}>
+        <div
+          style={{ ...imageContainerStyle, boxShadow: theme.shadows.cardImage }}
+        >
+          {imageText && (
+            <Typography
+              variant='h3'
+              style={{
+                position: 'absolute',
+                bottom: '2rem',
+                left: '2rem',
+                zIndex: theme.zIndices.above,
+                color: theme.palette.white,
+                textShadow: theme.typography.textShadows.cardImage,
+                maxWidth: 'calc(100% - 2rem)',
+                wordWrap: 'break-word',
+              }}
+            >
+              {imageText}
+            </Typography>
+          )}
+          <img
+            src={imageUrl}
+            alt={altText || imageText || title}
+            style={imageStyle}
+            onLoad={() => setImageLoaded(true)}
+            onError={() => setImageLoaded(true)}
+          />
+        </div>
+      </FadeIn>
+    );
+  }
+
+  // Regular card styling based on view type
+  const getLayoutStyles = () => {
+    switch (viewType) {
+      case 'grid':
+        return {
+          container: {
+            display: 'flex',
+            flexDirection: 'column' as const,
+            width: '100%',
+            height: '100%',
+          },
+          imageContainer: {
+            width: '100%',
+            height: isMobile ? '120px' : isTablet ? '130px' : '160px',
+            flexShrink: 0,
+            position: 'relative' as const,
+            overflow: 'hidden' as const,
+            backgroundColor: theme.palette.neutralLighter,
+          },
+          content: {
+            padding: theme.spacing.m,
+            display: 'flex',
+            flexDirection: 'column' as const,
+            gap: theme.spacing.s1,
+            minHeight: '100px',
+            flex: 1,
+            minWidth: 0,
+            justifyContent: 'center' as const,
+          },
+        };
+      case 'small':
+        return {
+          container: {
+            display: 'flex',
+            flexDirection: 'row' as const,
+            width: '100%',
+            minHeight: '80px',
+          },
+          imageContainer: {
+            width: isMobile ? '110px' : '125px',
+            height: 'auto' as const,
+            minHeight: isMobile ? '60px' : '90px',
+            flexShrink: 0,
+            position: 'relative' as const,
+            overflow: 'hidden' as const,
+            backgroundColor: theme.semanticColors.bodyBackground,
+            marginRight: theme.spacing.s2,
+          },
+          content: {
+            padding: `${theme.spacing.m} ${theme.spacing.s}`,
+            display: 'flex',
+            flexDirection: 'column' as const,
+            gap: theme.spacing.s1,
+            flex: 1,
+            minWidth: 0,
+            justifyContent: 'center' as const,
+          },
+        };
+      case 'large':
+        return {
+          container: {
+            display: 'flex',
+            flexDirection: isMobile ? ('column' as const) : ('row' as const),
+            width: '100%',
+            minHeight: 'auto' as const,
+          },
+          imageContainer: {
+            width: isMobile ? '100%' : '160px',
+            height: isMobile ? '160px' : ('auto' as const),
+            minHeight: isMobile ? '160px' : ('auto' as const),
+            flexShrink: 0,
+            position: 'relative' as const,
+            overflow: 'hidden' as const,
+            backgroundColor: theme.palette.neutralLighter,
+          },
+          content: {
+            padding: theme.spacing.m,
+            display: 'flex',
+            flexDirection: 'column' as const,
+            gap: theme.spacing.s1,
+            flex: 1,
+            minWidth: 0,
+            justifyContent: 'flex-start' as const,
+          },
+        };
+      default:
+        return getLayoutStyles(); // fallback to grid
+    }
+  };
+
+  const layout = getLayoutStyles();
+
+  const imageStyle = {
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover' as const,
+    display: 'block' as const,
+    filter: filter,
+    opacity: imageLoaded ? 1 : 0,
+    transition: 'opacity 0.3s ease-in-out',
+  };
+
+  // Typography classes
+  const getTitleClass = () => {
+    const baseStyles = {
+      margin: 0,
+      lineHeight: '1.3',
+      textTransform: 'lowercase' as const,
+      color: theme.palette.themePrimary,
+    };
+
+    switch (viewType) {
+      case 'large':
+        return mergeStyles({
+          ...baseStyles,
+          fontSize: theme.fonts.large.fontSize,
+          fontWeight: theme.fonts.large.fontWeight,
+        });
+      case 'small':
+        return mergeStyles({
+          ...baseStyles,
+          fontSize: theme.fonts.medium.fontSize,
+          fontWeight: theme.fonts.medium.fontWeight,
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
+        });
+      case 'grid':
+      default:
+        return mergeStyles({
+          ...baseStyles,
+          fontSize: theme.fonts.medium.fontSize,
+          fontWeight: theme.fonts.medium.fontWeight,
+        });
+    }
+  };
+
+  const getDescriptionClass = () => {
+    const baseStyles = {
+      margin: 0,
+      lineHeight: '1.4',
+      overflow: 'hidden' as const,
+      textOverflow: 'ellipsis',
+      textTransform: 'lowercase' as const,
+      color: theme.palette.neutralSecondary,
+    };
+
+    return mergeStyles(baseStyles);
+  };
+
+  const getDateClass = () => {
+    const baseStyles = {
+      margin: 0,
+      textTransform: 'lowercase' as const,
+      color: theme.palette.themeTertiary,
+    };
+
+    switch (viewType) {
+      case 'large':
+        return mergeStyles({
+          ...baseStyles,
+          fontSize: theme.fonts.small.fontSize,
+          marginTop: 'auto',
+        });
+      case 'small':
+        return mergeStyles({
+          ...baseStyles,
+          fontSize: theme.fonts.tiny.fontSize,
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
+        });
+      case 'grid':
+      default:
+        return mergeStyles({
+          ...baseStyles,
+          fontSize: theme.fonts.xSmall.fontSize,
+          marginTop: 'auto',
+        });
+    }
+  };
+
+  const loadingClass = mergeStyles({
+    width: '100%',
+    height: '100%',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    color: theme.palette.neutralSecondary,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    backgroundColor: theme.semanticColors.bodyBackground,
+    zIndex: 1,
+  });
+
+  // Handle regular card loading
+  if (isLoading) {
+    return (
+      <BaseCard elevation={elevation}>
+        <div className={loadingClass}>
+          <ProgressBar label='Loading...' autoCenter={false} />
+        </div>
+      </BaseCard>
+    );
+  }
+
+  // Regular card rendering
+  return (
+    <BaseCard
+      elevation={elevation}
+      onClick={onClick}
+      style={{ position: 'relative' }}
+    >
+      {/* Loading overlay - shows when content is not ready */}
+      {!isCardReady && (
+        <div className={loadingClass}>
+          <ProgressBar label='Loading...' autoCenter={false} />
+        </div>
+      )}
+
+      {/* Card content with fade in when ready */}
+      <FadeIn duration={0.3} delay={0}>
+        <div style={layout.container}>
+          {imageUrl && (
+            <div style={layout.imageContainer}>
+              <img
+                src={imageUrl}
+                alt={imageAlt || title}
+                style={imageStyle}
+                onLoad={() => setImageLoaded(true)}
+                onError={() => setImageLoaded(true)}
+              />
+            </div>
+          )}
+          <div style={layout.content}>
+            <Typography variant='h4' className={getTitleClass()}>
+              {title}
+            </Typography>
+            {description && (
+              <Typography variant='label' className={getDescriptionClass()}>
+                {description}
+              </Typography>
+            )}
+            {date && (
+              <Typography variant='p' className={getDateClass()}>
+                {formattedDate}
+              </Typography>
+            )}
+          </div>
+        </div>
+      </FadeIn>
+    </BaseCard>
+  );
+};
+
+export default UnifiedCard;
