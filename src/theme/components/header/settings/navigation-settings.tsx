@@ -9,7 +9,6 @@ import { ColorblindSettings } from './colorblind-settings';
 import { FontSizeSettings } from './fontsize-settings';
 import { ThemeSettings } from './theme-settings';
 import { LayoutSettings } from './layout-settings';
-import { ReducedMotionSettings } from './reduced-motion-settings';
 // import { NavigationSaveResetButtons } from './navigation-save-reset-buttons';
 
 export const NavigationSettings: React.FC = () => {
@@ -53,7 +52,6 @@ export const NavigationSettings: React.FC = () => {
             <ColorblindSettings />
             <FontSizeSettings />
             <ThemeSettings />
-            <ReducedMotionSettings />
           </SettingsSection>
           <SettingsSection title='Layout'>
             <LayoutSettings />
