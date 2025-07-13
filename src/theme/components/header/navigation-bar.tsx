@@ -7,8 +7,9 @@ import { useMobileScroll } from '../../hooks/useMobileScroll';
 import { NavigationButtons } from './navigation-buttons';
 import { createTypographyStyles } from './settings/fontsize-settings';
 import { LayoutGrid } from '../../layouts/LayoutGrid';
-import { useDeviceOrientation } from '../../hooks/useMediaQuery';
+import { useDeviceOrientation, useIsMobile } from '../../hooks/useMediaQuery';
 import useGetPageTitle from './hooks/useGetPageTitle';
+import { Typography } from '../typography/typography';
 
 interface NavigationBarProps {
   onSettingsClick: () => void;
@@ -32,6 +33,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
   const isMobileLandscape = useDeviceOrientation() === 'mobile-landscape';
   const isPortrait = useDeviceOrientation() === 'portrait';
   const isScrolledPast = useMobileScroll();
+  const isMobile = useIsMobile();
   const typographyStyles = createTypographyStyles(theme);
   const currentView = useLocation().pathname;
   const isHomePage = currentView === '/';
@@ -65,7 +67,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
       justifyContent={isScrolledPast ? 'space-between' : 'flex-end'}
       alignItems='center'
       position='fixed'
-      gap='1rem'
+      gap={isMobile || isMobileLandscape ? '0.25rem' : '1rem'}
       top={0}
       right={isLeftHanded || isMobileLandscape ? 'auto' : 0}
       left={isLeftHanded || isMobileLandscape ? 0 : 'auto'}
@@ -94,7 +96,7 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
         pointerEvents: 'none',
       }}
     >
-      <h2 style={pageTitleStyles}>{title || 'terence'}</h2>
+      <Typography variant='h2' style={pageTitleStyles}>{title || 'terence'}</Typography>
       {!(currentView === 'onboarding' && isMobileLandscape) && (
         <NavigationButtons
           onSettingsClick={onSettingsClick}
