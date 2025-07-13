@@ -58,6 +58,7 @@ export const FadeSlideIn: React.FC<FadeSlideInProps> = ({
       duration,
       delay,
       ease: 'easeOut' as const,
+      type: 'tween' as const,
     };
   };
 
@@ -66,6 +67,11 @@ export const FadeSlideIn: React.FC<FadeSlideInProps> = ({
       className={className}
       initial={getInitialPosition()}
       animate={{ opacity: 1, x: 0, y: 0 }}
+      exit={{
+        opacity: 0,
+        x: direction === 'right' ? -adjustedDistance : adjustedDistance,
+        y: 0,
+      }} // Add exit animation
       transition={getTransition()}
     >
       {children}
@@ -105,6 +111,8 @@ export const FadeUp: React.FC<FadeUpProps> = ({
       duration,
       delay,
       ease: 'easeOut' as const,
+      // Add staggered timing to prevent conflicts
+      type: 'tween' as const,
     };
   };
 
@@ -113,6 +121,7 @@ export const FadeUp: React.FC<FadeUpProps> = ({
       className={className}
       initial={getInitial()}
       animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }} // Add exit animation
       transition={getTransition()}
     >
       {children}
@@ -158,6 +167,7 @@ export const FadeIn: React.FC<FadeInProps> = ({
       className={className}
       initial={getInitial()}
       animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }} // Add exit animation
       transition={getTransition()}
     >
       {children}

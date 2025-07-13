@@ -108,7 +108,11 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({ children }) => {
   return (
     <ViewportGrid
       leftChildren={
-        <ImageCard image={config.image} imageText={config.imageText} />
+        <ImageCard
+          key={location.pathname} // Add key to reset animations on route change
+          image={config.image}
+          imageText={config.imageText}
+        />
       }
       rightChildren={
         <div
