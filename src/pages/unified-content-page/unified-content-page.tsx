@@ -400,27 +400,28 @@ export const UnifiedContentPage: React.FC<UnifiedContentPageProps> = ({
   contentType,
 }) => {
   const { id } = useParams<{ id: string }>();
+  const isMobile = useIsMobile();
 
   // For services content types, let PageWrapper handle the title logic
   // For other content types, only hide the image title when in detail view (when there's an ID)
   const shouldShowImageTitle = React.useMemo(() => {
     // If it's a services-related content type or contact-me, don't override PageWrapper's logic
-    if (
-      contentType === 'about' ||
-      contentType === 'services' ||
-      contentType === 'personal-training' ||
-      contentType === 'education-training' ||
-      contentType === 'consulting' ||
-      contentType === 'development' ||
-      contentType === 'design' ||
-      contentType === 'contact-me'
-    ) {
-      return undefined; // Let PageWrapper decide
+    if (isMobile) {
+      if (
+        contentType === 'personal-training' ||
+        contentType === 'education-training' ||
+        contentType === 'consulting' ||
+        contentType === 'development' ||
+        contentType === 'design' ||
+        contentType === 'contact-me'
+      ) {
+        return undefined; // Let PageWrapper decide
+      }
     }
 
     // For other content types, hide title only when there's an ID (detail view)
     return !id;
-  }, [contentType, id]);
+  }, [contentType, isMobile, id]);
 
   return (
     <Loading>
