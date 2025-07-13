@@ -4,6 +4,7 @@ import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useDateFormatter } from '../../../hooks/useDateFormatter';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
+import { useReducedMotion } from '../../../hooks/useReducedMotion';
 
 import { BaseCard } from '../base-card/base-card';
 import { Typography } from '../../typography/typography';
@@ -37,6 +38,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
   const { filter } = useColorVisionFilter();
+  const { shouldReduceMotion } = useReducedMotion();
   const formattedDate = useDateFormatter(date || '');
 
   // Loading state management
@@ -81,7 +83,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
     display: 'block',
     filter: filter, // Apply color vision filter if available
     opacity: imageLoaded ? 1 : 0,
-    transition: 'opacity 0.3s ease-in-out',
+    transition: shouldReduceMotion ? 'none' : 'opacity 0.3s ease-in-out',
   });
 
   const contentClass = mergeStyles({

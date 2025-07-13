@@ -10,6 +10,7 @@ import { FadeUp } from '../../theme/components/animations/fade-animations';
 import SERVICES_EXPORTS from './constants';
 import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 import { useAppTheme } from '../../theme/hooks/useAppTheme';
+import { useReducedMotion } from '../../theme/hooks/useReducedMotion';
 import { useNavigate } from 'react-router-dom';
 import { FluentIcon } from '../../theme/components/fluent-icon/fluent-icon';
 import { BookingsButton } from '../../theme/components/button/bookings-button/bookings-button';
@@ -83,6 +84,7 @@ export const ProfessionalSummary: React.FC<{
   const { theme } = useAppTheme();
   const navigate = useNavigate();
   const orientation = useDeviceOrientation();
+  const { shouldReduceMotion } = useReducedMotion();
   const isMobile =
     orientation === 'portrait' ||
     orientation === 'tablet-portrait' ||
@@ -192,13 +194,16 @@ export const ProfessionalSummary: React.FC<{
             alignItems='center'
             gap={theme.spacing.s}
           >
-              {currentView !== 'about' && <div
+            {currentView !== 'about' && (
+              <div
                 onClick={() => navigate('/services')}
                 style={{
                   cursor: 'pointer',
                   transform: 'translateX(-4px)',
                   display: 'inline-block',
-                  transition: 'transform 0.2s ease-in-out',
+                  transition: shouldReduceMotion
+                    ? 'none'
+                    : 'transform 0.2s ease-in-out',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateX(-8px)';
@@ -211,7 +216,8 @@ export const ProfessionalSummary: React.FC<{
                   iconName='ChevronLeft'
                   color={theme.palette.themePrimary}
                 />
-              </div>}
+              </div>
+            )}
             <H2Title name={getTitle()} />
           </Container>
           <Typography

@@ -4,6 +4,7 @@ import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useIsMobile } from '../../../hooks/useMediaQuery';
 import { useDateFormatter } from '../../../hooks/useDateFormatter';
+import { useReducedMotion } from '../../../hooks/useReducedMotion';
 
 import { LayoutGrid } from '../../../layouts/LayoutGrid';
 import { BaseCard } from '../base-card/base-card';
@@ -38,6 +39,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
   const filter = useColorVisionFilter().filter;
+  const { shouldReduceMotion } = useReducedMotion();
   const formattedDate = useDateFormatter(date || '');
 
   // Loading state management
@@ -45,7 +47,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
   const [contentReady, setContentReady] = React.useState(false);
 
   // Content is ready when we have the required text data
- React.useEffect(() => {
+  React.useEffect(() => {
     if (title) {
       // Small delay to simulate content processing
       const timer = setTimeout(() => {
@@ -83,7 +85,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
     display: 'block',
     filter: filter, // Apply color vision filter if available
     opacity: imageLoaded ? 1 : 0,
-    transition: 'opacity 0.3s ease-in-out',
+    transition: shouldReduceMotion ? 'none' : 'opacity 0.3s ease-in-out',
   });
 
   const contentClass = mergeStyles({

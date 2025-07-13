@@ -4,6 +4,7 @@ import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useIsMobile, useIsTablet } from '../../../hooks/useMediaQuery';
 import { useDateFormatter } from '../../../hooks/useDateFormatter';
+import { useReducedMotion } from '../../../hooks/useReducedMotion';
 
 import { LayoutGrid } from '../../../layouts/LayoutGrid';
 import { BaseCard } from '../base-card/base-card';
@@ -39,6 +40,7 @@ export const GridCard: React.FC<GridCardProps> = ({
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const { filter } = useColorVisionFilter();
+  const { shouldReduceMotion } = useReducedMotion();
   const formattedDate = useDateFormatter(date || '');
 
   // Loading state management
@@ -74,7 +76,7 @@ export const GridCard: React.FC<GridCardProps> = ({
     display: 'block',
     filter: filter, // Apply color vision filter if available
     opacity: imageLoaded ? 1 : 0,
-    transition: 'opacity 0.3s ease-in-out',
+    transition: shouldReduceMotion ? 'none' : 'opacity 0.3s ease-in-out',
   });
 
   const contentClass = mergeStyles({
@@ -134,19 +136,11 @@ export const GridCard: React.FC<GridCardProps> = ({
           </div>
         )}
         <div className={contentClass}>
-          <Typography variant='h2'>
-            {title}
-          </Typography>
+          <Typography variant='h2'>{title}</Typography>
           {description && (
-            <Typography variant='label'>
-              {description}
-            </Typography>
+            <Typography variant='label'>{description}</Typography>
           )}
-          {date && (
-            <Typography variant='p'>
-              {formattedDate}
-            </Typography>
-          )}
+          {date && <Typography variant='p'>{formattedDate}</Typography>}
         </div>
       </FadeIn>
     </BaseCard>
