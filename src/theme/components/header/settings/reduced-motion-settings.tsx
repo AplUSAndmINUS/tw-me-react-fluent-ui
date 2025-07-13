@@ -1,8 +1,9 @@
 import React from 'react';
-import { Toggle } from '@fluentui/react';
 
 import { useUserPreferencesStore } from '../../../../store/store-specs/userPreferencesStore';
 import { useAppTheme } from '../../../hooks/useAppTheme';
+import { FluentToggle } from '../../form-elements/toggle/toggle';
+import { Container } from '../../../layouts/Container';
 
 export const ReducedMotionSettings: React.FC = () => {
   const { preferences, setPreference } = useUserPreferencesStore();
@@ -13,25 +14,11 @@ export const ReducedMotionSettings: React.FC = () => {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }, []);
 
-  const handleToggleChange = React.useCallback(
-    (event: React.MouseEvent<HTMLElement>, checked?: boolean) => {
-      setPreference('reducedMotion', checked || false);
-    },
-    [setPreference]
-  );
+  const handleToggleChange = React.useCallback(() => {
+    setPreference('reducedMotion', !preferences.reducedMotion);
+  }, [setPreference, preferences.reducedMotion]);
 
   const styles = {
-    container: {
-      display: 'flex',
-      flexDirection: 'column' as const,
-      gap: '0.5rem',
-    },
-    description: {
-      fontSize: theme.fonts.small.fontSize,
-      color: theme.palette.neutralSecondary,
-      marginTop: '0.25rem',
-      lineHeight: '1.4',
-    },
     osPreference: {
       fontSize: theme.fonts.xSmall.fontSize,
       color: theme.palette.themePrimary,
@@ -41,33 +28,26 @@ export const ReducedMotionSettings: React.FC = () => {
   };
 
   return (
-    <div style={styles.container}>
-      <Toggle
+    <Container
+      display='flex'
+      flexDirection='column'
+      justifyContent='start'
+      alignItems='start'
+      paddingLeft='0'
+      paddingRight='0'
+      gap='0.5rem'
+    >
+      <FluentToggle
         label='Enable reduced motion'
         checked={preferences.reducedMotion}
         onChange={handleToggleChange}
-        onText='Reduced'
-        offText='Normal'
-        styles={{
-          root: {
-            marginBottom: 0,
-          },
-          label: {
-            color: theme.palette.neutralPrimary,
-            fontSize: theme.fonts.medium.fontSize,
-            fontWeight: theme.fonts.medium.fontWeight,
-          },
-        }}
+        disabledTooltip='Reduces or disables animations and transitions throughout the site. Helpful for users with vestibular disorders or motion sensitivity.'
       />
-      <div style={styles.description}>
-        Reduces or disables animations and transitions throughout the site.
-        Helpful for users with vestibular disorders or motion sensitivity.
-      </div>
       {prefersReducedMotion && (
         <div style={styles.osPreference}>
           ✓ Your system preferences indicate you prefer reduced motion
         </div>
       )}
-    </div>
+    </Container>
   );
 };

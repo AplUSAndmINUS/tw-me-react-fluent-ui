@@ -3,6 +3,7 @@ import React from 'react';
 
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { FluentToggle } from '../../form-elements/toggle/toggle';
+import { ReducedMotionSettings } from './reduced-motion-settings';
 
 interface ThemeSettingsProps {
   isOnboarding?: boolean;
@@ -45,6 +46,7 @@ export const ThemeSettings: React.FC<ThemeSettingsProps> = ({
           'dark',
         ].includes(themeMode)}
       />
+      <ReducedMotionSettings />
     </div>
   );
 };

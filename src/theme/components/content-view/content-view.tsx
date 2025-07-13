@@ -91,7 +91,7 @@ export const ContentView: React.FC<{
         </Typography>
       </BaseCard>
       <Container
-        padding={isMobile ? '1rem 0' : `0 ${theme.spacing.l}`}
+        padding={isMobile ? '1rem 0' : `0 ${theme.spacing.xl}`}
       >
         <FluentButton
           variant='secondary'
