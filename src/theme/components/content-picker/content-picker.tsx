@@ -115,16 +115,20 @@ export const ContentPicker: React.FC = () => {
   return (
     <div style={{ position: 'relative', display: 'inline-block' }}>
       <div ref={buttonRef}>
-        <DefaultButton
-          className={buttonStyles}
-          onClick={handleToggleDropdown}
-        >
+        <DefaultButton className={buttonStyles} onClick={handleToggleDropdown}>
           <FluentIcon
             iconName={getViewIcon(viewType)}
             size='xSmall'
             color={theme.palette.themePrimary}
           />
-          <span style={{ flex: 1, textAlign: 'left', margin: `${0} ${theme.spacing.xs}` }}>
+          <span
+            style={{
+              flex: 1,
+              textAlign: 'left',
+              margin: `${0} ${theme.spacing.xs}`,
+              fontFamily: theme.typography.fonts.small.fontFamily,
+            }}
+          >
             {getViewLabel(viewType)}
           </span>
           <FluentIcon

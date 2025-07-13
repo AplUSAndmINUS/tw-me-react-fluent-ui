@@ -311,9 +311,15 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
 export const UnifiedContentPage: React.FC<UnifiedContentPageProps> = ({
   contentType,
 }) => {
+  const { id } = useParams<{ id: string }>();
+
+  // Only hide the image title when in detail view (when there's an ID)
+  // In grid view, we want to show titles like "BLOG", "PORTFOLIO", etc.
+  const shouldShowImageTitle = !id;
+
   return (
     <Loading>
-      <PageWrapper showImageTitle={false}>
+      <PageWrapper showImageTitle={shouldShowImageTitle}>
         <ContentManager contentType={contentType} />
       </PageWrapper>
     </Loading>
