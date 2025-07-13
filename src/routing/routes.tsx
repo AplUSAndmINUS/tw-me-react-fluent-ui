@@ -24,8 +24,7 @@ import ContactMe from '../pages/contact-me/contact-me';
 import Events from '../pages/events/events';
 import Portfolio from '../pages/portfolio/portfolio';
 import AuthScreen from '../pages/auth-screen/auth-screen';
-import Services from '../pages/services/services';
-import PageWrapper from '../pages/page-wrapper/page-wrapper';
+import ServicesPage from '../pages/services-page/services-page';
 import { UnifiedContentPage } from '../pages/unified-content-page/unified-content-page';
 import ProgressBar from '../theme/components/progress-bar/progress-bar';
 import { useAppTheme } from '../theme/hooks/useAppTheme';
@@ -46,18 +45,13 @@ const Loading = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className={styles}>
       <React.Suspense
-        fallback={
-          <ProgressBar
-            label='Loading...'
-            description='Loading...'
-          />
-        }
+        fallback={<ProgressBar label='Loading...' description='Loading...' />}
       >
         {children}
       </React.Suspense>
     </div>
   );
-}
+};
 
 const routes: RouteObject[] = [
   {
@@ -70,63 +64,31 @@ const routes: RouteObject[] = [
       },
       {
         path: 'about',
-        element: (
-          <Loading>
-            <PageWrapper>
-              <Services currentView='about' />
-            </PageWrapper>
-          </Loading>
-        ),
+        element: <ServicesPage contentType='about' />,
       },
       {
         path: 'services',
-        element: (
-          <Loading>
-            <PageWrapper>
-              <Services currentView='services' />
-            </PageWrapper>
-          </Loading>
-        ),
+        element: <ServicesPage contentType='services' />,
         children: [
           {
             path: 'personal-training',
-            element: (
-              <PageWrapper>
-                <Services currentView='personal-training' />
-              </PageWrapper>
-            ),
+            element: <ServicesPage contentType='personal-training' />,
           },
           {
             path: 'education-training',
-            element: (
-              <PageWrapper>
-                <Services currentView='education-training' />
-              </PageWrapper>
-            ),
+            element: <ServicesPage contentType='education-training' />,
           },
           {
             path: 'consulting',
-            element: (
-              <PageWrapper>
-                <Services currentView='consulting' />
-              </PageWrapper>
-            ),
+            element: <ServicesPage contentType='consulting' />,
           },
           {
             path: 'development',
-            element: (
-              <PageWrapper>
-                <Services currentView='development' />
-              </PageWrapper>
-            ),
+            element: <ServicesPage contentType='development' />,
           },
           {
             path: 'design',
-            element: (
-              <PageWrapper>
-                <Services currentView='design' />
-              </PageWrapper>
-            ),
+            element: <ServicesPage contentType='design' />,
           },
         ],
       },
@@ -142,13 +104,7 @@ const routes: RouteObject[] = [
       },
       {
         path: 'contact-me',
-        element: (
-          <Loading>
-            <PageWrapper>
-              <ContactMe />
-            </PageWrapper>
-          </Loading>
-        ),
+        element: <ContactMe />,
       },
       {
         path: 'books',
@@ -162,13 +118,7 @@ const routes: RouteObject[] = [
       },
       {
         path: 'events',
-        element: (
-          <Loading>
-            <PageWrapper>
-              <Events />
-            </PageWrapper>
-          </Loading>
-        ),
+        element: <Events />,
       },
       {
         path: 'github',
@@ -192,21 +142,11 @@ const routes: RouteObject[] = [
       },
       {
         path: 'my-content',
-        element: (
-          <Loading>
-            <PageWrapper>
-              <Portfolio isContentScreen={true} />
-            </PageWrapper>
-          </Loading>
-        ),
+        element: <Portfolio contentType='my-content' />,
       },
       {
         path: 'portfolio',
-        element: (
-          <Loading>
-            <Portfolio isContentScreen={false} />
-          </Loading>
-        ),
+        element: <Portfolio contentType='portfolio' />,
         children: [
           {
             path: ':id',
