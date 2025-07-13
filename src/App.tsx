@@ -4,6 +4,7 @@ import { ThemeProvider } from '@fluentui/react';
 
 import { router } from './routing/routes';
 import { FontScaleProvider } from './theme/components/font-scale/FontScaleProvider';
+import { ImageColorProvider } from './theme/contexts/ImageColorContext';
 
 import './styles/_app.scss';
 
@@ -16,7 +17,9 @@ const App: React.FC = () => {
   return (
     <ThemeProvider>
       <FontScaleProvider>
-        <RouterProvider router={router} />
+        <ImageColorProvider>
+          <RouterProvider router={router} />
+        </ImageColorProvider>
       </FontScaleProvider>
     </ThemeProvider>
   );

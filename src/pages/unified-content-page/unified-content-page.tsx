@@ -9,6 +9,9 @@ import { UnifiedCard } from '../../theme/components/card/unified-card/unified-ca
 import { Calendar } from '../../theme/components/dates/calendar/calendar';
 import { ContentView } from '../../theme/components/content-view/content-view';
 import { useContentFilterStore } from '../../store/store-specs/contentFilterStore';
+import { ContentSquare } from '../../theme/components/content-square/content-square';
+import { ROUTES } from '../../routing/constants';
+import Services from '../services/services';
 import {
   useDeviceOrientation,
   useIsLargeDesktop,
@@ -39,7 +42,15 @@ interface UnifiedContentPageProps {
     | 'books'
     | 'github'
     | 'livestreams'
-    | 'portfolio';
+    | 'portfolio'
+    | 'my-content'
+    | 'services'
+    | 'about'
+    | 'personal-training'
+    | 'education-training'
+    | 'consulting'
+    | 'development'
+    | 'design';
 }
 
 // Consolidated mock data generator
@@ -69,6 +80,37 @@ const generateMockContent = (
             'Mobile App',
             'Design',
             'Full-Stack',
+          ]),
+        };
+
+      case 'my-content':
+        // Generate content squares for my-content (like portfolio main page)
+        return {
+          ...baseContent,
+          title: `Content Item ${index + 1}`,
+          description: `Interactive content showcasing various projects and work.`,
+          imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
+          imageAlt: `Content Item ${index + 1} Image`,
+          category: faker.helpers.arrayElement([
+            'Portfolio',
+            'Blog',
+            'Videos',
+            'GitHub',
+          ]),
+        };
+
+      case 'services':
+        return {
+          ...baseContent,
+          title: `Service ${index + 1}`,
+          description: `Professional service offering with expertise and quality.`,
+          imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
+          imageAlt: `Service ${index + 1} Image`,
+          category: faker.helpers.arrayElement([
+            'Consulting',
+            'Development',
+            'Design',
+            'Training',
           ]),
         };
 
@@ -194,13 +236,13 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   const isLargeScreen = useIsLargeDesktop();
   const isSquare = useDeviceOrientation() === 'square';
 
-  // Generate mock data
+  // Generate mock data (always call hooks in same order)
   const displayPosts = React.useMemo(
     () => generateMockContent(contentType),
     [contentType]
   );
 
-  // Handle detail view logic
+  // Handle detail view logic (must be called before any conditional returns)
   React.useEffect(() => {
     if (id) {
       const foundPost = displayPosts.find((p) => p.id === id);
@@ -224,6 +266,40 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     viewState,
     goBackToList,
   ]);
+
+  // Special handling for my-content: render ContentSquares instead of cards
+  if (contentType === 'my-content') {
+    return (
+      <LayoutGrid
+        columns={isMobile || isTablet ? 2 : 3}
+        maxWidth='900px'
+        margin='0 auto'
+        gap='1.5rem'
+      >
+        {ROUTES.map((route) => {
+          if (route.isContentScreen) {
+            return (
+              <ContentSquare
+                key={route.path}
+                name={route.name}
+                date={new Date().toString()}
+                onClick={() => navigate(`/${route.path}`)}
+              />
+            );
+          }
+          return null;
+        })}
+      </LayoutGrid>
+    );
+  }
+
+  // Special handling for services/about content types: render Services component
+  if (contentType === 'about' || contentType === 'services' || 
+      contentType === 'personal-training' || contentType === 'education-training' ||
+      contentType === 'consulting' || contentType === 'development' || 
+      contentType === 'design') {
+    return <Services currentView={contentType} />;
+  }
 
   // If we have an ID, show the detail view
   if (id) {
