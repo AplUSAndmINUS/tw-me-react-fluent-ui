@@ -36,7 +36,8 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
         boxShadow: isHovered && isHoverable ? theme.shadows.card : 'none',
         padding: `${theme.spacing.s1} 0 ${theme.spacing.s1} ${theme.spacing.s}`,
         transition: 'all 0.2s ease-in-out',
-        transform: isHovered && isHoverable ? 'translateY(-2px)' : 'translateY(0)',
+        transform:
+          isHovered && isHoverable ? 'translateY(-2px)' : 'translateY(0)',
       }}
     >
       <div
@@ -68,7 +69,7 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
         style={{ flexGrow: 1 }}
       >
         <Typography
-          variant='h3'
+          variant='h5'
           textAlign='left'
           color={theme.palette.themePrimary}
           fontWeight={600}

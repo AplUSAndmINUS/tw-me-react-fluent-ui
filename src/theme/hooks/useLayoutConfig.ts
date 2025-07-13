@@ -169,8 +169,7 @@ export const useLayoutConfig = (
     placeItems:
       isHomePage && orientation === 'portrait' ? 'end center' : 'center',
     placeSelf: 'center',
-    placeContent:
-      isHomePage && orientation === 'portrait' ? 'end center' : 'center',
+    placeContent: orientation === 'portrait' ? 'start' : 'center',
     backgroundColor: theme.semanticColors.bodyBackground,
     backdropFilter: 'blur(8px)',
     zIndex: 1,

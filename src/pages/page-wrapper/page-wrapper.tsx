@@ -81,11 +81,32 @@ const EXCLUDED_PAGES = ['/'];
 
 interface PageWrapperProps {
   children: React.ReactNode;
+  showImageTitle?: boolean; // Optional prop to override image title visibility
 }
 
-export const PageWrapper: React.FC<PageWrapperProps> = ({ children }) => {
+export const PageWrapper: React.FC<PageWrapperProps> = ({
+  children,
+  showImageTitle,
+}) => {
   const location = useLocation();
-  const orientation = useDeviceOrientation();
+  const orientation = useDeviceOrientation(); // Determine if we should show the title on the image card
+  // Hide title for services views except about view to prevent duplicate titles
+  const shouldShowTitle = React.useMemo(() => {
+    // If explicitly provided, use that value
+    if (showImageTitle !== undefined) {
+      return showImageTitle;
+    }
+
+    const pathname = location.pathname;
+
+    // If it's a services route but not the about route, hide the title
+    if (pathname.startsWith('/services') && pathname !== '/about') {
+      return false;
+    }
+
+    // For all other routes, show the title (default behavior)
+    return true;
+  }, [location.pathname, showImageTitle]);
 
   // Check if current path should use the wrapper
   const shouldUseWrapper = !EXCLUDED_PAGES.includes(location.pathname);
@@ -112,6 +133,7 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({ children }) => {
           key={location.pathname} // Add key to reset animations on route change
           image={config.image}
           imageText={config.imageText}
+          showTitle={shouldShowTitle}
         />
       }
       rightChildren={
