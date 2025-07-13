@@ -22,6 +22,7 @@ interface ImageCardProps {
   imageText?: string;
   delay?: number;
   useSpinner?: boolean; // Option to use the new spinner instead of progress bar
+  showTitle?: boolean; // Control whether to show the title on the image
 }
 
 export const ImageCard: React.FC<ImageCardProps> = ({
@@ -30,6 +31,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   imageText,
   delay = 0,
   useSpinner = false,
+  showTitle: showTitleProp,
 }) => {
   const { theme } = useAppTheme();
   const deviceOrientation = useDeviceOrientation();
@@ -51,8 +53,8 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const typographyStyles = createTypographyStyles(theme);
   const title = useGetPageTitle();
 
-  // Don't show title when on detail view (when there's an ID in the URL)
-  const showTitle = !id;
+  // Don't show title when on detail view (when there's an ID in the URL) or when explicitly disabled
+  const showTitle = showTitleProp !== undefined ? showTitleProp : !id;
 
   // Initial landscape detection for the current image
   React.useEffect(() => {
@@ -110,11 +112,19 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     transform?: string;
   } => {
     // Base dimensions for each device orientation
-    const baseDimensions = (() => {
+    const baseDimensions: {
+      height?: string;
+      maxHeight?: string;
+      minHeight?: string;
+      aspectRatio?: string;
+      width?: string;
+      maxWidth?: string;
+      minWidth?: string;
+    } = (() => {
       switch (deviceOrientation) {
         case 'portrait':
           return {
-            height: 'min(60vh, 350px)',
+            maxHeight: '425px',
             aspectRatio: '1/1',
             width: '90dvw',
           };
@@ -157,7 +167,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
             aspectRatio: '4/5', // Better ratio for most portrait images
             width: '100%',
             maxWidth: '100%',
-            minWidth: '400px', // Reasonable minimum width
+            minWidth: '350px', // Reasonable minimum width
           };
       }
     })();

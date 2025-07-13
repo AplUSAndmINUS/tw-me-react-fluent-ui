@@ -300,11 +300,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   return (
     <>
       <FilterToolbar />
-      <LayoutGrid
-        columns={columns}
-        gap='1rem'
-        style={{ marginBottom: '20px' }}
-      >
+      <LayoutGrid columns={columns} gap='1rem' style={{ marginBottom: '20px' }}>
         {displayPosts.map(renderCard)}
       </LayoutGrid>
       <Outlet />
@@ -317,7 +313,7 @@ export const UnifiedContentPage: React.FC<UnifiedContentPageProps> = ({
 }) => {
   return (
     <Loading>
-      <PageWrapper>
+      <PageWrapper showImageTitle={false}>
         <ContentManager contentType={contentType} />
       </PageWrapper>
     </Loading>
