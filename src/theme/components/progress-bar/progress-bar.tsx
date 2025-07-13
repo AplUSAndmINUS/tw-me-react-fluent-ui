@@ -27,7 +27,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   const customStyles: Partial<IProgressIndicatorStyles> = {
     root: {
       width: 'auto',
-      fontFamily: theme.typography.fonts.h4.fontFamily,
+      fontFamily: theme.typography.fonts.h5.fontFamily,
       fontSize: theme.typography.fonts.h4.fontSize,
       padding: theme.spacing.xl,
       backgroundColor: 'transparent',
@@ -43,8 +43,9 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
     },
     itemName: {
       fontSize: theme.typography.fonts.h4.fontSize,
-      fontFamily: theme.typography.fonts.h4.fontFamily,
-      color: theme.palette.neutralPrimary,
+      fontFamily: theme.typography.fonts.h5.fontFamily,
+      fontWeight: theme.typography.fonts.h5.fontWeight,
+      color: theme.palette.themePrimary,
       padding: theme.spacing.s1,
     },
   };

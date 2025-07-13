@@ -265,7 +265,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
     const baseStyles = {
       margin: 0,
       lineHeight: '1.3',
-      textTransform: 'lowercase' as const,
+      textTransform: 'uppercase' as const, // Changed from lowercase to uppercase
       color: theme.palette.themePrimary,
     };
 
@@ -403,7 +403,11 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
               </Typography>
             )}
             {date && (
-              <Typography variant='p' className={getDateClass()}>
+              <Typography
+                variant='p'
+                fontSize='clamp(0.75rem, 2cqi, 1rem)'
+                className={getDateClass()}
+              >
                 {formattedDate}
               </Typography>
             )}

@@ -53,19 +53,11 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const showTitle = !id;
 
   // Initial landscape detection for the current image
- React.useEffect(() => {
+  React.useEffect(() => {
     if (currentImage) {
       const img = new Image();
       img.onload = () => {
         const isImageLandscape = img.naturalWidth > img.naturalHeight;
-        console.log(
-          'Image dimensions:',
-          img.naturalWidth,
-          'x',
-          img.naturalHeight,
-          'isLandscape:',
-          isImageLandscape
-        );
         setIsLandscape(isImageLandscape);
       };
       img.src = currentImage;
@@ -73,7 +65,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   }, [currentImage]);
 
   // Handle image changes with transition effect
- React.useEffect(() => {
+  React.useEffect(() => {
     if (finalImage !== currentImage) {
       setIsTransitioning(true);
       setImageLoaded(false);
@@ -199,21 +191,9 @@ export const ImageCard: React.FC<ImageCardProps> = ({
         transform: 'scale(1.3)',
       };
 
-      console.log(
-        'Landscape dimensions:',
-        landscapeDimensions,
-        'deviceOrientation:',
-        deviceOrientation
-      );
       return landscapeDimensions;
     }
 
-    console.log(
-      'Portrait dimensions:',
-      baseDimensions,
-      'deviceOrientation:',
-      deviceOrientation
-    );
     return baseDimensions;
   };
 
@@ -312,7 +292,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
       zIndex: theme.zIndices.above,
       color: isLight ? theme.palette.black : theme.palette.white,
       // Ensure text doesn't overflow the card
-      maxWidth: 'calc(100% - 2rem)',
+      maxWidth: 'calc(100% - 3rem)',
       wordWrap: 'break-word' as const,
       overflow: 'hidden',
       textOverflow: 'ellipsis',

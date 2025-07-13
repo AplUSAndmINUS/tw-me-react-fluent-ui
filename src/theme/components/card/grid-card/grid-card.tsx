@@ -85,36 +85,6 @@ export const GridCard: React.FC<GridCardProps> = ({
     minHeight: '100px',
   });
 
-  const titleClass = mergeStyles({
-    fontSize: theme.fonts.medium.fontSize,
-    fontWeight: theme.fonts.medium.fontWeight,
-    color: theme.palette.themePrimary,
-    margin: 0,
-    lineHeight: '1.3',
-    textTransform: 'lowercase',
-  });
-
-  const descriptionClass = mergeStyles({
-    fontSize: theme.fonts.small.fontSize,
-    color: theme.palette.neutralSecondary,
-    margin: 0,
-    lineHeight: '1.4',
-    overflow: 'hidden',
-    display: '-webkit-box',
-    WebkitLineClamp: 2,
-    WebkitBoxOrient: 'vertical',
-    textOverflow: 'ellipsis',
-    textTransform: 'lowercase',
-  });
-
-  const dateClass = mergeStyles({
-    fontSize: theme.fonts.xSmall.fontSize,
-    color: theme.palette.themeTertiary,
-    margin: 0,
-    marginTop: 'auto',
-    textTransform: 'lowercase',
-  });
-
   const loadingClass = mergeStyles({
     width: '100%',
     height: '100%',
@@ -164,16 +134,16 @@ export const GridCard: React.FC<GridCardProps> = ({
           </div>
         )}
         <div className={contentClass}>
-          <Typography variant='h4' className={titleClass}>
+          <Typography variant='h2'>
             {title}
           </Typography>
           {description && (
-            <Typography variant='label' className={descriptionClass}>
+            <Typography variant='label'>
               {description}
             </Typography>
           )}
           {date && (
-            <Typography variant='p' className={dateClass}>
+            <Typography variant='p'>
               {formattedDate}
             </Typography>
           )}
