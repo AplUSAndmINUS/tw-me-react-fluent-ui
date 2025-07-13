@@ -102,7 +102,7 @@ export const SmallCard: React.FC<SmallCardProps> = ({
     color: theme.palette.themePrimary,
     margin: 0,
     lineHeight: '1.3',
-    textTransform: 'lowercase',
+    textTransform: 'uppercase', // Changed from lowercase to uppercase
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',

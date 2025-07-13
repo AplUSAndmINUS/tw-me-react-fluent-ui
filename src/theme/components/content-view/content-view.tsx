@@ -45,12 +45,12 @@ export const ContentView: React.FC<{
         padding={isMobile ? theme.spacing.m : theme.spacing.xl}
       >
         <Typography
-          variant='h3'
+          variant='h2'
           fontSize={theme.typography.fontSizes.xl}
           color={theme.palette.themePrimary}
           style={{
             marginTop: isMobile ? theme.spacing.m : theme.spacing.s,
-            marginBottom: isMobile ? theme.spacing.xxs : theme.spacing.s,
+            marginBottom: isMobile ? theme.spacing.xxs : theme.spacing.s2,
           }}
         >
           {post.title}
@@ -85,14 +85,13 @@ export const ContentView: React.FC<{
           variant='p'
           style={{ lineHeight: '1.6' }}
           color={theme.palette.neutralPrimary}
-          margin={isMobile ? '0 0 1rem 0' : '1rem 0 2rem 0'}
+          margin={isMobile ? '0 0 1rem 0' : '1rem 0'}
         >
           {post.description}
         </Typography>
       </BaseCard>
       <Container
-        marginLeft={isMobile ? '0' : theme.spacing.xl}
-        padding={isMobile ? '1rem 0' : theme.spacing.xl}
+        padding={isMobile ? '1rem 0' : `0 ${theme.spacing.l}`}
       >
         <FluentButton
           variant='secondary'
@@ -111,7 +110,8 @@ export const ContentView: React.FC<{
             color={theme.isInverted ? 'black' : 'white'}
           />
           <Typography
-            variant='h4'
+            variant='h5'
+            fontSize={theme.typography.fontSizes.clamp5}
             color={theme.semanticColors.bodyBackground}
             padding='0.5rem'
           >

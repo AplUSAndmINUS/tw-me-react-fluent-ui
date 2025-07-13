@@ -34,7 +34,8 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
         {name}
       </Typography>
       <Typography
-        variant='h4'
+        variant='h5'
+        fontSize='clamp(1rem, 2cqi, 2rem)'
         color={theme.palette.themeTertiary}
         textAlign='center'
       >

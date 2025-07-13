@@ -31,8 +31,6 @@ const H2Title = ({
       margin='1rem 0'
       fontSize={theme.typography.fontSizes.clamp7}
       fontVariationSettings='wght 400,wdth 300,slnt 0'
-      textTransform='lowercase'
-      fontWeight={100}
       style={style}
     >
       {name}
@@ -194,26 +192,26 @@ export const ProfessionalSummary: React.FC<{
             alignItems='center'
             gap={theme.spacing.s}
           >
-            <div
-              onClick={() => navigate('/services')}
-              style={{
-                cursor: 'pointer',
-                transform: 'translateX(-4px)',
-                display: 'inline-block',
-                transition: 'transform 0.2s ease-in-out',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateX(-8px)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateX(-4px)';
-              }}
-            >
-              <FluentIcon
-                iconName='ChevronLeft'
-                color={theme.palette.themePrimary}
-              />
-            </div>
+              {currentView !== 'about' && <div
+                onClick={() => navigate('/services')}
+                style={{
+                  cursor: 'pointer',
+                  transform: 'translateX(-4px)',
+                  display: 'inline-block',
+                  transition: 'transform 0.2s ease-in-out',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'translateX(-8px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'translateX(-4px)';
+                }}
+              >
+                <FluentIcon
+                  iconName='ChevronLeft'
+                  color={theme.palette.themePrimary}
+                />
+              </div>}
             <H2Title name={getTitle()} />
           </Container>
           <Typography

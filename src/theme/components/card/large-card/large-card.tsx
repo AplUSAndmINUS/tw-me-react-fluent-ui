@@ -100,7 +100,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
     color: theme.palette.themePrimary,
     margin: 0,
     lineHeight: '1.3',
-    textTransform: 'lowercase',
+    textTransform: 'uppercase',
   });
 
   const descriptionClass = mergeStyles({
@@ -176,7 +176,7 @@ export const LargeCard: React.FC<LargeCardProps> = ({
             </div>
           )}
           <div className={contentClass}>
-            <Typography variant='h4' className={titleClass}>
+            <Typography variant='h2' className={titleClass}>
               {title}
             </Typography>
             {description && (
