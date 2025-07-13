@@ -12,6 +12,7 @@ import { useContentFilterStore } from '../../store/store-specs/contentFilterStor
 import { ContentSquare } from '../../theme/components/content-square/content-square';
 import { ROUTES } from '../../routing/constants';
 import Services from '../services/services';
+import ContactMe from '../contact-me/contact-me';
 import {
   useDeviceOrientation,
   useIsLargeDesktop,
@@ -50,7 +51,8 @@ interface UnifiedContentPageProps {
     | 'education-training'
     | 'consulting'
     | 'development'
-    | 'design';
+    | 'design'
+    | 'contact-me';
 }
 
 // Consolidated mock data generator
@@ -294,11 +296,21 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   }
 
   // Special handling for services/about content types: render Services component
-  if (contentType === 'about' || contentType === 'services' || 
-      contentType === 'personal-training' || contentType === 'education-training' ||
-      contentType === 'consulting' || contentType === 'development' || 
-      contentType === 'design') {
+  if (
+    contentType === 'about' ||
+    contentType === 'services' ||
+    contentType === 'personal-training' ||
+    contentType === 'education-training' ||
+    contentType === 'consulting' ||
+    contentType === 'development' ||
+    contentType === 'design'
+  ) {
     return <Services currentView={contentType} />;
+  }
+
+  // Special handling for contact-me: render ContactMe component
+  if (contentType === 'contact-me') {
+    return <ContactMe />;
   }
 
   // If we have an ID, show the detail view
@@ -389,9 +401,26 @@ export const UnifiedContentPage: React.FC<UnifiedContentPageProps> = ({
 }) => {
   const { id } = useParams<{ id: string }>();
 
-  // Only hide the image title when in detail view (when there's an ID)
-  // In grid view, we want to show titles like "BLOG", "PORTFOLIO", etc.
-  const shouldShowImageTitle = !id;
+  // For services content types, let PageWrapper handle the title logic
+  // For other content types, only hide the image title when in detail view (when there's an ID)
+  const shouldShowImageTitle = React.useMemo(() => {
+    // If it's a services-related content type or contact-me, don't override PageWrapper's logic
+    if (
+      contentType === 'about' ||
+      contentType === 'services' ||
+      contentType === 'personal-training' ||
+      contentType === 'education-training' ||
+      contentType === 'consulting' ||
+      contentType === 'development' ||
+      contentType === 'design' ||
+      contentType === 'contact-me'
+    ) {
+      return undefined; // Let PageWrapper decide
+    }
+
+    // For other content types, hide title only when there's an ID (detail view)
+    return !id;
+  }, [contentType, id]);
 
   return (
     <Loading>
