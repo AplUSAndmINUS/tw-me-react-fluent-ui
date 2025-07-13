@@ -20,7 +20,7 @@ import InitialLayout from '../theme/layouts/InitialLayout';
 // Pages
 import Home from '../pages/home/home';
 import NotFound from '../pages/404/404';
-import ContactMe from '../pages/contact-me/contact-me';
+import ContactPage from '../pages/contact-page/contact-page';
 import Events from '../pages/events/events';
 import Portfolio from '../pages/portfolio/portfolio';
 import AuthScreen from '../pages/auth-screen/auth-screen';
@@ -104,7 +104,7 @@ const routes: RouteObject[] = [
       },
       {
         path: 'contact-me',
-        element: <ContactMe />,
+        element: <ContactPage />,
       },
       {
         path: 'books',

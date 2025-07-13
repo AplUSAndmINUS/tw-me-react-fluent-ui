@@ -2,9 +2,9 @@ import React from 'react';
 import { UnifiedContentPage } from '../unified-content-page/unified-content-page';
 
 interface ServicesPageProps {
-  contentType?: 
+  contentType?:
     | 'about'
-    | 'services' 
+    | 'services'
     | 'personal-training'
     | 'education-training'
     | 'consulting'
@@ -12,8 +12,8 @@ interface ServicesPageProps {
     | 'design';
 }
 
-export const ServicesPage: React.FC<ServicesPageProps> = ({ 
-  contentType = 'services' 
+export const ServicesPage: React.FC<ServicesPageProps> = ({
+  contentType = 'services',
 }) => {
   return <UnifiedContentPage contentType={contentType} />;
 };
