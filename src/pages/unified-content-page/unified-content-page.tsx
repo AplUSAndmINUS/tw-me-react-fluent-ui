@@ -302,7 +302,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
       <FilterToolbar />
       <LayoutGrid
         columns={columns}
-        gap={viewType === 'small-tile' ? '1rem 2rem' : '1rem'}
+        gap='1rem'
         style={{ marginBottom: '20px' }}
       >
         {displayPosts.map(renderCard)}

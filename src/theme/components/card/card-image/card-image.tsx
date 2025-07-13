@@ -7,6 +7,7 @@ import { useDeviceOrientation } from '../../../hooks/useMediaQuery';
 import useIsTextColorLight from '../../../hooks/useIsTextColorLight';
 import useGetPageTitle from '../../header/hooks/useGetPageTitle';
 import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
+import { useReducedMotion } from '../../../hooks/useReducedMotion';
 import { useContentFilterStore } from '../../../../store/store-specs/contentFilterStore';
 
 import ProgressBar from '../../progress-bar/progress-bar';
@@ -33,6 +34,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   const { theme } = useAppTheme();
   const deviceOrientation = useDeviceOrientation();
   const { overrideImage } = useContentFilterStore();
+  const { shouldReduceMotion } = useReducedMotion();
   const { id } = useParams<{ id: string }>();
 
   // Use override image if available, otherwise fall back to provided image or placeholder
@@ -217,7 +219,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
     containerName: 'card-image',
     margin: '0 auto',
     opacity: isLoading ? 0 : 1,
-    transition: 'opacity 0.3s ease-in',
+    transition: shouldReduceMotion ? 'none' : 'opacity 0.3s ease-in',
     display: 'block', // Change from flex to block
     // Prevent overflow from the grid container
     contain: 'layout size style',
@@ -329,7 +331,9 @@ export const ImageCard: React.FC<ImageCardProps> = ({
             className={imageClass}
             style={{
               opacity: imageLoaded ? 1 : 0,
-              transition: 'opacity 0.3s ease-in-out',
+              transition: shouldReduceMotion
+                ? 'none'
+                : 'opacity 0.3s ease-in-out',
             }}
             onLoad={() => setImageLoaded(true)}
           />
