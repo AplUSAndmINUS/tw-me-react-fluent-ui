@@ -8,6 +8,9 @@ import Header from '../components/header/header';
 const InitialLayout: React.FC = () => {
   console.log('[InitialLayout] RENDER');
   const { theme, themeMode } = useAppTheme();
+
+  // Background image management - moved here so it runs on all pages
+  useBackgroundImage();
   const location = useLocation();
   // const { isAuthenticated } = useUserPreferencesStore(
   //   (state) => state.preferences
@@ -31,6 +34,14 @@ const InitialLayout: React.FC = () => {
     document.body.style.minHeight = '100vh';
   }, [theme, themeMode]);
 
+  React.useEffect(() => {
+    console.log('[InitialLayout] location changed:', location.pathname);
+  }, [location.pathname]);
+
+  return (
+    <div>
+      <Header />
+      <Outlet />
   React.useEffect(() => {
     console.log('[InitialLayout] location changed:', location.pathname);
   }, [location.pathname]);
