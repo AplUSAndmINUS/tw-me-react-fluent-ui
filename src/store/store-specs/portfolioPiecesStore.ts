@@ -90,7 +90,7 @@ interface PortfolioPiecesState {
   getAllPortfolioPieces: () => (PortfolioPieceDTO | PortfolioPieceWithMediaDTO)[];
   getPublishedPortfolioPieces: () => (PortfolioPieceDTO | PortfolioPieceWithMediaDTO)[];
   getDraftPortfolioPieces: () => (PortfolioPieceDTO | PortfolioPieceWithMediaDTO)[];
-  getPortfolioPiecesByCategory: (category: string) => (PortfolioPieceDTO | PortfolioPieceWithMediaDTO)[];
+  getPortfolioPiecesInCategory: (category: string) => (PortfolioPieceDTO | PortfolioPieceWithMediaDTO)[];
   getPortfolioPiecesByTag: (tag: string) => (PortfolioPieceDTO | PortfolioPieceWithMediaDTO)[];
   getPortfolioPiecesByAuthorSlug: (authorSlug: string) => (PortfolioPieceDTO | PortfolioPieceWithMediaDTO)[];
   isPortfolioPieceLoading: (slug: string) => boolean;
@@ -214,12 +214,8 @@ export const usePortfolioPiecesStore = create<PortfolioPiecesState>()(
                 hasPreviousPage: response.pagination?.hasPreviousPage || false,
                 lastFetched: Date.now(),
                 isLoadingList: false,
+                searchResults: params.searchTerm ? portfolioPiecesList : state.searchResults,
               };
-              
-              // Handle search results
-              if (params.searchTerm) {
-                newState.searchResults = portfolioPiecesList;
-              }
               
               set(newState);
             }
@@ -475,7 +471,7 @@ export const usePortfolioPiecesStore = create<PortfolioPiecesState>()(
           return state.draftPieces.map(slug => state.portfolioPieces[slug]).filter(Boolean);
         },
         
-        getPortfolioPiecesByCategory: (category: string) => {
+        getPortfolioPiecesInCategory: (category: string) => {
           const state = get();
           const slugs = state.categorizedPieces[category] || [];
           return slugs.map(slug => state.portfolioPieces[slug]).filter(Boolean);

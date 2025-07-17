@@ -93,4 +93,4 @@ export interface MediaCdnParams extends MediaTransformParams {
 }
 
 // Re-export from base for convenience
-export { MediaItemModel, MediaItemDTO } from './base';
+export type { MediaItemModel, MediaItemDTO } from './base';
