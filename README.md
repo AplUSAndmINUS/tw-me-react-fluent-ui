@@ -148,6 +148,97 @@ The project uses environment-specific configuration through `.env` files. See `.
 
 Data upload scripts are available in the `src/scripts` directory:
 
+## API Documentation
+
+This project includes APIs for interacting with Azure Functions backend services. The APIs are organized in the `src/services/apis` directory and use Zustand for state management.
+
+### Azure Functions Configuration
+
+The project uses Azure Functions as the backend API service. Configuration is handled through environment variables:
+
+- `REACT_APP_API_BASE_URL`: Base URL for the Azure Functions API
+- `REACT_APP_X_API_ENVIRONMENT_KEY`: API key for authentication with Azure Functions
+
+### Books API
+
+The Books API provides CRUD operations for managing book collections.
+
+**Location**: `src/services/apis/books-api.ts`
+
+**Functions**:
+- `fetchBooks()`: Retrieve all books
+- `fetchBook(id)`: Retrieve a specific book by ID
+- `createBook(book)`: Create a new book entry
+- `updateBook(id, book)`: Update an existing book
+- `deleteBook(id)`: Delete a book
+- `searchBooks(query)`: Search books by title, author, or category
+- `getBooksByCategory(category)`: Filter books by category
+- `getBooksByStatus(status)`: Filter books by reading status
+
+**Zustand Store**: `src/store/store-specs/booksStore.ts`
+
+**Usage**:
+```typescript
+import { useBooksStore } from '../store/store-specs/booksStore';
+
+// In your component
+const { books, fetchBooks, createBook, isLoading, error } = useBooksStore();
+
+// Fetch all books
+useEffect(() => {
+  fetchBooks();
+}, []);
+```
+
+### Contact API
+
+The Contact API handles contact form submissions and management.
+
+**Location**: `src/services/apis/contact-api.ts`
+
+**Functions**:
+- `submitContactForm(form)`: Submit a new contact form
+- `fetchContactForms()`: Retrieve all contact forms (admin)
+- `fetchContactForm(id)`: Retrieve a specific contact form
+- `updateContactFormStatus(id, status)`: Update form status
+- `deleteContactForm(id)`: Delete a contact form
+- `addContactResponse(contactId, response)`: Add a response to a contact form
+- `getContactFormsByStatus(status)`: Filter forms by status
+- `searchContactForms(query)`: Search contact forms
+- `getContactSettings()`: Get contact form settings
+- `updateContactSettings(settings)`: Update contact form settings
+
+**Zustand Store**: `src/store/store-specs/contactStore.ts`
+
+**Usage**:
+```typescript
+import { useContactStore } from '../store/store-specs/contactStore';
+
+// In your component
+const { submitContactForm, isSubmitting, submitSuccess, error } = useContactStore();
+
+// Submit a contact form
+const handleSubmit = async (formData) => {
+  await submitContactForm(formData);
+};
+```
+
+### API Authentication
+
+All API calls to Azure Functions use the `X-API-Key` header for authentication. The key is configured through the `REACT_APP_X_API_ENVIRONMENT_KEY` environment variable.
+
+### Type Definitions
+
+TypeScript types for the APIs are defined in:
+- `src/services/types/model-books.types.ts` - Book-related types
+- `src/services/types/model-contactme.types.ts` - Contact form-related types
+
+### Middleware
+
+Middleware functions provide data validation, transformation, and utility functions:
+- `src/services/middleware/mw-books.ts` - Books middleware
+- `src/services/middleware/mw-contact.ts` - Contact middleware
+
 - `upload-blog-posts.ts` - Uploads blog posts to Azure Table Storage
 - `upload-blog-images.ts` - Uploads blog images to Azure Blob Storage
 
