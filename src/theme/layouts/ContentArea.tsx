@@ -70,7 +70,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
         ...(nested ? { padding: 0 } : {}),
         ...(isEntering
           ? {
-              animation: 'fadeIn 0.3s ease-in-out',
+              animation: 'fadeIn 0.2s ease-in-out',
               animationFillMode: 'forwards',
             }
           : {}),

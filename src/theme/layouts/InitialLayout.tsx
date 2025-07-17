@@ -8,9 +8,7 @@ import Header from '../components/header/header';
 const InitialLayout: React.FC = () => {
   console.log('[InitialLayout] RENDER');
   const { theme, themeMode } = useAppTheme();
-  const [transitionStage, setTransitionStage] = React.useState('fade-out');
   const location = useLocation();
-  const nodeRef = React.useRef(null);
   // const { isAuthenticated } = useUserPreferencesStore(
   //   (state) => state.preferences
   // );
@@ -35,17 +33,12 @@ const InitialLayout: React.FC = () => {
 
   React.useEffect(() => {
     console.log('[InitialLayout] location changed:', location.pathname);
-    setTransitionStage('fade-out');
-    const timeout = setTimeout(() => {
-      setTransitionStage('fade-in');
-    }, 800);
-    return () => clearTimeout(timeout);
   }, [location.pathname]);
 
   return (
     <div>
       <Header />
-      <div ref={nodeRef} className={`route-transition ${transitionStage}`}>
+      <div>
         <Outlet />
       </div>
     </div>
