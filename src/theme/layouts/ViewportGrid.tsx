@@ -67,7 +67,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
     //   orientation,
     // });
     setIsEntering(true);
-    const timer = setTimeout(() => setIsEntering(false), 200);
+    const timer = setTimeout(() => setIsEntering(false), 100);
     return () => clearTimeout(timer);
   }, [isHomePage, backgroundImage, orientation]);
 
