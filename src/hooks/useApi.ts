@@ -11,7 +11,7 @@ import {
   useGitHub,
   useMedia,
   useCombinedApi,
-} from '../store';
+} from '../store/store';
 import { BlogPostListParams, PortfolioPieceListParams, GitHubReposListParams, MediaListParams } from '../api/types';
 
 /**

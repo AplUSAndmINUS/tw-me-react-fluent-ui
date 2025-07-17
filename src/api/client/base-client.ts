@@ -134,7 +134,8 @@ export class BaseApiClient {
         lastError = error;
         
         // Don't retry on client errors (4xx) or for the last attempt
-        if (attempt === maxRetries || (error.statusCode >= 400 && error.statusCode < 500)) {
+        const statusCode = (error as any)?.response?.status || (error as any)?.statusCode;
+        if (attempt === maxRetries || (statusCode >= 400 && statusCode < 500)) {
           break;
         }
 

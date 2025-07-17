@@ -90,7 +90,7 @@ interface BlogPostsState {
   getAllBlogPosts: () => (BlogPostDTO | BlogPostWithMediaDTO)[];
   getPublishedBlogPosts: () => (BlogPostDTO | BlogPostWithMediaDTO)[];
   getDraftBlogPosts: () => (BlogPostDTO | BlogPostWithMediaDTO)[];
-  getBlogPostsByCategory: (category: string) => (BlogPostDTO | BlogPostWithMediaDTO)[];
+  getBlogPostsInCategory: (category: string) => (BlogPostDTO | BlogPostWithMediaDTO)[];
   getBlogPostsByTag: (tag: string) => (BlogPostDTO | BlogPostWithMediaDTO)[];
   getBlogPostsByAuthorSlug: (authorSlug: string) => (BlogPostDTO | BlogPostWithMediaDTO)[];
   isBlogPostLoading: (slug: string) => boolean;
@@ -214,12 +214,8 @@ export const useBlogPostsStore = create<BlogPostsState>()(
                 hasPreviousPage: response.pagination?.hasPreviousPage || false,
                 lastFetched: Date.now(),
                 isLoadingList: false,
+                searchResults: params.searchTerm ? blogPostsList : state.searchResults,
               };
-              
-              // Handle search results
-              if (params.searchTerm) {
-                newState.searchResults = blogPostsList;
-              }
               
               set(newState);
             }
@@ -475,7 +471,7 @@ export const useBlogPostsStore = create<BlogPostsState>()(
           return state.draftPosts.map(slug => state.blogPosts[slug]).filter(Boolean);
         },
         
-        getBlogPostsByCategory: (category: string) => {
+        getBlogPostsInCategory: (category: string) => {
           const state = get();
           const slugs = state.categorizedPosts[category] || [];
           return slugs.map(slug => state.blogPosts[slug]).filter(Boolean);
