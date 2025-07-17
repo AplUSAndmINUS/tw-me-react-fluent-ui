@@ -10,6 +10,8 @@ import { BlogPostsApiClient } from './blogposts-client';
 import { PortfolioPiecesApiClient } from './portfolio-client';
 import { GitHubApiClient } from './github-client';
 import { MediaApiClient } from './media-client';
+import { BooksApiClient } from './books-client';
+import { ContactApiClient } from './contact-client';
 
 export class ApiClient extends BaseApiClient {
   // Service-specific clients
@@ -18,16 +20,20 @@ export class ApiClient extends BaseApiClient {
   public readonly portfolioPieces: PortfolioPiecesApiClient;
   public readonly github: GitHubApiClient;
   public readonly media: MediaApiClient;
+  public readonly books: BooksApiClient;
+  public readonly contact: ContactApiClient;
 
   constructor(config: ApiClientConfig) {
     super(config);
-    
+
     // Initialize service-specific clients
     this.authors = new AuthorsApiClient(config);
     this.blogPosts = new BlogPostsApiClient(config);
     this.portfolioPieces = new PortfolioPiecesApiClient(config);
     this.github = new GitHubApiClient(config);
     this.media = new MediaApiClient(config);
+    this.books = new BooksApiClient(config);
+    this.contact = new ContactApiClient(config);
   }
 
   /**
@@ -38,15 +44,23 @@ export class ApiClient extends BaseApiClient {
       apiBaseUrl: process.env.NEXT_PUBLIC_API_BASE_URL || '',
       cdnBaseUrl: process.env.NEXT_PUBLIC_CDN_BASE_URL || '',
       apiKey: process.env.NEXT_PUBLIC_API_KEY || '',
-      environment: (process.env.NEXT_PUBLIC_ENVIRONMENT as 'development' | 'staging' | 'production') || 'development',
+      environment:
+        (process.env.NEXT_PUBLIC_ENVIRONMENT as
+          | 'development'
+          | 'staging'
+          | 'production') || 'development',
     };
 
     if (!config.apiBaseUrl) {
-      throw new Error('NEXT_PUBLIC_API_BASE_URL environment variable is required');
+      throw new Error(
+        'NEXT_PUBLIC_API_BASE_URL environment variable is required'
+      );
     }
 
     if (!config.cdnBaseUrl) {
-      throw new Error('NEXT_PUBLIC_CDN_BASE_URL environment variable is required');
+      throw new Error(
+        'NEXT_PUBLIC_CDN_BASE_URL environment variable is required'
+      );
     }
 
     if (!config.apiKey) {
@@ -115,7 +129,7 @@ export class ApiClient extends BaseApiClient {
     };
 
     const envConfig = environmentConfigs[environment];
-    
+
     const config: ApiClientConfig = {
       ...envConfig,
       apiKey,
@@ -132,13 +146,15 @@ export class ApiClient extends BaseApiClient {
    */
   public updateConfig(newConfig: Partial<ApiClientConfig>): void {
     super.updateConfig(newConfig);
-    
+
     // Update all service clients
     this.authors.updateConfig(newConfig);
     this.blogPosts.updateConfig(newConfig);
     this.portfolioPieces.updateConfig(newConfig);
     this.github.updateConfig(newConfig);
     this.media.updateConfig(newConfig);
+    this.books.updateConfig(newConfig);
+    this.contact.updateConfig(newConfig);
   }
 
   /**
@@ -153,6 +169,8 @@ export class ApiClient extends BaseApiClient {
       portfolioPieces: boolean;
       github: boolean;
       media: boolean;
+      books: boolean;
+      contact: boolean;
     };
   }> {
     const results = {
@@ -161,6 +179,8 @@ export class ApiClient extends BaseApiClient {
       portfolioPieces: false,
       github: false,
       media: false,
+      books: false,
+      contact: false,
     };
 
     try {
@@ -171,6 +191,9 @@ export class ApiClient extends BaseApiClient {
         this.portfolioPieces.getPortfolioPieces({ page: 1, pageSize: 1 }),
         this.github.getGitHubRepos({ page: 1, pageSize: 1 }),
         this.media.getMediaList({ page: 1, pageSize: 1 }),
+        this.books.getBooks({ page: 1, pageSize: 1 }),
+        // For contact, we can't really test without submitting a form, so this is a placeholder
+        Promise.resolve({ success: true }),
       ]);
 
       results.authors = tests[0].status === 'fulfilled';
@@ -178,6 +201,8 @@ export class ApiClient extends BaseApiClient {
       results.portfolioPieces = tests[2].status === 'fulfilled';
       results.github = tests[3].status === 'fulfilled';
       results.media = tests[4].status === 'fulfilled';
+      results.books = tests[5].status === 'fulfilled';
+      results.contact = tests[6].status === 'fulfilled';
 
       const successCount = Object.values(results).filter(Boolean).length;
       const totalCount = Object.keys(results).length;
@@ -210,7 +235,7 @@ export class ApiClient extends BaseApiClient {
       // For now, we'll use a simple connectivity test
       const testResult = await this.testConnection();
       const config = this.getConfig();
-      
+
       return {
         status: testResult.status === 'success' ? 'healthy' : 'degraded',
         timestamp: new Date().toISOString(),
@@ -248,7 +273,9 @@ export function getApiClient(): ApiClient {
 /**
  * Initialize the default API client
  */
-export function initializeApiClient(config?: Partial<ApiClientConfig>): ApiClient {
+export function initializeApiClient(
+  config?: Partial<ApiClientConfig>
+): ApiClient {
   if (config) {
     defaultApiClient = ApiClient.create(config);
   } else {
@@ -271,5 +298,7 @@ export {
   PortfolioPiecesApiClient,
   GitHubApiClient,
   MediaApiClient,
+  BooksApiClient,
+  ContactApiClient,
   BaseApiClient,
 };

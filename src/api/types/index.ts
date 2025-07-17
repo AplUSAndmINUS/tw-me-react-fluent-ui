@@ -12,6 +12,8 @@ export * from './blogposts';
 export * from './portfolio';
 export * from './github';
 export * from './media';
+export * from './books';
+export * from './contact';
 
 // API Client types
 export interface ApiClientConfig {
