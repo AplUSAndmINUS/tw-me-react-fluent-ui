@@ -13,6 +13,7 @@ import {
   MediaTransformParams,
   MediaMetadataUpdateRequest,
   BulkMediaRequest,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   MediaCdnParams,
   ApiResponse,
   PaginatedApiResponse,
@@ -30,9 +31,9 @@ export class MediaApiClient extends BaseApiClient {
     options?: RequestOptions
   ): Promise<ApiResponse<MediaUploadResponse>> {
     this.validateUploadRequest(uploadRequest);
-    
+
     const endpoint = '/media/upload';
-    
+
     const additionalData = {
       authorId: uploadRequest.authorId,
       purpose: uploadRequest.purpose,
@@ -93,10 +94,10 @@ export class MediaApiClient extends BaseApiClient {
     options?: RequestOptions
   ): Promise<ApiResponse<MediaItemDTO>> {
     this.validateMetadataUpdateRequest(updateRequest);
-    
+
     const endpoint = `/media/${encodeURIComponent(updateRequest.id)}`;
     const { id, ...updateData } = updateRequest;
-    
+
     return this.patch<MediaItemDTO>(endpoint, updateData, options);
   }
 
@@ -123,9 +124,11 @@ export class MediaApiClient extends BaseApiClient {
   async bulkMediaOperation(
     bulkRequest: BulkMediaRequest,
     options?: RequestOptions
-  ): Promise<ApiResponse<{ success: boolean; processedIds: string[]; errors: string[] }>> {
+  ): Promise<
+    ApiResponse<{ success: boolean; processedIds: string[]; errors: string[] }>
+  > {
     this.validateBulkRequest(bulkRequest);
-    
+
     const endpoint = '/media/bulk';
     return this.post(endpoint, bulkRequest, options);
   }
@@ -142,10 +145,7 @@ export class MediaApiClient extends BaseApiClient {
       throw new Error('Author ID is required and must be a string');
     }
 
-    return this.getMediaList(
-      { ...params, authorId },
-      options
-    );
+    return this.getMediaList({ ...params, authorId }, options);
   }
 
   /**
@@ -156,24 +156,24 @@ export class MediaApiClient extends BaseApiClient {
     params?: Omit<MediaListParams, 'mediaType'>,
     options?: RequestOptions
   ): Promise<PaginatedApiResponse<MediaItemDTO>> {
-    return this.getMediaList(
-      { ...params, mediaType },
-      options
-    );
+    return this.getMediaList({ ...params, mediaType }, options);
   }
 
   /**
    * Get media by purpose
    */
   async getMediaByPurpose(
-    purpose: 'profile' | 'cover' | 'gallery' | 'featured' | 'content' | 'thumbnail',
+    purpose:
+      | 'profile'
+      | 'cover'
+      | 'gallery'
+      | 'featured'
+      | 'content'
+      | 'thumbnail',
     params?: Omit<MediaListParams, 'purpose'>,
     options?: RequestOptions
   ): Promise<PaginatedApiResponse<MediaItemDTO>> {
-    return this.getMediaList(
-      { ...params, purpose },
-      options
-    );
+    return this.getMediaList({ ...params, purpose }, options);
   }
 
   /**
@@ -233,8 +233,8 @@ export class MediaApiClient extends BaseApiClient {
     breakpoints: number[] = [320, 480, 768, 1024, 1280, 1920]
   ): { [key: number]: string } {
     const urls: { [key: number]: string } = {};
-    
-    breakpoints.forEach(width => {
+
+    breakpoints.forEach((width) => {
       urls[width] = this.buildMediaCdnUrl(mediaId, {
         width,
         format: 'webp',
@@ -253,7 +253,7 @@ export class MediaApiClient extends BaseApiClient {
     breakpoints: number[] = [320, 480, 768, 1024, 1280, 1920]
   ): string {
     const urls = this.buildResponsiveImageUrls(mediaId, breakpoints);
-    
+
     return Object.entries(urls)
       .map(([width, url]) => `${url} ${width}w`)
       .join(', ');
@@ -275,7 +275,14 @@ export class MediaApiClient extends BaseApiClient {
       throw new Error('Purpose is required and must be a string');
     }
 
-    const validPurposes = ['profile', 'cover', 'gallery', 'featured', 'content', 'thumbnail'];
+    const validPurposes = [
+      'profile',
+      'cover',
+      'gallery',
+      'featured',
+      'content',
+      'thumbnail',
+    ];
     if (!validPurposes.includes(request.purpose)) {
       throw new Error(`Purpose must be one of: ${validPurposes.join(', ')}`);
     }
@@ -290,13 +297,22 @@ export class MediaApiClient extends BaseApiClient {
   /**
    * Validate metadata update request
    */
-  private validateMetadataUpdateRequest(request: MediaMetadataUpdateRequest): void {
+  private validateMetadataUpdateRequest(
+    request: MediaMetadataUpdateRequest
+  ): void {
     if (!request.id || typeof request.id !== 'string') {
       throw new Error('Media ID is required and must be a string');
     }
 
     if (request.purpose) {
-      const validPurposes = ['profile', 'cover', 'gallery', 'featured', 'content', 'thumbnail'];
+      const validPurposes = [
+        'profile',
+        'cover',
+        'gallery',
+        'featured',
+        'content',
+        'thumbnail',
+      ];
       if (!validPurposes.includes(request.purpose)) {
         throw new Error(`Purpose must be one of: ${validPurposes.join(', ')}`);
       }
@@ -307,17 +323,23 @@ export class MediaApiClient extends BaseApiClient {
    * Validate bulk request
    */
   private validateBulkRequest(request: BulkMediaRequest): void {
-    if (!request.mediaIds || !Array.isArray(request.mediaIds) || request.mediaIds.length === 0) {
+    if (
+      !request.mediaIds ||
+      !Array.isArray(request.mediaIds) ||
+      request.mediaIds.length === 0
+    ) {
       throw new Error('mediaIds is required and must be a non-empty array');
     }
 
-    if (request.mediaIds.some(id => !id || typeof id !== 'string')) {
+    if (request.mediaIds.some((id) => !id || typeof id !== 'string')) {
       throw new Error('All media IDs must be non-empty strings');
     }
 
     const validOperations = ['delete', 'archive', 'restore'];
     if (!request.operation || !validOperations.includes(request.operation)) {
-      throw new Error(`Operation must be one of: ${validOperations.join(', ')}`);
+      throw new Error(
+        `Operation must be one of: ${validOperations.join(', ')}`
+      );
     }
 
     // Limit bulk operations to 100 items
