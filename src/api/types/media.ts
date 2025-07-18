@@ -3,6 +3,7 @@
  * Based on Azure Functions Media models
  */
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { MediaItemModel, MediaItemDTO } from './base';
 
 /**
@@ -11,10 +12,16 @@ import { MediaItemModel, MediaItemDTO } from './base';
 export interface MediaUploadRequest {
   file: File | Blob;
   authorId: string;
-  purpose: 'profile' | 'cover' | 'gallery' | 'featured' | 'content' | 'thumbnail';
+  purpose:
+    | 'profile'
+    | 'cover'
+    | 'gallery'
+    | 'featured'
+    | 'content'
+    | 'thumbnail';
   description?: string;
   altText?: string;
-  contentId?: string;        // ID of the related content (blog post, portfolio piece, etc.)
+  contentId?: string; // ID of the related content (blog post, portfolio piece, etc.)
   relatedContentType?: string; // Type of content this media is related to
 }
 
@@ -45,7 +52,13 @@ export interface MediaListParams {
   pageSize?: number;
   authorId?: string;
   mediaType?: 'image' | 'video' | 'audio' | 'document';
-  purpose?: 'profile' | 'cover' | 'gallery' | 'featured' | 'content' | 'thumbnail';
+  purpose?:
+    | 'profile'
+    | 'cover'
+    | 'gallery'
+    | 'featured'
+    | 'content'
+    | 'thumbnail';
   contentId?: string;
   relatedContentType?: string;
   sortBy?: 'uploadedAt' | 'filename' | 'sizeBytes';
@@ -70,7 +83,13 @@ export interface MediaMetadataUpdateRequest {
   id: string;
   description?: string;
   altText?: string;
-  purpose?: 'profile' | 'cover' | 'gallery' | 'featured' | 'content' | 'thumbnail';
+  purpose?:
+    | 'profile'
+    | 'cover'
+    | 'gallery'
+    | 'featured'
+    | 'content'
+    | 'thumbnail';
   contentId?: string;
   relatedContentType?: string;
 }
