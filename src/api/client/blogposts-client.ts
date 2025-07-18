@@ -19,13 +19,13 @@ import {
 export class BlogPostsApiClient extends BaseApiClient {
   /**
    * Get all blog posts
-   * Endpoint: GET /blogposts
+   * Endpoint: GET /posts
    */
   async getBlogPosts(
     params?: BlogPostListParams,
     options?: RequestOptions
   ): Promise<PaginatedApiResponse<BlogPostDTO | BlogPostWithMediaDTO>> {
-    const endpoint = '/blogposts';
+    const endpoint = '/posts';
     return this.get<(BlogPostDTO | BlogPostWithMediaDTO)[]>(endpoint, {
       ...options,
       params: {
@@ -37,7 +37,7 @@ export class BlogPostsApiClient extends BaseApiClient {
 
   /**
    * Get a single blog post by slug
-   * Endpoint: GET /blogposts/{slug}
+   * Endpoint: GET /posts/{slug}
    */
   async getBlogPost(
     slug: string,
@@ -48,7 +48,7 @@ export class BlogPostsApiClient extends BaseApiClient {
       throw new Error('Blog post slug is required and must be a string');
     }
 
-    const endpoint = `/blogposts/${encodeURIComponent(slug)}`;
+    const endpoint = `/posts/${encodeURIComponent(slug)}`;
     return this.get<BlogPostDTO | BlogPostWithMediaDTO>(endpoint, {
       ...options,
       params: {
@@ -60,35 +60,35 @@ export class BlogPostsApiClient extends BaseApiClient {
 
   /**
    * Create a new blog post
-   * Endpoint: POST /blogposts
+   * Endpoint: POST /posts
    */
   async createBlogPost(
     blogPostData: CreateBlogPostRequest,
     options?: RequestOptions
   ): Promise<ApiResponse<BlogPostDTO>> {
     this.validateCreateBlogPostRequest(blogPostData);
-    
-    const endpoint = '/blogposts';
+
+    const endpoint = '/posts';
     return this.post<BlogPostDTO>(endpoint, blogPostData, options);
   }
 
   /**
    * Update an existing blog post
-   * Endpoint: POST /blogposts (upsert operation)
+   * Endpoint: POST /posts (upsert operation)
    */
   async updateBlogPost(
     blogPostData: UpdateBlogPostRequest,
     options?: RequestOptions
   ): Promise<ApiResponse<BlogPostDTO>> {
     this.validateUpdateBlogPostRequest(blogPostData);
-    
-    const endpoint = '/blogposts';
+
+    const endpoint = '/posts';
     return this.post<BlogPostDTO>(endpoint, blogPostData, options);
   }
 
   /**
    * Upsert blog post (create or update)
-   * Endpoint: POST /blogposts
+   * Endpoint: POST /posts
    */
   async upsertBlogPost(
     blogPostData: CreateBlogPostRequest | UpdateBlogPostRequest,
@@ -100,14 +100,14 @@ export class BlogPostsApiClient extends BaseApiClient {
     } else {
       this.validateUpdateBlogPostRequest(blogPostData as UpdateBlogPostRequest);
     }
-    
-    const endpoint = '/blogposts';
+
+    const endpoint = '/posts';
     return this.post<BlogPostDTO>(endpoint, blogPostData, options);
   }
 
   /**
    * Delete a blog post
-   * Endpoint: DELETE /blogposts/{slug}
+   * Endpoint: DELETE /posts/{slug}
    */
   async deleteBlogPost(
     slug: string,
@@ -117,19 +117,23 @@ export class BlogPostsApiClient extends BaseApiClient {
       throw new Error('Blog post slug is required and must be a string');
     }
 
-    const endpoint = `/blogposts/${encodeURIComponent(slug)}`;
+    const endpoint = `/posts/${encodeURIComponent(slug)}`;
     return this.delete<void>(endpoint, options);
   }
 
   /**
    * Upload media for a blog post
-   * Endpoint: POST /blogposts/{slug}/media
+   * Endpoint: POST /posts/{slug}/media
    */
   async uploadBlogPostMedia(
     slug: string,
     file: File,
     mediaType: 'featured' | 'content' | 'gallery',
-    onProgress?: (progress: { loaded: number; total: number; percentage: number }) => void,
+    onProgress?: (progress: {
+      loaded: number;
+      total: number;
+      percentage: number;
+    }) => void,
     options?: RequestOptions
   ): Promise<ApiResponse<BlogPostDTO>> {
     if (!slug || typeof slug !== 'string') {
@@ -140,7 +144,7 @@ export class BlogPostsApiClient extends BaseApiClient {
       throw new Error('File is required for upload');
     }
 
-    const endpoint = `/blogposts/${encodeURIComponent(slug)}/media`;
+    const endpoint = `/posts/${encodeURIComponent(slug)}/media`;
     return this.uploadFile<BlogPostDTO>(
       endpoint,
       file,
@@ -160,10 +164,7 @@ export class BlogPostsApiClient extends BaseApiClient {
     params?: Omit<BlogPostListParams, 'category'>,
     options?: RequestOptions
   ): Promise<PaginatedApiResponse<BlogPostDTO | BlogPostWithMediaDTO>> {
-    return this.getBlogPosts(
-      { ...params, category },
-      options
-    );
+    return this.getBlogPosts({ ...params, category }, options);
   }
 
   /**
@@ -174,10 +175,7 @@ export class BlogPostsApiClient extends BaseApiClient {
     params?: Omit<BlogPostListParams, 'authorSlug'>,
     options?: RequestOptions
   ): Promise<PaginatedApiResponse<BlogPostDTO | BlogPostWithMediaDTO>> {
-    return this.getBlogPosts(
-      { ...params, authorSlug },
-      options
-    );
+    return this.getBlogPosts({ ...params, authorSlug }, options);
   }
 
   /**
@@ -188,10 +186,7 @@ export class BlogPostsApiClient extends BaseApiClient {
     params?: Omit<BlogPostListParams, 'tags'>,
     options?: RequestOptions
   ): Promise<PaginatedApiResponse<BlogPostDTO | BlogPostWithMediaDTO>> {
-    return this.getBlogPosts(
-      { ...params, tags },
-      options
-    );
+    return this.getBlogPosts({ ...params, tags }, options);
   }
 
   /**
@@ -202,18 +197,23 @@ export class BlogPostsApiClient extends BaseApiClient {
     params?: Omit<BlogPostListParams, 'searchTerm'>,
     options?: RequestOptions
   ): Promise<PaginatedApiResponse<BlogPostDTO | BlogPostWithMediaDTO>> {
-    return this.getBlogPosts(
-      { ...params, searchTerm },
-      options
-    );
+    return this.getBlogPosts({ ...params, searchTerm }, options);
   }
 
   /**
    * Validate create blog post request
    */
   private validateCreateBlogPostRequest(data: CreateBlogPostRequest): void {
-    const requiredFields = ['title', 'authorSlug', 'description', 'content', 'slug', 'category', 'publishDate'];
-    
+    const requiredFields = [
+      'title',
+      'authorSlug',
+      'description',
+      'content',
+      'slug',
+      'category',
+      'publishDate',
+    ];
+
     for (const field of requiredFields) {
       if (!data[field as keyof CreateBlogPostRequest]) {
         throw new Error(`${field} is required`);
@@ -222,7 +222,9 @@ export class BlogPostsApiClient extends BaseApiClient {
 
     // Validate slug format (alphanumeric with hyphens)
     if (!/^[a-z0-9-]+$/.test(data.slug)) {
-      throw new Error('Slug must contain only lowercase letters, numbers, and hyphens');
+      throw new Error(
+        'Slug must contain only lowercase letters, numbers, and hyphens'
+      );
     }
 
     // Validate status
@@ -251,11 +253,16 @@ export class BlogPostsApiClient extends BaseApiClient {
 
     // Validate slug format if provided
     if (data.slug && !/^[a-z0-9-]+$/.test(data.slug)) {
-      throw new Error('Slug must contain only lowercase letters, numbers, and hyphens');
+      throw new Error(
+        'Slug must contain only lowercase letters, numbers, and hyphens'
+      );
     }
 
     // Validate status if provided
-    if (data.status && !['Draft', 'Published', 'Archived'].includes(data.status)) {
+    if (
+      data.status &&
+      !['Draft', 'Published', 'Archived'].includes(data.status)
+    ) {
       throw new Error('Status must be Draft, Published, or Archived');
     }
 
@@ -273,11 +280,21 @@ export class BlogPostsApiClient extends BaseApiClient {
   /**
    * Check if request is a create request (has all required fields)
    */
-  private isCreateRequest(data: CreateBlogPostRequest | UpdateBlogPostRequest): boolean {
-    const createFields = ['title', 'authorSlug', 'description', 'content', 'category', 'publishDate'];
-    return createFields.every(field => 
-      data.hasOwnProperty(field) && 
-      data[field as keyof typeof data] !== undefined
+  private isCreateRequest(
+    data: CreateBlogPostRequest | UpdateBlogPostRequest
+  ): boolean {
+    const createFields = [
+      'title',
+      'authorSlug',
+      'description',
+      'content',
+      'category',
+      'publishDate',
+    ];
+    return createFields.every(
+      (field) =>
+        data.hasOwnProperty(field) &&
+        data[field as keyof typeof data] !== undefined
     );
   }
 
@@ -292,9 +309,11 @@ export class BlogPostsApiClient extends BaseApiClient {
   /**
    * Get media type from file
    */
-  private getMediaTypeFromFile(file: File): 'image' | 'video' | 'audio' | 'document' {
+  private getMediaTypeFromFile(
+    file: File
+  ): 'image' | 'video' | 'audio' | 'document' {
     const mimeType = file.type;
-    
+
     if (mimeType.startsWith('image/')) return 'image';
     if (mimeType.startsWith('video/')) return 'video';
     if (mimeType.startsWith('audio/')) return 'audio';

@@ -30,9 +30,9 @@ export const CONTENT_API_FLAGS = {
 // Check if API is available and configured
 export const isApiAvailable = (): boolean => {
   try {
-    const hasApiUrl = !!process.env.NEXT_PUBLIC_API_BASE_URL;
-    const hasApiKey = !!process.env.NEXT_PUBLIC_API_KEY;
-    const hasCdnUrl = !!process.env.NEXT_PUBLIC_CDN_BASE_URL;
+    const hasApiUrl = !!process.env.REACT_APP_API_BASE_URL;
+    const hasApiKey = !!process.env.REACT_APP_API_KEY;
+    const hasCdnUrl = !!process.env.REACT_APP_CDN_BASE_URL;
 
     const isAvailable = hasApiUrl && hasApiKey && hasCdnUrl;
 
@@ -43,9 +43,9 @@ export const isApiAvailable = (): boolean => {
         hasApiKey,
         hasCdnUrl,
         isAvailable,
-        apiUrl: process.env.NEXT_PUBLIC_API_BASE_URL || 'NOT SET',
-        cdnUrl: process.env.NEXT_PUBLIC_CDN_BASE_URL || 'NOT SET',
-        apiKey: process.env.NEXT_PUBLIC_API_KEY ? 'SET (hidden)' : 'NOT SET',
+        apiUrl: process.env.REACT_APP_API_BASE_URL || 'NOT SET',
+        cdnUrl: process.env.REACT_APP_CDN_BASE_URL || 'NOT SET',
+        apiKey: process.env.REACT_APP_API_KEY ? 'SET (hidden)' : 'NOT SET',
       });
     }
 

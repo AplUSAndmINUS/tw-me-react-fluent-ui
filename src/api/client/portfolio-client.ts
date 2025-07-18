@@ -19,13 +19,13 @@ import {
 export class PortfolioPiecesApiClient extends BaseApiClient {
   /**
    * Get all portfolio pieces
-   * Endpoint: GET /portfoliopieces
+   * Endpoint: GET /portfolio
    */
   async getPortfolioPieces(
     params?: PortfolioPieceListParams,
     options?: RequestOptions
   ): Promise<PaginatedApiResponse<PortfolioPieceDTO | PortfolioPieceWithMediaDTO>> {
-    const endpoint = '/portfoliopieces';
+    const endpoint = '/portfolio';
     return this.get<(PortfolioPieceDTO | PortfolioPieceWithMediaDTO)[]>(endpoint, {
       ...options,
       params: {
@@ -37,7 +37,7 @@ export class PortfolioPiecesApiClient extends BaseApiClient {
 
   /**
    * Get a single portfolio piece by slug
-   * Endpoint: GET /portfoliopieces/{slug}
+   * Endpoint: GET /portfolio/{slug}
    */
   async getPortfolioPiece(
     slug: string,
@@ -48,7 +48,7 @@ export class PortfolioPiecesApiClient extends BaseApiClient {
       throw new Error('Portfolio piece slug is required and must be a string');
     }
 
-    const endpoint = `/portfoliopieces/${encodeURIComponent(slug)}`;
+    const endpoint = `/portfolio/${encodeURIComponent(slug)}`;
     return this.get<PortfolioPieceDTO | PortfolioPieceWithMediaDTO>(endpoint, {
       ...options,
       params: {
@@ -60,7 +60,7 @@ export class PortfolioPiecesApiClient extends BaseApiClient {
 
   /**
    * Create a new portfolio piece
-   * Endpoint: POST /portfoliopieces
+   * Endpoint: POST /portfolio
    */
   async createPortfolioPiece(
     portfolioPieceData: CreatePortfolioPieceRequest,
@@ -68,13 +68,13 @@ export class PortfolioPiecesApiClient extends BaseApiClient {
   ): Promise<ApiResponse<PortfolioPieceDTO>> {
     this.validateCreatePortfolioPieceRequest(portfolioPieceData);
     
-    const endpoint = '/portfoliopieces';
+    const endpoint = '/portfolio';
     return this.post<PortfolioPieceDTO>(endpoint, portfolioPieceData, options);
   }
 
   /**
    * Update an existing portfolio piece
-   * Endpoint: POST /portfoliopieces (upsert operation)
+   * Endpoint: POST /portfolio (upsert operation)
    */
   async updatePortfolioPiece(
     portfolioPieceData: UpdatePortfolioPieceRequest,
@@ -82,13 +82,13 @@ export class PortfolioPiecesApiClient extends BaseApiClient {
   ): Promise<ApiResponse<PortfolioPieceDTO>> {
     this.validateUpdatePortfolioPieceRequest(portfolioPieceData);
     
-    const endpoint = '/portfoliopieces';
+    const endpoint = '/portfolio';
     return this.post<PortfolioPieceDTO>(endpoint, portfolioPieceData, options);
   }
 
   /**
    * Upsert portfolio piece (create or update)
-   * Endpoint: POST /portfoliopieces
+   * Endpoint: POST /portfolio
    */
   async upsertPortfolioPiece(
     portfolioPieceData: CreatePortfolioPieceRequest | UpdatePortfolioPieceRequest,
@@ -101,13 +101,13 @@ export class PortfolioPiecesApiClient extends BaseApiClient {
       this.validateUpdatePortfolioPieceRequest(portfolioPieceData as UpdatePortfolioPieceRequest);
     }
     
-    const endpoint = '/portfoliopieces';
+    const endpoint = '/portfolio';
     return this.post<PortfolioPieceDTO>(endpoint, portfolioPieceData, options);
   }
 
   /**
    * Delete a portfolio piece
-   * Endpoint: DELETE /portfoliopieces/{slug}
+   * Endpoint: DELETE /portfolio/{slug}
    */
   async deletePortfolioPiece(
     slug: string,
@@ -117,13 +117,13 @@ export class PortfolioPiecesApiClient extends BaseApiClient {
       throw new Error('Portfolio piece slug is required and must be a string');
     }
 
-    const endpoint = `/portfoliopieces/${encodeURIComponent(slug)}`;
+    const endpoint = `/portfolio/${encodeURIComponent(slug)}`;
     return this.delete<void>(endpoint, options);
   }
 
   /**
    * Upload media for a portfolio piece
-   * Endpoint: POST /portfoliopieces/{slug}/media
+   * Endpoint: POST /portfolio/{slug}/media
    */
   async uploadPortfolioPieceMedia(
     slug: string,
@@ -140,7 +140,7 @@ export class PortfolioPiecesApiClient extends BaseApiClient {
       throw new Error('File is required for upload');
     }
 
-    const endpoint = `/portfoliopieces/${encodeURIComponent(slug)}/media`;
+    const endpoint = `/portfolio/${encodeURIComponent(slug)}/media`;
     return this.uploadFile<PortfolioPieceDTO>(
       endpoint,
       file,
