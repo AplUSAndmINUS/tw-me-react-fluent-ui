@@ -1,6 +1,5 @@
 import React from 'react';
-import { useParams, useLocation, useNavigate, Outlet } from 'react-router-dom';
-import { faker } from '@faker-js/faker';
+import { useParams, useNavigate, Outlet } from 'react-router-dom';
 import ProgressBar from '../../theme/components/progress-bar/progress-bar';
 import PageWrapper from '../page-wrapper/page-wrapper';
 import { FilterToolbar } from '../../theme/components/filter-toolbar/filter-toolbar';
@@ -19,8 +18,9 @@ import {
   useIsMobile,
   useIsTablet,
 } from '../../theme/hooks/useMediaQuery';
+import { useContentData, generateMockContent } from '../../utils/contentDataManager';
 
-// Generic content item interface
+// Generic content item interface (keep existing)
 export interface ContentItem {
   id: string;
   title: string;
@@ -55,160 +55,6 @@ interface UnifiedContentPageProps {
     | 'contact-me';
 }
 
-// Consolidated mock data generator
-const generateMockContent = (
-  contentType: string,
-  count: number = 12
-): ContentItem[] => {
-  return Array.from({ length: count }, (_, index) => {
-    const id = `${contentType}-${index + 1}`;
-
-    const baseContent = {
-      id,
-      date: faker.date.past(),
-      author: 'Terence Waters',
-    };
-
-    switch (contentType) {
-      case 'portfolio':
-        return {
-          ...baseContent,
-          title: `Portfolio Project ${index + 1}`,
-          description: `This is a portfolio project showcasing my skills in development and design.`,
-          imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
-          imageAlt: `Portfolio Project ${index + 1} Image`,
-          category: faker.helpers.arrayElement([
-            'Web Development',
-            'Mobile App',
-            'Design',
-            'Full-Stack',
-          ]),
-        };
-
-      case 'my-content':
-        // Generate content squares for my-content (like portfolio main page)
-        return {
-          ...baseContent,
-          title: `Content Item ${index + 1}`,
-          description: `Interactive content showcasing various projects and work.`,
-          imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
-          imageAlt: `Content Item ${index + 1} Image`,
-          category: faker.helpers.arrayElement([
-            'Portfolio',
-            'Blog',
-            'Videos',
-            'GitHub',
-          ]),
-        };
-
-      case 'services':
-        return {
-          ...baseContent,
-          title: `Service ${index + 1}`,
-          description: `Professional service offering with expertise and quality.`,
-          imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
-          imageAlt: `Service ${index + 1} Image`,
-          category: faker.helpers.arrayElement([
-            'Consulting',
-            'Development',
-            'Design',
-            'Training',
-          ]),
-        };
-
-      case 'books':
-        return {
-          ...baseContent,
-          title: `Book Title ${index + 1}`,
-          description: `An engaging book about various topics and insights.`,
-          imageUrl: faker.image.urlPicsumPhotos({ width: 400, height: 600 }),
-          imageAlt: `Book ${index + 1} Cover`,
-          category: faker.helpers.arrayElement([
-            'Fiction',
-            'Non-Fiction',
-            'Technical',
-            'Biography',
-          ]),
-        };
-
-      case 'videos':
-        return {
-          ...baseContent,
-          title: `Video Content ${index + 1}`,
-          description: `An informative video covering interesting topics.`,
-          imageUrl: faker.image.urlPicsumPhotos({ width: 800, height: 450 }),
-          imageAlt: `Video ${index + 1} Thumbnail`,
-          category: faker.helpers.arrayElement([
-            'Tutorial',
-            'Vlog',
-            'Review',
-            'Documentary',
-          ]),
-        };
-
-      case 'music':
-        return {
-          ...baseContent,
-          title: `Music Track ${index + 1}`,
-          description: `A musical composition with unique style and creativity.`,
-          imageUrl: faker.image.urlPicsumPhotos({ width: 500, height: 500 }),
-          imageAlt: `Music Track ${index + 1} Cover`,
-          category: faker.helpers.arrayElement([
-            'Electronic',
-            'Acoustic',
-            'Jazz',
-            'Classical',
-          ]),
-        };
-
-      case 'livestreams':
-        return {
-          ...baseContent,
-          title: `Livestream ${index + 1}`,
-          description: `A live streaming session covering various topics and interactions.`,
-          imageUrl: faker.image.urlPicsumPhotos({ width: 800, height: 450 }),
-          imageAlt: `Livestream ${index + 1} Thumbnail`,
-          category: faker.helpers.arrayElement([
-            'Live Coding',
-            'Q&A',
-            'Tutorial',
-            'Discussion',
-          ]),
-        };
-
-      case 'github':
-        return {
-          ...baseContent,
-          title: `GitHub Project ${index + 1}`,
-          description: `An open source project showcasing development skills and contributions.`,
-          imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
-          imageAlt: `GitHub Project ${index + 1} Image`,
-          category: faker.helpers.arrayElement([
-            'Web Development',
-            'Mobile App',
-            'Library',
-            'Tool',
-          ]),
-        };
-
-      default: // 'blog' and others
-        return {
-          ...baseContent,
-          title: `${contentType.charAt(0).toUpperCase() + contentType.slice(1)} Post ${index + 1}`,
-          description: `This is a ${contentType} post with interesting content and insights.`,
-          imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
-          imageAlt: `${contentType} Post ${index + 1} Image`,
-          category: faker.helpers.arrayElement([
-            'Technology',
-            'Personal',
-            'Tutorial',
-            'News',
-          ]),
-        };
-    }
-  });
-};
-
 const Loading = ({ children }: { children: React.ReactNode }) => (
   <React.Suspense
     fallback={<ProgressBar label='Loading...' description='Loading...' />}
@@ -219,7 +65,6 @@ const Loading = ({ children }: { children: React.ReactNode }) => (
 
 const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   const { id } = useParams<{ id: string }>();
-  const location = useLocation();
   const navigate = useNavigate();
   const {
     viewType,
@@ -229,7 +74,10 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     selectedPost,
     selectPost,
   } = useContentFilterStore();
+  
+  const [displayPosts, setDisplayPosts] = React.useState<ContentItem[]>([]);
   const [post, setPost] = React.useState<ContentItem | null>(null);
+  const [dataLoaded, setDataLoaded] = React.useState(false);
 
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
@@ -238,36 +86,84 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   const isLargeScreen = useIsLargeDesktop();
   const isSquare = useDeviceOrientation() === 'square';
 
-  // Generate mock data (always call hooks in same order)
-  const displayPosts = React.useMemo(
-    () => generateMockContent(contentType),
-    [contentType]
-  );
+  // Get content data manager
+  const { loadContent, loadSingleContent, isLoading, error, isUsingApi } = useContentData(contentType);
 
-  // Handle detail view logic (must be called before any conditional returns)
+  // Load content data
   React.useEffect(() => {
-    if (id) {
-      const foundPost = displayPosts.find((p) => p.id === id);
-      if (foundPost) {
-        setPost(foundPost);
-        selectPost(foundPost);
-      } else {
-        navigate(`/${contentType}`);
+    const loadData = async () => {
+      try {
+        const content = await loadContent();
+        setDisplayPosts(content);
+        setDataLoaded(true);
+      } catch (err) {
+        console.error('Error loading content:', err);
+        // Fallback to mock data
+        const mockContent = generateMockContent(contentType);
+        setDisplayPosts(mockContent);
+        setDataLoaded(true);
       }
+    };
+    
+    loadData();
+  }, [contentType, loadContent]);
+
+  // Handle detail view logic
+  React.useEffect(() => {
+    if (id && displayPosts.length > 0) {
+      const loadDetailData = async () => {
+        try {
+          const detailPost = await loadSingleContent(id);
+          if (detailPost) {
+            setPost(detailPost);
+            selectPost(detailPost);
+          } else {
+            navigate(`/${contentType}`);
+          }
+        } catch (err) {
+          console.error('Error loading detail content:', err);
+          // Fallback to finding in existing posts
+          const foundPost = displayPosts.find((p) => p.id === id);
+          if (foundPost) {
+            setPost(foundPost);
+            selectPost(foundPost);
+          } else {
+            navigate(`/${contentType}`);
+          }
+        }
+      };
+      
+      loadDetailData();
     } else if (viewState === 'detail') {
       goBackToList();
       setPost(null);
     }
   }, [
     id,
-    location.pathname,
+    displayPosts,
+    loadSingleContent,
     selectPost,
     navigate,
     contentType,
-    displayPosts,
     viewState,
     goBackToList,
   ]);
+
+  // Show loading state
+  if (isLoading || !dataLoaded) {
+    return <ProgressBar label='Loading content...' description='Loading...' />;
+  }
+
+  // Show error state
+  if (error) {
+    return (
+      <div style={{ textAlign: 'center', padding: '2rem' }}>
+        <h2>Error Loading Content</h2>
+        <p>{error}</p>
+        <p>Using {isUsingApi ? 'API data' : 'mock data'}</p>
+      </div>
+    );
+  }
 
   // Special handling for my-content: render ContentSquares instead of cards
   if (contentType === 'my-content') {
@@ -317,7 +213,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   if (id) {
     const displayPost = post || selectedPost;
     if (!displayPost) {
-      return <div>Loading...</div>;
+      return <ProgressBar label='Loading post...' description='Loading...' />;
     }
     return <ContentView post={displayPost} />;
   }
@@ -388,6 +284,18 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   return (
     <>
       <FilterToolbar />
+      {isUsingApi && (
+        <div style={{ 
+          padding: '0.5rem', 
+          backgroundColor: '#e8f5e8', 
+          borderRadius: '4px', 
+          marginBottom: '1rem',
+          textAlign: 'center',
+          fontSize: '0.9rem'
+        }}>
+          ✓ Loading data from API
+        </div>
+      )}
       <LayoutGrid columns={columns} gap='1rem' style={{ marginBottom: '20px' }}>
         {displayPosts.map(renderCard)}
       </LayoutGrid>

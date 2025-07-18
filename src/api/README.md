@@ -61,13 +61,13 @@ The API client supports various configuration options:
 
 ```typescript
 interface ApiClientConfig {
-  baseUrl: string;           // API base URL
-  apiKey: string;            // X-Api-Key for authentication
-  cdnBaseUrl: string;        // CDN base URL for media
+  baseUrl: string; // API base URL
+  apiKey: string; // X-Api-Key for authentication
+  cdnBaseUrl: string; // CDN base URL for media
   environment: 'development' | 'staging' | 'production';
-  timeout?: number;          // Request timeout (default: 30000ms)
-  retryAttempts?: number;    // Retry attempts (default: 3)
-  enableLogging?: boolean;   // Enable request/response logging
+  timeout?: number; // Request timeout (default: 30000ms)
+  retryAttempts?: number; // Retry attempts (default: 3)
+  enableLogging?: boolean; // Enable request/response logging
 }
 ```
 
@@ -105,7 +105,13 @@ interface MediaItemModel {
   authorId: string;
   filename: string;
   mediaType: 'image' | 'video' | 'audio' | 'document';
-  purpose: 'profile' | 'cover' | 'gallery' | 'featured' | 'content' | 'thumbnail';
+  purpose:
+    | 'profile'
+    | 'cover'
+    | 'gallery'
+    | 'featured'
+    | 'content'
+    | 'thumbnail';
   contentType: string;
   url: string;
   thumbnailUrl: string;
@@ -220,12 +226,12 @@ const authors = await authorsClient.getAuthors({
   pageSize: 10,
   includeMedia: true,
   sortBy: 'displayName',
-  sortOrder: 'asc'
+  sortOrder: 'asc',
 });
 
 // Get single author
 const author = await authorsClient.getAuthor('terence-waters', {
-  includeMedia: true
+  includeMedia: true,
 });
 
 // Create author
@@ -235,7 +241,7 @@ const newAuthor = await authorsClient.createAuthor({
   lastName: 'Doe',
   email: 'john@example.com',
   username: 'johndoe',
-  displayName: 'John Doe'
+  displayName: 'John Doe',
 });
 
 // Upload profile image
@@ -257,7 +263,7 @@ const posts = await blogPostsClient.getBlogPosts({
   pageSize: 10,
   status: 'Published',
   category: 'Technology',
-  includeMedia: true
+  includeMedia: true,
 });
 
 // Get single blog post
@@ -273,7 +279,7 @@ const newPost = await blogPostsClient.createBlogPost({
   category: 'Technology',
   status: 'Published',
   publishDate: new Date().toISOString(),
-  tagsList: ['react', 'typescript']
+  tagsList: ['react', 'typescript'],
 });
 
 // Search blog posts
@@ -291,12 +297,12 @@ const books = await booksClient.getBooks({
   pageSize: 10,
   status: 'Published',
   category: 'Fiction',
-  includeMedia: true
+  includeMedia: true,
 });
 
 // Get single book
 const book = await booksClient.getBook('my-amazing-book', {
-  includeMedia: true
+  includeMedia: true,
 });
 
 // Create or update a book
@@ -307,7 +313,7 @@ const newBook = await booksClient.upsertBook('my-amazing-book', {
   content: 'Book content here...',
   category: 'Fiction',
   status: 'Published',
-  tagsList: ['fantasy', 'adventure']
+  tagsList: ['fantasy', 'adventure'],
 });
 
 // Delete a book
@@ -337,7 +343,7 @@ const contactClient = new ContactApiClient(config);
 const response = await contactClient.submitContactForm({
   name: 'John Doe',
   email: 'john@example.com',
-  message: 'I would like to inquire about your services...'
+  message: 'I would like to inquire about your services...',
 });
 
 // Response contains success status and message
@@ -354,22 +360,25 @@ if (response.success) {
 const mediaClient = new MediaApiClient(config);
 
 // Upload media
-const uploadResult = await mediaClient.uploadMedia({
-  file: selectedFile,
-  authorId: 'author-id',
-  purpose: 'featured',
-  description: 'Featured image for blog post',
-  altText: 'Description for accessibility'
-}, (progress) => {
-  console.log(`Upload progress: ${progress.percentage}%`);
-});
+const uploadResult = await mediaClient.uploadMedia(
+  {
+    file: selectedFile,
+    authorId: 'author-id',
+    purpose: 'featured',
+    description: 'Featured image for blog post',
+    altText: 'Description for accessibility',
+  },
+  (progress) => {
+    console.log(`Upload progress: ${progress.percentage}%`);
+  }
+);
 
 // Get media list
 const mediaList = await mediaClient.getMediaList({
   page: 1,
   pageSize: 20,
   mediaType: 'image',
-  purpose: 'featured'
+  purpose: 'featured',
 });
 
 // Build CDN URLs
@@ -377,7 +386,7 @@ const imageUrl = mediaClient.buildMediaCdnUrl('media-id', {
   width: 800,
   height: 600,
   format: 'webp',
-  quality: 85
+  quality: 85,
 });
 
 // Generate responsive image URLs
@@ -394,20 +403,20 @@ import { useAuthorsStore } from './store';
 
 function AuthorsComponent() {
   const authorsStore = useAuthorsStore();
-  
+
   // Fetch authors
   useEffect(() => {
     authorsStore.fetchAuthors({ page: 1, pageSize: 10 });
   }, []);
-  
+
   // Access state
   const authors = authorsStore.getAllAuthors();
   const isLoading = authorsStore.isLoadingList;
   const error = authorsStore.error;
-  
+
   // Get specific author
   const author = authorsStore.getAuthor('terence-waters');
-  
+
   return (
     <div>
       {isLoading && <div>Loading...</div>}
@@ -427,30 +436,30 @@ import { useBlogPostsStore } from './store';
 
 function BlogPostsComponent() {
   const blogPostsStore = useBlogPostsStore();
-  
+
   // Fetch published posts
   useEffect(() => {
-    blogPostsStore.fetchBlogPosts({ 
+    blogPostsStore.fetchBlogPosts({
       status: 'Published',
       sortBy: 'publishDate',
       sortOrder: 'desc'
     });
   }, []);
-  
+
   // Access different views
   const allPosts = blogPostsStore.getAllBlogPosts();
   const publishedPosts = blogPostsStore.getPublishedBlogPosts();
   const techPosts = blogPostsStore.getBlogPostsByCategory('Technology');
-  
+
   // Search functionality
   const searchPosts = (term: string) => {
     blogPostsStore.searchBlogPosts(term);
   };
-  
+
   return (
     <div>
-      <input 
-        type="text" 
+      <input
+        type="text"
         onChange={(e) => searchPosts(e.target.value)}
         placeholder="Search posts..."
       />
@@ -472,28 +481,28 @@ import { useBooksStore } from './store';
 
 function BooksComponent() {
   const booksStore = useBooksStore();
-  
+
   // Fetch published books
   useEffect(() => {
-    booksStore.fetchBooks({ 
+    booksStore.fetchBooks({
       status: 'Published',
       category: 'Fiction',
       includeMedia: true
     });
   }, []);
-  
+
   // Access different views
   const allBooks = booksStore.getAllBooks();
   const publishedBooks = booksStore.getPublishedBooks();
   const fictionBooks = booksStore.getBooksInCategory('Fiction');
   const booksByAuthor = booksStore.getBooksByAuthorSlug('terence-waters');
   const booksByTag = booksStore.getBooksByTag('fantasy');
-  
+
   // Fetch a specific book
   const handleBookClick = (slug: string) => {
     booksStore.fetchBook(slug, true); // true = includeMedia
   };
-  
+
   // Book operations
   const handleFeaturedImage = async (slug: string, mediaId: string) => {
     const success = await booksStore.setBookFeaturedImage(slug, mediaId);
@@ -501,7 +510,7 @@ function BooksComponent() {
       console.log('Featured image updated');
     }
   };
-  
+
   return (
     <div>
       {publishedBooks.map(book => (
@@ -523,27 +532,27 @@ import { useContactStore } from './store';
 
 function ContactForm() {
   const contactStore = useContactStore();
-  
+
   // Form state and actions
   const { formData, isSubmitting, submitSuccess, error } = contactStore;
-  
+
   // Update form fields
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     contactStore.setFormData({ [name]: value });
   };
-  
+
   // Submit the form
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const success = await contactStore.submitContactForm();
-    
+
     if (success) {
       // Form submitted successfully
       contactStore.resetForm();
     }
   };
-  
+
   return (
     <form onSubmit={handleSubmit}>
       <div>
@@ -557,7 +566,7 @@ function ContactForm() {
           required
         />
       </div>
-      
+
       <div>
         <label htmlFor="email">Email</label>
         <input
@@ -569,7 +578,7 @@ function ContactForm() {
           required
         />
       </div>
-      
+
       <div>
         <label htmlFor="message">Message</label>
         <textarea
@@ -581,10 +590,10 @@ function ContactForm() {
           required
         />
       </div>
-      
+
       {error && <div className="error">{error}</div>}
       {submitSuccess && <div className="success">Message sent successfully!</div>}
-      
+
       <button type="submit" disabled={isSubmitting}>
         {isSubmitting ? 'Sending...' : 'Send Message'}
       </button>
@@ -598,7 +607,7 @@ function ContactForm() {
 ### Pre-built Hooks for Common Operations
 
 ```typescript
-import { 
+import {
   useAuthorData,
   useAuthorsData,
   useBlogPostData,
@@ -612,11 +621,11 @@ import {
 // Single author hook
 function AuthorProfile({ slug }: { slug: string }) {
   const { author, isLoading, error, refetch } = useAuthorData(slug, true);
-  
+
   if (isLoading) return <div>Loading...</div>;
   if (error) return <div>Error: {error}</div>;
   if (!author) return <div>Author not found</div>;
-  
+
   return (
     <div>
       <h1>{author.displayName}</h1>
@@ -634,7 +643,7 @@ function AuthorsList() {
     pageSize: 12,
     sortBy: 'displayName'
   });
-  
+
   return (
     <div>
       {authors.map(author => (
@@ -654,7 +663,7 @@ function BooksList() {
     status: 'Published',
     category: 'Fiction'
   });
-  
+
   return (
     <div>
       {isLoading ? (
@@ -679,16 +688,16 @@ function BooksList() {
 // Single book hook
 function BookDetail({ slug }: { slug: string }) {
   const { book, isLoading, error, refetch } = useBookData(slug, true);
-  
+
   if (isLoading) return <div>Loading...</div>;
   if (error) return <div>Error: {error}</div>;
   if (!book) return <div>Book not found</div>;
-  
+
   // Access media if available
-  const featuredImage = book.featuredImageId && 'mediaItems' in book ? 
-    book.mediaItems.find(m => m.id === book.featuredImageId) : 
+  const featuredImage = book.featuredImageId && 'mediaItems' in book ?
+    book.mediaItems.find(m => m.id === book.featuredImageId) :
     null;
-  
+
   return (
     <div className="book-detail">
       {featuredImage && <img src={featuredImage.url} alt={book.title} />}
@@ -700,23 +709,23 @@ function BookDetail({ slug }: { slug: string }) {
 
 // Contact form hook
 function ContactFormWithHook() {
-  const { 
-    formData, 
-    setFormData, 
-    submitContactForm, 
+  const {
+    formData,
+    setFormData,
+    submitContactForm,
     isSubmitting,
-    submitSuccess, 
-    error, 
-    resetForm 
+    submitSuccess,
+    error,
+    resetForm
   } = useContactForm();
-  
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (await submitContactForm()) {
       // Success handling
     }
   };
-  
+
   return (
     <form onSubmit={handleSubmit}>
       {/* Form fields */}
@@ -730,7 +739,7 @@ function ContactFormWithHook() {
 // Media upload hook
 function MediaUploadComponent() {
   const { uploadMedia, isUploading, progress, error } = useMediaUpload();
-  
+
   const handleFileUpload = async (file: File) => {
     const result = await uploadMedia({
       file,
@@ -740,16 +749,16 @@ function MediaUploadComponent() {
     }, (progress) => {
       console.log(`Upload: ${progress.percentage}%`);
     });
-    
+
     if (result) {
       console.log('Upload successful:', result);
     }
   };
-  
+
   return (
     <div>
-      <input 
-        type="file" 
+      <input
+        type="file"
         onChange={(e) => e.target.files?.[0] && handleFileUpload(e.target.files[0])}
         disabled={isUploading}
       />
@@ -770,26 +779,26 @@ function MediaUploadComponent() {
 function BlogPostPage({ slug }: { slug: string }) {
   const { blogPost, isLoading, error } = useBlogPostData(slug, true);
   const mediaStore = useMedia();
-  
+
   useEffect(() => {
     if (blogPost?.featuredImageId) {
       mediaStore.fetchMedia(blogPost.featuredImageId);
     }
   }, [blogPost, mediaStore]);
-  
+
   if (isLoading) return <LoadingComponent />;
   if (error) return <ErrorComponent error={error} />;
   if (!blogPost) return <NotFoundComponent />;
-  
-  const featuredImage = blogPost.featuredImageId 
+
+  const featuredImage = blogPost.featuredImageId
     ? mediaStore.getMediaItem(blogPost.featuredImageId)
     : null;
-  
+
   return (
     <article>
       {featuredImage && (
-        <img 
-          src={featuredImage.url} 
+        <img
+          src={featuredImage.url}
           alt={featuredImage.altText}
           loading="lazy"
         />
@@ -813,35 +822,35 @@ function BookDetailPage({ slug }: { slug: string }) {
   const { book, isLoading, error } = useBookData(slug, true);
   const { book: bookWithMedia } = useBook(slug);
   const authorStore = useAuthors();
-  
+
   useEffect(() => {
     if (book?.authorSlug) {
       authorStore.fetchAuthor(book.authorSlug);
     }
   }, [book, authorStore]);
-  
+
   if (isLoading) return <LoadingComponent />;
   if (error) return <ErrorComponent error={error} />;
   if (!book) return <NotFoundComponent />;
-  
+
   // Get author details
   const author = authorStore.getAuthor(book.authorSlug);
-  
+
   // Get media items if available
   const featuredImage = bookWithMedia && 'mediaItems' in bookWithMedia && bookWithMedia.featuredImageId
     ? bookWithMedia.mediaItems.find(m => m.id === bookWithMedia.featuredImageId)
     : null;
-    
-  const bookMedia = bookWithMedia && 'mediaItems' in bookWithMedia 
-    ? bookWithMedia.mediaItems 
+
+  const bookMedia = bookWithMedia && 'mediaItems' in bookWithMedia
+    ? bookWithMedia.mediaItems
     : [];
-    
+
   return (
     <article className="book-detail">
       <header>
         {featuredImage && (
-          <img 
-            src={featuredImage.url} 
+          <img
+            src={featuredImage.url}
             alt={book.title}
             className="book-cover"
             loading="lazy"
@@ -852,8 +861,8 @@ function BookDetailPage({ slug }: { slug: string }) {
           <div className="author-info">
             <span>By {author.displayName}</span>
             {author.profileImageCdnUrl && (
-              <img 
-                src={author.profileImageCdnUrl} 
+              <img
+                src={author.profileImageCdnUrl}
                 alt={author.displayName}
                 className="author-thumbnail"
               />
@@ -867,11 +876,11 @@ function BookDetailPage({ slug }: { slug: string }) {
           </span>
         </div>
       </header>
-      
+
       <div className="book-description">{book.description}</div>
-      
+
       <div className="book-content" dangerouslySetInnerHTML={{ __html: book.content }} />
-      
+
       {bookMedia.length > 0 && (
         <section className="book-gallery">
           <h2>Gallery</h2>
@@ -888,7 +897,7 @@ function BookDetailPage({ slug }: { slug: string }) {
           </div>
         </section>
       )}
-      
+
       <div className="tags">
         {book.tagsList.map(tag => (
           <span key={tag} className="tag">{tag}</span>
@@ -905,18 +914,18 @@ function BookDetailPage({ slug }: { slug: string }) {
 function ContactPage() {
   const contactStore = useContactStore();
   const { formData, isSubmitting, submitSuccess, error } = contactStore;
-  
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     contactStore.setFormData({ [name]: value });
   };
-  
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Submit the form
     const result = await contactStore.submitContactForm();
-    
+
     if (result) {
       // Show success message or redirect
       setTimeout(() => {
@@ -925,11 +934,11 @@ function ContactPage() {
       }, 5000); // Clear form after 5 seconds
     }
   };
-  
+
   return (
     <div className="contact-page">
       <h1>Contact Us</h1>
-      
+
       {submitSuccess ? (
         <div className="success-message">
           <h2>Thank You!</h2>
@@ -949,7 +958,7 @@ function ContactPage() {
               minLength={2}
             />
           </div>
-          
+
           <div className="form-group">
             <label htmlFor="email">Email Address</label>
             <input
@@ -961,7 +970,7 @@ function ContactPage() {
               required
             />
           </div>
-          
+
           <div className="form-group">
             <label htmlFor="message">Message</label>
             <textarea
@@ -974,11 +983,11 @@ function ContactPage() {
               minLength={10}
             />
           </div>
-          
+
           {error && <div className="error-message">{error}</div>}
-          
-          <button 
-            type="submit" 
+
+          <button
+            type="submit"
             className="submit-button"
             disabled={isSubmitting}
           >
@@ -1001,9 +1010,9 @@ function GitHubPortfolio() {
     direction: 'desc',
     pageSize: 6
   });
-  
+
   const { activityGrid, totalContributions } = useGitHubActivityData();
-  
+
   return (
     <section>
       <h2>Recent Projects</h2>
@@ -1024,7 +1033,7 @@ function GitHubPortfolio() {
           ))}
         </div>
       )}
-      
+
       <h3>GitHub Activity</h3>
       <p>Total Contributions: {totalContributions}</p>
       {activityGrid && (
@@ -1053,11 +1062,11 @@ interface ApiError {
 ### Error Handling Utilities
 
 ```typescript
-import { 
-  isApiError, 
-  isNetworkError, 
-  isAuthError, 
-  formatApiError 
+import {
+  isApiError,
+  isNetworkError,
+  isAuthError,
+  formatApiError,
 } from './api/utils';
 
 function handleApiError(error: unknown) {
@@ -1083,11 +1092,11 @@ import { useCombinedApiStore, useBooks, useContact } from './store';
 
 function AppInitializer() {
   const { syncAllData, performHealthCheck, isGlobalLoading } = useCombinedApiStore();
-  
+
   useEffect(() => {
     // Load all essential data on app initialization
     syncAllData();
-    
+
     // Periodically check API health
     const interval = setInterval(async () => {
       const health = await performHealthCheck();
@@ -1095,10 +1104,10 @@ function AppInitializer() {
         console.error('API health check failed:', health);
       }
     }, 60000);
-    
+
     return () => clearInterval(interval);
   }, []);
-  
+
   return isGlobalLoading ? <LoadingScreen /> : null;
 }
 ```
@@ -1156,12 +1165,12 @@ import { createTestConfig } from './api/config';
 
 describe('AuthorsApiClient', () => {
   let client: AuthorsApiClient;
-  
+
   beforeEach(() => {
     const config = createTestConfig();
     client = new AuthorsApiClient(config);
   });
-  
+
   it('should fetch authors successfully', async () => {
     const response = await client.getAuthors({ page: 1, pageSize: 10 });
     expect(response.success).toBe(true);
@@ -1179,11 +1188,11 @@ import { renderHook, act } from '@testing-library/react';
 describe('AuthorsStore', () => {
   it('should fetch and store authors', async () => {
     const { result } = renderHook(() => useAuthorsStore());
-    
+
     await act(async () => {
       await result.current.fetchAuthors({ page: 1, pageSize: 5 });
     });
-    
+
     expect(result.current.authors).toBeDefined();
     expect(result.current.isLoading).toBe(false);
   });
@@ -1198,16 +1207,16 @@ import { useAuthorData } from './hooks';
 
 function TestComponent() {
   const { author, isLoading } = useAuthorData('test-author');
-  
+
   if (isLoading) return <div>Loading...</div>;
   return <div>{author?.displayName}</div>;
 }
 
 test('should load and display author data', async () => {
   render(<TestComponent />);
-  
+
   expect(screen.getByText('Loading...')).toBeInTheDocument();
-  
+
   await waitFor(() => {
     expect(screen.getByText('Test Author')).toBeInTheDocument();
   });
@@ -1235,7 +1244,7 @@ useEffect(() => {
 }, []);
 
 // Use selectors to prevent unnecessary re-renders
-const author = useAuthorsStore(state => state.getAuthor('specific-slug'));
+const author = useAuthorsStore((state) => state.getAuthor('specific-slug'));
 ```
 
 ## Troubleshooting
