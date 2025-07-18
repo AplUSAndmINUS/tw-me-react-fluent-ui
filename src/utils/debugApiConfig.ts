@@ -27,10 +27,7 @@ export const debugApiConfig = () => {
     '  REACT_APP_ENVIRONMENT:',
     process.env.REACT_APP_ENVIRONMENT || 'NOT SET'
   );
-  console.log(
-    '  REACT_APP_BRANCH:',
-    process.env.REACT_APP_BRANCH || 'NOT SET'
-  );
+  console.log('  REACT_APP_BRANCH:', process.env.REACT_APP_BRANCH || 'NOT SET');
 
   // Check API availability
   console.log('\nAPI Availability Check:');
