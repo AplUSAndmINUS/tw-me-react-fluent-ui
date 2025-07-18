@@ -4,7 +4,13 @@
  */
 
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
-import { ApiClientConfig, ApiError, ApiResponse, RequestOptions, HttpMethod } from '../types';
+import {
+  ApiClientConfig,
+  ApiError,
+  ApiResponse,
+  RequestOptions,
+  HttpMethod,
+} from '../types';
 
 export class BaseApiClient {
   private axiosInstance: AxiosInstance;
@@ -21,19 +27,25 @@ export class BaseApiClient {
       timeout: this.config.timeout || 30000,
       headers: {
         'Content-Type': 'application/json',
-        'X-Api-Key': this.config.apiKey,
+        'x-api-key': this.config.apiKey,
       },
     });
 
     // Request interceptor
     instance.interceptors.request.use(
       (config) => {
-        if (this.config.enableLogging && this.config.environment === 'development') {
-          console.log(`[API Request] ${config.method?.toUpperCase()} ${config.url}`, {
-            headers: config.headers,
-            data: config.data,
-            params: config.params,
-          });
+        if (
+          this.config.enableLogging &&
+          this.config.environment === 'development'
+        ) {
+          console.log(
+            `[API Request] ${config.method?.toUpperCase()} ${config.url}`,
+            {
+              headers: config.headers,
+              data: config.data,
+              params: config.params,
+            }
+          );
         }
         return config;
       },
@@ -46,8 +58,14 @@ export class BaseApiClient {
     // Response interceptor
     instance.interceptors.response.use(
       (response) => {
-        if (this.config.enableLogging && this.config.environment === 'development') {
-          console.log(`[API Response] ${response.status} ${response.config.url}`, response.data);
+        if (
+          this.config.enableLogging &&
+          this.config.environment === 'development'
+        ) {
+          console.log(
+            `[API Response] ${response.status} ${response.config.url}`,
+            response.data
+          );
         }
         return response;
       },
@@ -93,7 +111,10 @@ export class BaseApiClient {
   }
 
   private log(message: string, data?: any): void {
-    if (this.config.enableLogging && this.config.environment === 'development') {
+    if (
+      this.config.enableLogging &&
+      this.config.environment === 'development'
+    ) {
       console.log(`[API Client] ${message}`, data);
     }
   }
@@ -122,8 +143,9 @@ export class BaseApiClient {
 
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
       try {
-        const response: AxiosResponse<T> = await this.axiosInstance.request(requestConfig);
-        
+        const response: AxiosResponse<T> =
+          await this.axiosInstance.request(requestConfig);
+
         // Wrap successful response in ApiResponse format
         return {
           data: response.data,
@@ -132,18 +154,21 @@ export class BaseApiClient {
         };
       } catch (error) {
         lastError = error;
-        
+
         // Don't retry on client errors (4xx) or for the last attempt
-        const statusCode = (error as any)?.response?.status || (error as any)?.statusCode;
+        const statusCode =
+          (error as any)?.response?.status || (error as any)?.statusCode;
         if (attempt === maxRetries || (statusCode >= 400 && statusCode < 500)) {
           break;
         }
 
         // Exponential backoff for retries
         const delay = Math.pow(2, attempt) * 1000;
-        await new Promise(resolve => setTimeout(resolve, delay));
-        
-        this.log(`Retrying request (attempt ${attempt + 1}/${maxRetries}) after ${delay}ms delay`);
+        await new Promise((resolve) => setTimeout(resolve, delay));
+
+        this.log(
+          `Retrying request (attempt ${attempt + 1}/${maxRetries}) after ${delay}ms delay`
+        );
       }
     }
 
@@ -153,35 +178,53 @@ export class BaseApiClient {
   /**
    * GET request
    */
-  protected async get<T>(endpoint: string, options?: RequestOptions): Promise<ApiResponse<T>> {
+  protected async get<T>(
+    endpoint: string,
+    options?: RequestOptions
+  ): Promise<ApiResponse<T>> {
     return this.request<T>('GET', endpoint, undefined, options);
   }
 
   /**
    * POST request
    */
-  protected async post<T>(endpoint: string, data?: any, options?: RequestOptions): Promise<ApiResponse<T>> {
+  protected async post<T>(
+    endpoint: string,
+    data?: any,
+    options?: RequestOptions
+  ): Promise<ApiResponse<T>> {
     return this.request<T>('POST', endpoint, data, options);
   }
 
   /**
    * PUT request
    */
-  protected async put<T>(endpoint: string, data?: any, options?: RequestOptions): Promise<ApiResponse<T>> {
+  protected async put<T>(
+    endpoint: string,
+    data?: any,
+    options?: RequestOptions
+  ): Promise<ApiResponse<T>> {
     return this.request<T>('PUT', endpoint, data, options);
   }
 
   /**
    * PATCH request
    */
-  protected async patch<T>(endpoint: string, data?: any, options?: RequestOptions): Promise<ApiResponse<T>> {
+  protected async patch<T>(
+    endpoint: string,
+    data?: any,
+    options?: RequestOptions
+  ): Promise<ApiResponse<T>> {
     return this.request<T>('PATCH', endpoint, data, options);
   }
 
   /**
    * DELETE request
    */
-  protected async delete<T>(endpoint: string, options?: RequestOptions): Promise<ApiResponse<T>> {
+  protected async delete<T>(
+    endpoint: string,
+    options?: RequestOptions
+  ): Promise<ApiResponse<T>> {
     return this.request<T>('DELETE', endpoint, undefined, options);
   }
 
@@ -192,7 +235,11 @@ export class BaseApiClient {
     endpoint: string,
     file: File | Blob,
     additionalData?: Record<string, any>,
-    onProgress?: (progress: { loaded: number; total: number; percentage: number }) => void
+    onProgress?: (progress: {
+      loaded: number;
+      total: number;
+      percentage: number;
+    }) => void
   ): Promise<ApiResponse<T>> {
     const formData = new FormData();
     formData.append('file', file);
@@ -200,7 +247,10 @@ export class BaseApiClient {
     if (additionalData) {
       Object.entries(additionalData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
-          formData.append(key, typeof value === 'object' ? JSON.stringify(value) : String(value));
+          formData.append(
+            key,
+            typeof value === 'object' ? JSON.stringify(value) : String(value)
+          );
         }
       });
     }
@@ -214,7 +264,9 @@ export class BaseApiClient {
       },
       onUploadProgress: (progressEvent) => {
         if (onProgress && progressEvent.total) {
-          const percentage = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+          const percentage = Math.round(
+            (progressEvent.loaded * 100) / progressEvent.total
+          );
           onProgress({
             loaded: progressEvent.loaded,
             total: progressEvent.total,
@@ -225,7 +277,8 @@ export class BaseApiClient {
     };
 
     try {
-      const response: AxiosResponse<T> = await this.axiosInstance.request(config);
+      const response: AxiosResponse<T> =
+        await this.axiosInstance.request(config);
       return {
         data: response.data,
         success: true,
@@ -241,7 +294,7 @@ export class BaseApiClient {
    */
   public buildCdnUrl(path: string, params?: Record<string, any>): string {
     const url = new URL(path, this.config.cdnBaseUrl);
-    
+
     if (params) {
       Object.entries(params).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
