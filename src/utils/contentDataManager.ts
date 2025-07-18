@@ -5,7 +5,12 @@
 
 import React from 'react';
 import { ContentItem } from '../pages/unified-content-page/unified-content-page';
-import { BlogPostDTO, BlogPostWithMediaDTO } from '../api/types';
+import {
+  BlogPostDTO,
+  BlogPostWithMediaDTO,
+  BookDTO,
+  BookWithMediaDTO,
+} from '../api/types';
 import { useBlogPostsStore } from '../store/store-specs/blogPostsStore';
 import { useBooksStore } from '../store/store-specs/booksStore';
 import { usePortfolioPiecesStore } from '../store/store-specs/portfolioPiecesStore';
@@ -14,7 +19,7 @@ import { faker } from '@faker-js/faker';
 // Feature flags for API integration
 export const CONTENT_API_FLAGS = {
   blog: true, // Enable real blog API
-  books: false, // Still use mock data
+  books: true, // Enable real books API
   portfolio: false, // Still use mock data
   github: false, // Still use mock data
   videos: false, // Still use mock data
@@ -69,21 +74,33 @@ export const convertBlogPostToContentItem = (
 
 // Convert Books DTO to ContentItem format
 export const convertBookToContentItem = (
-  book: any // Will be properly typed when books API is enabled
+  book: BookDTO | BookWithMediaDTO
 ): ContentItem => {
+  // Handle both BookDTO and BookWithMediaDTO
+  const bookData = 'book' in book ? book.book : book;
+  const mediaItems = 'mediaItems' in book ? book.mediaItems : [];
+
+  // Find featured image
+  const featuredImage = mediaItems.find(
+    (media) => media.id === bookData.featuredImageId
+  );
+
   return {
-    id: book.slug,
-    title: book.title,
-    description: book.description,
-    imageUrl: book.featuredImageUrl || undefined,
-    imageAlt: `${book.title} cover`,
-    date: new Date(book.publishDate),
-    author: book.authorSlug,
-    category: book.category,
-    content: book.content,
-    status: book.status,
-    tags: book.tagsList,
-    slug: book.slug,
+    id: bookData.slug,
+    title: bookData.title,
+    description: bookData.description,
+    imageUrl: featuredImage?.url || undefined,
+    imageAlt: featuredImage?.altText || `${bookData.title} cover`,
+    date: new Date(bookData.publishDate),
+    author: bookData.authorSlug,
+    category: bookData.category,
+    content: bookData.content,
+    // Additional fields from DTO
+    status: bookData.status,
+    tags: bookData.tagsList,
+    slug: bookData.slug,
+    lastModified: new Date(bookData.lastModified),
+    isPublished: bookData.status === 'Published',
   };
 };
 
