@@ -4,7 +4,7 @@ This document provides comprehensive documentation for the API layer and Zustand
 
 ## Overview
 
-The API layer provides a robust interface to interact with Azure Functions backend services, supporting Authors, Blog Posts, Portfolio Pieces, GitHub repositories, and Media management. It includes TypeScript types, API clients, Zustand stores, and React hooks for seamless integration.
+The API layer provides a robust interface to interact with Azure Functions backend services, supporting Authors, Blog Posts, Portfolio Pieces, Books, Contact Form submissions, GitHub repositories, and Media management. It includes TypeScript types, API clients, Zustand stores, and React hooks for seamless integration.
 
 ## Table of Contents
 
@@ -147,6 +147,48 @@ interface PortfolioPieceDTO extends BaseContentModel {
   // Inherits all base content properties
 }
 
+// Book types
+interface BookDTO extends BaseContentModel {
+  // Inherits all base content properties
+}
+
+// Book with media types
+interface BookWithMediaDTO {
+  book: BookDTO;
+  mediaItems: MediaItemModel[];
+  featuredImage?: MediaItemModel;
+  featuredVideo?: MediaItemModel;
+  featuredMedia?: MediaItemModel;
+}
+
+// Book request types
+interface CreateBookRequest {
+  title: string;
+  authorSlug: string;
+  description?: string;
+  content: string;
+  slug?: string;
+  category: string;
+  status?: string;
+  featuredImageId?: string;
+  featuredVideoId?: string;
+  featuredMediaId?: string;
+  publishDate?: string;
+  tagsList: string[];
+}
+
+// Contact form types
+interface ContactMeDTO {
+  name: string;
+  email: string;
+  message: string;
+}
+
+interface ContactResponse {
+  success: boolean;
+  message: string;
+}
+
 // GitHub repository types
 interface GitHubRepository {
   id: number;
@@ -236,6 +278,74 @@ const newPost = await blogPostsClient.createBlogPost({
 
 // Search blog posts
 const searchResults = await blogPostsClient.searchBlogPosts('react typescript');
+```
+
+### Books API Client
+
+```typescript
+const booksClient = new BooksApiClient(config);
+
+// Get all books
+const books = await booksClient.getBooks({
+  page: 1,
+  pageSize: 10,
+  status: 'Published',
+  category: 'Fiction',
+  includeMedia: true
+});
+
+// Get single book
+const book = await booksClient.getBook('my-amazing-book', {
+  includeMedia: true
+});
+
+// Create or update a book
+const newBook = await booksClient.upsertBook('my-amazing-book', {
+  title: 'My Amazing Book',
+  authorSlug: 'terence-waters',
+  description: 'This is a fantastic new book',
+  content: 'Book content here...',
+  category: 'Fiction',
+  status: 'Published',
+  tagsList: ['fantasy', 'adventure']
+});
+
+// Delete a book
+await booksClient.deleteBook('my-amazing-book');
+
+// Media operations
+await booksClient.setBookFeaturedImage('my-amazing-book', 'media-id-123');
+await booksClient.setBookFeaturedVideo('my-amazing-book', 'media-id-456');
+await booksClient.addBookMediaReference('my-amazing-book', 'media-id-789');
+await booksClient.removeBookMediaReference('my-amazing-book', 'media-id-789');
+
+// Filter books by category, author, or tags
+const fictionBooks = await booksClient.getBooksByCategory('Fiction');
+const authorBooks = await booksClient.getBooksByAuthor('terence-waters');
+const taggedBooks = await booksClient.getBooksByTags(['fantasy', 'adventure']);
+
+// Search books
+const searchResults = await booksClient.searchBooks('fantasy adventure');
+```
+
+### Contact API Client
+
+```typescript
+const contactClient = new ContactApiClient(config);
+
+// Submit contact form
+const response = await contactClient.submitContactForm({
+  name: 'John Doe',
+  email: 'john@example.com',
+  message: 'I would like to inquire about your services...'
+});
+
+// Response contains success status and message
+if (response.success) {
+  console.log('Form submitted successfully');
+} else {
+  console.error('Form submission failed:', response.error);
+}
 ```
 
 ### Media API Client
@@ -355,6 +465,134 @@ function BlogPostsComponent() {
 }
 ```
 
+### Books Store
+
+```typescript
+import { useBooksStore } from './store';
+
+function BooksComponent() {
+  const booksStore = useBooksStore();
+  
+  // Fetch published books
+  useEffect(() => {
+    booksStore.fetchBooks({ 
+      status: 'Published',
+      category: 'Fiction',
+      includeMedia: true
+    });
+  }, []);
+  
+  // Access different views
+  const allBooks = booksStore.getAllBooks();
+  const publishedBooks = booksStore.getPublishedBooks();
+  const fictionBooks = booksStore.getBooksInCategory('Fiction');
+  const booksByAuthor = booksStore.getBooksByAuthorSlug('terence-waters');
+  const booksByTag = booksStore.getBooksByTag('fantasy');
+  
+  // Fetch a specific book
+  const handleBookClick = (slug: string) => {
+    booksStore.fetchBook(slug, true); // true = includeMedia
+  };
+  
+  // Book operations
+  const handleFeaturedImage = async (slug: string, mediaId: string) => {
+    const success = await booksStore.setBookFeaturedImage(slug, mediaId);
+    if (success) {
+      console.log('Featured image updated');
+    }
+  };
+  
+  return (
+    <div>
+      {publishedBooks.map(book => (
+        <article key={book.slug} onClick={() => handleBookClick(book.slug)}>
+          <h2>{book.title}</h2>
+          <p>{book.description}</p>
+          <div>Tags: {book.tagsList.join(', ')}</div>
+        </article>
+      ))}
+    </div>
+  );
+}
+```
+
+### Contact Store
+
+```typescript
+import { useContactStore } from './store';
+
+function ContactForm() {
+  const contactStore = useContactStore();
+  
+  // Form state and actions
+  const { formData, isSubmitting, submitSuccess, error } = contactStore;
+  
+  // Update form fields
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    contactStore.setFormData({ [name]: value });
+  };
+  
+  // Submit the form
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const success = await contactStore.submitContactForm();
+    
+    if (success) {
+      // Form submitted successfully
+      contactStore.resetForm();
+    }
+  };
+  
+  return (
+    <form onSubmit={handleSubmit}>
+      <div>
+        <label htmlFor="name">Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          value={formData.name}
+          onChange={handleInputChange}
+          required
+        />
+      </div>
+      
+      <div>
+        <label htmlFor="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          value={formData.email}
+          onChange={handleInputChange}
+          required
+        />
+      </div>
+      
+      <div>
+        <label htmlFor="message">Message</label>
+        <textarea
+          id="message"
+          name="message"
+          value={formData.message}
+          onChange={handleInputChange}
+          rows={5}
+          required
+        />
+      </div>
+      
+      {error && <div className="error">{error}</div>}
+      {submitSuccess && <div className="success">Message sent successfully!</div>}
+      
+      <button type="submit" disabled={isSubmitting}>
+        {isSubmitting ? 'Sending...' : 'Send Message'}
+      </button>
+    </form>
+  );
+}
+```
+
 ## React Hooks
 
 ### Pre-built Hooks for Common Operations
@@ -366,6 +604,8 @@ import {
   useBlogPostData,
   useBlogPostsData,
   useGitHubRepositoriesData,
+  useBookData,
+  useBooksData,
   useMediaUpload
 } from './hooks';
 
@@ -404,6 +644,86 @@ function AuthorsList() {
         <button onClick={() => refetch()}>Load More</button>
       )}
     </div>
+  );
+}
+
+// Books hook
+function BooksList() {
+  const { books, isLoading, pagination, refetch } = useBooksData({
+    pageSize: 12,
+    status: 'Published',
+    category: 'Fiction'
+  });
+  
+  return (
+    <div>
+      {isLoading ? (
+        <div>Loading books...</div>
+      ) : (
+        <div className="books-grid">
+          {books.map(book => (
+            <div key={book.slug} className="book-card">
+              <h3>{book.title}</h3>
+              <p>{book.description}</p>
+            </div>
+          ))}
+          {pagination.hasNextPage && (
+            <button onClick={() => refetch()}>Load More</button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Single book hook
+function BookDetail({ slug }: { slug: string }) {
+  const { book, isLoading, error, refetch } = useBookData(slug, true);
+  
+  if (isLoading) return <div>Loading...</div>;
+  if (error) return <div>Error: {error}</div>;
+  if (!book) return <div>Book not found</div>;
+  
+  // Access media if available
+  const featuredImage = book.featuredImageId && 'mediaItems' in book ? 
+    book.mediaItems.find(m => m.id === book.featuredImageId) : 
+    null;
+  
+  return (
+    <div className="book-detail">
+      {featuredImage && <img src={featuredImage.url} alt={book.title} />}
+      <h1>{book.title}</h1>
+      <div dangerouslySetInnerHTML={{ __html: book.content }} />
+    </div>
+  );
+}
+
+// Contact form hook
+function ContactFormWithHook() {
+  const { 
+    formData, 
+    setFormData, 
+    submitContactForm, 
+    isSubmitting,
+    submitSuccess, 
+    error, 
+    resetForm 
+  } = useContactForm();
+  
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (await submitContactForm()) {
+      // Success handling
+    }
+  };
+  
+  return (
+    <form onSubmit={handleSubmit}>
+      {/* Form fields */}
+      <button type="submit" disabled={isSubmitting}>
+        {isSubmitting ? 'Sending...' : 'Send'}
+      </button>
+    </form>
   );
 }
 
@@ -482,6 +802,191 @@ function BlogPostPage({ slug }: { slug: string }) {
         ))}
       </div>
     </article>
+  );
+}
+```
+
+### Book Detail Page
+
+```typescript
+function BookDetailPage({ slug }: { slug: string }) {
+  const { book, isLoading, error } = useBookData(slug, true);
+  const { book: bookWithMedia } = useBook(slug);
+  const authorStore = useAuthors();
+  
+  useEffect(() => {
+    if (book?.authorSlug) {
+      authorStore.fetchAuthor(book.authorSlug);
+    }
+  }, [book, authorStore]);
+  
+  if (isLoading) return <LoadingComponent />;
+  if (error) return <ErrorComponent error={error} />;
+  if (!book) return <NotFoundComponent />;
+  
+  // Get author details
+  const author = authorStore.getAuthor(book.authorSlug);
+  
+  // Get media items if available
+  const featuredImage = bookWithMedia && 'mediaItems' in bookWithMedia && bookWithMedia.featuredImageId
+    ? bookWithMedia.mediaItems.find(m => m.id === bookWithMedia.featuredImageId)
+    : null;
+    
+  const bookMedia = bookWithMedia && 'mediaItems' in bookWithMedia 
+    ? bookWithMedia.mediaItems 
+    : [];
+    
+  return (
+    <article className="book-detail">
+      <header>
+        {featuredImage && (
+          <img 
+            src={featuredImage.url} 
+            alt={book.title}
+            className="book-cover"
+            loading="lazy"
+          />
+        )}
+        <h1>{book.title}</h1>
+        {author && (
+          <div className="author-info">
+            <span>By {author.displayName}</span>
+            {author.profileImageCdnUrl && (
+              <img 
+                src={author.profileImageCdnUrl} 
+                alt={author.displayName}
+                className="author-thumbnail"
+              />
+            )}
+          </div>
+        )}
+        <div className="book-meta">
+          <span className="category">{book.category}</span>
+          <span className="publish-date">
+            {new Date(book.publishDate).toLocaleDateString()}
+          </span>
+        </div>
+      </header>
+      
+      <div className="book-description">{book.description}</div>
+      
+      <div className="book-content" dangerouslySetInnerHTML={{ __html: book.content }} />
+      
+      {bookMedia.length > 0 && (
+        <section className="book-gallery">
+          <h2>Gallery</h2>
+          <div className="media-grid">
+            {bookMedia.map(media => (
+              <div key={media.id} className="media-item">
+                {media.mediaType === 'image' ? (
+                  <img src={media.url} alt={media.description || book.title} />
+                ) : media.mediaType === 'video' ? (
+                  <video src={media.url} controls poster={media.thumbnailUrl} />
+                ) : null}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      
+      <div className="tags">
+        {book.tagsList.map(tag => (
+          <span key={tag} className="tag">{tag}</span>
+        ))}
+      </div>
+    </article>
+  );
+}
+```
+
+### Contact Form Integration
+
+```typescript
+function ContactPage() {
+  const contactStore = useContactStore();
+  const { formData, isSubmitting, submitSuccess, error } = contactStore;
+  
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    contactStore.setFormData({ [name]: value });
+  };
+  
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Submit the form
+    const result = await contactStore.submitContactForm();
+    
+    if (result) {
+      // Show success message or redirect
+      setTimeout(() => {
+        contactStore.resetForm();
+        contactStore.clearSubmissionStatus();
+      }, 5000); // Clear form after 5 seconds
+    }
+  };
+  
+  return (
+    <div className="contact-page">
+      <h1>Contact Us</h1>
+      
+      {submitSuccess ? (
+        <div className="success-message">
+          <h2>Thank You!</h2>
+          <p>Your message has been sent successfully. We'll get back to you soon.</p>
+        </div>
+      ) : (
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="name">Your Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+              minLength={2}
+            />
+          </div>
+          
+          <div className="form-group">
+            <label htmlFor="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          
+          <div className="form-group">
+            <label htmlFor="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows={5}
+              value={formData.message}
+              onChange={handleChange}
+              required
+              minLength={10}
+            />
+          </div>
+          
+          {error && <div className="error-message">{error}</div>}
+          
+          <button 
+            type="submit" 
+            className="submit-button"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? 'Sending...' : 'Send Message'}
+          </button>
+        </form>
+      )}
+    </div>
   );
 }
 ```
@@ -567,6 +1072,51 @@ function handleApiError(error: unknown) {
     showNotification(formatApiError(error));
   }
 }
+```
+
+## Combined API Store
+
+The Combined API Store integrates all individual API stores to provide unified access and health checks. It's especially useful for loading multiple data sources at once, checking the overall API health, and managing global state.
+
+```typescript
+import { useCombinedApiStore, useBooks, useContact } from './store';
+
+function AppInitializer() {
+  const { syncAllData, performHealthCheck, isGlobalLoading } = useCombinedApiStore();
+  
+  useEffect(() => {
+    // Load all essential data on app initialization
+    syncAllData();
+    
+    // Periodically check API health
+    const interval = setInterval(async () => {
+      const health = await performHealthCheck();
+      if (!health.overall) {
+        console.error('API health check failed:', health);
+      }
+    }, 60000);
+    
+    return () => clearInterval(interval);
+  }, []);
+  
+  return isGlobalLoading ? <LoadingScreen /> : null;
+}
+```
+
+### Custom Selector Hooks
+
+The API includes many pre-built selector hooks for easy data access:
+
+```typescript
+// Book hooks
+const book = useBook('my-amazing-book'); // Get a single book by slug
+const publishedBooks = usePublishedBooks(); // Get all published books
+const fictionBooks = useBooksByCategory('Fiction'); // Get books by category
+const fantasyBooks = useBooksByTag('fantasy'); // Get books by tag
+const authorBooks = useBooksByAuthor('author-slug'); // Get books by author
+
+// Contact form hook
+const { formData, submitContactForm, isSubmitting } = useContact();
 ```
 
 ## Caching Strategy
