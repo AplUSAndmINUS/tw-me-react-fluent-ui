@@ -8,6 +8,11 @@ import { ImageColorProvider } from './theme/contexts/ImageColorContext';
 
 import './styles/_app.scss';
 
+// Debug API configuration in development
+if (process.env.NODE_ENV === 'development') {
+  import('./utils/debugApiConfig');
+}
+
 const App: React.FC = () => {
   // console.log('[App] RENDER');
   // React.useEffect(() => {

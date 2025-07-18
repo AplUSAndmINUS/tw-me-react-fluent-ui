@@ -30,12 +30,28 @@ export const CONTENT_API_FLAGS = {
 // Check if API is available and configured
 export const isApiAvailable = (): boolean => {
   try {
-    return !!(
-      process.env.NEXT_PUBLIC_API_BASE_URL &&
-      process.env.NEXT_PUBLIC_API_KEY &&
-      process.env.NEXT_PUBLIC_CDN_BASE_URL
-    );
-  } catch {
+    const hasApiUrl = !!process.env.NEXT_PUBLIC_API_BASE_URL;
+    const hasApiKey = !!process.env.NEXT_PUBLIC_API_KEY;
+    const hasCdnUrl = !!process.env.NEXT_PUBLIC_CDN_BASE_URL;
+
+    const isAvailable = hasApiUrl && hasApiKey && hasCdnUrl;
+
+    // Debug logging in development
+    if (process.env.NODE_ENV === 'development') {
+      console.log('🔍 API Availability Check:', {
+        hasApiUrl,
+        hasApiKey,
+        hasCdnUrl,
+        isAvailable,
+        apiUrl: process.env.NEXT_PUBLIC_API_BASE_URL || 'NOT SET',
+        cdnUrl: process.env.NEXT_PUBLIC_CDN_BASE_URL || 'NOT SET',
+        apiKey: process.env.NEXT_PUBLIC_API_KEY ? 'SET (hidden)' : 'NOT SET',
+      });
+    }
+
+    return isAvailable;
+  } catch (error) {
+    console.error('Error checking API availability:', error);
     return false;
   }
 };
@@ -234,16 +250,33 @@ export const useContentData = (contentType: string) => {
   const portfolioStore = usePortfolioPiecesStore();
 
   // Check if we should use real API for this content type
-  const shouldUseApi =
-    CONTENT_API_FLAGS[contentType as keyof typeof CONTENT_API_FLAGS] &&
-    isApiAvailable();
+  const isContentTypeEnabled =
+    CONTENT_API_FLAGS[contentType as keyof typeof CONTENT_API_FLAGS];
+  const isApiConfigured = isApiAvailable();
+  const shouldUseApi = isContentTypeEnabled && isApiConfigured;
+
+  // Debug logging
+  React.useEffect(() => {
+    if (process.env.NODE_ENV === 'development') {
+      console.log(`🔍 Content Data Manager - ${contentType}:`, {
+        isContentTypeEnabled,
+        isApiConfigured,
+        shouldUseApi,
+        contentType,
+      });
+    }
+  }, [contentType, isContentTypeEnabled, isApiConfigured, shouldUseApi]);
 
   const loadContent = React.useCallback(
     async (params?: any) => {
       if (!shouldUseApi) {
+        console.log(
+          `📋 Using mock data for ${contentType} (API not available or not enabled)`
+        );
         return generateMockContent(contentType);
       }
 
+      console.log(`🌐 Loading real API data for ${contentType}`);
       try {
         switch (contentType) {
           case 'blog':
