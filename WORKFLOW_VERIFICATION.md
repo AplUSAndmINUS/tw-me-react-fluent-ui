@@ -50,12 +50,14 @@ The workflow will set these environment variables during build:
 - `NEXT_PUBLIC_API_KEY=[RETRIEVED_FROM_KEY_VAULT]`
 
 **Staging (staging branch):**
+
 - `NEXT_PUBLIC_ENVIRONMENT=staging`
 - `NEXT_PUBLIC_API_BASE_URL=https://mock-tst-api.terencewaters.com`
 - `NEXT_PUBLIC_CDN_BASE_URL=https://twmedia-cdn.azureedge.net`
 - `NEXT_PUBLIC_API_KEY=[RETRIEVED_FROM_KEY_VAULT]`
 
 **Production (master branch):**
+
 - `NEXT_PUBLIC_ENVIRONMENT=production`
 - `NEXT_PUBLIC_API_BASE_URL=https://api.terencewaters.com`
 - `NEXT_PUBLIC_CDN_BASE_URL=https://twmedia-cdn.azureedge.net`
