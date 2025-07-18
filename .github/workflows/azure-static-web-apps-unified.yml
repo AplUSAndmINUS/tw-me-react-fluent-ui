@@ -87,11 +87,11 @@ jobs:
           output_location: 'build'
         env:
           # Environment variables for the build
-          NEXT_PUBLIC_ENVIRONMENT: ${{ steps.env.outputs.environment }}
-          NEXT_PUBLIC_BRANCH: ${{ github.ref_name }}
-          NEXT_PUBLIC_API_BASE_URL: ${{ steps.env.outputs.api_base_url }}
-          NEXT_PUBLIC_CDN_BASE_URL: https://twmedia-cdn.azureedge.net
-          NEXT_PUBLIC_API_KEY: ${{ steps.get-api-key.outputs.api_key }}
+          REACT_APP_ENVIRONMENT: ${{ steps.env.outputs.environment }}
+          REACT_APP_BRANCH: ${{ github.ref_name }}
+          REACT_APP_API_BASE_URL: ${{ steps.env.outputs.api_base_url }}
+          REACT_APP_CDN_BASE_URL: https://twmedia-cdn.azureedge.net
+          REACT_APP_API_KEY: ${{ steps.get-api-key.outputs.api_key }}
 
       # Log deployment info
       - name: Log Deployment Info

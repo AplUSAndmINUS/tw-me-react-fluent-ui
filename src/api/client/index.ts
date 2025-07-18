@@ -41,11 +41,11 @@ export class ApiClient extends BaseApiClient {
    */
   static fromEnvironment(): ApiClient {
     const config: EnvironmentConfig = {
-      apiBaseUrl: process.env.NEXT_PUBLIC_API_BASE_URL || '',
-      cdnBaseUrl: process.env.NEXT_PUBLIC_CDN_BASE_URL || '',
-      apiKey: process.env.NEXT_PUBLIC_API_KEY || '',
+      apiBaseUrl: process.env.REACT_APP_API_BASE_URL || '',
+      cdnBaseUrl: process.env.REACT_APP_CDN_BASE_URL || '',
+      apiKey: process.env.REACT_APP_API_KEY || '',
       environment:
-        (process.env.NEXT_PUBLIC_ENVIRONMENT as
+        (process.env.REACT_APP_ENVIRONMENT as
           | 'development'
           | 'staging'
           | 'production') || 'development',
@@ -53,18 +53,18 @@ export class ApiClient extends BaseApiClient {
 
     if (!config.apiBaseUrl) {
       throw new Error(
-        'NEXT_PUBLIC_API_BASE_URL environment variable is required'
+        'REACT_APP_API_BASE_URL environment variable is required'
       );
     }
 
     if (!config.cdnBaseUrl) {
       throw new Error(
-        'NEXT_PUBLIC_CDN_BASE_URL environment variable is required'
+        'REACT_APP_CDN_BASE_URL environment variable is required'
       );
     }
 
     if (!config.apiKey) {
-      throw new Error('NEXT_PUBLIC_API_KEY environment variable is required');
+      throw new Error('REACT_APP_API_KEY environment variable is required');
     }
 
     const clientConfig: ApiClientConfig = {

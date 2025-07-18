@@ -10,7 +10,7 @@ import { ApiClientConfig, EnvironmentConfig } from './types';
  */
 function determineEnvironment(): 'development' | 'staging' | 'production' {
   // Check explicit environment variable first
-  const explicitEnv = process.env.NEXT_PUBLIC_ENVIRONMENT as
+  const explicitEnv = process.env.REACT_APP_ENVIRONMENT as
     | 'development'
     | 'staging'
     | 'production';
@@ -23,7 +23,7 @@ function determineEnvironment(): 'development' | 'staging' | 'production' {
 
   // Detect from branch name or build context
   const branch =
-    process.env.NEXT_PUBLIC_BRANCH ||
+    process.env.REACT_APP_BRANCH ||
     process.env.GITHUB_HEAD_REF ||
     process.env.GITHUB_REF_NAME ||
     process.env.VERCEL_GIT_COMMIT_REF ||
@@ -64,9 +64,9 @@ export function createApiConfig(): ApiClientConfig {
   const environment = determineEnvironment();
 
   const config: EnvironmentConfig = {
-    apiBaseUrl: process.env.NEXT_PUBLIC_API_BASE_URL || '',
-    cdnBaseUrl: process.env.NEXT_PUBLIC_CDN_BASE_URL || '',
-    apiKey: process.env.NEXT_PUBLIC_API_KEY || '',
+    apiBaseUrl: process.env.REACT_APP_API_BASE_URL || '',
+    cdnBaseUrl: process.env.REACT_APP_CDN_BASE_URL || '',
+    apiKey: process.env.REACT_APP_API_KEY || '',
     environment,
   };
 
@@ -158,9 +158,9 @@ export function validateApiConfig(config: Partial<ApiClientConfig>): string[] {
  */
 function validateEnvironmentConfig(config: EnvironmentConfig): void {
   const requiredVars = [
-    { key: 'apiBaseUrl', env: 'NEXT_PUBLIC_API_BASE_URL' },
-    { key: 'cdnBaseUrl', env: 'NEXT_PUBLIC_CDN_BASE_URL' },
-    { key: 'apiKey', env: 'NEXT_PUBLIC_API_KEY' },
+    { key: 'apiBaseUrl', env: 'REACT_APP_API_BASE_URL' },
+    { key: 'cdnBaseUrl', env: 'REACT_APP_CDN_BASE_URL' },
+    { key: 'apiKey', env: 'REACT_APP_API_KEY' },
   ];
 
   const missingVars = requiredVars.filter(

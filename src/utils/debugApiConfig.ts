@@ -12,24 +12,24 @@ export const debugApiConfig = () => {
   // Check environment variables
   console.log('Environment Variables:');
   console.log(
-    '  NEXT_PUBLIC_API_BASE_URL:',
-    process.env.NEXT_PUBLIC_API_BASE_URL || 'NOT SET'
+    '  REACT_APP_API_BASE_URL:',
+    process.env.REACT_APP_API_BASE_URL || 'NOT SET'
   );
   console.log(
-    '  NEXT_PUBLIC_CDN_BASE_URL:',
-    process.env.NEXT_PUBLIC_CDN_BASE_URL || 'NOT SET'
+    '  REACT_APP_CDN_BASE_URL:',
+    process.env.REACT_APP_CDN_BASE_URL || 'NOT SET'
   );
   console.log(
-    '  NEXT_PUBLIC_API_KEY:',
-    process.env.NEXT_PUBLIC_API_KEY ? 'SET (hidden)' : 'NOT SET'
+    '  REACT_APP_API_KEY:',
+    process.env.REACT_APP_API_KEY ? 'SET (hidden)' : 'NOT SET'
   );
   console.log(
-    '  NEXT_PUBLIC_ENVIRONMENT:',
-    process.env.NEXT_PUBLIC_ENVIRONMENT || 'NOT SET'
+    '  REACT_APP_ENVIRONMENT:',
+    process.env.REACT_APP_ENVIRONMENT || 'NOT SET'
   );
   console.log(
-    '  NEXT_PUBLIC_BRANCH:',
-    process.env.NEXT_PUBLIC_BRANCH || 'NOT SET'
+    '  REACT_APP_BRANCH:',
+    process.env.REACT_APP_BRANCH || 'NOT SET'
   );
 
   // Check API availability
