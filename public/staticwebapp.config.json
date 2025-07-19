@@ -2,18 +2,56 @@
   "navigationFallback": {
     "rewrite": "/index.html",
     "exclude": [
-      "/images/*.{png,jpg,gif,webp}",
+      "/images/*.{png,jpg,jpeg,gif,webp,svg}",
       "/css/*",
       "/js/*",
       "/static/*",
+      "/assets/*",
       "*.json",
-      "*.ico"
+      "*.ico",
+      "*.txt",
+      "*.xml",
+      "/manifest.json",
+      "/robots.txt",
+      "/sitemap.xml"
     ]
   },
   "routes": [
     {
       "route": "/api/*",
-      "allowedRoles": ["anonymous"]
+      "allowedRoles": ["anonymous"],
+      "headers": {
+        "cache-control": "no-cache"
+      }
+    },
+    {
+      "route": "/static/*",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
+      "route": "*.{png,jpg,jpeg,gif,webp,svg,ico}",
+      "headers": {
+        "cache-control": "public, max-age=31536000"
+      }
+    },
+    {
+      "route": "*.{css,js}",
+      "headers": {
+        "cache-control": "public, max-age=31536000"
+      }
+    },
+    {
+      "route": "*",
+      "allowedRoles": ["anonymous"],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "X-XSS-Protection": "1; mode=block",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:;"
+      }
     }
   ],
   "responseOverrides": {
@@ -21,5 +59,14 @@
       "rewrite": "/index.html",
       "statusCode": 200
     }
+  },
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY"
+  },
+  "mimeTypes": {
+    ".json": "application/json",
+    ".webp": "image/webp",
+    ".woff2": "font/woff2"
   }
 }

@@ -18,8 +18,8 @@ import { faker } from '@faker-js/faker';
 
 // Feature flags for API integration
 export const CONTENT_API_FLAGS = {
-  blog: true, // Enable real blog API
-  books: true, // Enable real books API
+  blog: true, // Enable real blog API - we have credentials now!
+  books: false, // Still use mock data
   portfolio: false, // Still use mock data
   github: false, // Still use mock data
   videos: false, // Still use mock data
@@ -30,11 +30,36 @@ export const CONTENT_API_FLAGS = {
 // Check if API is available and configured
 export const isApiAvailable = (): boolean => {
   try {
-    const hasApiUrl = !!process.env.REACT_APP_API_BASE_URL;
-    const hasApiKey = !!process.env.REACT_APP_API_KEY;
-    const hasCdnUrl = !!process.env.REACT_APP_CDN_BASE_URL;
+    const apiUrl = process.env.REACT_APP_API_BASE_URL;
+    const apiKey = process.env.REACT_APP_API_KEY;
+    const cdnUrl = process.env.REACT_APP_CDN_BASE_URL;
 
-    const isAvailable = hasApiUrl && hasApiKey && hasCdnUrl;
+    const hasApiUrl = !!apiUrl;
+    const hasApiKey = !!apiKey;
+    const hasCdnUrl = !!cdnUrl;
+
+    // For development, we need to check if the API URLs and keys are real
+    // Note: mock-dev-api and mock-tst-api are actually REAL API endpoints (just with "mock" in the name)
+    const isRealApiUrl =
+      hasApiUrl &&
+      (apiUrl.includes('terencewaters.com') ||
+        apiUrl.includes('dev-api') ||
+        apiUrl.includes('tst-api') ||
+        apiUrl.includes('api.')) &&
+      !apiUrl.includes('localhost') &&
+      !apiUrl.includes('placeholder');
+
+    const isRealApiKey =
+      hasApiKey &&
+      apiKey !== 'mock-api-key-for-development' &&
+      apiKey !== 'test-api-key-12345' &&
+      apiKey !== 'your-api-key-here' &&
+      !apiKey.includes('placeholder') &&
+      !apiKey.includes('your-') &&
+      apiKey.length > 20; // Real API keys are typically longer
+
+    const isAvailable =
+      hasApiUrl && hasApiKey && hasCdnUrl && isRealApiUrl && isRealApiKey;
 
     // Debug logging in development
     if (process.env.NODE_ENV === 'development') {
@@ -42,10 +67,13 @@ export const isApiAvailable = (): boolean => {
         hasApiUrl,
         hasApiKey,
         hasCdnUrl,
+        isRealApiUrl,
+        isRealApiKey,
         isAvailable,
-        apiUrl: process.env.REACT_APP_API_BASE_URL || 'NOT SET',
-        cdnUrl: process.env.REACT_APP_CDN_BASE_URL || 'NOT SET',
-        apiKey: process.env.REACT_APP_API_KEY ? 'SET (hidden)' : 'NOT SET',
+        apiUrl: apiUrl || 'NOT SET',
+        cdnUrl: cdnUrl || 'NOT SET',
+        apiKey: apiKey ? `SET (${apiKey.substring(0, 10)}...)` : 'NOT SET',
+        note: 'mock-dev-api and mock-tst-api are REAL endpoints (just with "mock" in the name)',
       });
     }
 
@@ -249,27 +277,34 @@ export const useContentData = (contentType: string) => {
   const booksStore = useBooksStore();
   const portfolioStore = usePortfolioPiecesStore();
 
-  // Check if we should use real API for this content type
-  const isContentTypeEnabled =
-    CONTENT_API_FLAGS[contentType as keyof typeof CONTENT_API_FLAGS];
-  const isApiConfigured = isApiAvailable();
-  const shouldUseApi = isContentTypeEnabled && isApiConfigured;
+  // Memoize the configuration to prevent unnecessary re-renders
+  const config = React.useMemo(() => {
+    const isContentTypeEnabled =
+      CONTENT_API_FLAGS[contentType as keyof typeof CONTENT_API_FLAGS];
+    const isApiConfigured = isApiAvailable();
+    const shouldUseApi = isContentTypeEnabled && isApiConfigured;
 
-  // Debug logging
+    return { isContentTypeEnabled, isApiConfigured, shouldUseApi };
+  }, [contentType]);
+
+  // Debug logging - only log when values actually change
   React.useEffect(() => {
     if (process.env.NODE_ENV === 'development') {
+      const statusMessage = config.shouldUseApi
+        ? '🌐 Using real API data'
+        : '📋 Using mock data (API not configured or disabled)';
+
       console.log(`🔍 Content Data Manager - ${contentType}:`, {
-        isContentTypeEnabled,
-        isApiConfigured,
-        shouldUseApi,
+        ...config,
         contentType,
+        status: statusMessage,
       });
     }
-  }, [contentType, isContentTypeEnabled, isApiConfigured, shouldUseApi]);
+  }, [contentType, config]);
 
   const loadContent = React.useCallback(
     async (params?: any) => {
-      if (!shouldUseApi) {
+      if (!config.shouldUseApi) {
         console.log(
           `📋 Using mock data for ${contentType} (API not available or not enabled)`
         );
@@ -280,16 +315,18 @@ export const useContentData = (contentType: string) => {
       try {
         switch (contentType) {
           case 'blog':
-            await blogPostsStore.fetchBlogPosts({
+            const blogParams = {
               status: 'Published',
               page: 1,
               pageSize: 12,
               includeMedia: true,
               ...params,
-            });
-            return blogPostsStore
-              .getPublishedBlogPosts()
-              .map(convertBlogPostToContentItem);
+            };
+            console.log('🔄 Fetching blog posts with params:', blogParams);
+            await blogPostsStore.fetchBlogPosts(blogParams);
+            const blogPosts = blogPostsStore.getPublishedBlogPosts();
+            console.log('✅ Blog posts fetched:', blogPosts.length, 'posts');
+            return blogPosts.map(convertBlogPostToContentItem);
 
           case 'books':
             await booksStore.fetchBooks({
@@ -318,18 +355,24 @@ export const useContentData = (contentType: string) => {
         }
       } catch (error) {
         console.warn(
-          `Failed to load ${contentType} from API, falling back to mock data:`,
+          `⚠️ Failed to load ${contentType} from API, falling back to mock data:`,
           error
         );
         return generateMockContent(contentType);
       }
     },
-    [contentType, shouldUseApi, blogPostsStore, booksStore, portfolioStore]
+    [
+      contentType,
+      config.shouldUseApi,
+      blogPostsStore,
+      booksStore,
+      portfolioStore,
+    ]
   );
 
   const loadSingleContent = React.useCallback(
     async (id: string) => {
-      if (!shouldUseApi) {
+      if (!config.shouldUseApi) {
         const mockData = generateMockContent(contentType);
         return mockData.find((item) => item.id === id) || null;
       }
@@ -337,8 +380,13 @@ export const useContentData = (contentType: string) => {
       try {
         switch (contentType) {
           case 'blog':
+            console.log(`🔄 Fetching single blog post: ${id}`);
             await blogPostsStore.fetchBlogPost(id, true);
             const blogPost = blogPostsStore.getBlogPost(id);
+            console.log(
+              '✅ Blog post fetched:',
+              blogPost ? 'found' : 'not found'
+            );
             return blogPost ? convertBlogPostToContentItem(blogPost) : null;
 
           case 'books':
@@ -359,18 +407,24 @@ export const useContentData = (contentType: string) => {
         }
       } catch (error) {
         console.warn(
-          `Failed to load ${contentType} item ${id} from API, falling back to mock data:`,
+          `⚠️ Failed to load ${contentType} item ${id} from API, falling back to mock data:`,
           error
         );
         const mockData = generateMockContent(contentType);
         return mockData.find((item) => item.id === id) || null;
       }
     },
-    [contentType, shouldUseApi, blogPostsStore, booksStore, portfolioStore]
+    [
+      contentType,
+      config.shouldUseApi,
+      blogPostsStore,
+      booksStore,
+      portfolioStore,
+    ]
   );
 
   const getLoadingState = React.useCallback(() => {
-    if (!shouldUseApi) return false;
+    if (!config.shouldUseApi) return false;
 
     switch (contentType) {
       case 'blog':
@@ -382,10 +436,16 @@ export const useContentData = (contentType: string) => {
       default:
         return false;
     }
-  }, [contentType, shouldUseApi, blogPostsStore, booksStore, portfolioStore]);
+  }, [
+    contentType,
+    config.shouldUseApi,
+    blogPostsStore,
+    booksStore,
+    portfolioStore,
+  ]);
 
   const getErrorState = React.useCallback(() => {
-    if (!shouldUseApi) return null;
+    if (!config.shouldUseApi) return null;
 
     switch (contentType) {
       case 'blog':
@@ -397,14 +457,20 @@ export const useContentData = (contentType: string) => {
       default:
         return null;
     }
-  }, [contentType, shouldUseApi, blogPostsStore, booksStore, portfolioStore]);
+  }, [
+    contentType,
+    config.shouldUseApi,
+    blogPostsStore,
+    booksStore,
+    portfolioStore,
+  ]);
 
   return {
     loadContent,
     loadSingleContent,
     isLoading: getLoadingState(),
     error: getErrorState(),
-    isUsingApi: shouldUseApi,
+    isUsingApi: config.shouldUseApi,
   };
 };
 

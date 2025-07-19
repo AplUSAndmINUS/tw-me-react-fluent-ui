@@ -30,21 +30,33 @@ export const debugApiConfig = () => {
   console.log('  REACT_APP_BRANCH:', process.env.REACT_APP_BRANCH || 'NOT SET');
 
   // Check API availability
+  const apiAvailable = isApiAvailable();
   console.log('\nAPI Availability Check:');
-  console.log('  isApiAvailable():', isApiAvailable());
+  console.log('  isApiAvailable():', apiAvailable);
 
-  // Check API configuration
-  try {
-    const config = createApiConfig();
-    console.log('\nAPI Configuration:');
-    console.log('  baseUrl:', config.baseUrl);
-    console.log('  cdnBaseUrl:', config.cdnBaseUrl);
-    console.log('  apiKey:', config.apiKey ? 'SET (hidden)' : 'NOT SET');
-    console.log('  environment:', config.environment);
-    console.log('  timeout:', config.timeout);
-    console.log('  enableLogging:', config.enableLogging);
-  } catch (error) {
-    console.error('  Error creating API config:', error);
+  // Check API configuration only if we're likely to use it
+  if (apiAvailable) {
+    console.log('\n✅ Real API Configuration:');
+    try {
+      const config = createApiConfig();
+      console.log('  baseUrl:', config.baseUrl);
+      console.log('  cdnBaseUrl:', config.cdnBaseUrl);
+      console.log('  apiKey:', config.apiKey ? 'SET (hidden)' : 'NOT SET');
+      console.log('  environment:', config.environment);
+      console.log('  timeout:', config.timeout);
+      console.log('  enableLogging:', config.enableLogging);
+    } catch (error) {
+      console.error('  Error creating API config:', error);
+    }
+  } else {
+    console.log('\n📋 Mock Data Mode Detected');
+    console.log('  Real API not configured or credentials invalid');
+    console.log(
+      '  Note: mock-dev-api.terencewaters.com and mock-tst-api.terencewaters.com are REAL endpoints'
+    );
+    console.log(
+      '  Check environment variables: REACT_APP_API_BASE_URL, REACT_APP_API_KEY, REACT_APP_CDN_BASE_URL'
+    );
   }
 
   console.groupEnd();

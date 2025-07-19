@@ -133,3 +133,4 @@ build
 *.module.scss.d.ts
 .env
 .env.local
+env.local

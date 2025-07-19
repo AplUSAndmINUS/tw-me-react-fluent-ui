@@ -11,6 +11,7 @@ import './styles/_app.scss';
 // Debug API configuration in development
 if (process.env.NODE_ENV === 'development') {
   import('./utils/debugApiConfig');
+  import('./utils/envTest'); // Test environment variables loading
 }
 
 const App: React.FC = () => {

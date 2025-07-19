@@ -19,9 +19,9 @@ import {
   useIsTablet,
 } from '../../theme/hooks/useMediaQuery';
 import {
-  useContentData,
   generateMockContent,
 } from '../../utils/contentDataManager';
+import { useBlogPostsStore } from '../../store/store-specs/blogPostsStore';
 
 // Generic content item interface (keep existing)
 export interface ContentItem {
@@ -81,6 +81,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   const [displayPosts, setDisplayPosts] = React.useState<ContentItem[]>([]);
   const [post, setPost] = React.useState<ContentItem | null>(null);
   const [dataLoaded, setDataLoaded] = React.useState(false);
+  const loadingRef = React.useRef(false); // Track if we're already loading
 
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
@@ -89,55 +90,106 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   const isLargeScreen = useIsLargeDesktop();
   const isSquare = useDeviceOrientation() === 'square';
 
-  // Get content data manager
-  const { loadContent, loadSingleContent, isLoading, error, isUsingApi } =
-    useContentData(contentType);
+  // Use direct store access instead of the problematic useContentData hook to prevent infinite loops
+  const blogPostsStore = useBlogPostsStore();
+  const [hasInitialized, setHasInitialized] = React.useState(false);
+
+  // Add a static flag to prevent multiple simultaneous API calls
+  const isLoadingGlobalRef = React.useRef(false);
 
   // Load content data
   React.useEffect(() => {
+    // Multiple protection layers to prevent infinite loops
+    if (hasInitialized || loadingRef.current || isLoadingGlobalRef.current)
+      return;
+
     const loadData = async () => {
+      // Set all loading flags
+      loadingRef.current = true;
+      isLoadingGlobalRef.current = true;
+      setDataLoaded(false);
+      console.log(`🔄 Loading ${contentType} content...`);
+
       try {
-        const content = await loadContent();
-        setDisplayPosts(content);
-        setDataLoaded(true);
+        if (contentType === 'blog') {
+          console.log(`🌐 Loading real API data for ${contentType}`);
+          const blogParams = {
+            status: 'Published' as const,
+            page: 1,
+            pageSize: 12,
+            includeMedia: true,
+          };
+          console.log('🔄 Fetching blog posts with params:', blogParams);
+          await blogPostsStore.fetchBlogPosts(blogParams);
+          const blogPosts = blogPostsStore.getPublishedBlogPosts();
+          console.log('✅ Blog posts fetched:', blogPosts.length, 'posts');
+
+          // Convert to ContentItem format
+          const contentItems = blogPosts.map((post) => ({
+            id: post.slug,
+            title: post.title,
+            description: post.description,
+            imageUrl: undefined, // Will add media support later
+            imageAlt: `${post.title} featured image`,
+            date: new Date(post.publishDate),
+            author: post.authorSlug,
+            category: post.category,
+            content: post.content,
+          }));
+
+          setDisplayPosts(contentItems);
+          setDataLoaded(true);
+          setHasInitialized(true);
+        } else {
+          // For other content types, use mock data for now
+          const mockContent = generateMockContent(contentType);
+          console.log(
+            `📋 Using ${mockContent.length} mock ${contentType} items`
+          );
+          setDisplayPosts(mockContent);
+          setDataLoaded(true);
+          setHasInitialized(true);
+        }
       } catch (err) {
-        console.error('Error loading content:', err);
+        console.error('❌ Error loading content:', err);
         // Fallback to mock data
         const mockContent = generateMockContent(contentType);
+        console.log(`📋 Using ${mockContent.length} mock ${contentType} items`);
         setDisplayPosts(mockContent);
         setDataLoaded(true);
+        setHasInitialized(true);
+      } finally {
+        // Clear all loading flags
+        loadingRef.current = false;
+        isLoadingGlobalRef.current = false;
       }
     };
 
     loadData();
-  }, [contentType, loadContent]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [contentType]); // ONLY depend on contentType to prevent infinite loops
+
+  // Reset state when content type changes
+  React.useEffect(() => {
+    setDataLoaded(false);
+    setDisplayPosts([]);
+    setPost(null);
+    setHasInitialized(false); // Reset initialization state
+    loadingRef.current = false;
+    isLoadingGlobalRef.current = false; // Reset global loading flag
+  }, [contentType]);
 
   // Handle detail view logic
   React.useEffect(() => {
     if (id && displayPosts.length > 0) {
-      const loadDetailData = async () => {
-        try {
-          const detailPost = await loadSingleContent(id);
-          if (detailPost) {
-            setPost(detailPost);
-            selectPost(detailPost);
-          } else {
-            navigate(`/${contentType}`);
-          }
-        } catch (err) {
-          console.error('Error loading detail content:', err);
-          // Fallback to finding in existing posts
-          const foundPost = displayPosts.find((p) => p.id === id);
-          if (foundPost) {
-            setPost(foundPost);
-            selectPost(foundPost);
-          } else {
-            navigate(`/${contentType}`);
-          }
-        }
-      };
-
-      loadDetailData();
+      // Simplified: just find the post in existing data
+      const foundPost = displayPosts.find((p) => p.id === id);
+      if (foundPost) {
+        setPost(foundPost);
+        selectPost(foundPost);
+      } else {
+        navigate(`/${contentType}`);
+      }
     } else if (viewState === 'detail') {
       goBackToList();
       setPost(null);
@@ -145,7 +197,6 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   }, [
     id,
     displayPosts,
-    loadSingleContent,
     selectPost,
     navigate,
     contentType,
@@ -153,21 +204,13 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     goBackToList,
   ]);
 
-  // Show loading state
-  if (isLoading || !dataLoaded) {
+  // Show loading state (simplified)
+  if (!dataLoaded && !hasInitialized) {
     return <ProgressBar label='Loading content...' description='Loading...' />;
   }
 
-  // Show error state
-  if (error) {
-    return (
-      <div style={{ textAlign: 'center', padding: '2rem' }}>
-        <h2>Error Loading Content</h2>
-        <p>{error}</p>
-        <p>Using {isUsingApi ? 'API data' : 'mock data'}</p>
-      </div>
-    );
-  }
+  // For now, removing error state handling until we implement proper error management
+  // We'll just continue with any data we have
 
   // Special handling for my-content: render ContentSquares instead of cards
   if (contentType === 'my-content') {
@@ -288,20 +331,6 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   return (
     <>
       <FilterToolbar />
-      {isUsingApi && (
-        <div
-          style={{
-            padding: '0.5rem',
-            backgroundColor: '#e8f5e8',
-            borderRadius: '4px',
-            marginBottom: '1rem',
-            textAlign: 'center',
-            fontSize: '0.9rem',
-          }}
-        >
-          ✓ Loading data from API
-        </div>
-      )}
       <LayoutGrid columns={columns} gap='1rem' style={{ marginBottom: '20px' }}>
         {displayPosts.map(renderCard)}
       </LayoutGrid>
