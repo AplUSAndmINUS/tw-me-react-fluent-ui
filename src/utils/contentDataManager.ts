@@ -112,7 +112,7 @@ export const convertBlogPostToContentItem = (
     tags: blogPost.tagsList,
     slug: blogPost.slug,
     lastModified: new Date(blogPost.lastModified),
-    isPublished: blogPost.status === 'Published',
+    isPublished: blogPost.isPublished || blogPost.status === 'Published',
   };
 };
 

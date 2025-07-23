@@ -1,5 +1,6 @@
 import React from 'react';
 import { useParams, useNavigate, Outlet } from 'react-router-dom';
+
 import ProgressBar from '../../theme/components/progress-bar/progress-bar';
 import PageWrapper from '../page-wrapper/page-wrapper';
 import { FilterToolbar } from '../../theme/components/filter-toolbar/filter-toolbar';

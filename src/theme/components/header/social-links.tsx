@@ -3,7 +3,7 @@ import React from 'react';
 import { useAppTheme } from '../../hooks/useAppTheme';
 import { useMultiHoverState } from '../../hooks/useHoverState';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
-import { getSocialIcons } from '../../../services/constants/social-icons';
+import { getSocialIcons } from './constants/social-icons';
 
 interface SocialLinksProps {
   isAuthorTagline?: boolean;

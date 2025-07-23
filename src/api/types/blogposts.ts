@@ -40,6 +40,7 @@ export interface BlogPostDTO {
   publishDate: string;  // ISO string
   lastModified: string; // ISO string
   tagsList: string[];
+  isPublished: string; // Indicates if the post is published
 }
 
 /**
