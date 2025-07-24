@@ -19,7 +19,12 @@ import {
   useIsMobile,
   useIsTablet,
 } from '../../theme/hooks/useMediaQuery';
-import { useContentData, generateMockContent } from '../../utils/contentDataManager';
+import {
+  useContentData,
+  generateMockContent,
+} from '../../utils/contentDataManager';
+import { FadeUp } from '../../theme/components/animations/fade-animations';
+import { useAppTheme } from '../../theme/hooks/useAppTheme';
 
 // Generic content item interface (keep existing)
 export interface ContentItem {
@@ -75,7 +80,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     selectedPost,
     selectPost,
   } = useContentFilterStore();
-  
+
   const [displayPosts, setDisplayPosts] = React.useState<ContentItem[]>([]);
   const [post, setPost] = React.useState<ContentItem | null>(null);
   const [dataLoaded, setDataLoaded] = React.useState(false);
@@ -86,9 +91,11 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   const isTabletPortrait = useDeviceOrientation() === 'tablet-portrait';
   const isLargeScreen = useIsLargeDesktop();
   const isSquare = useDeviceOrientation() === 'square';
+  const { theme } = useAppTheme();
 
   // Get content data manager
-  const { loadContent, loadSingleContent, isLoading, error, isUsingApi } = useContentData(contentType);
+  const { loadContent, loadSingleContent, isLoading, error, isUsingApi } =
+    useContentData(contentType);
 
   // Load content data
   React.useEffect(() => {
@@ -105,7 +112,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
         setDataLoaded(true);
       }
     };
-    
+
     loadData();
   }, [contentType, loadContent]);
 
@@ -133,7 +140,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
           }
         }
       };
-      
+
       loadDetailData();
     } else if (viewState === 'detail') {
       goBackToList();
@@ -286,20 +293,26 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     <>
       <FilterToolbar />
       {isUsingApi && (
-        <div style={{ 
-          padding: '0.5rem', 
-          backgroundColor: '#e8f5e8', 
-          borderRadius: '4px', 
-          marginBottom: '1rem',
-          textAlign: 'center',
-          fontSize: '0.9rem'
-        }}>
-          ✓ Loading data from API
-        </div>
+        <FadeUp key={'loading-indicator'}>
+          <div
+            style={{
+              padding: '0.5rem',
+              backgroundColor: theme.palette.themeLighter,
+              borderRadius: '4px',
+              marginBottom: '1rem',
+              textAlign: 'center',
+              fontSize: '0.9rem',
+            }}
+          >
+            ✓ Loading data from API
+          </div>
+        </FadeUp>
       )}
-      <LayoutGrid columns={columns} gap='1rem' style={{ marginBottom: '20px' }}>
-        {displayPosts.map(renderCard)}
-      </LayoutGrid>
+      <FadeUp key={viewType}>
+        <LayoutGrid columns={columns} gap='1rem' margin='0 0 1.25rem 0'>
+          {displayPosts.map(renderCard)}
+        </LayoutGrid>
+      </FadeUp>
       <Outlet />
     </>
   );

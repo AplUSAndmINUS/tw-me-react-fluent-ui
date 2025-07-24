@@ -56,7 +56,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   // Don't show title when on detail view (when there's an ID in the URL) or when explicitly disabled
   const showTitle = showTitleProp !== undefined ? showTitleProp : !id;
 
-  // Initial landscape detection for the current image
+  // Landscape detection for the current image and device orientation
   React.useEffect(() => {
     if (currentImage) {
       const img = new Image();
@@ -66,7 +66,7 @@ export const ImageCard: React.FC<ImageCardProps> = ({
       };
       img.src = currentImage;
     }
-  }, [currentImage]);
+  }, [currentImage, deviceOrientation]);
 
   // Handle image changes with transition effect
   React.useEffect(() => {
