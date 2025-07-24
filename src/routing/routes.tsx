@@ -102,6 +102,7 @@ const routes: RouteObject[] = [
           },
         ],
       },
+      // blog-api route removed - using the consolidated unified-content-page.tsx instead
       {
         path: 'contact-me',
         element: <ContactPage />,

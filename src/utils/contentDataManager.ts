@@ -18,7 +18,7 @@ import { faker } from '@faker-js/faker';
 
 // Feature flags for API integration
 export const CONTENT_API_FLAGS = {
-  blog: false, // Enable real blog API - we have credentials now!
+  blog: true, // Enable real blog API - we have credentials now!
   books: false, // Still use mock data
   portfolio: false, // Still use mock data
   github: false, // Still use mock data
