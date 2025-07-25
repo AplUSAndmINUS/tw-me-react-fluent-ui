@@ -131,12 +131,14 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({
       leftChildren={
         <UnifiedCard
           key={location.pathname} // Add key to reset animations on route change
-          id={`page-${location.pathname}`}
-          title={config.imageText}
-          imageUrl={config.image}
+          id='imageCard' // Use consistent id for hooks compatibility
+          title={config.imageText || ''}
           viewType='image'
-          imageText={config.imageText}
+          imageUrl={config.image}
+          elevation='medium'
           showTitleOnImage={shouldShowTitle}
+          imageText={config.imageText}
+          delay={0.1}
         />
       }
       rightChildren={

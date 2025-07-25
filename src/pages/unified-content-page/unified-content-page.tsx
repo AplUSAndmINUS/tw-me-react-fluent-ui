@@ -573,6 +573,9 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
       }
     };
 
+    // For all card types, we'll show title on image when there's an image
+    const shouldShowTitleOnImage = post.imageUrl || post.media ? true : false;
+
     // For blog posts or portfolio items with images, possibly use specialized rendering
     if (
       (contentType === 'blog' || contentType === 'portfolio') &&
@@ -644,6 +647,8 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
         key={post.id}
         {...commonProps}
         viewType={getCardViewType()}
+        showTitleOnImage={shouldShowTitleOnImage}
+        imageText={post.title}
       />
     );
   };
