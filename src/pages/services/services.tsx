@@ -136,7 +136,13 @@ export const ProfessionalSummary: React.FC<{
   const getSummary = () => {
     switch (currentView) {
       case 'about':
-        return SERVICES_EXPORTS.ABOUT_PROFESSIONAL_SUMMARY;
+        return (
+          <div
+            dangerouslySetInnerHTML={{
+              __html: SERVICES_EXPORTS.ABOUT_PROFESSIONAL_SUMMARY,
+            }}
+          />
+        );
       case 'services':
         return 'I offer a comprehensive range of professional services designed to help your business grow and succeed in the digital landscape.';
       case 'education-training':
@@ -192,6 +198,7 @@ export const ProfessionalSummary: React.FC<{
             flexDirection='row'
             justifyContent='flex-start'
             alignItems='center'
+            padding='0'
             gap={theme.spacing.s}
           >
             {currentView !== 'about' && (
@@ -313,7 +320,6 @@ export const PercentageCircles: React.FC<PercentageCirclesProps> = ({
             key={skill.name + index.toString()}
             percentage={skill.percentage}
             name={skill.name}
-            description={skill.description}
             isMobile={isMobile}
           />
         ))}

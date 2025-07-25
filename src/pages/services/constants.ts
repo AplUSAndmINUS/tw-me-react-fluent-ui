@@ -1,166 +1,123 @@
-import {
-  IAboutContent,
-  IAboutPercentagePoint,
-  IAboutBulletPoint,
-} from './services.types';
+import { IAboutPercentagePoint, IAboutBulletPoint } from './services.types';
 
 const ABOUT_PROFESSIONAL_SUMMARY =
-  'Dynamic and results-driven software engineer with expertise in web development, systems integration, and IT management. Skilled in leading strategic initiatives, building strong stakeholder relationships, and driving technical innovations with a focus on user-centric design, continuous improvement, and design thinking.';
-
-const ABOUT_CONTENT: IAboutContent[] = [
-  {
-    title: 'About Me',
-    description:
-      'I am a software engineer with a passion for building scalable and efficient systems.',
-    image: 'assets/images/LinkedInTerenceW1024x1536.jpeg',
-  },
-];
+  'Architect of transformative systems, brand experiences, and human-centric technology. I specialize in modular web development, integrated IT infrastructure, and scalable design ecosystems—with a focus on emotional clarity, strategic innovation, and long-term impact.<br /><br />As the founder of Fluxline, I bring together advanced architecture, creative storytelling, and intentional coaching to help clients build not just solutions—but philosophies that evolve with them..';
 
 const ABOUT_BULLET_POINTS: IAboutBulletPoint[] = [
   {
     name: 'Personable and approachable',
     description:
-      'focuses on the human element and experience of users in my creative processes',
+      'I prioritize human connection and empathy—building systems around how people feel, think, and grow.',
   },
   {
-    name: 'Passionate about technology',
+    name: 'Technologically curious',
     description:
-      'enthusiastic about the latest trends in technology and design to utilize in my projects and creativity',
+      'I integrate emerging trends in design, AI, and backend architecture to fuel innovation and unlock new possibilities.',
   },
   {
-    name: 'Dedicated to learning',
+    name: 'Intentional learner',
     description:
-      'always looking for new ways to improve my skills and knowledge',
+      'My process is iterative and expansive—driven by a commitment to growth, clarity, and adaptive evolution.',
   },
   {
-    name: 'Creative & Innovative',
-    description: 'thrives on creativity and innovation',
-  },
-  {
-    name: 'Detail-oriented',
-    description: 'meticulous attention to detail and a commitment to quality',
-  },
-  {
-    name: 'Problem solver',
+    name: 'Creative & Modular Thinker',
     description:
-      'enjoys tackling complex problems and finding innovative solutions',
+      'I architect brands and systems that flex, scale, and resonate—balancing creativity with precision.',
   },
   {
-    name: 'Proactive',
+    name: 'Detail-crafted',
     description:
-      'takes initiative and is always looking for ways to improve processes and systems',
+      'Every element is designed with clarity and care, from backend logic to frontend flow to the emotional cadence of copy.',
   },
   {
-    name: 'Results-driven',
+    name: 'Problem alchemist',
     description:
-      'focused on achieving results and delivering value to clients and stakeholders',
+      'I synthesize complexity into elegance—translating tangled systems into streamlined, actionable solutions.',
+  },
+  {
+    name: 'Proactive strategist',
+    description:
+      'I don’t wait for clarity--I design it. I move early, test intelligently, and pivot with intention.',
+  },
+  {
+    name: 'Results + resonance',
+    description:
+      'I deliver outcomes clients can measure—and frameworks they can feel. Impact isn’t just numeric, it’s experiential.',
   },
 ];
 
 const ABOUT_PERCENTAGE_POINTS: IAboutPercentagePoint[] = [
   {
-    name: 'Problem Solving',
+    name: 'design thinking',
     percentage: 100,
-    description:
-      'I have a strong understanding of Problem Solving and its ecosystem.',
   },
   {
-    name: 'Tailwind CSS / SCSS',
+    name: 'figma prototyping',
     percentage: 100,
-    description:
-      'I have a strong understanding of Tailwind CSS and its ecosystem.',
   },
   {
-    name: 'Design Thinking',
+    name: 'relational brand design',
     percentage: 99,
-    description:
-      'I have a strong understanding of Design Thinking and its ecosystem.',
   },
   {
-    name: 'User-focused Design',
+    name: 'creative direction',
     percentage: 99,
-    description:
-      'I have a strong understanding of Human-Centred Design and its ecosystem.',
   },
   {
-    name: 'Figma & Prototyping',
+    name: 'oral/written communication',
     percentage: 99,
-    description: 'I have a strong understanding of Figma and its ecosystem.',
   },
   {
-    name: 'React.js & MERN Stack',
+    name: 'personal & business coaching',
     percentage: 98,
-    description: 'I have a strong understanding of React and its ecosystem.',
   },
   {
-    name: 'Agile Methodologies',
+    name: 'experience strategy',
     percentage: 98,
-    description:
-      'I have a strong understanding of Agile Methodologies and its ecosystem.',
   },
   {
-    name: 'Team Leadership',
+    name: 'frontend development',
     percentage: 98,
-    description:
-      'I have a strong understanding of Leadership and its ecosystem.',
   },
   {
-    name: 'Oral/Written Communication',
-    percentage: 98,
-    description:
-      'I have a strong understanding of Communication and its ecosystem.',
-  },
-  {
-    name: 'TypeScript & JavaScript',
-    percentage: 98,
-    description:
-      'I have a strong understanding of TypeScript and its ecosystem.',
-  },
-  {
-    name: 'Adobe Suite & Creative Cloud',
+    name: 'cloud & hybrid solutions',
     percentage: 97,
-    description:
-      'I have a strong understanding of Adobe Suite and its ecosystem.',
   },
   {
-    name: 'User Research & Testing',
+    name: 'backend development',
     percentage: 97,
-    description:
-      'I have a strong understanding of User Research and its ecosystem.',
   },
   {
-    name: 'Project Management',
+    name: 'cross-functional team leadership',
+    percentage: 96,
+  },
+  {
+    name: 'systems architecture',
     percentage: 95,
-    description:
-      'I have a strong understanding of Project Management and its ecosystem.',
   },
   {
-    name: 'Systems Integration',
+    name: 'IT strategy & consulting',
+    percentage: 95,
+  },
+  {
+    name: 'project management',
+    percentage: 95,
+  },
+  {
+    name: 'business structuring',
+    percentage: 94,
+  },
+  {
+    name: 'ai integration & automation',
+    percentage: 93,
+  },
+  {
+    name: 'legal architecture',
     percentage: 92,
-    description:
-      'I have a strong understanding of Systems Integration and its ecosystem.',
   },
   {
-    name: 'Microsoft Azure & Cloud',
-    percentage: 90,
-    description:
-      'I have a strong understanding of Microsoft Azure and its ecosystem.',
-  },
-  {
-    name: 'MongoDB & SQL',
-    percentage: 87,
-    description:
-      'I have a strong understanding of MongoDB and SQL and its ecosystem.',
-  },
-  {
-    name: 'Unit Testing & Jest.js',
-    percentage: 85,
-    description: 'I have a strong understanding of Next.js and its ecosystem.',
-  },
-  {
-    name: 'Docker & Containerization',
-    percentage: 82,
-    description: 'I have a strong understanding of Docker and its ecosystem.',
+    name: 'motion design',
+    percentage: 89,
   },
 ];
 
@@ -320,7 +277,6 @@ const DESIGN_BULLET_POINTS: IAboutBulletPoint[] = [
 ];
 
 const SERVICES_EXPORTS = {
-  ABOUT_CONTENT,
   ABOUT_BULLET_POINTS,
   ABOUT_PERCENTAGE_POINTS,
   ABOUT_PROFESSIONAL_SUMMARY,

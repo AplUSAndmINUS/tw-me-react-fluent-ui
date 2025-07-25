@@ -90,8 +90,8 @@ const ContactForm: React.FC = () => {
         marginBottom={theme.spacing.m}
       >
         Feel free to contact me via social media or the form below. I can also
-        offer estimates for your design projects and tutoring sessions. Simply
-        enquire below!
+        offer estimates for your projects, personal training, consulting, and development needs! Simply
+        inquire below.
       </Typography>
       <form onSubmit={handleSubmit}>
         <FluentInput

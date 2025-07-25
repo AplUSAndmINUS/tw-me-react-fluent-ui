@@ -7,7 +7,7 @@ interface IAboutContent {
 interface IAboutPercentagePoint {
   name: string;
   percentage: number;
-  description: string;
+  description?: string;
 }
 
 interface IAboutBulletPoint {
