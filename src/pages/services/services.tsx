@@ -14,6 +14,17 @@ import { useReducedMotion } from '../../theme/hooks/useReducedMotion';
 import { useNavigate } from 'react-router-dom';
 import { FluentIcon } from '../../theme/components/fluent-icon/fluent-icon';
 import { BookingsButton } from '../../theme/components/button/bookings-button/bookings-button';
+interface ServicesProps {
+  currentView?:
+    | 'about'
+    | 'services'
+    | 'education-training'
+    | 'personal-training'
+    | 'business'
+    | 'consulting'
+    | 'development'
+    | 'design';
+}
 
 const H2Title = ({
   name,
@@ -38,17 +49,6 @@ const H2Title = ({
     </Typography>
   );
 };
-
-interface ServicesProps {
-  currentView?:
-    | 'about'
-    | 'services'
-    | 'education-training'
-    | 'personal-training'
-    | 'consulting'
-    | 'development'
-    | 'design';
-}
 
 export const GetStarted: React.FC = () => {
   const orientation = useDeviceOrientation();
@@ -99,6 +99,8 @@ export const ProfessionalSummary: React.FC<{
         return SERVICES_EXPORTS.SERVICES_BULLET_POINTS;
       case 'personal-training':
         return SERVICES_EXPORTS.PERSONAL_TRAINING_BULLET_POINTS;
+      case 'business':
+        return SERVICES_EXPORTS.BUSINESS_BULLET_POINTS;
       case 'education-training':
         return SERVICES_EXPORTS.EDUCATION_TRAINING_BULLET_POINTS;
       case 'consulting':
@@ -119,15 +121,17 @@ export const ProfessionalSummary: React.FC<{
       case 'services':
         return 'My Services';
       case 'personal-training':
-        return 'Personal Training';
+        return 'Intentional Wellness & Personal Training';
       case 'education-training':
-        return 'Education & Training';
+        return 'Coaching, Education & Leadership';
       case 'consulting':
-        return 'Consulting';
+        return 'IT & Systems Consulting';
+      case 'business':
+        return 'Strategic Business & Legal Architecture';
       case 'development':
-        return 'Development';
+        return 'Web & Application Development';
       case 'design':
-        return 'Design';
+        return 'Brand Identity & Experience Design';
       default:
         return 'Professional Summary';
     }
@@ -144,17 +148,19 @@ export const ProfessionalSummary: React.FC<{
           />
         );
       case 'services':
-        return 'I offer a comprehensive range of professional services designed to help your business grow and succeed in the digital landscape.';
+        return 'I offer strategic, design-forward, and emotionally intelligent solutions that help individuals and businesses build sustainable success. Every service is rooted in clarity, transformation, and intentional architecture.';
       case 'education-training':
-        return "Enhance your team's skills with my comprehensive training programs designed for modern web development and design practices.";
+        return 'Transformational coaching, founder mentorship, and emotionally intelligent team leadership for those who build with purpose.';
       case 'personal-training':
-        return 'Tailored fitness programs and coaching to help you achieve your personal health and fitness goals.';
+        return 'Fitness and life training through a systems lens. Tailored programs for founders and creatives to align body, mind, and mission.';
       case 'consulting':
-        return 'Get expert guidance and strategic insights to optimize your technology stack and development processes.';
+        return 'Modular IT strategies, infrastructure planning, and tech stack alignment for startups, creators, and visionary brands.';
+      case 'business':
+        return 'Designing layered business ecosystems—from LLC structuring to asset protection—with a focus on longevity, tax efficiency, and legacy.';
       case 'development':
-        return 'Full-stack development services to bring your digital products to life with modern technologies and best practices.';
+        return 'Crafting full-stack digital products using modern technologies—with an emphasis on modularity, usability, and long-term maintainability.';
       case 'design':
-        return 'User-centered design solutions that create meaningful and engaging experiences for your customers.';
+        return 'End-to-end brand architecture that reflects your evolution. Emotionally intelligent UI/UX design and storytelling that resonates.';
       default:
         return SERVICES_EXPORTS.ABOUT_PROFESSIONAL_SUMMARY;
     }
@@ -198,8 +204,9 @@ export const ProfessionalSummary: React.FC<{
             flexDirection='row'
             justifyContent='flex-start'
             alignItems='center'
-            padding='0'
+            paddingLeft='0'
             gap={theme.spacing.s}
+            style={{ padding: '0' }}
           >
             {currentView !== 'about' && (
               <div
@@ -245,6 +252,7 @@ export const ProfessionalSummary: React.FC<{
         paddingRight='0'
         style={{ width: '100%', padding: '0 !important' }}
       >
+        {currentView === 'about' && <H2Title name='Core Capabilities' />}
         {isMobile
           ? bulletPoints.map((point) => (
               <BulletPoint

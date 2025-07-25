@@ -16,27 +16,31 @@ const PAGE_CONFIGS = {
   },
   '/services/education-training': {
     image: require('../../assets/images/EducationTrainingPortrait.jpg'),
-    imageText: 'training',
+    imageText: 'Education & Training',
   },
   '/services/personal-training': {
     image: require('../../assets/images/PersonalTrainingPortrait.jpg'),
-    imageText: 'personal training',
+    imageText: 'Health & Personal Training',
   },
   '/services/consulting': {
     image: require('../../assets/images/ConsultingPortrait.jpg'),
-    imageText: 'consulting',
+    imageText: 'IT & Systems Consulting',
   },
   '/services/development': {
     image: require('../../assets/images/GitHubPortrait.jpg'),
-    imageText: 'web development',
+    imageText: 'Web & App Development',
+  },
+  '/services/business': {
+    image: 'https://picsum.photos/400/600?random=business',
+    imageText: 'Business & Legal Strategy',
   },
   '/services/design': {
-    image: require('../../assets/images/Portfolio1280x1815.jpg'),
-    imageText: 'ui/ux design',
+    image: 'https://picsum.photos/400/600?random=design',
+    imageText: 'Brand & Experience Design',
   },
   '/blog': {
     image: require('../../assets/images/Blog1280x1815.jpg'),
-    imageText: 'blog',
+    imageText: 'Blog',
   },
   '/contact-me': {
     image: require('../contact-me/assets/ContactMe1280x1815.jpg'),
@@ -44,35 +48,35 @@ const PAGE_CONFIGS = {
   },
   '/books': {
     image: 'https://picsum.photos/400/600?random=books',
-    imageText: 'books',
+    imageText: 'Books',
   },
   '/events': {
     image: 'https://picsum.photos/400/600?random=events',
-    imageText: 'events',
+    imageText: 'Events',
   },
   '/github': {
     image: require('../../assets/images/GitHubPortrait.jpg'),
-    imageText: 'github',
+    imageText: 'GitHub',
   },
   '/music': {
     image: 'https://picsum.photos/400/600?random=music',
-    imageText: 'music',
+    imageText: 'Music',
   },
   '/my-content': {
     image: require('../../assets/images/Content1280x1815.jpg'),
-    imageText: 'my content',
+    imageText: 'My Content',
   },
   '/portfolio': {
     image: require('../../assets/images/Portfolio1280x1815.jpg'),
-    imageText: 'portfolio',
+    imageText: 'Portfolio',
   },
   '/videos': {
     image: 'https://picsum.photos/800/450?random=videos',
-    imageText: 'videos',
+    imageText: 'Videos',
   },
   '/livestreams': {
     image: 'https://picsum.photos/800/450?random=livestreams',
-    imageText: 'livestreams',
+    imageText: 'Livestreams',
   },
 } as const;
 

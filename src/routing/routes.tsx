@@ -90,6 +90,10 @@ const routes: RouteObject[] = [
             path: 'design',
             element: <ServicesPage contentType='design' />,
           },
+          {
+            path: 'business',
+            element: <ServicesPage contentType='business' />,
+          }
         ],
       },
       {

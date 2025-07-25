@@ -5,17 +5,17 @@ const ABOUT_PROFESSIONAL_SUMMARY =
 
 const ABOUT_BULLET_POINTS: IAboutBulletPoint[] = [
   {
-    name: 'Personable and approachable',
+    name: 'Personable and Approachable',
     description:
       'I prioritize human connection and empathy—building systems around how people feel, think, and grow.',
   },
   {
-    name: 'Technologically curious',
+    name: 'Technologically Curious',
     description:
       'I integrate emerging trends in design, AI, and backend architecture to fuel innovation and unlock new possibilities.',
   },
   {
-    name: 'Intentional learner',
+    name: 'Intentional Learner',
     description:
       'My process is iterative and expansive—driven by a commitment to growth, clarity, and adaptive evolution.',
   },
@@ -124,29 +124,40 @@ const ABOUT_PERCENTAGE_POINTS: IAboutPercentagePoint[] = [
 // Services-specific data
 const SERVICES_BULLET_POINTS: IAboutBulletPoint[] = [
   {
-    name: 'Web Development',
-    description: 'Full-stack web applications using modern technologies',
+    name: 'information technology & systems consulting',
+    description:
+      'Modular IT strategies, infrastructure planning, and tech stack alignment for startups, creators, and visionary brands.',
+    route: '/services/consulting',
+  },
+  {
+    name: 'Web & Application Development',
+    description:
+      'Crafting full-stack digital products using modern technologies—with an emphasis on modularity, usability, and long-term maintainability.',
     route: '/services/development',
   },
   {
-    name: 'UI/UX Design',
-    description: 'User-centered design solutions for digital products',
+    name: 'Brand Identity & Experience Design',
+    description:
+      'End-to-end brand architecture and emotionally intelligent UI/UX design that reflects your evolution and resonates.',
     route: '/services/design',
   },
   {
-    name: 'Education & Training',
-    description: 'Educational workshops and mentoring programs',
+    name: 'Coaching, Education & Leadership',
+    description:
+    'Transformational coaching, founder mentorship, and emotionally intelligent team leadership for those who build with purpose.',
     route: '/services/education-training',
   },
   {
-    name: 'Personal Training',
-    description: 'Tailored fitness programs and coaching',
+    name: 'Intentional Wellness & Personal Training',
+    description:
+    'Fitness and life training through a systems lens. Tailored programs for founders and creatives to align body, mind, and mission.',
     route: '/services/personal-training',
   },
   {
-    name: 'Consulting',
-    description: 'Technical consultation and strategic planning',
-    route: '/services/consulting',
+    name: 'Strategic Business & Legal Architecture',
+    description:
+      'Designing layered business ecosystems—from LLC structuring to asset protection—with a focus on longevity, tax efficiency, and legacy.',
+    route: '/services/business',
   },
 ];
 
@@ -211,10 +222,57 @@ const PERSONAL_TRAINING_BULLET_POINTS: IAboutBulletPoint[] = [
   },
 ];
 
+const BUSINESS_BULLET_POINTS: IAboutBulletPoint[] = [
+  {
+    name: 'Business Structuring',
+    description: 'LLC structuring, asset protection, and tax efficiency',
+  },
+  {
+    name: 'Legal Architecture',
+    description: 'Designing legal frameworks for business longevity',
+  },
+  {
+    name: 'Strategic Planning',
+    description: 'Long-term business strategy and operational planning',
+  },
+  {
+    name: 'Financial Systems Design',
+    description: 'Building financial models and cash flow management systems',
+  },
+  {
+    name: 'Brand Evolution Strategy',
+    description: 'Guiding brand growth through strategic pivots and innovation',
+  },
+  {
+    name: 'Brand Modularity',
+    description: 'Creating flexible brand systems that adapt to change',
+  }
+];
+
 const CONSULTING_BULLET_POINTS: IAboutBulletPoint[] = [
   {
-    name: 'Technical Architecture',
+    name: 'Technical & Cloud Architecture',
     description: 'System design and technology stack recommendations',
+  },
+  {
+    name: 'Infrastructure Planning',
+    description: 'Scalable infrastructure solutions for startups',
+  },
+  {
+    name: 'Hybrid Compute Workflows',
+    description: 'Optimizing workflows across cloud and on-premises systems',
+  },
+  {
+    name: 'Cloud Optimization',
+    description: 'Improving cloud infrastructure efficiency and cost',
+  },
+  {
+    name: 'Systems Integration',
+    description: 'Connecting disparate systems for seamless operations',
+  },
+  {
+    name: 'Scalable Ops Design',
+    description: 'Designing operations that grow with your business',
   },
   {
     name: 'Code Review & Optimization',
@@ -225,7 +283,7 @@ const CONSULTING_BULLET_POINTS: IAboutBulletPoint[] = [
     description: 'Agile methodologies and workflow optimization',
   },
   {
-    name: 'Digital Transformation',
+    name: 'Digital Transformation & Optimization',
     description: 'Strategic guidance for modernizing legacy systems',
   },
 ];
@@ -280,6 +338,7 @@ const SERVICES_EXPORTS = {
   ABOUT_BULLET_POINTS,
   ABOUT_PERCENTAGE_POINTS,
   ABOUT_PROFESSIONAL_SUMMARY,
+  BUSINESS_BULLET_POINTS,
   SERVICES_BULLET_POINTS,
   PERSONAL_TRAINING_BULLET_POINTS,
   EDUCATION_TRAINING_BULLET_POINTS,

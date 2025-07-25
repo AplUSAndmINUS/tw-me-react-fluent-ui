@@ -60,6 +60,7 @@ interface UnifiedContentPageProps {
     | 'about'
     | 'personal-training'
     | 'education-training'
+    | 'business'
     | 'consulting'
     | 'development'
     | 'design'
@@ -489,6 +490,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     contentType === 'about' ||
     contentType === 'services' ||
     contentType === 'personal-training' ||
+    contentType === 'business' ||
     contentType === 'education-training' ||
     contentType === 'consulting' ||
     contentType === 'development' ||
@@ -788,6 +790,7 @@ export const UnifiedContentPage: React.FC<UnifiedContentPageProps> = ({
       if (
         contentType === 'personal-training' ||
         contentType === 'education-training' ||
+        contentType === 'business' ||
         contentType === 'consulting' ||
         contentType === 'development' ||
         contentType === 'design' ||
