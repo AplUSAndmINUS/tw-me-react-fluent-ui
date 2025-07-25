@@ -21,7 +21,7 @@ export const CONTENT_API_FLAGS = {
   blog: true, // Enable real blog API - we have credentials now!
   books: false, // Still use mock data
   portfolio: true, // Enable real portfolio API
-  github: false, // Still use mock data
+  github: true, // Enable real GitHub API
   videos: false, // Still use mock data
   music: false, // Still use mock data
   livestreams: false, // Still use mock data
