@@ -20,7 +20,7 @@ import { faker } from '@faker-js/faker';
 export const CONTENT_API_FLAGS = {
   blog: true, // Enable real blog API - we have credentials now!
   books: false, // Still use mock data
-  portfolio: false, // Still use mock data
+  portfolio: true, // Enable real portfolio API
   github: false, // Still use mock data
   videos: false, // Still use mock data
   music: false, // Still use mock data
