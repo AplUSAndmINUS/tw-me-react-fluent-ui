@@ -588,36 +588,53 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
         <Container
           style={{
             padding: '0.5rem',
-            backgroundColor: error ? theme.palette.red : theme.palette.themeLighter,
+            boxShadow: shadows.m,
+            backgroundColor: error
+              ? theme.palette.red
+              : theme.semanticColors.bodyBackground,
             borderRadius: borderRadius.s,
-            marginBottom: '1rem'
+            marginBottom: '1rem',
           }}
-          display="flex"
-          justifyContent="space-between"
-          alignItems="center"
+          display='flex'
+          justifyContent='space-between'
+          alignItems='center'
         >
-          <Container display="flex" alignItems="center" gap="6px">
-            <Typography variant="span" fontSize="0.9rem">
+          <Container
+            display='flex'
+            justifyContent='flex-start'
+            alignItems='center'
+            gap='6px'
+            padding='1rem'
+          >
+            <Typography
+              variant='span'
+              color={theme.palette.neutralPrimary}
+              fontSize='0.9rem'
+              padding='1rem 0.5rem'
+              style={{ width: isMobile ? '200px' : '500px' }}
+            >
               {error ? (
                 <>❌ API Error</>
               ) : (
                 <>
-                  ✓ Using {isUsingApi ? 'real API data' : 'mock data'}{' '}
-                  {displayPosts.length > 0 ? `(${displayPosts.length} items)` : ''}
+                  ✓ Using {isUsingApi ? 'real API data ' : 'mock data '}
+                  {displayPosts.length > 0
+                    ? `(${displayPosts.length} items)`
+                    : ''}
                 </>
               )}
             </Typography>
-            
+
             {lastUpdated && !error && (
               <Container
                 style={{
-                  backgroundColor: theme.palette.neutralLighter,
+                  backgroundColor: theme.semanticColors.bodyBackground,
                   padding: '2px 6px',
-                  borderRadius: borderRadius.s
+                  borderRadius: borderRadius.s,
                 }}
               >
-                <Typography 
-                  variant="span"
+                <Typography
+                  variant='span'
                   fontSize={theme.typography.fontSizes.clamp3}
                   color={theme.palette.neutralSecondary}
                 >
@@ -626,25 +643,25 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
               </Container>
             )}
           </Container>
-          
-          <Container display="flex" alignItems="center">
+
+          <Container display='flex' alignItems='center'>
             {loadingRef.current && (
-              <Typography 
-                variant="span"
+              <Typography
+                variant='span'
                 color={theme.palette.themePrimary}
-                marginRight="8px"
+                marginRight='8px'
                 style={{ animation: 'pulse 1.5s infinite' }}
               >
                 ⏳
               </Typography>
             )}
-            
+
             {error && (
               <FluentButton
                 onClick={handleRetry}
                 isDisabled={isRetrying || loadingRef.current}
-                variant="primary"
-                size="small"
+                variant='primary'
+                size='small'
                 text={isRetrying ? '⏳ Retrying...' : '🔄 Retry'}
               />
             )}
