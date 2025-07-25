@@ -5,7 +5,7 @@ import { SpinnerSize } from '@fluentui/react/lib/Spinner';
 import PageWrapper from '../page-wrapper/page-wrapper';
 import { FilterToolbar } from '../../theme/components/filter-toolbar/filter-toolbar';
 import { LayoutGrid } from '../../theme/layouts/LayoutGrid';
-import { UnifiedCard } from '../../theme/components/card/unified-card/unified-card';
+import { UnifiedCard } from '../../theme/components/card';
 import { Calendar } from '../../theme/components/dates/calendar/calendar';
 import { ContentView } from '../../theme/components/content-view/content-view';
 import { useContentFilterStore } from '../../store/store-specs/contentFilterStore';
@@ -68,7 +68,13 @@ interface UnifiedContentPageProps {
 
 const Loading = ({ children }: { children: React.ReactNode }) => (
   <React.Suspense
-    fallback={<FluentSpinner size={SpinnerSize.large} label="Loading..." showLabel={true} />}
+    fallback={
+      <FluentSpinner
+        size={SpinnerSize.large}
+        label='Loading...'
+        showLabel={true}
+      />
+    }
   >
     {children}
   </React.Suspense>
@@ -358,36 +364,42 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
 
   // Show loading state
   if (isLoading || !dataLoaded) {
-    return <FluentSpinner size={SpinnerSize.large} label="Loading content..." showLabel={true} />;
+    return (
+      <FluentSpinner
+        size={SpinnerSize.large}
+        label='Loading content...'
+        showLabel={true}
+      />
+    );
   }
 
   // Show error state
   if (error) {
     return (
       <Container
-        size="md"
+        size='md'
         style={{
           textAlign: 'center',
           padding: '2rem',
           margin: '0 auto',
           backgroundColor: theme.palette.neutralLighter,
           borderRadius: borderRadius.l,
-          boxShadow: shadows.m
+          boxShadow: shadows.m,
         }}
       >
         <Typography
-          variant="h2"
+          variant='h2'
           color={theme.palette.red}
           fontSize={theme.typography.fontSizes.clamp5}
-          marginBottom="1rem"
+          marginBottom='1rem'
         >
           ⚠️
         </Typography>
-        
+
         <Typography
-          variant="h2"
+          variant='h2'
           color={theme.palette.themePrimary}
-          marginBottom="1rem"
+          marginBottom='1rem'
         >
           Error Loading Content
         </Typography>
@@ -403,9 +415,9 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
           }}
         >
           <Typography
-            variant="pre" 
-            fontFamily="monospace"
-            fontSize="0.9rem"
+            variant='pre'
+            fontFamily='monospace'
+            fontSize='0.9rem'
             color={theme.palette.neutralPrimary}
           >
             {error.toString()}
@@ -413,8 +425,8 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
         </Container>
 
         <Typography
-          variant="p"
-          marginBottom="1rem"
+          variant='p'
+          marginBottom='1rem'
           color={theme.palette.neutralSecondary}
         >
           {isUsingApi
@@ -422,26 +434,22 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
             : 'Using mock data since API mode is disabled.'}
         </Typography>
 
-        <Container 
-          display="flex"
-          justifyContent="center" 
-          gap="1rem"
-        >
+        <Container display='flex' justifyContent='center' gap='1rem'>
           <FluentButton
             onClick={handleRetry}
             disabled={isRetrying}
-            variant="primary"
+            variant='primary'
             text={isRetrying ? '⏳ Retrying...' : '🔄 Retry API Call'}
-            size="medium"
+            size='medium'
             isDisabled={isRetrying}
           />
 
           <FluentButton
             onClick={() => navigate(`/${contentType}`)}
-            variant="secondary"
+            variant='secondary'
             isOutlined={true}
-            text="Return to List View"
-            size="medium"
+            text='Return to List View'
+            size='medium'
           />
         </Container>
       </Container>
@@ -498,7 +506,13 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   if (id) {
     const displayPost = post || selectedPost;
     if (!displayPost) {
-      return <FluentSpinner size={SpinnerSize.large} label="Loading post..." showLabel={true} />;
+      return (
+        <FluentSpinner
+          size={SpinnerSize.large}
+          label='Loading post...'
+          showLabel={true}
+        />
+      );
     }
     return <ContentView post={displayPost} />;
   }
@@ -526,6 +540,14 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   const columns = getGridColumns();
 
   const renderCard = (post: ContentItem) => {
+    const handleCardClick = () => {
+      const currentPath = window.location.pathname;
+      const pathParts = currentPath.split('/').filter((part) => part);
+      const basePath =
+        pathParts.length > 0 ? `/${pathParts[0]}` : `/${contentType}`;
+      navigate(`${basePath}/${post.id}`);
+    };
+
     const commonProps = {
       id: post.id,
       title: post.title,
@@ -533,13 +555,8 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
       imageUrl: post.imageUrl || post.media,
       imageAlt: post.imageAlt,
       date: post.date,
-      onClick: () => {
-        const currentPath = window.location.pathname;
-        const pathParts = currentPath.split('/').filter((part) => part);
-        const basePath =
-          pathParts.length > 0 ? `/${pathParts[0]}` : `/${contentType}`;
-        navigate(`${basePath}/${post.id}`);
-      },
+      onClick: handleCardClick,
+      showTitleOnImage: viewType === 'large-tile',
     };
 
     // Map view types to unified card view types
@@ -555,6 +572,64 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
           return 'grid' as const;
       }
     };
+
+    // For blog posts or portfolio items with images, possibly use specialized rendering
+    if (
+      (contentType === 'blog' || contentType === 'portfolio') &&
+      (post.imageUrl || post.media)
+    ) {
+      // For large-tile view, consider using the image card view type
+      if (viewType === 'large-tile') {
+        return (
+          <UnifiedCard
+            key={post.id}
+            {...commonProps}
+            viewType='image'
+            imageText={post.title}
+            showTitleOnImage={true}
+            delay={0.1}
+          />
+        );
+      }
+    }
+
+    // Create custom left children for small view type with image
+    if (viewType === 'small-tile' && (post.imageUrl || post.media)) {
+      const imageUrl = post.imageUrl || post.media;
+      const imageAlt = post.imageAlt || post.title;
+
+      // Create left side image content with hover effect
+      const leftImageContent = (
+        <div
+          style={{
+            position: 'relative',
+            width: '100%',
+            height: '100%',
+            overflow: 'hidden',
+          }}
+        >
+          <img
+            src={imageUrl}
+            alt={imageAlt}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              transition: 'transform 0.3s ease-in-out',
+            }}
+          />
+        </div>
+      );
+
+      return (
+        <UnifiedCard
+          key={post.id}
+          {...commonProps}
+          viewType='small'
+          leftChildren={leftImageContent}
+        />
+      );
+    }
 
     return (
       <UnifiedCard
