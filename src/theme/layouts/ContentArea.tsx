@@ -34,10 +34,12 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
 }) => {
   const isLargeDesktop = useIsLargeDesktop();
   const { shouldReduceMotion } = useReducedMotion();
-  // Check if children contain ImageCard component by ID
+  // Check if children contain card with image view type (either old ImageCard or UnifiedCard with viewType='image')
   const hasCardImage = React.Children.toArray(children).some(
     (child) =>
-      React.isValidElement(child) && (child.props as any)?.id === 'imageCard'
+      React.isValidElement(child) &&
+      ((child.props as any)?.id === 'imageCard' ||
+        (child.props as any)?.viewType === 'image')
   );
 
   const getPlaceItems = () => {

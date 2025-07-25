@@ -11,6 +11,7 @@ import ModalTitle from './navigation-modal-title';
 import LinktreeLogo from '../../../assets/svgs/LinktreeLogo';
 import { ROUTES } from '../../../routing/constants';
 import { useUserPreferencesStore } from '../../../store/store-specs/userPreferencesStore';
+import { Container } from '../../../theme/layouts/Container';
 
 interface NavigationMenuProps {
   onClose: () => void;
@@ -30,19 +31,9 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ onClose }) => {
   );
 
   const styles = {
-    root: {
-      display: 'flex',
-      flexDirection: 'column' as const,
-      height: '100dvh',
-      minHeight: '0',
-    },
     contentContainer: {
       flex: '1 1 auto',
       overflowY: 'auto' as const,
-      display: 'flex',
-      flexDirection: 'column' as const,
-      minHeight: 0,
-      padding: '0 2rem',
     },
   };
 
@@ -63,9 +54,20 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ onClose }) => {
   };
 
   return (
-    <div style={styles.root}>
+    <Container
+      display='flex'
+      flexDirection='column'
+      height='100dvh'
+      minHeight='0'
+    >
       <ModalTitle title='Menu' />
-      <div style={styles.contentContainer}>
+      <Container
+        display='flex'
+        flexDirection='column'
+        minHeight='0'
+        padding='0 2rem'
+        style={styles.contentContainer}
+      >
         <LayoutGrid
           display='flex'
           flexDirection='column'
@@ -95,8 +97,8 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({ onClose }) => {
             <LinktreeLogo />
           </a>
         </LayoutGrid>
-      </div>
+      </Container>
       <SocialLinks />
-    </div>
+    </Container>
   );
 };

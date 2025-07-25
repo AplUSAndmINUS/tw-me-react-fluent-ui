@@ -617,6 +617,14 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
               objectFit: 'cover',
               transition: 'transform 0.3s ease-in-out',
             }}
+            onMouseOver={(e) => {
+              // Apply zoom effect on hover
+              (e.target as HTMLElement).style.transform = 'scale(1.05)';
+            }}
+            onMouseOut={(e) => {
+              // Reset on mouse out
+              (e.target as HTMLElement).style.transform = 'scale(1)';
+            }}
           />
         </div>
       );

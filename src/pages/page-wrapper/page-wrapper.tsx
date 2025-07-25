@@ -1,7 +1,7 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
-import { ImageCard } from '../../theme/components/card/card-image/card-image';
+import { UnifiedCard } from '../../theme/components/card';
 import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 
 // Define page configurations
@@ -129,11 +129,14 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({
   return (
     <ViewportGrid
       leftChildren={
-        <ImageCard
+        <UnifiedCard
           key={location.pathname} // Add key to reset animations on route change
-          image={config.image}
+          id={`page-${location.pathname}`}
+          title={config.imageText}
+          imageUrl={config.image}
+          viewType='image'
           imageText={config.imageText}
-          showTitle={shouldShowTitle}
+          showTitleOnImage={shouldShowTitle}
         />
       }
       rightChildren={

@@ -9,6 +9,7 @@ export function useMobileScroll() {
     const handleScroll = () => {
       if (!isMobile) return;
 
+      // Look for any element with id 'imageCard' or any UnifiedCard with viewType='image'
       const imageCardElement = document.getElementById('imageCard');
       if (!imageCardElement) return;
 
