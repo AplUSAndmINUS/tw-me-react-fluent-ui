@@ -7,11 +7,12 @@ export const useDateFormatter = (date: string | Date): string => {
   if (isDayjs(date)) {
     return date.format('DD MMM, YYYY');
   } else {
-    return new Date(date).toLocaleDateString('en-GB', {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-    })
+    return new Date(date)
+      .toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      })
       .toLowerCase();
   }
 };

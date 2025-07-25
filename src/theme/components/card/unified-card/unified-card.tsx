@@ -291,6 +291,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
       left: '2rem',
       zIndex: theme.zIndices.above,
       color: isLight ? theme.palette.black : theme.palette.white,
+      fontSize: imageText ? theme.typography.fontSizes.clamp7 : theme.typography.fontSizes.clamp3,
       textShadow: isLight ? 'none' : theme.typography.textShadows.cardImage,
       maxWidth: 'calc(100% - 2rem)',
       wordWrap: 'break-word' as const,
@@ -443,6 +444,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
           },
           imageContainer: {
             ...baseImageContainer,
+            fontSize: theme.fonts.large.fontSize,
             width: isMobile ? '100%' : '180px', // Increased from 160px
             height: isMobile ? '180px' : ('auto' as const), // Increased from 160px
             minHeight: isMobile ? '180px' : ('auto' as const), // Increased from 160px
@@ -450,6 +452,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
           },
           content: {
             ...baseContent,
+            fontSize: theme.fonts.large.fontSize,
             padding: theme.spacing.m,
             justifyContent: 'flex-start' as const,
           },
@@ -604,7 +607,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
               {/* Always show title on image for grid view, use showTitleOnImage for other views */}
               {(viewType === 'grid' || showTitleOnImage) && (
                 <Typography
-                  variant='h4'
+                  variant='h3'
                   style={{
                     position: 'absolute',
                     bottom: '1rem',
@@ -620,7 +623,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
                     fontSize:
                       viewType === 'grid'
                         ? theme.fonts.medium.fontSize
-                        : undefined,
+                        : theme.fonts.large.fontSize,
                   }}
                 >
                   {title}
