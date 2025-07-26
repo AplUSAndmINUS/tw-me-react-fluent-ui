@@ -80,6 +80,12 @@ const PAGE_CONFIGS = {
   },
 } as const;
 
+// Special configuration for 404 page
+const NOT_FOUND_CONFIG = {
+  image: require('../../assets/images/ConsultingPortrait.jpg'), // Using consulting portrait as placeholder for stop sign
+  imageText: '404 - Not Found',
+};
+
 // Pages that should NOT use the wrapper (like home page)
 const EXCLUDED_PAGES = ['/'];
 
@@ -125,10 +131,8 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({
   }
 
   // Default fallback config for pages not explicitly defined
-  const config = currentConfig || {
-    image: 'https://picsum.photos/400/600?random=default',
-    imageText: 'Content',
-  };
+  // Use NOT_FOUND_CONFIG for unmatched routes as a special case
+  const config = currentConfig || NOT_FOUND_CONFIG;
 
   return (
     <ViewportGrid
