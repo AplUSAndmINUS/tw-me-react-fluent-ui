@@ -18,6 +18,7 @@ export const useLayoutConfig = (
     | 'square'
     | 'mobile-landscape'
     | 'tablet-portrait'
+    | 'ultrawide'
     | 'large-portrait',
   isHomePage: boolean,
   backgroundImage: 'one' | 'two',
@@ -49,6 +50,7 @@ export const useLayoutConfig = (
               };
         case 'landscape':
         case 'large-portrait':
+        case 'ultrawide':
           if (isLeftHanded) {
             return {
               left: 6,
@@ -87,6 +89,7 @@ export const useLayoutConfig = (
       case 'large-portrait':
         return { left: 4, right: 8 };
       case 'landscape':
+      case 'ultrawide':
         return {
           left: 4,
           right: 8,
@@ -139,7 +142,11 @@ export const useLayoutConfig = (
       : orientation === 'mobile-landscape'
         ? 'min(100vh, 800px)'
         : '100vh',
-    maxHeight: orientation === 'landscape' && !isHomePage ? '100vh' : undefined,
+    maxHeight:
+      (orientation === 'landscape' || orientation === 'ultrawide') &&
+      !isHomePage
+        ? '100vh'
+        : undefined,
     width: '100%',
     padding: nested
       ? undefined
@@ -169,8 +176,7 @@ export const useLayoutConfig = (
     placeItems:
       isHomePage && orientation === 'portrait' ? 'end center' : 'center',
     placeSelf: 'center',
-    placeContent:
-      isHomePage && orientation === 'portrait' ? 'end center' : 'center',
+    placeContent: orientation === 'portrait' ? 'start' : 'center',
     backgroundColor: theme.semanticColors.bodyBackground,
     backdropFilter: 'blur(8px)',
     zIndex: 1,

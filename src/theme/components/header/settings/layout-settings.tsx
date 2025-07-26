@@ -33,6 +33,7 @@ export const LayoutSettings: React.FC<LayoutSettingsProps> = ({
     >
       <FluentToggle
         label='Display content for left-handed people'
+        disabledTooltip='Display content best suited for a left-handed person.'
         displayAsRow={isOnboarding}
         checked={layoutPreference === 'left-handed'}
         onChange={() =>
@@ -44,7 +45,7 @@ export const LayoutSettings: React.FC<LayoutSettingsProps> = ({
       <FluentToggle
         label='Show content read right-to-left'
         displayAsRow={isOnboarding}
-        disabledTooltip='Languages read right-to-left should have this setting auto-enabled; languages like English should not use this setting'
+        disabledTooltip='Languages read right-to-left should have this setting auto-enabled; languages like English should not use this setting but can be enabled manually.'
         checked={readingDirection === 'rtl'}
         onChange={() =>
           isOnboarding

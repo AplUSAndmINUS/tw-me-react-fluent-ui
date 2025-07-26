@@ -125,6 +125,7 @@ type DeviceOrientation =
   | 'square'
   | 'mobile-landscape'
   | 'tablet-portrait'
+  | 'ultrawide'
   | 'large-portrait';
 
 export const useDeviceOrientation = () => {
@@ -154,6 +155,12 @@ export const useDeviceOrientation = () => {
         } else {
           setOrientation('portrait');
         }
+      } else if (
+        window.innerWidth >= breakpoints.xxl &&
+        window.innerHeight < window.innerWidth &&
+        window.innerWidth / window.innerHeight >= 2.0 // Optional aspect ratio check
+      ) {
+        setOrientation('ultrawide');
       } else {
         setOrientation('square');
       }

@@ -1,0 +1,57 @@
+import React from 'react';
+import dayjs from 'dayjs';
+
+import { useAppTheme } from '../../hooks/useAppTheme';
+import { BaseCard } from '../../components/card/base-card/base-card';
+import { Typography } from '../typography/typography';
+
+interface ContentSquareProps {
+  name: string;
+  date: string | Date;
+  onClick?: () => void;
+  isComingSoon: boolean;
+}
+
+export const ContentSquare: React.FC<ContentSquareProps> = ({
+  name,
+  date,
+  onClick,
+  isComingSoon,
+}) => {
+  const { theme } = useAppTheme();
+
+  return (
+    <BaseCard
+      padding='4rem 2rem'
+      onClick={onClick}
+      elevation='medium'
+      fullWidth
+      style={{
+        cursor: isComingSoon ? 'not-allowed' : 'pointer',
+        backgroundColor: isComingSoon
+          ? theme.palette.neutralTertiaryAlt
+          : theme.semanticColors.bodyBackground,
+        color: isComingSoon ? theme.palette.neutralPrimary : theme.palette.white,
+      }}
+    >
+      <Typography
+        variant='h2'
+        color={theme.palette.themePrimary}
+        textAlign='center'
+        marginBottom='1rem'
+      >
+        {name}
+      </Typography>
+      <Typography
+        variant='h5'
+        fontSize='clamp(1rem, 2cqi, 2rem)'
+        color={theme.palette.themeTertiary}
+        textAlign='center'
+      >
+        {date === 'Coming Soon!' ? date : dayjs(date).format('DD MMM, YYYY')}
+      </Typography>
+    </BaseCard>
+  );
+};
+
+export default ContentSquare;

@@ -1,11 +1,11 @@
-import { useState, useEffect, useCallback, RefObject } from 'react';
+import React from 'react';
 
 export const useScrollToBottom = <T extends HTMLElement>(
-  containerRef: RefObject<T | null>
+  containerRef: React.RefObject<T | null>
 ) => {
-  const [isAtBottom, setIsAtBottom] = useState(false);
+  const [isAtBottom, setIsAtBottom] = React.useState(false);
 
-  const checkScrollPosition = useCallback(() => {
+  const checkScrollPosition = React.useCallback(() => {
     if (!containerRef.current) return;
 
     const { scrollTop, scrollHeight, clientHeight } = containerRef.current;
@@ -14,7 +14,7 @@ export const useScrollToBottom = <T extends HTMLElement>(
     setIsAtBottom(isBottom);
   }, [containerRef]);
 
-  useEffect(() => {
+  React.useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 

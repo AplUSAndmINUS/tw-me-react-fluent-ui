@@ -4,8 +4,15 @@ import { ThemeProvider } from '@fluentui/react';
 
 import { router } from './routing/routes';
 import { FontScaleProvider } from './theme/components/font-scale/FontScaleProvider';
+import { ImageColorProvider } from './theme/contexts/ImageColorContext';
 
 import './styles/_app.scss';
+
+// Debug API configuration in development
+if (process.env.NODE_ENV === 'development') {
+  import('./utils/debugApiConfig');
+  import('./utils/envTest'); // Test environment variables loading
+}
 
 const App: React.FC = () => {
   // console.log('[App] RENDER');
@@ -16,7 +23,9 @@ const App: React.FC = () => {
   return (
     <ThemeProvider>
       <FontScaleProvider>
-        <RouterProvider router={router} />
+        <ImageColorProvider>
+          <RouterProvider router={router} />
+        </ImageColorProvider>
       </FontScaleProvider>
     </ThemeProvider>
   );

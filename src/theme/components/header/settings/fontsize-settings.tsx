@@ -5,31 +5,31 @@ import { FluentSlider } from '../../form-elements/slider/slider';
 import { IExtendedTheme } from '../../../theme';
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { useDeviceType } from '../../../hooks/useMediaQuery';
-import { SocialLinks } from '../social-links';
 
 export const createTypographyStyles = (theme: IExtendedTheme) => ({
   pageTitle: {
     color: theme.isInverted ? theme.palette.white : theme.palette.black,
     fontFamily: theme.typography.fonts.h2.fontFamily,
-    fontSize: 'clamp(3rem, 3vh, 5rem)',
+    fontSize: 'clamp(2rem, 3vh, 3rem)',
     fontWeight: theme.typography.fontWeights.thin,
     fontVariationSettings: "'wght' 300, 'wdth' 100, 'slnt' 0",
     letterSpacing: theme.typography.fonts.h2.letterSpacing,
     lineHeight: theme.typography.lineHeights.tight,
-    textTransform: 'lowercase' as const,
+    textTransform: 'uppercase' as const,
     textShadow: theme.isInverted
       ? theme.typography.textShadows.cardImage
       : '1px 2px 3px rgba(0, 0, 0, 0.5)',
   } as CSSProperties,
 
   modalTitle: {
-    color: theme.palette.neutralPrimary,
-    fontFamily: theme.typography.fonts.h2.fontFamily,
+    color: theme.palette.themePrimary,
+    fontFamily: 'proxima-nova, sans-serif', // Use proxima-nova consistently
     fontSize: 'clamp(2rem, 3vh, 3rem)',
     fontWeight: theme.typography.fontWeights.thin,
     letterSpacing: theme.typography.fonts.h2.letterSpacing,
     lineHeight: theme.typography.lineHeights.tight,
-    textTransform: 'lowercase' as const,
+    textTransform: 'uppercase' as const,
+    textShadow: 'none',
   } as CSSProperties,
 
   menuTitle: {
@@ -42,14 +42,14 @@ export const createTypographyStyles = (theme: IExtendedTheme) => ({
   },
 
   cardImageText: {
-    fontSize: 'clamp(4rem, 8cqw, 6rem)',
+    fontSize: '3rem', // set to manual value due to absolute positioning which clamp doesn't handle well
     fontWeight: theme.typography.fontWeights.thin,
-    textTransform: 'lowercase' as const,
+    textTransform: 'uppercase' as const,
     fontVariationSettings: "'wght' 200, 'wdth' 100, 'slnt' 0",
-    fontFamily: theme.typography.fonts.h2.fontFamily,
-    letterSpacing: theme.typography.fonts.h2.letterSpacing,
+    fontFamily: 'proxima-nova, sans-serif', // Use proxima-nova consistently
+    letterSpacing: theme.typography.fonts.h3.letterSpacing,
     lineHeight: theme.typography.lineHeights.tight,
-    textShadow: theme.typography.textShadows.cardImage,
+    textShadow: theme.typography.textShadows.cardImage, // Keep shadow for card image text for readability
   } as CSSProperties,
 
   menuText: {
@@ -57,20 +57,23 @@ export const createTypographyStyles = (theme: IExtendedTheme) => ({
     letterSpacing: theme.typography.letterSpacing.tight,
     fontWeight: theme.typography.fontWeights.semiBold,
     margin: '0',
-    textTransform: 'lowercase' as const,
+    textTransform: 'uppercase' as const,
   } as CSSProperties,
 
   sectionTitle: {
-    fontFamily: theme.typography.fonts.h3.fontFamily,
+    fontFamily: 'proxima-nova, sans-serif', // Use proxima-nova consistently
     fontSize: 'clamp(1.5rem, 2vh, 2rem)',
     fontWeight: theme.typography.fontWeights.semiBold,
     letterSpacing: theme.typography.fonts.h3.letterSpacing,
     lineHeight: theme.typography.lineHeights.tight,
     textShadow: 'none',
+    textTransform: 'uppercase' as const, // Add uppercase for consistency
   } as CSSProperties,
 });
 
-export const FontSizeSettings: React.FC<{ isOnboarding?: boolean }> = ({ isOnboarding = false }) => {
+export const FontSizeSettings: React.FC<{ isOnboarding?: boolean }> = ({
+  isOnboarding = false,
+}) => {
   const { fontScale, setFontScale } = useAppTheme();
   const minFontScale = 0.8;
   const maxFontScale = 1.5;
@@ -107,7 +110,6 @@ export const FontSizeSettings: React.FC<{ isOnboarding?: boolean }> = ({ isOnboa
         onChange={handleFontSizeChange}
         styles={{ root: { width: isOnboarding && !isMobile ? '50%' : '100%' } }}
       />
-      <SocialLinks />
     </>
   );
 };

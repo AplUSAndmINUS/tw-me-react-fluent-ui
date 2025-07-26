@@ -1,15 +1,14 @@
 import React from 'react';
+import { UnifiedContentPage } from '../unified-content-page/unified-content-page';
 
-import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
-import { UnderConstruction } from '../home/home';
+interface PortfolioProps {
+  contentType?: 'portfolio' | 'my-content';
+}
 
-export const Portfolio: React.FC = () => {
-  return (
-    <ViewportGrid
-      leftChildren={<div>This is my Portfolio Page!</div>}
-      rightChildren={<UnderConstruction />}
-    />
-  );
+export const Portfolio: React.FC<PortfolioProps> = ({
+  contentType = 'portfolio',
+}) => {
+  return <UnifiedContentPage contentType={contentType as any} />;
 };
 
 export default Portfolio;

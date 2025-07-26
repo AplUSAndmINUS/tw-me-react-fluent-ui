@@ -194,9 +194,9 @@ export const typography = {
     headingLight:
       '"Helvetica Neue Light", "Roboto Flex", "Arial Light", sans-serif',
     h1: 'proxima-nova, sans-serif',
-    h2: '"Roboto Flex", "Helvetica Neue Light", "Arial Light", sans-serif',
-    h3: '"Roboto Flex", -apple-system, BlinkMacSystemFont, Helvetica, "Helvetica Neue", Arial, sans-serif',
-    h4: '"Roboto Flex", -apple-system, BlinkMacSystemFont, Helvetica, "Helvetica Neue", Arial, sans-serif',
+    h2: 'proxima-nova, sans-serif', // Changed from Roboto Flex to proxima-nova
+    h3: 'proxima-nova, sans-serif', // Changed from Roboto Flex to proxima-nova
+    h4: 'proxima-nova, sans-serif', // Changed from Roboto Flex to proxima-nova
     h5: '"Roboto Flex", -apple-system, BlinkMacSystemFont, Helvetica, "Helvetica Neue", Arial, sans-serif',
     h6: '"Roboto Flex", "Helvetica Neue", Arial, sans-serif',
     p: 'Roboto Flex, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", system-ui, sans-serif',
@@ -323,34 +323,31 @@ export const typography = {
       textTransform: 'uppercase' as const,
     },
     h2: {
-      fontFamily:
-        '"Helvetica Neue Light", "Roboto Flex", "Arial Light", sans-serif',
-      fontSize: 'clamp(2cqi, min(4cqi, 4cqh), min(6cqi, 6cqh))',
+      fontFamily: 'proxima-nova, sans-serif', // Use a more consistent font family for headings
+      fontSize: 'clamp(2cqi, min(5cqi, 5cqh), min(7cqi, 7cqh))',
       fontWeight: '600' as '600',
       fontVariationSettings: '"wght" 600, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
-      textShadow: 'var(--text-shadow-h2)',
-      textTransform: 'lowercase' as const,
+      textShadow: 'none', // Removed text shadow - only h1 should have drop shadow
+      textTransform: 'uppercase' as const,
     },
     h3: {
-      fontFamily:
-        '"Roboto Flex", "San Francisco", -apple-system, BlinkMacSystemFont, Helvetica, "Helvetica Neue", Arial, sans-serif',
-      fontSize: 'clamp(1.5rem, 3cqi, 1.5rem)',
+      fontFamily: 'proxima-nova, sans-serif', // Changed from Roboto Flex to proxima-nova
+      fontSize: 'clamp(1.25rem, 3cqi, 2rem)',
       fontWeight: '500' as '500',
       fontVariationSettings: '"wght" 500, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
-      textShadow: 'var(--text-shadow-h3)',
-      textTransform: 'lowercase' as const,
+      textShadow: 'none', // Removed text shadow
+      textTransform: 'uppercase' as const, // Changed from lowercase to uppercase
     },
     h4: {
-      fontFamily:
-        '"Roboto Flex", "San Francisco", -apple-system, BlinkMacSystemFont, Helvetica, "Helvetica Neue", Arial, sans-serif',
+      fontFamily: 'proxima-nova, sans-serif', // Changed from Roboto Flex to proxima-nova
       fontSize: 'clamp(1.25rem, 2.5cqi, 1.25rem)',
       fontWeight: '500' as '500',
       fontVariationSettings: '"wght" 500, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
       textShadow: 'var(--text-shadow-h4)',
-      textTransform: 'lowercase' as const,
+      textTransform: 'uppercase' as const,
     },
     h5: {
       fontFamily:
@@ -374,7 +371,7 @@ export const typography = {
     body: {
       fontFamily:
         '"Roboto Flex", "San Francisco", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Roboto Flex", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
-      fontSize: 'clamp(1rem, 2cqi, 1rem)',
+      fontSize: 'clamp(1rem, 2cqi, 1.125rem)',
       fontWeight: '400' as '400',
       fontVariationSettings: '"wght" 400, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
@@ -396,6 +393,49 @@ export const typography = {
       fontWeight: '400' as '400',
       fontVariationSettings: '"wght" 400, "wdth" 125, "slnt" 0',
       textTransform: 'lowercase' as const,
+    },
+    label: {
+      fontFamily:
+        '"Roboto Flex", "San Francisco", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
+      fontSize: 'clamp(0.875rem, 1.75cqi, 0.875rem)',
+      fontWeight: '500' as '500',
+      fontVariationSettings: '"wght" 500, "wdth" 100, "slnt" 0',
+      letterSpacing: '0.1px',
+      lineHeight: '1.3',
+    },
+    quote: {
+      fontFamily:
+        '"Roboto Flex", "San Francisco", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
+      fontSize: 'clamp(1.25rem, 2.5cqi, 1.25rem)',
+      fontWeight: '400' as '400',
+      fontVariationSettings: '"wght" 400, "wdth" 100, "slnt" 0',
+      letterSpacing: '0.1px',
+      lineHeight: '1.75',
+    },
+    pre: {
+      fontFamily: 'Roboto Mono, monospace',
+      fontSize: 'clamp(0.875rem, 1.75cqi, 0.875rem)',
+      fontWeight: '400' as '400',
+      fontVariationSettings: '"wght" 400, "wdth" 100, "slnt" 0',
+      letterSpacing: '0.1px',
+      lineHeight: '1.2',
+    },
+    code: {
+      fontFamily: 'Roboto Mono, monospace',
+      fontSize: 'clamp(0.875rem, 1.75cqi, 0.875rem)',
+      fontWeight: '400' as '400',
+      fontVariationSettings: '"wght" 400, "wdth" 100, "slnt" 0',
+      letterSpacing: '0.1px',
+      lineHeight: '1.2',
+    },
+    caption: {
+      fontFamily:
+        '"Roboto Flex", "San Francisco", -apple-system, BlinkMacSystemFont, Helvetica, "Helvetica Neue", Arial, sans-serif',
+      fontSize: 'clamp(0.75rem, 1.5cqi, 0.75rem)',
+      fontWeight: '400' as '400',
+      fontVariationSettings: '"wght" 400, "wdth" 100, "slnt" 0',
+      letterSpacing: '0.1px',
+      lineHeight: '1.2',
     },
   },
   lineHeights: {

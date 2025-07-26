@@ -1,5 +1,8 @@
 import React from 'react';
 
+import { useIsLargeDesktop } from '../hooks/useMediaQuery';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+
 interface ContentAreaProps {
   children: React.ReactNode;
   position: 'left' | 'right';
@@ -9,6 +12,7 @@ interface ContentAreaProps {
     | 'square'
     | 'mobile-landscape'
     | 'tablet-portrait'
+    | 'ultrawide'
     | 'large-portrait';
   isHomePage: boolean;
   readingDirection: 'ltr' | 'rtl';
@@ -29,10 +33,14 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
   nested,
   style,
 }) => {
-  // Check if children contain ImageCard component by ID
+  const isLargeDesktop = useIsLargeDesktop();
+  const { shouldReduceMotion } = useReducedMotion();
+  // Check if children contain card with image view type (either old ImageCard or UnifiedCard with viewType='image')
   const hasCardImage = React.Children.toArray(children).some(
     (child) =>
-      React.isValidElement(child) && (child.props as any)?.id === 'imageCard'
+      React.isValidElement(child) &&
+      ((child.props as any)?.id === 'imageCard' ||
+        (child.props as any)?.viewType === 'image')
   );
 
   const getPlaceItems = () => {
@@ -52,13 +60,20 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
     return 'none';
   };
 
-  const getPadding = () => {
+  const getPadding = (): React.CSSProperties => {
+    if (orientation === 'tablet-portrait') {
+      return { padding: '1rem 0.1rem' };
+    }
     if (orientation === 'portrait') {
       return isHomePage
         ? { padding: 0 }
         : position === 'left'
           ? { padding: '0 0 1rem 0' }
-          : { padding: '0 0 2rem 0' };
+          : {
+              padding: '0 0 2rem', // Add horizontal padding for text content
+              maxWidth: '100%',
+              boxSizing: 'border-box' as const,
+            };
     }
     return {};
   };
@@ -68,7 +83,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
       className={`viewport-${position}`}
       style={{
         ...(nested ? { padding: 0 } : {}),
-        ...(isEntering
+        ...(isEntering && !shouldReduceMotion
           ? {
               animation: 'fadeIn 0.3s ease-in-out',
               animationFillMode: 'forwards',
@@ -81,17 +96,22 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
             : 'left',
         display: 'grid',
         placeItems: getPlaceItems(),
-        maxWidth: '100%',
+        maxWidth: isLargeDesktop ? '60dvw' : '100%',
         width: '100%',
+        // Ensure content never overflows horizontally
+        minWidth: 0, // Allow flex shrinking
+        wordWrap: 'break-word',
+        overflowWrap: 'break-word',
+        hyphens: 'auto',
         height:
           orientation === 'portrait'
             ? 'auto'
             : orientation === 'mobile-landscape'
               ? '95dvh'
               : orientation === 'square'
-                ? 'min(100vh, 700px)'
+                ? 'min(90vh, 900px)'
                 : orientation === 'large-portrait'
-                  ? 'min(100vh, 1200px)'
+                  ? 'min(100vh, 1100px)'
                   : 'min(100vh, 900px)',
         overflowY: hasCardImage
           ? 'clip'

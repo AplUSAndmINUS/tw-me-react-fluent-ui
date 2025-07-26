@@ -1,0 +1,173 @@
+import React from 'react';
+import { useLocation } from 'react-router-dom';
+import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
+import { UnifiedCard } from '../../theme/components/card';
+import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
+
+// Define page configurations
+const PAGE_CONFIGS = {
+  '/about': {
+    image: require('../../assets/images/AboutMePortrait.jpg'),
+    imageText: 'About Me',
+  },
+  '/services': {
+    image: require('../../assets/images/LinkedInTerenceW1024x1536.jpeg'),
+    imageText: 'My Services',
+  },
+  '/services/education-training': {
+    image: require('../../assets/images/EducationTrainingPortrait.jpg'),
+    imageText: 'Education & Training',
+  },
+  '/services/personal-training': {
+    image: require('../../assets/images/PersonalTrainingPortrait.jpg'),
+    imageText: 'Personal Training & Wellness',
+  },
+  '/services/consulting': {
+    image: require('../../assets/images/ConsultingPortrait.jpg'),
+    imageText: 'IT & Systems Consulting',
+  },
+  '/services/development': {
+    image: require('../../assets/images/GitHubPortrait.jpg'),
+    imageText: 'Web & App Development',
+  },
+  '/services/business': {
+    image: 'https://picsum.photos/400/600?random=business',
+    imageText: 'Business & Legal Strategy',
+  },
+  '/services/design': {
+    image: require('../../assets/images/Portfolio1280x1815.jpg'),
+    imageText: 'Brand & Experience Design',
+  },
+  '/blog': {
+    image: require('../../assets/images/Blog1280x1815.jpg'),
+    imageText: 'Blog',
+  },
+  '/contact-me': {
+    image: require('../contact-me/assets/ContactMe1280x1815.jpg'),
+    imageText: 'Contact Me',
+  },
+  '/books': {
+    image: require('../../assets/images/EducationTrainingPortrait.jpg'),
+    imageText: 'Books',
+  },
+  '/events': {
+    image: 'https://picsum.photos/400/600?random=events',
+    imageText: 'Events',
+  },
+  '/github': {
+    image: require('../../assets/images/GitHubPortrait.jpg'),
+    imageText: 'GitHub',
+  },
+  '/music': {
+    image: 'https://picsum.photos/400/600?random=music',
+    imageText: 'Music',
+  },
+  '/my-content': {
+    image: require('../../assets/images/Content1280x1815.jpg'),
+    imageText: 'My Content',
+  },
+  '/portfolio': {
+    image: require('../../assets/images/Portfolio1280x1815.jpg'),
+    imageText: 'Portfolio',
+  },
+  '/videos': {
+    image: 'https://picsum.photos/800/450?random=videos',
+    imageText: 'Videos',
+  },
+  '/livestreams': {
+    image: 'https://picsum.photos/800/450?random=livestreams',
+    imageText: 'Livestreams',
+  },
+} as const;
+
+// Pages that should NOT use the wrapper (like home page)
+const EXCLUDED_PAGES = ['/'];
+
+interface PageWrapperProps {
+  children: React.ReactNode;
+  showImageTitle?: boolean; // Optional prop to override image title visibility
+}
+
+export const PageWrapper: React.FC<PageWrapperProps> = ({
+  children,
+  showImageTitle,
+}) => {
+  const location = useLocation();
+  const orientation = useDeviceOrientation(); // Determine if we should show the title on the image card
+  // Hide title for services views except about view to prevent duplicate titles
+  const shouldShowTitle = React.useMemo(() => {
+    // If explicitly provided, use that value
+    if (showImageTitle !== undefined) {
+      return showImageTitle;
+    }
+
+    const pathname = location.pathname;
+
+    // If it's a services route but not the about route, hide the title
+    if (pathname.startsWith('/services') && pathname !== '/about') {
+      return false;
+    }
+
+    // For all other routes, show the title (default behavior)
+    return true;
+  }, [location.pathname, showImageTitle]);
+
+  // Check if current path should use the wrapper
+  const shouldUseWrapper = !EXCLUDED_PAGES.includes(location.pathname);
+
+  // Get configuration for current page
+  const currentConfig =
+    PAGE_CONFIGS[location.pathname as keyof typeof PAGE_CONFIGS];
+
+  // If this page doesn't use the wrapper, render children directly
+  if (!shouldUseWrapper) {
+    return <>{children}</>;
+  }
+
+  // Default fallback config for pages not explicitly defined
+  const config = currentConfig || {
+    image: 'https://picsum.photos/400/600?random=default',
+    imageText: 'Content',
+  };
+
+  return (
+    <ViewportGrid
+      leftChildren={
+        <UnifiedCard
+          key={location.pathname} // Add key to reset animations on route change
+          id='imageCard' // Use consistent id for hooks compatibility
+          title={config.imageText || ''}
+          viewType='image'
+          imageUrl={config.image}
+          elevation='medium'
+          showTitleOnImage={shouldShowTitle}
+          imageText={config.imageText}
+          delay={0.1}
+        />
+      }
+      rightChildren={
+        <div
+          style={{
+            width: '100%',
+            maxWidth:
+              orientation === 'portrait'
+                ? '100%'
+                : orientation === 'ultrawide'
+                  ? '40dvw'
+                  : '62dvw',
+            paddingRight:
+              orientation === 'large-portrait' ||
+              orientation === 'tablet-portrait'
+                ? '2rem'
+                : '0',
+          }}
+        >
+          {children}
+        </div>
+      }
+      respectLayoutPreference={true}
+    />
+  );
+};
+
+export default PageWrapper;

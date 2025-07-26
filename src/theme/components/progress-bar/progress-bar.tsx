@@ -4,19 +4,21 @@ import { ProgressIndicator, IProgressIndicatorStyles } from '@fluentui/react';
 import { useAppTheme } from '../../hooks/useAppTheme';
 interface ProgressBarProps {
   autoCenter?: boolean;
-  label: string;
+  label?: string;
   description?: string;
   manualCompleteRate?: number;
   intervalDelay?: number;
   intervalIncrement?: number;
+  className?: string;
 }
 
 export const ProgressBar: React.FC<ProgressBarProps> = ({
   autoCenter = true,
-  label,
+  label = 'Loading...',
   description = '',
   manualCompleteRate,
   intervalDelay = 1000,
+  className = '',
   intervalIncrement = 1,
 }) => {
   const [completeRate, setCompleteRate] = React.useState(0);
@@ -25,9 +27,11 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   const customStyles: Partial<IProgressIndicatorStyles> = {
     root: {
       width: 'auto',
-      fontFamily: theme.typography.fonts.h4.fontFamily,
+      fontFamily: theme.typography.fonts.h5.fontFamily,
       fontSize: theme.typography.fonts.h4.fontSize,
-      padding: theme.spacing.l,
+      padding: `${theme.spacing.m} ${theme.spacing.xl}`,
+      backgroundColor: 'transparent',
+      color: theme.palette.neutralPrimary,
     },
     progressBar: {
       background: theme.palette.themePrimary,
@@ -39,7 +43,9 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
     },
     itemName: {
       fontSize: theme.typography.fonts.h4.fontSize,
-      fontFamily: theme.typography.fonts.h4.fontFamily,
+      fontFamily: theme.typography.fonts.h5.fontFamily,
+      fontWeight: theme.typography.fonts.h5.fontWeight,
+      color: theme.palette.themePrimary,
       padding: theme.spacing.s1,
     },
   };
@@ -69,6 +75,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   return (
     <div style={divStyles.root}>
       <ProgressIndicator
+        className={className}
         label={label}
         description={description}
         percentComplete={completeRate}

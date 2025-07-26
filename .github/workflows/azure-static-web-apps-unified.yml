@@ -1,0 +1,127 @@
+name: Azure Static Web Apps CI/CD - Unified
+
+on:
+  push:
+    branches:
+      - master
+      - staging
+      - develop
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    branches:
+      - master
+      - staging
+      - develop
+
+jobs:
+  build_and_deploy_job:
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    runs-on: ubuntu-latest
+    name: Build and Deploy Job
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          submodules: true
+          lfs: false
+
+      # Set up Azure CLI
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Set Azure CLI defaults
+        run: |
+          az account set --subscription ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      # Determine environment and configuration
+      - name: Determine Environment
+        id: env
+        run: |
+          if [[ "${{ github.ref }}" == "refs/heads/master" ]]; then
+            echo "environment=production" >> $GITHUB_OUTPUT
+            echo "api_base_url=https://api.terencewaters.com" >> $GITHUB_OUTPUT
+            echo "keyvault_secret=PROD-X-API-ENVIRONMENT-KEY" >> $GITHUB_OUTPUT
+            echo "swa_token=${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_POLITE_STONE_0E6EEEA1E }}" >> $GITHUB_OUTPUT
+          elif [[ "${{ github.ref }}" == "refs/heads/staging" ]]; then
+            echo "environment=staging" >> $GITHUB_OUTPUT
+            echo "api_base_url=https://mock-tst-api.terencewaters.com" >> $GITHUB_OUTPUT
+            echo "keyvault_secret=STAGING-X-API-ENVIRONMENT-KEY" >> $GITHUB_OUTPUT
+            echo "swa_token=${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_VICTORIOUS_GRASS_0D4E9261E }}" >> $GITHUB_OUTPUT
+          else
+            echo "environment=development" >> $GITHUB_OUTPUT
+            echo "api_base_url=https://mock-dev-api.terencewaters.com" >> $GITHUB_OUTPUT
+            echo "keyvault_secret=DEV-X-API-ENVIRONMENT-KEY" >> $GITHUB_OUTPUT
+            echo "swa_token=${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_DELIGHTFUL_DUNE_0732BBE1E }}" >> $GITHUB_OUTPUT
+          fi
+
+      # Get API Key from Key Vault
+      - name: Get API Key from Key Vault
+        id: get-api-key
+        run: |
+          API_KEY=$(az keyvault secret show \
+            --vault-name ${{ secrets.AZURE_KEYVAULT_NAME }} \
+            --name ${{ steps.env.outputs.keyvault_secret }} \
+            --query value -o tsv)
+          echo "::add-mask::$API_KEY"
+          echo "api_key=$API_KEY" >> $GITHUB_OUTPUT
+
+      # Install dependencies
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      # Generate SCSS types
+      - name: Generate SCSS types
+        run: yarn scss-types
+
+      # Build and Deploy
+      - name: Build And Deploy
+        id: builddeploy
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.env.outputs.swa_token }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: 'upload'
+          app_location: '/'
+          api_location: ''
+          output_location: 'build'
+        env:
+          # Environment variables for the build
+          REACT_APP_ENVIRONMENT: ${{ steps.env.outputs.environment }}
+          REACT_APP_BRANCH: ${{ github.ref_name }}
+          REACT_APP_API_BASE_URL: ${{ steps.env.outputs.api_base_url }}
+          REACT_APP_CDN_BASE_URL: https://twmedia-cdn.azureedge.net
+          REACT_APP_API_KEY: ${{ steps.get-api-key.outputs.api_key }}
+
+      # Log deployment info
+      - name: Log Deployment Info
+        run: |
+          echo "🚀 Deployed to ${{ steps.env.outputs.environment }} environment"
+          echo "🌐 API Base URL: ${{ steps.env.outputs.api_base_url }}"
+          echo "🔑 API Key: ✅ Retrieved from Key Vault"
+          echo "📦 Branch: ${{ github.ref_name }}"
+
+  close_pull_request_job:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    name: Close Pull Request Job
+    steps:
+      # Determine which Static Web App to close PR for
+      - name: Determine Environment for PR Close
+        id: env
+        run: |
+          if [[ "${{ github.base_ref }}" == "master" ]]; then
+            echo "swa_token=${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_POLITE_STONE_0E6EEEA1E }}" >> $GITHUB_OUTPUT
+          elif [[ "${{ github.base_ref }}" == "staging" ]]; then
+            echo "swa_token=${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_VICTORIOUS_GRASS_0D4E9261E }}" >> $GITHUB_OUTPUT
+          else
+            echo "swa_token=${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_DELIGHTFUL_DUNE_0732BBE1E }}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Close Pull Request
+        id: closepullrequest
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.env.outputs.swa_token }}
+          action: 'close'
+          app_location: '/'

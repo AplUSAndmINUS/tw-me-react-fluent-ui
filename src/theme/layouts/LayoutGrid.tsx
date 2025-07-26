@@ -116,7 +116,6 @@ export const LayoutGrid: React.FC<LayoutGridProps> = ({
     bottom,
     height,
     width: fullWidth ? '100%' : width,
-    padding,
     margin,
     flexDirection,
     alignItems,
@@ -133,6 +132,17 @@ export const LayoutGrid: React.FC<LayoutGridProps> = ({
     }),
     ...style,
   };
+
+  // Handle padding separately to avoid conflicts with style object
+  if (
+    padding &&
+    !style?.paddingTop &&
+    !style?.paddingRight &&
+    !style?.paddingBottom &&
+    !style?.paddingLeft
+  ) {
+    containerStyle.padding = padding;
+  }
 
   if (size) {
     containerStyle.minWidth = `clamp(10cqi, 20cqi, 30cqi)`;

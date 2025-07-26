@@ -1,9 +1,11 @@
 import React from 'react';
 
 import { useAppTheme } from '../hooks/useAppTheme';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import {
   useDeviceOrientation,
   useIsLargeDesktop,
+  useIsTablet,
 } from '../hooks/useMediaQuery';
 import { useLayoutConfig } from '../hooks/useLayoutConfig';
 import { BackgroundLayer } from './BackgroundLayer';
@@ -26,6 +28,7 @@ interface ViewportGridProps {
   layout?: string;
   fullscreen?: boolean;
   nested?: boolean;
+  rightMaxWidth?: string | number;
   isHomePage?: boolean;
   backgroundImage?: 'one' | 'two';
 }
@@ -40,6 +43,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   placeItemsLeft = 'center',
   placeItemsRight = 'center',
   columns,
+  rightMaxWidth,
   fullscreen = false,
   nested = false,
   isHomePage = false,
@@ -47,9 +51,11 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
 }) => {
   const { layoutPreference, readingDirection, theme, themeMode } =
     useAppTheme();
+  const { shouldReduceMotion } = useReducedMotion();
   const [isEntering, setIsEntering] = React.useState(false);
   const orientation = useDeviceOrientation();
   const isXLScreen = useIsLargeDesktop();
+  const isTablet = useIsTablet();
 
   // console.log('ViewportGrid Props:', {
   //   isHomePage,
@@ -67,9 +73,12 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
     //   orientation,
     // });
     setIsEntering(true);
-    const timer = setTimeout(() => setIsEntering(false), 200);
+    const timer = setTimeout(
+      () => setIsEntering(false),
+      shouldReduceMotion ? 1 : 200
+    );
     return () => clearTimeout(timer);
-  }, [isHomePage, backgroundImage, orientation]);
+  }, [isHomePage, backgroundImage, orientation, shouldReduceMotion]);
 
   // Handle scroll behavior
   React.useEffect(() => {
@@ -217,14 +226,18 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
           isEntering={isEntering}
           nested={nested}
           style={{
+            maxWidth: rightMaxWidth || '100%',
             gridColumn:
               orientation === 'portrait'
-                ? '-1 / 1'
+                ? '1 / -1' // Use full width for portrait mode
                 : // : orientation === 'mobile-landscape' &&
                   //     layoutPreference === 'left-handed'
                   //   ? '1 / 2' // Move to left side in mobile landscape + left-handed
                   '2 / -1', // Default position
             placeItems: placeItemsRight,
+            marginTop: isTablet ? '3rem' : '0', // adjusts marginTop for tablet only
+            paddingLeft: isTablet ? '1rem' : '0', // adjusts paddingLeft for tablet only
+            paddingRight: isTablet ? '1rem' : '0', // adjusts paddingRight for tablet only
           }}
         >
           {rightChildren}

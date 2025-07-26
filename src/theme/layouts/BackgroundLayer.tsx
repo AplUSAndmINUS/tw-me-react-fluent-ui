@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { useColorVisionFilter } from '../hooks/useColorVisionFilter';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import { IExtendedTheme, ThemeMode } from '../theme';
 import backgroundImageOneLandscape from '../../assets/images/HomePageCover4kLandscape.jpg';
 import backgroundImageOnePortrait from '../../assets/images/HomePageCover4kPortrait.jpeg';
@@ -16,6 +17,7 @@ interface BackgroundLayerProps {
     | 'square'
     | 'mobile-landscape'
     | 'tablet-portrait'
+    | 'ultrawide'
     | 'large-portrait';
   themeMode: ThemeMode;
   theme: IExtendedTheme;
@@ -31,6 +33,7 @@ export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
   layoutPreference,
 }) => {
   const { filter } = useColorVisionFilter();
+  const { shouldReduceMotion } = useReducedMotion();
 
   const getBackgroundImage = (
     backgroundImage: 'one' | 'two',
@@ -38,12 +41,12 @@ export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
   ) => {
     const image =
       backgroundImage === 'one'
-        ? orientation === 'landscape'
+        ? orientation === 'landscape' || orientation === 'ultrawide'
           ? backgroundImageOneLandscape
           : orientation === 'portrait'
             ? backgroundImageOnePortrait
             : backgroundImageOneLandscape
-        : orientation === 'landscape'
+        : orientation === 'landscape' || orientation === 'ultrawide'
           ? backgroundImageTwoLandscape
           : orientation === 'portrait'
             ? backgroundImageTwoPortrait
@@ -67,7 +70,7 @@ export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
     if (orientation === 'large-portrait') {
       return backgroundImage === 'one' ? '55% center' : '45% center';
     }
-    if (orientation === 'landscape') {
+    if (orientation === 'landscape' || orientation === 'ultrawide') {
       return 'center';
     }
     return 'center';
@@ -131,7 +134,7 @@ export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
             : 'none',
         filter: filter,
         zIndex: -1,
-        transition: 'all 0.5s ease-in-out',
+        transition: shouldReduceMotion ? 'none' : 'all 0.5s ease-in-out',
         opacity: 1,
         willChange: 'background-image, opacity',
       }}

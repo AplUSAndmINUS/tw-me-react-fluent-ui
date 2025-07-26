@@ -1,16 +1,17 @@
 import React from 'react';
-import { useLocation, Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 
 import { useAppTheme } from '../hooks/useAppTheme';
+import useBackgroundImage from '../hooks/useBackgroundImage';
 import Header from '../components/header/header';
 // import { useUserPreferencesStore } from '../../store/store-specs/userPreferencesStore';
 
 const InitialLayout: React.FC = () => {
   console.log('[InitialLayout] RENDER');
   const { theme, themeMode } = useAppTheme();
-  const [transitionStage, setTransitionStage] = React.useState('fade-out');
-  const location = useLocation();
-  const nodeRef = React.useRef(null);
+
+  // Background image management - moved here so it runs on all pages
+  useBackgroundImage();
   // const { isAuthenticated } = useUserPreferencesStore(
   //   (state) => state.preferences
   // );
@@ -33,21 +34,10 @@ const InitialLayout: React.FC = () => {
     document.body.style.minHeight = '100vh';
   }, [theme, themeMode]);
 
-  React.useEffect(() => {
-    console.log('[InitialLayout] location changed:', location.pathname);
-    setTransitionStage('fade-out');
-    const timeout = setTimeout(() => {
-      setTransitionStage('fade-in');
-    }, 800);
-    return () => clearTimeout(timeout);
-  }, [location.pathname]);
-
   return (
     <div>
       <Header />
-      <div ref={nodeRef} className={`route-transition ${transitionStage}`}>
-        <Outlet />
-      </div>
+      <Outlet />
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import React from 'react';
 import { RouteObject, createBrowserRouter } from 'react-router-dom';
-import ProgressBar from '../theme/components/progress-bar/progress-bar';
+import { mergeStyles } from '@fluentui/react';
 
 // Onboarding
 import Onboarding from '../pages/onboarding/onboarding';
@@ -20,26 +20,38 @@ import InitialLayout from '../theme/layouts/InitialLayout';
 // Pages
 import Home from '../pages/home/home';
 import NotFound from '../pages/404/404';
-import ContactMe from '../pages/contact-me/contact-me';
-import Books from '../pages/books/books';
+import ContactPage from '../pages/contact-page/contact-page';
 import Events from '../pages/events/events';
-import GitHub from '../pages/github/github';
-import Music from '../pages/music/music';
 import Portfolio from '../pages/portfolio/portfolio';
-import ContentPost from '../pages/content-post/content-post';
-// import AuthScreen from '../pages/auth-screen/auth-screen';
+import AuthScreen from '../pages/auth-screen/auth-screen';
+import ServicesPage from '../pages/services-page/services-page';
+import { UnifiedContentPage } from '../pages/unified-content-page/unified-content-page';
+import ProgressBar from '../theme/components/progress-bar/progress-bar';
+import { useAppTheme } from '../theme/hooks/useAppTheme';
 
-// Lazy-load About and Blog
-const About = React.lazy(() => import('../pages/about/about'));
-const Blog = React.lazy(() => import('../pages/blog/blog'));
+const Loading = ({ children }: { children: React.ReactNode }) => {
+  const { theme } = useAppTheme();
 
-const Loading = ({ children }: { children: React.ReactNode }) => (
-  <React.Suspense
-    fallback={<ProgressBar label='Loading...' description='Loading...' />}
-  >
-    {children}
-  </React.Suspense>
-);
+  const styles = mergeStyles({
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '100vh',
+    backgroundColor: 'transparent',
+    color: theme.palette.neutralPrimary,
+  });
+
+  return (
+    <div className={styles}>
+      <React.Suspense
+        fallback={<ProgressBar label='Loading...' description='Loading...' />}
+      >
+        {children}
+      </React.Suspense>
+    </div>
+  );
+};
 
 const routes: RouteObject[] = [
   {
@@ -52,63 +64,118 @@ const routes: RouteObject[] = [
       },
       {
         path: 'about',
-        element: <Loading>{<About />}</Loading>,
+        element: <ServicesPage contentType='about' />,
       },
       {
-        path: 'blog',
-        element: <Loading>{<Blog />}</Loading>,
+        path: 'services',
+        element: <ServicesPage contentType='services' />,
         children: [
           {
-            path: ':id',
-            element: <ContentPost />,
+            path: 'personal-training',
+            element: <ServicesPage contentType='personal-training' />,
           },
+          {
+            path: 'education-training',
+            element: <ServicesPage contentType='education-training' />,
+          },
+          {
+            path: 'consulting',
+            element: <ServicesPage contentType='consulting' />,
+          },
+          {
+            path: 'development',
+            element: <ServicesPage contentType='development' />,
+          },
+          {
+            path: 'design',
+            element: <ServicesPage contentType='design' />,
+          },
+          {
+            path: 'business',
+            element: <ServicesPage contentType='business' />,
+          }
         ],
       },
       {
-        path: 'contact-me',
-        element: <Loading>{<ContactMe />}</Loading>,
-      },
-      {
-        path: 'my-books',
-        element: <Loading>{<Books />}</Loading>,
+        path: 'blog',
+        element: <UnifiedContentPage contentType='blog' />,
         children: [
           {
             path: ':id',
-            element: <ContentPost />,
+            element: <></>, // Content is handled by UnifiedContentPage
+          },
+        ],
+      },
+      // blog-api route removed - using the consolidated unified-content-page.tsx instead
+      {
+        path: 'contact-me',
+        element: <ContactPage />,
+      },
+      {
+        path: 'books',
+        element: <UnifiedContentPage contentType='books' />,
+        children: [
+          {
+            path: ':id',
+            element: <></>, // Content is handled by UnifiedContentPage
           },
         ],
       },
       {
         path: 'events',
-        element: <Loading>{<Events />}</Loading>,
+        element: <Events />,
       },
       {
         path: 'github',
-        element: <Loading>{<GitHub />}</Loading>,
+        element: <UnifiedContentPage contentType='github' />,
         children: [
           {
             path: ':id',
-            element: <ContentPost />,
+            element: <></>, // Content is handled by UnifiedContentPage
           },
         ],
       },
       {
         path: 'music',
-        element: <Loading>{<Music />}</Loading>,
+        element: <UnifiedContentPage contentType='music' />,
         children: [
           {
             path: ':id',
-            element: <ContentPost />,
+            element: <></>, // Content is handled by UnifiedContentPage
           },
         ],
       },
       {
+        path: 'my-content',
+        element: <Portfolio contentType='my-content' />,
+      },
+      {
         path: 'portfolio',
-        element: <Loading>{<Portfolio />}</Loading>,
+        element: <Portfolio contentType='portfolio' />,
         children: [
           {
             path: ':id',
-            element: <ContentPost />,
+            element: <></>, // Portfolio handles its own routing
+          },
+        ],
+      },
+      {
+        path: 'videos',
+        element: <UnifiedContentPage contentType='videos' />,
+        children: [
+          {
+            path: ':id',
+            element: <></>, // Content is handled by UnifiedContentPage
+          },
+        ],
+      },
+      {
+        path: 'livestreams',
+        element: <UnifiedContentPage contentType='livestreams' />,
+        children: [
+          {
+            path: ':id',
+            element: <></>, // Content is handled by UnifiedContentPage
           },
         ],
       },
@@ -160,10 +227,10 @@ const routes: RouteObject[] = [
       },
     ],
   },
-  // { Development and Staging only }
-  //   path: '/auth',
-  //   element: <AuthScreen />,
-  // },
+  {
+    path: '/auth',
+    element: <AuthScreen />,
+  },
 ];
 
 export const router = createBrowserRouter(routes);

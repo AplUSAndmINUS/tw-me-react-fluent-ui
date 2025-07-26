@@ -45,7 +45,9 @@ export const CalendarDay: React.FC<CalendarDayProps> = ({
     color:
       type === 'day'
         ? theme.palette.white
-        : theme.palette.neutralPrimary,
+        : type === 'active'
+          ? theme.palette.themePrimary
+          : theme.palette.neutralPrimary,
     margin: 0,
   });
 
