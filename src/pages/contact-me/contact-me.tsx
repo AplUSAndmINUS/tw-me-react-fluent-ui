@@ -98,7 +98,7 @@ const ContactForm: React.FC = () => {
       </Typography>
       <Typography variant='blockquote' color={theme.palette.neutralSecondary}>
         Let’s build something intentional—just drop me a line below! Or if you
-        prefer, you may click the "hire me!" button below to book a time with me
+        prefer, you may click the "Book a free consultation" button below to book a time with me
         directly.
       </Typography>
       <BookingsButton />
