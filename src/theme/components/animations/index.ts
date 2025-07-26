@@ -12,7 +12,3 @@ export type {
   StaggeredContainerProps,
   StaggeredGridProps,
 } from './staggered-container';
-
-// Demo
-export { AnimationDemo } from './animation-demo';
-export { StaggeredDemo } from './staggered-demo';

@@ -8,6 +8,7 @@ interface ServicesPageProps {
     | 'personal-training'
     | 'education-training'
     | 'consulting'
+    | 'business'
     | 'development'
     | 'design';
 }

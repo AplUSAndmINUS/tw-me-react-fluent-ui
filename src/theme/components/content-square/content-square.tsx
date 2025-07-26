@@ -7,14 +7,16 @@ import { Typography } from '../typography/typography';
 
 interface ContentSquareProps {
   name: string;
-  date: string;
+  date: string | Date;
   onClick?: () => void;
+  isComingSoon: boolean;
 }
 
 export const ContentSquare: React.FC<ContentSquareProps> = ({
   name,
   date,
   onClick,
+  isComingSoon,
 }) => {
   const { theme } = useAppTheme();
 
@@ -24,6 +26,13 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
       onClick={onClick}
       elevation='medium'
       fullWidth
+      style={{
+        cursor: isComingSoon ? 'not-allowed' : 'pointer',
+        backgroundColor: isComingSoon
+          ? theme.palette.neutralTertiaryAlt
+          : theme.semanticColors.bodyBackground,
+        color: isComingSoon ? theme.palette.neutralPrimary : theme.palette.white,
+      }}
     >
       <Typography
         variant='h2'
@@ -39,7 +48,7 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
         color={theme.palette.themeTertiary}
         textAlign='center'
       >
-        {dayjs(date).format('DD MMM, YYYY')}
+        {date === 'Coming Soon!' ? date : dayjs(date).format('DD MMM, YYYY')}
       </Typography>
     </BaseCard>
   );

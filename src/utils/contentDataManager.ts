@@ -18,10 +18,10 @@ import { faker } from '@faker-js/faker';
 
 // Feature flags for API integration
 export const CONTENT_API_FLAGS = {
-  blog: false, // Enable real blog API - we have credentials now!
+  blog: true, // Enable real blog API - we have credentials now!
   books: false, // Still use mock data
-  portfolio: false, // Still use mock data
-  github: false, // Still use mock data
+  portfolio: true, // Enable real portfolio API
+  github: false, // Enable real GitHub API
   videos: false, // Still use mock data
   music: false, // Still use mock data
   livestreams: false, // Still use mock data
@@ -112,7 +112,7 @@ export const convertBlogPostToContentItem = (
     tags: blogPost.tagsList,
     slug: blogPost.slug,
     lastModified: new Date(blogPost.lastModified),
-    isPublished: blogPost.status === 'Published',
+    isPublished: blogPost.isPublished || blogPost.status === 'Published',
   };
 };
 

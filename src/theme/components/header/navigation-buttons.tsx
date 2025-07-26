@@ -54,6 +54,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
     orientation === 'square' ||
     orientation === 'landscape' ||
     orientation === 'tablet-portrait' ||
+    orientation === 'ultrawide' ||
     orientation === 'large-portrait';
 
   // this is a complicated algorithm, but it must be done in this order

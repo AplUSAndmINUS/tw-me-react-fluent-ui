@@ -111,7 +111,7 @@ export const ContentView: React.FC<{
           />
           <Typography
             variant='h5'
-            fontSize={theme.typography.fontSizes.clamp5}
+            fontSize={theme.typography.fontSizes.clamp4}
             color={theme.semanticColors.bodyBackground}
             padding='0.5rem'
           >

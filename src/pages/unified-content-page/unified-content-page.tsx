@@ -1,10 +1,11 @@
 import React from 'react';
 import { useParams, useNavigate, Outlet } from 'react-router-dom';
-import ProgressBar from '../../theme/components/progress-bar/progress-bar';
+import { SpinnerSize } from '@fluentui/react/lib/Spinner';
+
 import PageWrapper from '../page-wrapper/page-wrapper';
 import { FilterToolbar } from '../../theme/components/filter-toolbar/filter-toolbar';
 import { LayoutGrid } from '../../theme/layouts/LayoutGrid';
-import { UnifiedCard } from '../../theme/components/card/unified-card/unified-card';
+import { UnifiedCard } from '../../theme/components/card';
 import { Calendar } from '../../theme/components/dates/calendar/calendar';
 import { ContentView } from '../../theme/components/content-view/content-view';
 import { useContentFilterStore } from '../../store/store-specs/contentFilterStore';
@@ -12,13 +13,23 @@ import { ContentSquare } from '../../theme/components/content-square/content-squ
 import { ROUTES } from '../../routing/constants';
 import Services from '../services/services';
 import ContactMe from '../contact-me/contact-me';
+import FluentSpinner from '../../theme/components/loading-spinner/loading-spinner';
+import FluentButton from '../../theme/components/button/button';
+import { Container } from '../../theme/layouts/Container';
+import Typography from '../../theme/components/typography/typography';
 import {
   useDeviceOrientation,
   useIsLargeDesktop,
   useIsMobile,
   useIsTablet,
 } from '../../theme/hooks/useMediaQuery';
-import { useContentData, generateMockContent } from '../../utils/contentDataManager';
+import {
+  useContentData,
+  generateMockContent,
+} from '../../utils/contentDataManager';
+import { FadeUp } from '../../theme/components/animations/fade-animations';
+import { useAppTheme } from '../../theme/hooks/useAppTheme';
+import { borderRadius, shadows } from '../../theme/theme';
 
 // Generic content item interface (keep existing)
 export interface ContentItem {
@@ -49,6 +60,7 @@ interface UnifiedContentPageProps {
     | 'about'
     | 'personal-training'
     | 'education-training'
+    | 'business'
     | 'consulting'
     | 'development'
     | 'design'
@@ -57,7 +69,13 @@ interface UnifiedContentPageProps {
 
 const Loading = ({ children }: { children: React.ReactNode }) => (
   <React.Suspense
-    fallback={<ProgressBar label='Loading...' description='Loading...' />}
+    fallback={
+      <FluentSpinner
+        size={SpinnerSize.large}
+        label='Loading...'
+        showLabel={true}
+      />
+    }
   >
     {children}
   </React.Suspense>
@@ -74,10 +92,16 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     selectedPost,
     selectPost,
   } = useContentFilterStore();
-  
+
   const [displayPosts, setDisplayPosts] = React.useState<ContentItem[]>([]);
   const [post, setPost] = React.useState<ContentItem | null>(null);
   const [dataLoaded, setDataLoaded] = React.useState(false);
+  const [lastUpdated, setLastUpdated] = React.useState<Date | null>(null);
+
+  // Triple-layer protection against infinite API calls
+  const hasInitialized = React.useRef<string | false>(false);
+  const loadingRef = React.useRef(false); // Track if we're already loading
+  const isLoadingGlobalRef = React.useRef(false); // Static flag to prevent parallel API calls
 
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
@@ -85,109 +109,388 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   const isTabletPortrait = useDeviceOrientation() === 'tablet-portrait';
   const isLargeScreen = useIsLargeDesktop();
   const isSquare = useDeviceOrientation() === 'square';
+  const { theme } = useAppTheme();
 
   // Get content data manager
-  const { loadContent, loadSingleContent, isLoading, error, isUsingApi } = useContentData(contentType);
+  const { loadContent, loadSingleContent, isLoading, error, isUsingApi } =
+    useContentData(contentType);
 
-  // Load content data
+  // State to track retry button clicks and prevent duplicates
+  const [isRetrying, setIsRetrying] = React.useState(false);
+  const retryTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
+
+  // Handler to retry loading content with debounce to prevent double-clicks
+  const handleRetry = () => {
+    if (isRetrying) {
+      console.log('⚠️ Already retrying, please wait...');
+      return;
+    }
+
+    console.log('🔄 Manually retrying API call...');
+    setIsRetrying(true);
+
+    // Clear any existing timeout
+    if (retryTimeoutRef.current) {
+      clearTimeout(retryTimeoutRef.current);
+    }
+
+    // Reset all loading flags
+    hasInitialized.current = false;
+    loadingRef.current = false;
+    isLoadingGlobalRef.current = false;
+    setDataLoaded(false);
+
+    // Reset retry state after delay
+    retryTimeoutRef.current = setTimeout(() => {
+      setIsRetrying(false);
+    }, 2000); // 2 second cooldown
+  };
+
+  // Reset state when content type changes
   React.useEffect(() => {
+    // If the content type is changing, reset the state
+    if (hasInitialized.current && hasInitialized.current !== contentType) {
+      console.log(
+        `🔄 Content type changed from ${hasInitialized.current} to ${contentType}, resetting state`
+      );
+      setDisplayPosts([]);
+      setPost(null);
+      setDataLoaded(false);
+      setLastUpdated(null);
+      hasInitialized.current = false;
+      loadingRef.current = false;
+      isLoadingGlobalRef.current = false;
+    }
+  }, [contentType]);
+
+  // Update the lastUpdated timestamp whenever data is loaded
+  React.useEffect(() => {
+    if (dataLoaded) {
+      setLastUpdated(new Date());
+    }
+  }, [dataLoaded]);
+
+  // Load content data with protection against infinite API calls
+  React.useEffect(() => {
+    // Skip if we've already loaded this content type or if we're already loading
+    if (
+      hasInitialized.current === contentType ||
+      loadingRef.current ||
+      isLoadingGlobalRef.current
+    ) {
+      return;
+    }
+
+    // Memoize the necessary dependencies to avoid closures capturing outdated values
+    const currentContentType = contentType;
+    const loadContentFn = loadContent;
+
     const loadData = async () => {
+      // Set all loading flags
+      loadingRef.current = true;
+      isLoadingGlobalRef.current = true;
+
+      console.log(
+        `🔄 [${currentContentType}] API Request started at ${new Date().toISOString()}`
+      );
+
       try {
-        const content = await loadContent();
-        setDisplayPosts(content);
-        setDataLoaded(true);
+        console.log(`� [${currentContentType}] Fetching content...`);
+        const content = await loadContentFn();
+
+        // Only update state if we're still on the same content type
+        if (
+          currentContentType === hasInitialized.current ||
+          !hasInitialized.current
+        ) {
+          setDisplayPosts(content);
+          setDataLoaded(true);
+          console.log(
+            `✅ [${currentContentType}] Content loaded successfully:`,
+            {
+              items: content.length,
+              timestamp: new Date().toISOString(),
+              sampleItem:
+                content.length > 0
+                  ? { id: content[0].id, title: content[0].title }
+                  : 'none',
+            }
+          );
+        } else {
+          console.warn(
+            `⚠️ [${currentContentType}] Content type changed during load, discarding results`
+          );
+        }
       } catch (err) {
-        console.error('Error loading content:', err);
-        // Fallback to mock data
-        const mockContent = generateMockContent(contentType);
+        console.error(`❌ [${currentContentType}] Error loading content:`, err);
+        // Fallback to mock data on error
+        const mockContent = generateMockContent(currentContentType);
         setDisplayPosts(mockContent);
         setDataLoaded(true);
+        console.log(
+          `🔄 [${currentContentType}] Fallback to mock data:`,
+          mockContent.length,
+          'items'
+        );
+      } finally {
+        // Always clean up loading state
+        loadingRef.current = false;
+        isLoadingGlobalRef.current = false;
+        // Mark that we've initialized with this content type
+        hasInitialized.current = currentContentType;
+        console.log(
+          `✓ [${currentContentType}] Loading operation complete at ${new Date().toISOString()}`
+        );
       }
     };
-    
-    loadData();
-  }, [contentType, loadContent]);
 
-  // Handle detail view logic
+    loadData();
+  }, [contentType, loadContent]); // Include both dependencies
+
+  // Handle detail view logic with protection against unnecessary API calls
+  // Handle switching back to list view
   React.useEffect(() => {
-    if (id && displayPosts.length > 0) {
-      const loadDetailData = async () => {
-        try {
-          const detailPost = await loadSingleContent(id);
-          if (detailPost) {
-            setPost(detailPost);
-            selectPost(detailPost);
-          } else {
-            navigate(`/${contentType}`);
-          }
-        } catch (err) {
-          console.error('Error loading detail content:', err);
-          // Fallback to finding in existing posts
-          const foundPost = displayPosts.find((p) => p.id === id);
-          if (foundPost) {
-            setPost(foundPost);
-            selectPost(foundPost);
-          } else {
-            navigate(`/${contentType}`);
-          }
-        }
-      };
-      
-      loadDetailData();
-    } else if (viewState === 'detail') {
+    if (!id && viewState === 'detail') {
       goBackToList();
       setPost(null);
     }
+  }, [id, viewState, goBackToList]);
+
+  // Handle detail view logic with protection against unnecessary API calls
+  React.useEffect(() => {
+    // Skip if no ID or no posts loaded yet
+    if (!id || displayPosts.length === 0) {
+      return;
+    }
+
+    // Skip if we're already loading
+    if (loadingRef.current || isLoadingGlobalRef.current) {
+      return;
+    }
+
+    // First check if we already have the post loaded
+    const existingPost = displayPosts.find((p) => p.id === id || p.slug === id);
+    if (existingPost) {
+      setPost(existingPost);
+      selectPost(existingPost);
+      return;
+    }
+
+    // Memoize the necessary dependencies to avoid closures capturing outdated values
+    const currentId = id;
+    const currentContentType = contentType;
+    const loadSingleContentFn = loadSingleContent;
+    const navigateFn = navigate;
+    const selectPostFn = selectPost;
+    const currentDisplayPosts = [...displayPosts];
+
+    const loadDetailData = async () => {
+      // Set loading flags
+      loadingRef.current = true;
+      isLoadingGlobalRef.current = true;
+
+      console.log(
+        `🔄 [${currentContentType}/${currentId}] Detail request started at ${new Date().toISOString()}`
+      );
+
+      try {
+        console.log(
+          `� [${currentContentType}/${currentId}] Fetching detail content...`
+        );
+        const detailPost = await loadSingleContentFn(currentId);
+
+        if (detailPost) {
+          setPost(detailPost);
+          selectPostFn(detailPost);
+          console.log(
+            `✅ [${currentContentType}/${currentId}] Detail content loaded:`,
+            {
+              id: detailPost.id,
+              title: detailPost.title,
+              timestamp: new Date().toISOString(),
+            }
+          );
+        } else {
+          console.warn(
+            `⚠️ [${currentContentType}/${currentId}] No detail content found, navigating back`
+          );
+          navigateFn(`/${currentContentType}`);
+        }
+      } catch (err) {
+        console.error(
+          `❌ [${currentContentType}/${currentId}] Error loading detail:`,
+          err
+        );
+
+        // Fallback to finding in existing posts
+        console.log(
+          `🔍 [${currentContentType}/${currentId}] Trying fallback to cached posts...`
+        );
+        const foundPost = currentDisplayPosts.find(
+          (p) => p.id === currentId || p.slug === currentId
+        );
+
+        if (foundPost) {
+          console.log(
+            `✅ [${currentContentType}/${currentId}] Found in cached posts`
+          );
+          setPost(foundPost);
+          selectPostFn(foundPost);
+        } else {
+          console.warn(
+            `⚠️ [${currentContentType}/${currentId}] Not found in cache either, navigating back`
+          );
+          navigateFn(`/${currentContentType}`);
+        }
+      } finally {
+        // Clean up loading flags
+        loadingRef.current = false;
+        isLoadingGlobalRef.current = false;
+        console.log(
+          `✓ [${currentContentType}/${currentId}] Detail loading complete at ${new Date().toISOString()}`
+        );
+      }
+    };
+
+    loadDetailData();
   }, [
     id,
-    displayPosts,
-    loadSingleContent,
-    selectPost,
-    navigate,
+    displayPosts.length,
     contentType,
-    viewState,
-    goBackToList,
+    loadSingleContent,
+    navigate,
+    selectPost,
+    displayPosts,
   ]);
 
   // Show loading state
   if (isLoading || !dataLoaded) {
-    return <ProgressBar label='Loading content...' description='Loading...' />;
+    return (
+      <FluentSpinner
+        size={SpinnerSize.large}
+        label='Loading content...'
+        showLabel={true}
+      />
+    );
   }
 
   // Show error state
   if (error) {
     return (
-      <div style={{ textAlign: 'center', padding: '2rem' }}>
-        <h2>Error Loading Content</h2>
-        <p>{error}</p>
-        <p>Using {isUsingApi ? 'API data' : 'mock data'}</p>
-      </div>
+      <Container
+        size='md'
+        style={{
+          textAlign: 'center',
+          padding: '2rem',
+          margin: '0 auto',
+          backgroundColor: theme.palette.neutralLighter,
+          borderRadius: borderRadius.l,
+          boxShadow: shadows.m,
+        }}
+      >
+        <Typography
+          variant='h2'
+          color={theme.palette.red}
+          fontSize={theme.typography.fontSizes.clamp5}
+          marginBottom='1rem'
+        >
+          ⚠️
+        </Typography>
+
+        <Typography
+          variant='h2'
+          color={theme.palette.themePrimary}
+          marginBottom='1rem'
+        >
+          Error Loading Content
+        </Typography>
+
+        <Container
+          style={{
+            backgroundColor: theme.palette.neutralLighterAlt,
+            padding: '1rem',
+            borderRadius: borderRadius.s,
+            marginBottom: '1rem',
+            overflowX: 'auto',
+            textAlign: 'left',
+          }}
+        >
+          <Typography
+            variant='pre'
+            fontFamily='monospace'
+            fontSize='0.9rem'
+            color={theme.palette.neutralPrimary}
+          >
+            {error.toString()}
+          </Typography>
+        </Container>
+
+        <Typography
+          variant='p'
+          marginBottom='1rem'
+          color={theme.palette.neutralSecondary}
+        >
+          {isUsingApi
+            ? "The API request failed. You'll see mock data instead."
+            : 'Using mock data since API mode is disabled.'}
+        </Typography>
+
+        <Container display='flex' justifyContent='center' gap='1rem'>
+          <FluentButton
+            onClick={handleRetry}
+            disabled={isRetrying}
+            variant='primary'
+            text={isRetrying ? '⏳ Retrying...' : '🔄 Retry API Call'}
+            size='medium'
+            isDisabled={isRetrying}
+          />
+
+          <FluentButton
+            onClick={() => navigate(`/${contentType}`)}
+            variant='secondary'
+            isOutlined={true}
+            text='Return to List View'
+            size='medium'
+          />
+        </Container>
+      </Container>
     );
   }
 
   // Special handling for my-content: render ContentSquares instead of cards
   if (contentType === 'my-content') {
     return (
-      <LayoutGrid
-        columns={isMobile || isTablet ? 2 : 3}
-        maxWidth='900px'
-        margin='0 auto'
-        gap='1.5rem'
-      >
-        {ROUTES.map((route) => {
-          if (route.isContentScreen) {
-            return (
-              <ContentSquare
-                key={route.path}
-                name={route.name}
-                date={new Date().toString()}
-                onClick={() => navigate(`/${route.path}`)}
-              />
-            );
-          }
-          return null;
-        })}
-      </LayoutGrid>
+      <Container>
+        <LayoutGrid
+          columns={isMobile || isTablet ? 2 : 3}
+          maxWidth='900px'
+          margin='0 auto'
+          gap='1.5rem'
+        >
+          {ROUTES.map((route) => {
+            if (route.isContentScreen) {
+              return (
+                <ContentSquare
+                  key={route.path}
+                  name={route.name}
+                  isComingSoon={!!route.isComingSoon}
+                  date={
+                    route.isComingSoon
+                      ? 'Coming Soon!'
+                      : new Date().toISOString()
+                  }
+                  onClick={
+                    route.isComingSoon
+                      ? undefined
+                      : () => navigate(`/${route.path}`)
+                  }
+                />
+              );
+            }
+            return null;
+          })}
+        </LayoutGrid>
+      </Container>
     );
   }
 
@@ -196,6 +499,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     contentType === 'about' ||
     contentType === 'services' ||
     contentType === 'personal-training' ||
+    contentType === 'business' ||
     contentType === 'education-training' ||
     contentType === 'consulting' ||
     contentType === 'development' ||
@@ -213,7 +517,13 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   if (id) {
     const displayPost = post || selectedPost;
     if (!displayPost) {
-      return <ProgressBar label='Loading post...' description='Loading...' />;
+      return (
+        <FluentSpinner
+          size={SpinnerSize.large}
+          label='Loading post...'
+          showLabel={true}
+        />
+      );
     }
     return <ContentView post={displayPost} />;
   }
@@ -241,6 +551,14 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   const columns = getGridColumns();
 
   const renderCard = (post: ContentItem) => {
+    const handleCardClick = () => {
+      const currentPath = window.location.pathname;
+      const pathParts = currentPath.split('/').filter((part) => part);
+      const basePath =
+        pathParts.length > 0 ? `/${pathParts[0]}` : `/${contentType}`;
+      navigate(`${basePath}/${post.id}`);
+    };
+
     const commonProps = {
       id: post.id,
       title: post.title,
@@ -248,13 +566,8 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
       imageUrl: post.imageUrl || post.media,
       imageAlt: post.imageAlt,
       date: post.date,
-      onClick: () => {
-        const currentPath = window.location.pathname;
-        const pathParts = currentPath.split('/').filter((part) => part);
-        const basePath =
-          pathParts.length > 0 ? `/${pathParts[0]}` : `/${contentType}`;
-        navigate(`${basePath}/${post.id}`);
-      },
+      onClick: handleCardClick,
+      showTitleOnImage: viewType === 'large-tile',
     };
 
     // Map view types to unified card view types
@@ -271,36 +584,204 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
       }
     };
 
+    // For all card types, we'll show title on image when there's an image
+    const shouldShowTitleOnImage = post.imageUrl || post.media ? true : false;
+
+    // For blog posts or portfolio items with images, possibly use specialized rendering
+    if (
+      (contentType === 'blog' || contentType === 'portfolio') &&
+      (post.imageUrl || post.media)
+    ) {
+      // For large-tile view, consider using the image card view type
+      if (viewType === 'large-tile') {
+        return (
+          <UnifiedCard
+            key={post.id}
+            {...commonProps}
+            viewType='image'
+            imageText={post.title}
+            showTitleOnImage={true}
+            delay={0.1}
+          />
+        );
+      }
+    }
+
+    // Create custom left children for small view type with image
+    if (viewType === 'small-tile' && (post.imageUrl || post.media)) {
+      const imageUrl = post.imageUrl || post.media;
+      const imageAlt = post.imageAlt || post.title;
+
+      // Create left side image content with hover effect
+      const leftImageContent = (
+        <div
+          style={{
+            position: 'relative',
+            width: '100%',
+            height: '100%',
+            overflow: 'hidden',
+          }}
+        >
+          <img
+            src={imageUrl}
+            alt={imageAlt}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              transition: 'transform 0.3s ease-in-out',
+            }}
+            onMouseOver={(e) => {
+              // Apply zoom effect on hover
+              (e.target as HTMLElement).style.transform = 'scale(1.05)';
+            }}
+            onMouseOut={(e) => {
+              // Reset on mouse out
+              (e.target as HTMLElement).style.transform = 'scale(1)';
+            }}
+          />
+        </div>
+      );
+
+      return (
+        <UnifiedCard
+          key={post.id}
+          {...commonProps}
+          viewType='small'
+          leftChildren={leftImageContent}
+        />
+      );
+    }
+
     return (
       <UnifiedCard
         key={post.id}
         {...commonProps}
         viewType={getCardViewType()}
+        showTitleOnImage={shouldShowTitleOnImage}
+        imageText={post.title}
       />
     );
   };
 
+  // Format the timestamp nicely
+  const formatTimestamp = (date: Date | null) => {
+    if (!date) return '';
+    const now = new Date();
+    const diffMs = now.getTime() - date.getTime();
+    const diffSec = Math.floor(diffMs / 1000);
+
+    if (diffSec < 60) return `${diffSec}s ago`;
+    if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+
+    return date.toLocaleTimeString(undefined, {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  };
+
+  // API status indicator component
+  const ApiStatusIndicator = React.memo(() => {
+    return (
+      <FadeUp key={'api-indicator'}>
+        <Container
+          style={{
+            padding: '0.5rem',
+            boxShadow: shadows.m,
+            backgroundColor: error
+              ? theme.palette.red
+              : theme.semanticColors.bodyBackground,
+            borderRadius: borderRadius.s,
+            marginBottom: '1rem',
+          }}
+          display='flex'
+          justifyContent='space-between'
+          alignItems='center'
+        >
+          <Container
+            display='flex'
+            justifyContent='flex-start'
+            alignItems='center'
+            gap='6px'
+            padding='1rem'
+          >
+            <Typography
+              variant='span'
+              color={theme.palette.neutralPrimary}
+              fontSize='0.9rem'
+              padding='1rem 0.5rem'
+              style={{ width: isMobile ? '200px' : '500px' }}
+            >
+              {error ? (
+                <>❌ API Error</>
+              ) : (
+                <>
+                  ✓ Using {isUsingApi ? 'real API data ' : 'mock data '}
+                  {displayPosts.length > 0
+                    ? `(${displayPosts.length} items)`
+                    : ''}
+                </>
+              )}
+            </Typography>
+
+            {lastUpdated && !error && (
+              <Container
+                style={{
+                  backgroundColor: theme.semanticColors.bodyBackground,
+                  padding: '2px 6px',
+                  borderRadius: borderRadius.s,
+                }}
+              >
+                <Typography
+                  variant='span'
+                  fontSize={theme.typography.fontSizes.clamp3}
+                  color={theme.palette.neutralSecondary}
+                >
+                  Updated {formatTimestamp(lastUpdated)}
+                </Typography>
+              </Container>
+            )}
+          </Container>
+
+          <Container display='flex' alignItems='center'>
+            {loadingRef.current && (
+              <Typography
+                variant='span'
+                color={theme.palette.themePrimary}
+                marginRight='8px'
+                style={{ animation: 'pulse 1.5s infinite' }}
+              >
+                ⏳
+              </Typography>
+            )}
+
+            {error && (
+              <FluentButton
+                onClick={handleRetry}
+                isDisabled={isRetrying || loadingRef.current}
+                variant='primary'
+                size='small'
+                text={isRetrying ? '⏳ Retrying...' : '🔄 Retry'}
+              />
+            )}
+          </Container>
+        </Container>
+      </FadeUp>
+    );
+  });
+
   // Show list view
   return (
-    <>
+    <Container>
       <FilterToolbar />
-      {isUsingApi && (
-        <div style={{ 
-          padding: '0.5rem', 
-          backgroundColor: '#e8f5e8', 
-          borderRadius: '4px', 
-          marginBottom: '1rem',
-          textAlign: 'center',
-          fontSize: '0.9rem'
-        }}>
-          ✓ Loading data from API
-        </div>
-      )}
-      <LayoutGrid columns={columns} gap='1rem' style={{ marginBottom: '20px' }}>
-        {displayPosts.map(renderCard)}
-      </LayoutGrid>
+      <ApiStatusIndicator />
+      <FadeUp key={viewType}>
+        <LayoutGrid columns={columns} gap='1rem' margin='0 0 1.25rem 0'>
+          {displayPosts.map(renderCard)}
+        </LayoutGrid>
+      </FadeUp>
       <Outlet />
-    </>
+    </Container>
   );
 };
 
@@ -318,6 +799,7 @@ export const UnifiedContentPage: React.FC<UnifiedContentPageProps> = ({
       if (
         contentType === 'personal-training' ||
         contentType === 'education-training' ||
+        contentType === 'business' ||
         contentType === 'consulting' ||
         contentType === 'development' ||
         contentType === 'design' ||

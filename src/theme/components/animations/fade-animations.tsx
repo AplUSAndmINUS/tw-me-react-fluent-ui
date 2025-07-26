@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+
 import { useIsMobile } from '../../hooks/useMediaQuery';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
@@ -175,5 +176,19 @@ export const FadeIn: React.FC<FadeInProps> = ({
   );
 };
 
-const FadeAnimations = { FadeSlideIn, FadeUp, FadeIn };
+export const SlideLeft: React.FC<React.PropsWithChildren<{}>> = ({
+  children,
+}) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: -20 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -20 }}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+const FadeAnimations = { FadeSlideIn, FadeUp, FadeIn, SlideLeft };
 export default FadeAnimations;

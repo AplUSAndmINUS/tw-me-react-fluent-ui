@@ -1,7 +1,7 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
-import { ImageCard } from '../../theme/components/card/card-image/card-image';
+import { UnifiedCard } from '../../theme/components/card';
 import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 
 // Define page configurations
@@ -16,63 +16,67 @@ const PAGE_CONFIGS = {
   },
   '/services/education-training': {
     image: require('../../assets/images/EducationTrainingPortrait.jpg'),
-    imageText: 'training',
+    imageText: 'Education & Training',
   },
   '/services/personal-training': {
     image: require('../../assets/images/PersonalTrainingPortrait.jpg'),
-    imageText: 'personal training',
+    imageText: 'Personal Training & Wellness',
   },
   '/services/consulting': {
     image: require('../../assets/images/ConsultingPortrait.jpg'),
-    imageText: 'consulting',
+    imageText: 'IT & Systems Consulting',
   },
   '/services/development': {
     image: require('../../assets/images/GitHubPortrait.jpg'),
-    imageText: 'web development',
+    imageText: 'Web & App Development',
+  },
+  '/services/business': {
+    image: 'https://picsum.photos/400/600?random=business',
+    imageText: 'Business & Legal Strategy',
   },
   '/services/design': {
     image: require('../../assets/images/Portfolio1280x1815.jpg'),
-    imageText: 'ui/ux design',
+    imageText: 'Brand & Experience Design',
   },
   '/blog': {
     image: require('../../assets/images/Blog1280x1815.jpg'),
-    imageText: 'blog',
+    imageText: 'Blog',
   },
   '/contact-me': {
     image: require('../contact-me/assets/ContactMe1280x1815.jpg'),
     imageText: 'Contact Me',
   },
   '/books': {
-    image: 'https://picsum.photos/400/600?random=books',
-    imageText: 'books',
+    image: require('../../assets/images/EducationTrainingPortrait.jpg'),
+    imageText: 'Books',
   },
   '/events': {
     image: 'https://picsum.photos/400/600?random=events',
-    imageText: 'events',
+    imageText: 'Events',
   },
   '/github': {
     image: require('../../assets/images/GitHubPortrait.jpg'),
-    imageText: 'github',
+    imageText: 'GitHub',
   },
   '/music': {
     image: 'https://picsum.photos/400/600?random=music',
-    imageText: 'music',
+    imageText: 'Music',
   },
   '/my-content': {
     image: require('../../assets/images/Content1280x1815.jpg'),
-    imageText: 'my content',
+    imageText: 'My Content',
   },
   '/portfolio': {
     image: require('../../assets/images/Portfolio1280x1815.jpg'),
-    imageText: 'portfolio',
+    imageText: 'Portfolio',
   },
   '/videos': {
     image: 'https://picsum.photos/800/450?random=videos',
-    imageText: 'videos',
+    imageText: 'Videos',
   },
   '/livestreams': {
     image: 'https://picsum.photos/800/450?random=livestreams',
-    imageText: 'livestreams',
+    imageText: 'Livestreams',
   },
 } as const;
 
@@ -129,18 +133,28 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({
   return (
     <ViewportGrid
       leftChildren={
-        <ImageCard
+        <UnifiedCard
           key={location.pathname} // Add key to reset animations on route change
-          image={config.image}
+          id='imageCard' // Use consistent id for hooks compatibility
+          title={config.imageText || ''}
+          viewType='image'
+          imageUrl={config.image}
+          elevation='medium'
+          showTitleOnImage={shouldShowTitle}
           imageText={config.imageText}
-          showTitle={shouldShowTitle}
+          delay={0.1}
         />
       }
       rightChildren={
         <div
           style={{
             width: '100%',
-            maxWidth: orientation === 'portrait' ? '100%' : '62dvw',
+            maxWidth:
+              orientation === 'portrait'
+                ? '100%'
+                : orientation === 'ultrawide'
+                  ? '40dvw'
+                  : '62dvw',
             paddingRight:
               orientation === 'large-portrait' ||
               orientation === 'tablet-portrait'

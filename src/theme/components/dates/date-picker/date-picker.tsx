@@ -56,11 +56,13 @@ export const DatePicker: React.FC<DatePickerProps> = ({ dateType }) => {
       onClick={handleOpenCalendar}
       ariaLabel={`${dateType === 'start' ? 'Start' : 'End'} date: ${formattedDate}`}
     >
-      <FluentIcon
-        iconName='Calendar'
-        size='xSmall'
-        color={theme.palette.themePrimary}
-      />
+      {!isMobile && (
+        <FluentIcon
+          iconName='Calendar'
+          size='xSmall'
+          color={theme.palette.themePrimary}
+        />
+      )}
       <span
         style={{
           flex: 1,
@@ -74,6 +76,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({ dateType }) => {
         iconName='ChevronDown'
         size='xSmall'
         color={theme.palette.themePrimary}
+        style={{ marginRight: isMobile ? '0' : theme.spacing.xxs }}
       />
     </DefaultButton>
   );

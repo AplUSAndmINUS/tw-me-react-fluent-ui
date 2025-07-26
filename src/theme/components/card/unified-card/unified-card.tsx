@@ -2,13 +2,20 @@ import React from 'react';
 import { mergeStyles } from '@fluentui/react';
 
 import { useAppTheme } from '../../../hooks/useAppTheme';
-import { useIsMobile, useIsTablet } from '../../../hooks/useMediaQuery';
+import {
+  useIsMobile,
+  useIsTablet,
+  useDeviceOrientation,
+} from '../../../hooks/useMediaQuery';
 import { useDateFormatter } from '../../../hooks/useDateFormatter';
 import { useColorVisionFilter } from '../../../hooks/useColorVisionFilter';
+import { useReducedMotion } from '../../../hooks/useReducedMotion';
+import useIsTextColorLight from '../../../hooks/useIsTextColorLight';
 
 import { BaseCard } from '../base-card/base-card';
 import { Typography } from '../../typography/typography';
 import { ProgressBar } from '../../progress-bar/progress-bar';
+import ImageLoadingSpinner from '../../loading-spinner/image-loading-spinner';
 import { FadeIn } from '../../animations/fade-animations';
 
 export type CardViewType = 'grid' | 'small' | 'large' | 'image';
@@ -29,6 +36,13 @@ export interface UnifiedCardProps {
   delay?: number;
   useSpinner?: boolean;
   altText?: string;
+  // Custom left content - replaces default image when provided
+  leftChildren?: React.ReactNode;
+  // Optional flag to show title on image (like card-image component)
+  showTitleOnImage?: boolean;
+  // Optional style overrides
+  imageContainerStyle?: React.CSSProperties;
+  contentContainerStyle?: React.CSSProperties;
 }
 
 export const UnifiedCard: React.FC<UnifiedCardProps> = ({
@@ -46,55 +60,219 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
   delay = 0,
   useSpinner = false,
   altText,
+  leftChildren,
+  showTitleOnImage = false,
+  imageContainerStyle,
+  contentContainerStyle,
 }) => {
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
+  const deviceOrientation = useDeviceOrientation();
   const { filter } = useColorVisionFilter();
   const formattedDate = useDateFormatter(date || '');
+  const { shouldReduceMotion } = useReducedMotion();
+
+  // Get text color based on image brightness
+  const { isLight } = useIsTextColorLight(imageUrl || '');
 
   // Loading state management
   const [imageLoaded, setImageLoaded] = React.useState(false);
   const [contentReady, setContentReady] = React.useState(false);
+  const [isLandscape, setIsLandscape] = React.useState(false);
+
+  // Check if image is landscape and handle image loading
+  React.useEffect(() => {
+    if (imageUrl) {
+      const img = new Image();
+      img.onload = () => {
+        const isImageLandscape = img.naturalWidth > img.naturalHeight;
+        setIsLandscape(isImageLandscape);
+        setImageLoaded(true); // Mark image as loaded when it finishes loading
+      };
+      img.onerror = () => {
+        // Still mark as loaded on error to prevent infinite loading state
+        setImageLoaded(true);
+      };
+
+      // For faster rendering on first load, mark as loaded after a timeout
+      const timer = setTimeout(() => {
+        if (!imageLoaded) {
+          setImageLoaded(true);
+        }
+      }, 500); // Short timeout to prevent long loading states
+
+      img.src = imageUrl;
+
+      return () => clearTimeout(timer);
+    } else {
+      // If no image URL, consider it loaded
+      setImageLoaded(true);
+    }
+  }, [imageUrl, imageLoaded]);
 
   // Content is ready when we have the required text data
+  // Make content ready immediately for all view types
   React.useEffect(() => {
-    if (title || viewType === 'image') {
-      const timer = setTimeout(() => {
-        setContentReady(true);
-      }, 100);
-      return () => clearTimeout(timer);
+    if (
+      title ||
+      viewType === 'image' ||
+      viewType === 'grid' ||
+      viewType === 'small'
+    ) {
+      // Immediate state update for better performance
+      setContentReady(true);
     }
   }, [title, viewType]);
 
   // Both image and content must be ready for card to show
+  // Updated to make cards show up more quickly without waiting for all conditions
   const isCardReady =
     !isLoading &&
-    (viewType === 'image' ? imageLoaded : imageLoaded && contentReady);
+    (viewType === 'image' || viewType === 'grid'
+      ? true
+      : imageLoaded && contentReady);
 
   // Handle image card view
   if (viewType === 'image') {
-    const imageContainerStyle = {
+    const getCardDimensions = (): {
+      height?: string;
+      maxHeight?: string;
+      minHeight?: string;
+      aspectRatio?: string;
+      width?: string;
+      maxWidth?: string;
+      minWidth?: string;
+      transform?: string;
+    } => {
+      // Base dimensions for each device orientation
+      const baseDimensions: {
+        height?: string;
+        maxHeight?: string;
+        minHeight?: string;
+        aspectRatio?: string;
+        width?: string;
+        maxWidth?: string;
+        minWidth?: string;
+      } = (() => {
+        switch (deviceOrientation) {
+          case 'portrait':
+            return {
+              maxHeight: '425px',
+              aspectRatio: '1/1',
+              width: '90dvw',
+            };
+          case 'tablet-portrait':
+            return {
+              maxHeight: '360px',
+              aspectRatio: '4/5',
+              width: '100%',
+              maxWidth: '100%',
+              minWidth: '275px',
+            };
+          case 'large-portrait':
+            return {
+              maxHeight: '600px',
+              aspectRatio: '3/4',
+              width: '100%',
+              maxWidth: '100%',
+              minWidth: '350px',
+            };
+          case 'square':
+            return {
+              maxHeight: '450px',
+              aspectRatio: '4/5',
+              width: '100%',
+              maxWidth: '100%',
+              minWidth: '300px',
+            };
+          case 'mobile-landscape':
+            return {
+              maxHeight: '350px',
+              aspectRatio: '3/2',
+              width: '100%',
+              maxWidth: '100%',
+              minWidth: '250px',
+            };
+          case 'landscape':
+          case 'ultrawide':
+          default:
+            return {
+              maxHeight: '550px',
+              aspectRatio: '4/5',
+              width: '100%',
+              maxWidth: '100%',
+              minWidth: '350px',
+            };
+        }
+      })();
+
+      // If the image is landscape, adjust dimensions for better display
+      if (isLandscape) {
+        const { aspectRatio, ...dimensionsWithoutAspectRatio } = baseDimensions;
+
+        // Ensure landscape images have proper dimensions even without aspectRatio
+        return {
+          ...dimensionsWithoutAspectRatio,
+          height:
+            dimensionsWithoutAspectRatio.height ||
+            (() => {
+              switch (deviceOrientation) {
+                case 'portrait':
+                  return 'min(40vh, 250px)';
+                case 'tablet-portrait':
+                case 'large-portrait':
+                  return 'auto';
+                case 'square':
+                  return 'min(50vh, 300px)';
+                case 'mobile-landscape':
+                  return 'min(60vh, 250px)';
+                case 'landscape':
+                case 'ultrawide':
+                  return 'min(60vh, 400px)';
+                default:
+                  return 'auto';
+              }
+            })(),
+          minHeight: '200px',
+          transform: 'scale(1.3)',
+        };
+      }
+
+      return baseDimensions;
+    };
+
+    const cardDimensions = getCardDimensions();
+
+    const imageContainerStyles = {
       position: 'relative' as const,
       overflow: 'hidden' as const,
       width: '100%',
-      height: '100%',
-      minHeight: '400px',
+      height: cardDimensions.height || '100%',
+      minHeight: cardDimensions.minHeight || '400px',
+      maxHeight: cardDimensions.maxHeight,
+      aspectRatio: cardDimensions.aspectRatio,
       backgroundColor: theme.isInverted
         ? theme.gradients.components.card.dark
         : theme.gradients.components.card.light,
+      // Using data attribute instead of containerType for compatibility
+      margin: '0 auto',
+      ...imageContainerStyle,
     };
 
     const imageStyle = {
       width: '100%',
       height: '100%',
       objectFit: 'cover' as const,
+      objectPosition: 'center center',
       display: 'block' as const,
       filter: filter,
       opacity: imageLoaded ? 1 : 0,
-      transition: 'opacity 0.3s ease-in-out',
+      transition: shouldReduceMotion ? 'none' : 'opacity 0.3s ease-in-out',
       minWidth: '100%',
       minHeight: '100%',
+      transform: cardDimensions.transform,
+      margin: '0 auto',
     };
 
     const loadingStyle = {
@@ -110,12 +288,57 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
       zIndex: 1,
     };
 
+    const textStyles = {
+      position: 'absolute' as const,
+      bottom: '2rem',
+      left: '2rem',
+      zIndex: theme.zIndices.above,
+      color: isLight ? theme.palette.black : theme.palette.white,
+      fontSize: imageText ? theme.typography.fontSizes.clamp7 : theme.typography.fontSizes.clamp3,
+      textShadow: isLight ? 'none' : theme.typography.textShadows.cardImage,
+      maxWidth: 'calc(100% - 2rem)',
+      wordWrap: 'break-word' as const,
+    };
+
+    // If leftChildren is provided, use it instead of the default image
+    if (leftChildren) {
+      return (
+        <FadeIn duration={0.5} delay={delay}>
+          <div
+            id='imageCard'
+            style={{
+              ...imageContainerStyles,
+              boxShadow: theme.shadows.cardImage,
+            }}
+            data-container-name='card-image'
+            data-container-type='inline-size'
+          >
+            {showTitleOnImage && imageText && (
+              <Typography variant='h3' style={textStyles}>
+                {imageText}
+              </Typography>
+            )}
+            {leftChildren}
+          </div>
+        </FadeIn>
+      );
+    }
+
     if (isLoading || !isCardReady) {
       return (
-        <div style={imageContainerStyle}>
+        <div
+          id='imageCard'
+          style={imageContainerStyles}
+          data-container-name='card-image'
+          data-container-type='inline-size'
+        >
           <div style={loadingStyle}>
             {useSpinner ? (
-              <ProgressBar label='Loading image...' autoCenter={false} />
+              <ImageLoadingSpinner
+                size='medium'
+                label='Loading image...'
+                showLabel={false}
+              />
             ) : (
               <ProgressBar label='Loading...' autoCenter={false} />
             )}
@@ -127,22 +350,16 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
     return (
       <FadeIn duration={0.5} delay={delay}>
         <div
-          style={{ ...imageContainerStyle, boxShadow: theme.shadows.cardImage }}
+          id='imageCard' // Add id for compatibility with existing hooks
+          style={{
+            ...imageContainerStyles,
+            boxShadow: theme.shadows.cardImage,
+          }}
+          data-container-name='card-image'
+          data-container-type='inline-size'
         >
-          {imageText && (
-            <Typography
-              variant='h3'
-              style={{
-                position: 'absolute',
-                bottom: '2rem',
-                left: '2rem',
-                zIndex: theme.zIndices.above,
-                color: theme.palette.white,
-                textShadow: theme.typography.textShadows.cardImage,
-                maxWidth: 'calc(100% - 2rem)',
-                wordWrap: 'break-word',
-              }}
-            >
+          {imageText && showTitleOnImage && (
+            <Typography variant='h3' style={textStyles}>
               {imageText}
             </Typography>
           )}
@@ -160,6 +377,23 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
 
   // Regular card styling based on view type
   const getLayoutStyles = () => {
+    // Common image container styles
+    const baseImageContainer = {
+      position: 'relative' as const,
+      overflow: 'hidden' as const,
+      flexShrink: 0,
+      backgroundColor: theme.semanticColors.bodyBackground,
+    };
+
+    // Common content container styles
+    const baseContent = {
+      display: 'flex',
+      flexDirection: 'column' as const,
+      gap: theme.spacing.s1,
+      flex: 1,
+      minWidth: 0,
+    };
+
     switch (viewType) {
       case 'grid':
         return {
@@ -170,21 +404,15 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
             height: '100%',
           },
           imageContainer: {
+            ...baseImageContainer,
             width: '100%',
-            height: isMobile ? '120px' : isTablet ? '130px' : '160px',
-            flexShrink: 0,
-            position: 'relative' as const,
-            overflow: 'hidden' as const,
+            height: isMobile ? '150px' : isTablet ? '150px' : '180px', // Increased height
             backgroundColor: theme.palette.neutralLighter,
           },
           content: {
+            ...baseContent,
             padding: theme.spacing.m,
-            display: 'flex',
-            flexDirection: 'column' as const,
-            gap: theme.spacing.s1,
-            minHeight: '100px',
-            flex: 1,
-            minWidth: 0,
+            minHeight: '80px', // Reduced from 100px
             justifyContent: 'center' as const,
           },
         };
@@ -197,22 +425,15 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
             minHeight: '80px',
           },
           imageContainer: {
+            ...baseImageContainer,
             width: isMobile ? '110px' : '125px',
             height: 'auto' as const,
-            minHeight: isMobile ? '60px' : '90px',
-            flexShrink: 0,
-            position: 'relative' as const,
-            overflow: 'hidden' as const,
-            backgroundColor: theme.semanticColors.bodyBackground,
+            minHeight: isMobile ? '80px' : '90px', // Slightly increased height
             marginRight: theme.spacing.s2,
           },
           content: {
+            ...baseContent,
             padding: `${theme.spacing.m} ${theme.spacing.s}`,
-            display: 'flex',
-            flexDirection: 'column' as const,
-            gap: theme.spacing.s1,
-            flex: 1,
-            minWidth: 0,
             justifyContent: 'center' as const,
           },
         };
@@ -225,21 +446,17 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
             minHeight: 'auto' as const,
           },
           imageContainer: {
-            width: isMobile ? '100%' : '160px',
-            height: isMobile ? '160px' : ('auto' as const),
-            minHeight: isMobile ? '160px' : ('auto' as const),
-            flexShrink: 0,
-            position: 'relative' as const,
-            overflow: 'hidden' as const,
+            ...baseImageContainer,
+            fontSize: theme.fonts.large.fontSize,
+            width: isMobile ? '100%' : '180px', // Increased from 160px
+            height: isMobile ? '180px' : ('auto' as const), // Increased from 160px
+            minHeight: isMobile ? '180px' : ('auto' as const), // Increased from 160px
             backgroundColor: theme.palette.neutralLighter,
           },
           content: {
+            ...baseContent,
+            fontSize: theme.fonts.large.fontSize,
             padding: theme.spacing.m,
-            display: 'flex',
-            flexDirection: 'column' as const,
-            gap: theme.spacing.s1,
-            flex: 1,
-            minWidth: 0,
             justifyContent: 'flex-start' as const,
           },
         };
@@ -329,6 +546,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
           overflow: 'hidden',
           textOverflow: 'ellipsis',
           whiteSpace: 'nowrap',
+          marginTop: theme.spacing.s1, // Add some margin at the top
         });
       case 'grid':
       default:
@@ -382,8 +600,38 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
       {/* Card content with fade in when ready */}
       <FadeIn duration={0.3} delay={0}>
         <div style={layout.container}>
-          {imageUrl && (
-            <div style={layout.imageContainer}>
+          {/* Render leftChildren if provided, otherwise render the default image */}
+          {leftChildren ? (
+            <div style={{ ...layout.imageContainer, ...imageContainerStyle }}>
+              {leftChildren}
+            </div>
+          ) : imageUrl ? (
+            <div style={{ ...layout.imageContainer, ...imageContainerStyle }}>
+              {/* Always show title on image for grid view, use showTitleOnImage for other views */}
+              {(viewType === 'grid' || showTitleOnImage) && (
+                <Typography
+                  variant='h3'
+                  style={{
+                    position: 'absolute',
+                    bottom: '1rem',
+                    left: '1rem',
+                    zIndex: theme.zIndices.above,
+                    color: isLight ? theme.palette.black : theme.palette.white,
+                    textShadow: isLight
+                      ? 'none'
+                      : theme.typography.textShadows.cardImage,
+                    maxWidth: 'calc(100% - 1.5rem)',
+                    wordWrap: 'break-word',
+                    margin: 0,
+                    fontSize:
+                      viewType === 'grid'
+                        ? theme.fonts.medium.fontSize
+                        : theme.fonts.large.fontSize,
+                  }}
+                >
+                  {title}
+                </Typography>
+              )}
               <img
                 src={imageUrl}
                 alt={imageAlt || title}
@@ -392,11 +640,15 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
                 onError={() => setImageLoaded(true)}
               />
             </div>
-          )}
-          <div style={layout.content}>
-            <Typography variant='h4' className={getTitleClass()}>
-              {title}
-            </Typography>
+          ) : null}
+
+          <div style={{ ...layout.content, ...contentContainerStyle }}>
+            {/* Only show title in content area if not showing on image */}
+            {((!showTitleOnImage && viewType !== 'grid') || !imageUrl) && (
+              <Typography variant='h4' className={getTitleClass()}>
+                {title}
+              </Typography>
+            )}
             {description && (
               <Typography variant='label' className={getDescriptionClass()}>
                 {description}

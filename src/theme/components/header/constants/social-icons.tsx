@@ -1,12 +1,12 @@
 import React from 'react';
-import { SocialIcon } from '../types/model-socialicons.types';
-import FacebookLogo from '../../assets/svgs/FacebookLogo';
-import InstagramLogo from '../../assets/svgs/InstagramLogo';
-import ThreadsLogo from '../../assets/svgs/ThreadsLogo';
-import LinkedInLogo from '../../assets/svgs/LinkedInLogo';
-import MicrosoftLogo from '../../assets/svgs/MicrosoftLogo';
-import YouTubeLogo from '../../assets/svgs/YouTubeLogo';
-import TiktokLogo from '../../assets/svgs/TiktokLogo';
+import { SocialIcon } from './social-icons.types';
+import FacebookLogo from '../../../../assets/svgs/FacebookLogo';
+import InstagramLogo from '../../../../assets/svgs/InstagramLogo';
+import ThreadsLogo from '../../../../assets/svgs/ThreadsLogo';
+import LinkedInLogo from '../../../../assets/svgs/LinkedInLogo';
+import MicrosoftLogo from '../../../../assets/svgs/MicrosoftLogo';
+import YouTubeLogo from '../../../../assets/svgs/YouTubeLogo';
+import TiktokLogo from '../../../../assets/svgs/TiktokLogo';
 
 export const getSocialIcons = (): SocialIcon[] => [
   {

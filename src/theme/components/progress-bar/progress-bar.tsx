@@ -29,7 +29,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       width: 'auto',
       fontFamily: theme.typography.fonts.h5.fontFamily,
       fontSize: theme.typography.fonts.h4.fontSize,
-      padding: theme.spacing.xl,
+      padding: `${theme.spacing.m} ${theme.spacing.xl}`,
       backgroundColor: 'transparent',
       color: theme.palette.neutralPrimary,
     },

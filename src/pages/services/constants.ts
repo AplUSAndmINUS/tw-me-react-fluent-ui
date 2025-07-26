@@ -1,226 +1,220 @@
-import {
-  IAboutContent,
-  IAboutPercentagePoint,
-  IAboutBulletPoint,
-} from './services.types';
+import { IAboutPercentagePoint, IAboutBulletPoint } from './services.types';
 
 const ABOUT_PROFESSIONAL_SUMMARY =
-  'Dynamic and results-driven software engineer with expertise in web development, systems integration, and IT management. Skilled in leading strategic initiatives, building strong stakeholder relationships, and driving technical innovations with a focus on user-centric design, continuous improvement, and design thinking.';
+  'Architect of transformative systems, brand experiences, and human-centric technology. I specialize in modular web development, integrated IT infrastructure, and scalable design ecosystems—with a focus on emotional clarity, strategic innovation, and long-term impact.<br /><br />As the founder of Fluxline, I bring together advanced architecture, creative storytelling, and intentional coaching to help clients build not just solutions—but philosophies that evolve with them.';
 
-const ABOUT_CONTENT: IAboutContent[] = [
-  {
-    title: 'About Me',
-    description:
-      'I am a software engineer with a passion for building scalable and efficient systems.',
-    image: 'assets/images/LinkedInTerenceW1024x1536.jpeg',
-  },
-];
+const SERVICES_SUMMARY =
+  'I offer strategic, design-forward, and emotionally intelligent solutions that help individuals and businesses build sustainable success. Every service is rooted in clarity, transformation, and intentional architecture.<br /><br /><strong>Click on a service below to learn more!</strong>';
+
+const EDUCATION_TRAINING_SUMMARY = 'Transformational coaching, founder mentorship, and emotionally intelligent team leadership for those who build with purpose.';
+
+const PERSONAL_TRAINING_SUMMARY =
+  'Fitness and life training through a systems lens. Tailored programs for founders and creatives to align body, mind, and mission.';
+
+const BUSINESS_SUMMARY =
+  'Designing layered business ecosystems—from LLC structuring to asset protection—with a focus on longevity, tax efficiency, and legacy.';
+
+const CONSULTING_SUMMARY =
+  'Modular IT strategies, infrastructure planning, and tech stack alignment for startups, creators, and visionary brands.';
+
+const DEVELOPMENT_SUMMARY =
+  'Crafting full-stack digital products using modern technologies—with an emphasis on modularity, usability, and long-term maintainability.';
+
+const DESIGN_SUMMARY =
+  'End-to-end brand architecture and emotionally intelligent UI/UX design that reflects your evolution and resonates.';
 
 const ABOUT_BULLET_POINTS: IAboutBulletPoint[] = [
   {
-    name: 'Personable and approachable',
+    name: 'Personable and Approachable',
     description:
-      'focuses on the human element and experience of users in my creative processes',
+      'I prioritize human connection and empathy—building systems around how people feel, think, and grow.',
   },
   {
-    name: 'Passionate about technology',
+    name: 'Technologically Curious',
     description:
-      'enthusiastic about the latest trends in technology and design to utilize in my projects and creativity',
+      'I integrate emerging trends in design, AI, and backend architecture to fuel innovation and unlock new possibilities.',
   },
   {
-    name: 'Dedicated to learning',
+    name: 'Intentional Learner',
     description:
-      'always looking for new ways to improve my skills and knowledge',
+      'My process is iterative and expansive—driven by a commitment to growth, clarity, and adaptive evolution.',
   },
   {
-    name: 'Creative & Innovative',
-    description: 'thrives on creativity and innovation',
-  },
-  {
-    name: 'Detail-oriented',
-    description: 'meticulous attention to detail and a commitment to quality',
-  },
-  {
-    name: 'Problem solver',
+    name: 'Creative & Modular Thinker',
     description:
-      'enjoys tackling complex problems and finding innovative solutions',
+      'I architect brands and systems that flex, scale, and resonate—balancing creativity with precision.',
   },
   {
-    name: 'Proactive',
+    name: 'Detail-crafted',
     description:
-      'takes initiative and is always looking for ways to improve processes and systems',
+      'Every element is designed with clarity and care, from backend logic to frontend flow to the emotional cadence of copy.',
   },
   {
-    name: 'Results-driven',
+    name: 'Problem alchemist',
     description:
-      'focused on achieving results and delivering value to clients and stakeholders',
+      'I synthesize complexity into elegance—translating tangled systems into streamlined, actionable solutions.',
+  },
+  {
+    name: 'Proactive strategist',
+    description:
+      'I don’t wait for clarity--I design it. I move early, test intelligently, and pivot with intention.',
+  },
+  {
+    name: 'Results + resonance',
+    description:
+      'I deliver outcomes clients can measure—and frameworks they can feel. Impact isn’t just numeric, it’s experiential.',
   },
 ];
 
 const ABOUT_PERCENTAGE_POINTS: IAboutPercentagePoint[] = [
   {
-    name: 'Problem Solving',
+    name: 'design thinking',
     percentage: 100,
-    description:
-      'I have a strong understanding of Problem Solving and its ecosystem.',
   },
   {
-    name: 'Tailwind CSS / SCSS',
+    name: 'figma prototyping',
     percentage: 100,
-    description:
-      'I have a strong understanding of Tailwind CSS and its ecosystem.',
   },
   {
-    name: 'Design Thinking',
+    name: 'relational brand design',
     percentage: 99,
-    description:
-      'I have a strong understanding of Design Thinking and its ecosystem.',
   },
   {
-    name: 'User-focused Design',
+    name: 'creative direction',
     percentage: 99,
-    description:
-      'I have a strong understanding of Human-Centred Design and its ecosystem.',
   },
   {
-    name: 'Figma & Prototyping',
+    name: 'oral/written communication',
     percentage: 99,
-    description: 'I have a strong understanding of Figma and its ecosystem.',
   },
   {
-    name: 'React.js & MERN Stack',
+    name: 'personal & business coaching',
     percentage: 98,
-    description: 'I have a strong understanding of React and its ecosystem.',
   },
   {
-    name: 'Agile Methodologies',
+    name: 'experience strategy',
     percentage: 98,
-    description:
-      'I have a strong understanding of Agile Methodologies and its ecosystem.',
   },
   {
-    name: 'Team Leadership',
+    name: 'frontend development',
     percentage: 98,
-    description:
-      'I have a strong understanding of Leadership and its ecosystem.',
   },
   {
-    name: 'Oral/Written Communication',
-    percentage: 98,
-    description:
-      'I have a strong understanding of Communication and its ecosystem.',
-  },
-  {
-    name: 'TypeScript & JavaScript',
-    percentage: 98,
-    description:
-      'I have a strong understanding of TypeScript and its ecosystem.',
-  },
-  {
-    name: 'Adobe Suite & Creative Cloud',
+    name: 'cloud & hybrid solutions',
     percentage: 97,
-    description:
-      'I have a strong understanding of Adobe Suite and its ecosystem.',
   },
   {
-    name: 'User Research & Testing',
+    name: 'backend development',
     percentage: 97,
-    description:
-      'I have a strong understanding of User Research and its ecosystem.',
   },
   {
-    name: 'Project Management',
+    name: 'cross-functional team leadership',
+    percentage: 96,
+  },
+  {
+    name: 'systems architecture',
     percentage: 95,
-    description:
-      'I have a strong understanding of Project Management and its ecosystem.',
   },
   {
-    name: 'Systems Integration',
+    name: 'IT strategy & consulting',
+    percentage: 95,
+  },
+  {
+    name: 'project management',
+    percentage: 95,
+  },
+  {
+    name: 'business structuring',
+    percentage: 94,
+  },
+  {
+    name: 'ai integration & automation',
+    percentage: 93,
+  },
+  {
+    name: 'legal architecture',
     percentage: 92,
-    description:
-      'I have a strong understanding of Systems Integration and its ecosystem.',
   },
   {
-    name: 'Microsoft Azure & Cloud',
-    percentage: 90,
-    description:
-      'I have a strong understanding of Microsoft Azure and its ecosystem.',
-  },
-  {
-    name: 'MongoDB & SQL',
-    percentage: 87,
-    description:
-      'I have a strong understanding of MongoDB and SQL and its ecosystem.',
-  },
-  {
-    name: 'Unit Testing & Jest.js',
-    percentage: 85,
-    description: 'I have a strong understanding of Next.js and its ecosystem.',
-  },
-  {
-    name: 'Docker & Containerization',
-    percentage: 82,
-    description: 'I have a strong understanding of Docker and its ecosystem.',
+    name: 'motion design',
+    percentage: 89,
   },
 ];
 
 // Services-specific data
 const SERVICES_BULLET_POINTS: IAboutBulletPoint[] = [
   {
-    name: 'Web Development',
-    description: 'Full-stack web applications using modern technologies',
+    name: 'information technology & systems consulting',
+    description:
+      'Modular IT strategies, infrastructure planning, and tech stack alignment for startups, creators, and visionary brands.',
+    route: '/services/consulting',
+  },
+  {
+    name: 'Web & Application Development',
+    description:
+      'Crafting full-stack digital products using modern technologies—with an emphasis on modularity, usability, and long-term maintainability.',
     route: '/services/development',
   },
   {
-    name: 'UI/UX Design',
-    description: 'User-centered design solutions for digital products',
+    name: 'Brand Identity & Experience Design',
+    description:
+      'End-to-end brand architecture and emotionally intelligent UI/UX design that reflects your evolution and resonates.',
     route: '/services/design',
   },
   {
-    name: 'Education & Training',
-    description: 'Educational workshops and mentoring programs',
+    name: 'Coaching, Education & Leadership',
+    description:
+      'Transformational coaching, founder mentorship, and emotionally intelligent team leadership for those who build with purpose.',
     route: '/services/education-training',
   },
   {
-    name: 'Personal Training',
-    description: 'Tailored fitness programs and coaching',
+    name: 'Intentional Wellness & Personal Training',
+    description:
+      'Fitness and life training through a systems lens. Tailored programs for founders and creatives to align body, mind, and mission.',
     route: '/services/personal-training',
   },
   {
-    name: 'Consulting',
-    description: 'Technical consultation and strategic planning',
-    route: '/services/consulting',
+    name: 'Strategic Business & Legal Architecture',
+    description:
+      'Designing layered business ecosystems—from LLC structuring to asset protection—with a focus on longevity, tax efficiency, and legacy.',
+    route: '/services/business',
   },
 ];
 
 const EDUCATION_TRAINING_BULLET_POINTS: IAboutBulletPoint[] = [
   {
-    name: 'React Development',
-    description: 'Comprehensive training on React.js and its ecosystem',
+    name: '1-on-1 Coaching',
+    description:
+      'Personalized coaching sessions to help you achieve your goals',
   },
   {
-    name: 'TypeScript Fundamentals',
-    description: 'Learn TypeScript from basics to advanced concepts',
+    name: 'Livestream Workshops',
+    description:
+      'Interactive workshops covering a range of topics from design to development',
   },
   {
-    name: 'Design Systems',
-    description: 'Building scalable design systems for teams',
+    name: 'Live Demos & Workshops',
+    description:
+      'Hands-on sessions to learn new skills and technologies in real-time',
   },
   {
-    name: 'User Experience Design',
-    description: 'UX principles and practical application workshops',
+    name: 'Company-wide Training',
+    description:
+      'Tailored training programs for teams to enhance skills and productivity',
   },
   {
-    name: 'Agile Methodologies',
-    description: 'Understanding Agile principles and practices',
+    name: 'Modular Frameworks',
+    description:
+      'Flexible training modules that adapt to your learning pace and style',
   },
   {
-    name: 'Figma Prototyping',
-    description: 'Hands-on training in Figma for UI/UX design',
+    name: 'ITIL Best Practices',
+    description:
+      'Hands-on training in ITIL framework for IT service management',
   },
   {
     name: 'Web Performance Optimization',
-    description: 'Techniques to enhance web application performance',
+    description: 'Techniques to enhance website speed, usability, and SEO',
   },
   {
     name: 'Accessibility Best Practices',
@@ -232,104 +226,189 @@ const PERSONAL_TRAINING_BULLET_POINTS: IAboutBulletPoint[] = [
   {
     name: 'Personalized Fitness Plans',
     description:
-      'Custom workout and nutrition plans tailored to individual goals',
+      'Custom workout and nutrition plans tailored to your individual goals',
   },
   {
-    name: 'One-on-One Coaching',
+    name: '1-on-1 Coaching',
     description:
-      'Dedicated coaching sessions for personalized guidance and support',
+      'Dedicated coaching sessions in-person, online and hybrid for personalized guidance and support',
   },
   {
-    name: 'Health and Wellness',
+    name: 'Physical Training Regimens',
     description:
-      'Comprehensive programs focusing on physical and mental well-being',
+      'Structured training programs focusing on strength, endurance, and flexibility',
   },
   {
     name: 'Nutrition Advice',
     description: 'Guidance on healthy eating habits and meal planning',
   },
   {
+    name: 'Mindset Coaching and Support',
+    description:
+      'Mental strategies to enhance focus, motivation, and resilience',
+  },
+  {
+    name: 'Holistic Wellness Approach',
+    description:
+      'Integrating physical fitness with mental and emotional well-being',
+  },
+  {
     name: 'Online Training Programs',
-    description: 'Flexible online training options for remote clients',
+    description:
+      'Flexible training options that fit your schedule and lifestyle',
+  },
+];
+
+const BUSINESS_BULLET_POINTS: IAboutBulletPoint[] = [
+  {
+    name: 'Business Structuring',
+    description: 'LLC structuring, asset protection, and tax efficiency for long-term success',
+  },
+  {
+    name: 'Legal Architecture',
+    description: 'Designing legal frameworks that support business growth and compliance',
+  },
+  {
+    name: 'Strategic Planning',
+    description: 'Long-term business strategies that align with your vision and goals',
+  },
+  {
+    name: 'Financial Systems Design',
+    description: 'Creating financial structures that optimize cash flow and investment',
+  },
+  {
+    name: 'Brand Evolution Strategy',
+    description: 'Guiding brands through growth phases with a focus on adaptability and resonance',
+  },
+  {
+    name: 'Brand Modularity',
+    description: 'Designing brands that can flex and scale with your business and individual identity needs',
   },
 ];
 
 const CONSULTING_BULLET_POINTS: IAboutBulletPoint[] = [
   {
-    name: 'Technical Architecture',
-    description: 'System design and technology stack recommendations',
+    name: 'IT Infrastructure Planning',
+    description: 'Building scalable and secure IT environments for startups and enterprises',
+  },
+  {
+    name: 'Hybrid Compute Workflows',
+    description: 'Integrating cloud and on-premises systems for optimal performance',
+  },
+  {
+    name: 'Cloud Optimization',
+    description: 'Improving cloud performance and cost efficiency as your business grows',
+  },
+  {
+    name: 'Systems Integration',
+    description: 'Connecting disparate systems for seamless data flow',
+  },
+  {
+    name: 'Scalable Ops Design',
+    description: 'Building operations and infrastructure that grow with your business',
   },
   {
     name: 'Code Review & Optimization',
-    description: 'Performance improvements and best practices implementation',
+    description: 'Ensuring code quality and performance for high reliability and scalability',
   },
   {
     name: 'Team Process Improvement',
-    description: 'Agile methodologies and workflow optimization',
+    description: 'Enhancing team workflows and collaboration through Agile & Scrum methodologies',
   },
   {
-    name: 'Digital Transformation',
-    description: 'Strategic guidance for modernizing legacy systems',
+    name: 'Digital Transformation & Optimization',
+    description: 'Guiding businesses through digital change for improved efficiency and innovation',
   },
 ];
 
 const DEVELOPMENT_BULLET_POINTS: IAboutBulletPoint[] = [
   {
     name: 'Frontend Development',
-    description: 'React, TypeScript, and modern JavaScript frameworks',
+    description: 'React, TypeScript, Tailwind, SCSS, and modern JavaScript frameworks',
   },
   {
     name: 'Backend Systems',
-    description: 'Node.js, APIs, and database integration',
+    description: 'Node.js, MERN stack, APIs, and database integration',
   },
   {
-    name: 'API Development',
-    description: 'Building and integrating RESTful APIs',
+    name: 'CI/CD Pipelines',
+    description: 'Building and integrating continuous software delivery for automated testing and deployment',
   },
   {
-    name: 'UI/UX Design and Prototyping',
-    description: 'Creating user-friendly interfaces and interactive prototypes',
+    name: 'Cloud Infrastructure and Architecture',
+    description: 'Designing scalable, secure cloud environments for applications and services',
   },
   {
-    name: 'Cloud Solutions',
-    description: 'Azure, AWS deployment and cloud architecture',
+    name: 'Docker and Containerization',
+    description: 'Implementing Docker and microservices for consistent development and deployment environments',
   },
   {
     name: 'Mobile Applications',
     description: 'React Native and progressive web applications',
   },
+  {
+    name: 'Performance Optimization',
+    description: 'Improving application speed, usability, and SEO',
+  },
+  {
+    name: 'Accessibility Best Practices',
+    description: 'Ensuring digital products are inclusive and user-friendly for all',
+  },
 ];
 
 const DESIGN_BULLET_POINTS: IAboutBulletPoint[] = [
   {
+    name: 'Design Thinking & Strategy',
+    description: 'Applying design thinking principles to solve complex problems and drive innovation',
+  },
+  {
     name: 'User Interface Design',
-    description: 'Modern, accessible, and responsive UI design',
+    description: 'Creating intuitive and engaging interfaces that enhance and elevate the user experience',
   },
   {
-    name: 'User Experience Research',
-    description: 'User testing, interviews, and usability analysis',
+    name: 'Identity Systems',
+    description: 'Crafting cohesive brand identities that resonate with target audiences',
   },
   {
-    name: 'Prototyping',
-    description: 'Interactive prototypes and design validation',
+    name: 'Customer Journey & Empathy Mapping',
+    description: 'Mapping user journeys to understand needs, pain points, and opportunities for improvement',
   },
   {
-    name: 'Design Systems',
-    description: 'Scalable component libraries and style guides',
+    name: 'Responsive & Adaptive Design',
+    description: 'Ensuring designs are flexible and accessible across devices and platforms',
+  },
+  {
+    name: 'User-Centric Design',
+    description: 'Designing with empathy, focusing on user needs and emotional responses',
+  },
+  {
+    name: 'Wireframing & Prototyping',
+    description: 'Developing interactive prototypes to visualize and test design concepts',
+  },
+  {
+    name: 'Design Systems & Style Guides',
+    description: 'Building modular design systems for consistency and scalability across products',
   },
 ];
 
 const SERVICES_EXPORTS = {
-  ABOUT_CONTENT,
   ABOUT_BULLET_POINTS,
   ABOUT_PERCENTAGE_POINTS,
   ABOUT_PROFESSIONAL_SUMMARY,
-  SERVICES_BULLET_POINTS,
-  PERSONAL_TRAINING_BULLET_POINTS,
-  EDUCATION_TRAINING_BULLET_POINTS,
+  BUSINESS_BULLET_POINTS,
+  BUSINESS_SUMMARY,
   CONSULTING_BULLET_POINTS,
-  DEVELOPMENT_BULLET_POINTS,
+  CONSULTING_SUMMARY,
   DESIGN_BULLET_POINTS,
+  DESIGN_SUMMARY,
+  DEVELOPMENT_BULLET_POINTS,
+  DEVELOPMENT_SUMMARY,
+  EDUCATION_TRAINING_BULLET_POINTS,
+  EDUCATION_TRAINING_SUMMARY,
+  PERSONAL_TRAINING_BULLET_POINTS,
+  PERSONAL_TRAINING_SUMMARY,
+  SERVICES_BULLET_POINTS,
+  SERVICES_SUMMARY,
 };
 
 export default SERVICES_EXPORTS;

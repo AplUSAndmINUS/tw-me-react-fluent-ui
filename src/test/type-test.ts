@@ -63,6 +63,7 @@ const testBlogPost: BlogPostDTO = {
   publishDate: new Date().toISOString(),
   lastModified: new Date().toISOString(),
   tagsList: ['test', 'typescript'],
+  isPublished: "true",
 };
 
 const testCreateRequest: CreateBlogPostRequest = {

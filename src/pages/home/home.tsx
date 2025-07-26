@@ -24,7 +24,7 @@ export const UnderConstruction = () => {
   console.log('Current view:', currentView);
 
   return (
-    <div>
+    <>
       <h1
         style={{
           ...theme.typography.fonts.h1,
@@ -42,7 +42,7 @@ export const UnderConstruction = () => {
           ...(orientation === 'mobile-landscape' && {
             fontSize: 'clamp(2.5rem, 8cqi, 4rem)',
           }),
-          ...(orientation === 'landscape' && {
+          ...((orientation === 'landscape' || orientation === 'ultrawide') && {
             fontSize: 'clamp(4rem, 8cqi, 6rem)',
           }),
           textShadow: theme.typography.textShadows.textBig,
@@ -71,9 +71,9 @@ export const UnderConstruction = () => {
           ...(orientation === 'mobile-landscape' && {
             fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
           }),
-          ...(orientation === 'landscape' && {
+          ...(orientation === 'landscape' || orientation === 'ultrawide') && {
             fontSize: 'clamp(2.5rem, 3cqi, 3.5rem)',
-          }),
+          },
           textTransform: 'none',
           textAlign: 'center',
         }}
@@ -83,7 +83,7 @@ export const UnderConstruction = () => {
         Please check back soon! <br />
         My Linktree is in the menu.
       </h2>
-    </div>
+    </>
   );
 };
 
@@ -234,9 +234,9 @@ const HomeContent: React.FC<{
           ...(orientation === 'mobile-landscape' && {
             fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
           }),
-          ...(orientation === 'landscape' && {
+          ...(orientation === 'landscape' || orientation === 'ultrawide') && {
             fontSize: 'clamp(2.5rem, 3cqi, 3.5rem)',
-          }),
+          },
         }}
       >
         hi! my name is
@@ -264,9 +264,9 @@ const HomeContent: React.FC<{
           ...(orientation === 'mobile-landscape' && {
             fontSize: 'clamp(2rem, 8cqi, 4rem)',
           }),
-          ...(orientation === 'landscape' && {
+          ...(orientation === 'landscape' || orientation === 'ultrawide') && {
             fontSize: 'clamp(3rem, 8cqi, 6rem)',
-          }),
+          },
         }}
       >
         terence waters
@@ -316,9 +316,9 @@ const HomeContent: React.FC<{
             ...(orientation === 'mobile-landscape' && {
               fontSize: 'clamp(1.5rem, 4cqi, 2rem)',
             }),
-            ...(orientation === 'landscape' && {
+            ...(orientation === 'landscape' || orientation === 'ultrawide') && {
               fontSize: 'clamp(2.5rem, 3cqi, 3.5rem)',
-            }),
+            },
           }}
         >
           <div

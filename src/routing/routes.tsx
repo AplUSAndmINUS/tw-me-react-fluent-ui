@@ -90,6 +90,10 @@ const routes: RouteObject[] = [
             path: 'design',
             element: <ServicesPage contentType='design' />,
           },
+          {
+            path: 'business',
+            element: <ServicesPage contentType='business' />,
+          }
         ],
       },
       {
@@ -102,6 +106,7 @@ const routes: RouteObject[] = [
           },
         ],
       },
+      // blog-api route removed - using the consolidated unified-content-page.tsx instead
       {
         path: 'contact-me',
         element: <ContactPage />,
