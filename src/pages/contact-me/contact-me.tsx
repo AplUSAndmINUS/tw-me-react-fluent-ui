@@ -89,9 +89,14 @@ const ContactForm: React.FC = () => {
         color={theme.palette.neutralPrimary}
         marginBottom={theme.spacing.m}
       >
-        Feel free to contact me via social media or the form below. I can also
-        offer estimates for your projects, personal training, consulting, and development needs! Simply
-        inquire below.
+        I’d love to hear from you. Feel free to reach out via social media or
+        use the contact form below to start a conversation. Whether you're
+        seeking project estimates, personalized training, strategic consulting,
+        or web development solutions—I’m happy to offer tailored guidance that
+        aligns with your goals.
+      </Typography>
+      <Typography variant='blockquote' color={theme.palette.neutralSecondary}>
+        Let’s build something intentional—just drop me a line below!
       </Typography>
       <form onSubmit={handleSubmit}>
         <FluentInput
