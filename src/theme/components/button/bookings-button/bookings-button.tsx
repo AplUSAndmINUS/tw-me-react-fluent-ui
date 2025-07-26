@@ -3,12 +3,14 @@ import { useDeviceOrientation } from '../../../hooks/useMediaQuery';
 
 interface BookingsButtonProps {
   animateSubHeader?: boolean;
+  isContactMePage?: boolean;
   willAnimate?: boolean; // Add this to indicate if animation will happen
 }
 
 export const BookingsButton = ({
   animateSubHeader,
   willAnimate,
+  isContactMePage = false,
 }: BookingsButtonProps) => {
   const orientation = useDeviceOrientation();
 
@@ -23,10 +25,12 @@ export const BookingsButton = ({
       variant='primary'
       onClick={bookingsButton}
       style={{
-        marginBottom: '0 !important',
+        marginTop: '1rem',
+        marginBottom: isContactMePage ? '2rem !important' : '0 !important',
+        padding: '8px 16px',
         width:
           animateSubHeader || orientation === 'portrait' ? '100%' : '20dvw',
-        fontSize: `${orientation === 'mobile-landscape'} ? theme.typography.fonts.h6.fontSize : theme.typography.fonts.h3.fontSize}`,
+        fontSize: `${orientation === 'mobile-landscape'} ? theme.typography.fonts.h6.fontSize : theme.typography.fonts.h4.fontSize}`,
         ...(willAnimate &&
           !animateSubHeader && {
             opacity: 0,
@@ -52,11 +56,11 @@ export const BookingsButton = ({
           fontSize: 'clamp(1.2rem, 3.2cqi, 1.8rem)',
         }),
         ...(orientation === 'square' && {
-          fontSize: 'clamp(1.5rem, 3.7cqi, 1.875rem)',
+          fontSize: 'clamp(1.25rem, 3.7cqi, 1.3rem)',
         }),
-        ...(orientation === 'landscape' || orientation === 'ultrawide') && {
-          fontSize: 'clamp(1.75rem, 2.2cqi, 2rem)',
-        },
+        ...((orientation === 'landscape' || orientation === 'ultrawide') && {
+          fontSize: 'clamp(1.25rem, 2.2cqi, 1.5rem)',
+        }),
         ...(orientation === 'mobile-landscape' && {
           fontSize: 'clamp(1.2rem, 3.2cqi, 1.5rem)',
         }),
