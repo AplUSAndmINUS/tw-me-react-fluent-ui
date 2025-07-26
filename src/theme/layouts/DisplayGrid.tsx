@@ -74,6 +74,7 @@ export const DisplayGrid: React.FC<DisplayGridProps> = ({
           gridAutoRows: 'auto',
         };
       case 'landscape':
+      case 'ultrawide':
         return {
           ...baseConfig,
           gridTemplateColumns: `repeat(${columns.landscape}, 1fr)`,
@@ -167,6 +168,7 @@ export const GridItem: React.FC<GridItemProps> = ({
           gridColumn: `span ${span.portrait}`,
         };
       case 'landscape':
+      case 'ultrawide':
         return {
           ...baseStyle,
           gridColumn: `span ${span.landscape}`,

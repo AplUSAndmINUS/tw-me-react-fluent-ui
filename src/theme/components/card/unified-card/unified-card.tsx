@@ -195,6 +195,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
               minWidth: '250px',
             };
           case 'landscape':
+          case 'ultrawide':
           default:
             return {
               maxHeight: '550px',
@@ -227,6 +228,8 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
                 case 'mobile-landscape':
                   return 'min(60vh, 250px)';
                 case 'landscape':
+                case 'ultrawide':
+                  return 'min(60vh, 400px)';
                 default:
                   return 'auto';
               }

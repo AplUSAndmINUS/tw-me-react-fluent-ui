@@ -17,6 +17,7 @@ interface BackgroundLayerProps {
     | 'square'
     | 'mobile-landscape'
     | 'tablet-portrait'
+    | 'ultrawide'
     | 'large-portrait';
   themeMode: ThemeMode;
   theme: IExtendedTheme;
@@ -40,12 +41,12 @@ export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
   ) => {
     const image =
       backgroundImage === 'one'
-        ? orientation === 'landscape'
+        ? orientation === 'landscape' || orientation === 'ultrawide'
           ? backgroundImageOneLandscape
           : orientation === 'portrait'
             ? backgroundImageOnePortrait
             : backgroundImageOneLandscape
-        : orientation === 'landscape'
+        : orientation === 'landscape' || orientation === 'ultrawide'
           ? backgroundImageTwoLandscape
           : orientation === 'portrait'
             ? backgroundImageTwoPortrait
@@ -69,7 +70,7 @@ export const BackgroundLayer: React.FC<BackgroundLayerProps> = ({
     if (orientation === 'large-portrait') {
       return backgroundImage === 'one' ? '55% center' : '45% center';
     }
-    if (orientation === 'landscape') {
+    if (orientation === 'landscape' || orientation === 'ultrawide') {
       return 'center';
     }
     return 'center';

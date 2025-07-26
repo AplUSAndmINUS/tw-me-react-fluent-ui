@@ -54,9 +54,9 @@ export const BookingsButton = ({
         ...(orientation === 'square' && {
           fontSize: 'clamp(1.5rem, 3.7cqi, 1.875rem)',
         }),
-        ...(orientation === 'landscape' && {
+        ...(orientation === 'landscape' || orientation === 'ultrawide') && {
           fontSize: 'clamp(1.75rem, 2.2cqi, 2rem)',
-        }),
+        },
         ...(orientation === 'mobile-landscape' && {
           fontSize: 'clamp(1.2rem, 3.2cqi, 1.5rem)',
         }),

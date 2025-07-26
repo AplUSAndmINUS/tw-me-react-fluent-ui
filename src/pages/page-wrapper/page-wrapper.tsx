@@ -149,7 +149,12 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({
         <div
           style={{
             width: '100%',
-            maxWidth: orientation === 'portrait' ? '100%' : '62dvw',
+            maxWidth:
+              orientation === 'portrait'
+                ? '100%'
+                : orientation === 'ultrawide'
+                  ? '40dvw'
+                  : '62dvw',
             paddingRight:
               orientation === 'large-portrait' ||
               orientation === 'tablet-portrait'

@@ -199,6 +199,7 @@ export const ProfessionalSummary: React.FC<{
             justifyContent='flex-start'
             alignItems='center'
             paddingLeft='0'
+            marginLeft='0'
             gap={theme.spacing.s}
             style={{ padding: '0' }}
           >
@@ -244,6 +245,7 @@ export const ProfessionalSummary: React.FC<{
         gap={theme.spacing.m}
         paddingLeft='0'
         paddingRight='0'
+        marginLeft='0'
         style={{ width: '100%', padding: '0 !important' }}
       >
         {currentView === 'about' && <H2Title name='Core Capabilities' />}

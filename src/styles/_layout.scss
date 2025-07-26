@@ -432,7 +432,7 @@ body {
   // Desktop (1x2 with max-width)
   @include media-up('lg') {
     gap: 2rem;
-    max-width: map.get($breakpoints, 'xxl');
+    max-width: 100%;
     margin: 0 auto;
     padding: 2rem;
 

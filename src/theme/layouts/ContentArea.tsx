@@ -12,6 +12,7 @@ interface ContentAreaProps {
     | 'square'
     | 'mobile-landscape'
     | 'tablet-portrait'
+    | 'ultrawide'
     | 'large-portrait';
   isHomePage: boolean;
   readingDirection: 'ltr' | 'rtl';
