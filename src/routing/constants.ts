@@ -4,6 +4,9 @@ interface Routes {
   path: string;
   isMenuItem: boolean;
   isContentScreen: boolean;
+  isComingSoon?: boolean;
+  isExternal?: boolean;
+  isHidden?: boolean;
 }
 
 export const ROUTES: Routes[] = [
@@ -48,6 +51,12 @@ export const ROUTES: Routes[] = [
     isContentScreen: false,
   },
   {
+    name: 'business',
+    path: 'services/business',
+    isMenuItem: false,
+    isContentScreen: false,
+  },
+  {
     name: 'development',
     path: 'services/development',
     isMenuItem: false,
@@ -60,9 +69,27 @@ export const ROUTES: Routes[] = [
     isContentScreen: false,
   },
   { name: 'github', path: 'github', isMenuItem: false, isContentScreen: true },
-  { name: 'books', path: 'books', isMenuItem: false, isContentScreen: true },
-  { name: 'music', path: 'music', isMenuItem: false, isContentScreen: true },
-  { name: 'videos', path: 'videos', isMenuItem: false, isContentScreen: true },
+  {
+    name: 'books',
+    path: 'books',
+    isMenuItem: false,
+    isContentScreen: true,
+    isComingSoon: true,
+  },
+  {
+    name: 'music',
+    path: 'music',
+    isMenuItem: false,
+    isContentScreen: true,
+    isComingSoon: true,
+  },
+  {
+    name: 'videos',
+    path: 'videos',
+    isMenuItem: false,
+    isContentScreen: true,
+    isComingSoon: true,
+  },
   {
     name: 'livestreams',
     path: 'livestreams',

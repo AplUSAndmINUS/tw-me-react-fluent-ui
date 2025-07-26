@@ -473,8 +473,17 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
                 <ContentSquare
                   key={route.path}
                   name={route.name}
-                  date={new Date().toString()}
-                  onClick={() => navigate(`/${route.path}`)}
+                  isComingSoon={!!route.isComingSoon}
+                  date={
+                    route.isComingSoon
+                      ? 'Coming Soon!'
+                      : new Date().toISOString()
+                  }
+                  onClick={
+                    route.isComingSoon
+                      ? undefined
+                      : () => navigate(`/${route.path}`)
+                  }
                 />
               );
             }
