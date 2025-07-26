@@ -68,7 +68,7 @@ export const ROUTES: Routes[] = [
     isMenuItem: false,
     isContentScreen: false,
   },
-  { name: 'github', path: 'github', isMenuItem: false, isContentScreen: true },
+  { name: 'github', path: 'github', isMenuItem: false, isContentScreen: true, isComingSoon: true },
   {
     name: 'books',
     path: 'books',
