@@ -5,6 +5,7 @@ import { Typography } from '../../theme/components/typography/typography';
 import { Container } from '../../theme/layouts/Container';
 import { FluentInput } from '../../theme/components/form-elements/input/input';
 import { FluentButton } from '../../theme/components/button/button';
+import { BookingsButton } from '../../theme/components/button/bookings-button/bookings-button';
 
 interface FormData {
   name: string;
@@ -82,7 +83,7 @@ const ContactForm: React.FC = () => {
         marginBottom={theme.spacing.s}
         style={{ marginTop: '1rem' }}
       >
-        Contact Me
+        Let's connect!
       </Typography>
       <Typography
         variant='p'
@@ -96,7 +97,19 @@ const ContactForm: React.FC = () => {
         aligns with your goals.
       </Typography>
       <Typography variant='blockquote' color={theme.palette.neutralSecondary}>
-        Let’s build something intentional—just drop me a line below!
+        Let’s build something intentional—just drop me a line below! Or if you
+        prefer, you may click the "hire me!" button below to book a time with me
+        directly.
+      </Typography>
+      <BookingsButton />
+      <Typography
+        variant='h3'
+        color={theme.palette.themePrimary}
+        marginTop={theme.spacing.xxl}
+        marginBottom={theme.spacing.s}
+        style={{ marginTop: '1rem' }}
+      >
+        Contact Me
       </Typography>
       <form onSubmit={handleSubmit}>
         <FluentInput
