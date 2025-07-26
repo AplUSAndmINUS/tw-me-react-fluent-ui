@@ -1,5 +1,4 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { LayoutGrid } from '../../../layouts/LayoutGrid';
