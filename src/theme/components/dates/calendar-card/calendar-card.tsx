@@ -1,10 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+
 import { useAppTheme } from '../../../hooks/useAppTheme';
 import { LayoutGrid } from '../../../layouts/LayoutGrid';
 import { Container } from '../../../layouts/Container';
 import { CalendarDayCard } from './calendar-day-card/calendar-day-card';
 import { DatePickerCard } from './date-picker-card/date-picker-card';
 import { useIsLargeDesktop, useIsDesktop } from '../../../hooks/useMediaQuery';
+import { useContentFilterStore } from '../../../../store/store-specs/contentFilterStore';
+import { BackButton } from '../../back-button/back-button';
 
 export interface CalendarCardProps {
   selectedDate?: Date;
@@ -44,8 +48,9 @@ export const CalendarCard: React.FC<CalendarCardProps> = ({
 }) => {
   const { theme } = useAppTheme();
 
-  const [currentDate, setCurrentDate] = useState(selectedDate || new Date());
-  const [view, setView] = useState<'calendar' | 'months' | 'years'>('calendar');
+  const [currentDate, setCurrentDate] = React.useState(selectedDate || new Date());
+  const [view, setView] = React.useState<'calendar' | 'months' | 'years'>('calendar');
+  const { setCalendarOpen } = useContentFilterStore();
 
   const currentMonth = currentDate.getMonth();
   const currentYear = currentDate.getFullYear();
@@ -140,6 +145,7 @@ export const CalendarCard: React.FC<CalendarCardProps> = ({
           justifyContent={isDesktop || isLargeDesktop ? 'flex-start' : 'center'}
           gap={theme.spacing.s2}
         >
+          <BackButton navigate={() => setCalendarOpen(false)} />
           <DatePickerCard
             value={months[currentMonth].toLowerCase()}
             type='month'

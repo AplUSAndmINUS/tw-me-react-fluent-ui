@@ -10,10 +10,9 @@ import { FadeUp } from '../../theme/components/animations/fade-animations';
 import SERVICES_EXPORTS from './constants';
 import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 import { useAppTheme } from '../../theme/hooks/useAppTheme';
-import { useReducedMotion } from '../../theme/hooks/useReducedMotion';
 import { useNavigate } from 'react-router-dom';
-import { FluentIcon } from '../../theme/components/fluent-icon/fluent-icon';
 import { BookingsButton } from '../../theme/components/button/bookings-button/bookings-button';
+import { BackButton } from '../../theme/components/back-button/back-button';
 interface ServicesProps {
   currentView?:
     | 'about'
@@ -84,7 +83,6 @@ export const ProfessionalSummary: React.FC<{
   const { theme } = useAppTheme();
   const navigate = useNavigate();
   const orientation = useDeviceOrientation();
-  const { shouldReduceMotion } = useReducedMotion();
   const isMobile =
     orientation === 'portrait' ||
     orientation === 'tablet-portrait' ||
@@ -204,28 +202,7 @@ export const ProfessionalSummary: React.FC<{
             style={{ padding: '0' }}
           >
             {currentView !== 'about' && (
-              <div
-                onClick={() => navigate('/services')}
-                style={{
-                  cursor: 'pointer',
-                  transform: 'translateX(-4px)',
-                  display: 'inline-block',
-                  transition: shouldReduceMotion
-                    ? 'none'
-                    : 'transform 0.2s ease-in-out',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateX(-8px)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateX(-4px)';
-                }}
-              >
-                <FluentIcon
-                  iconName='ChevronLeft'
-                  color={theme.palette.themePrimary}
-                />
-              </div>
+              <BackButton navigate={() => navigate('/services')} />
             )}
             <H2Title name={getTitle()} />
           </Container>
