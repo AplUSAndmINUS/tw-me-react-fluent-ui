@@ -1,9 +1,8 @@
 import React from 'react';
+import { mergeStyles } from '@fluentui/react';
 
 import { useAppTheme } from '../../hooks/useAppTheme';
-import { Container } from '../../layouts/Container';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 interface BackButtonProps {
   navigate: () => void;
@@ -11,25 +10,23 @@ interface BackButtonProps {
 
 export const BackButton: React.FC<BackButtonProps> = ({ navigate }) => {
   const { theme } = useAppTheme();
-  const shouldReduceMotion = useReducedMotion();
+  // Define styles using Fluent UI's `mergeStyles`
+  const backButtonClass = mergeStyles({
+    cursor: 'pointer',
+    transform: 'translateX(-4px)',
+    display: 'block',
+    maxWidth: '100px',
+    paddingLeft: theme.spacing.s,
+    paddingRight: theme.spacing.m,
+    transition: 'transform 0.2s ease-in-out',
+    ':hover': {
+      transform: 'translateX(-8px)',
+    },
+  });
 
   return (
-    <Container
-      onClick={() => navigate()}
-      style={{
-        cursor: 'pointer',
-        transform: 'translateX(-4px)',
-        display: 'inline-block',
-        transition: shouldReduceMotion ? 'none' : 'transform 0.2s ease-in-out',
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.transform = 'translateX(-8px)';
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.transform = 'translateX(-4px)';
-      }}
-    >
+    <div onClick={() => navigate()} className={backButtonClass}>
       <FluentIcon iconName='ChevronLeft' color={theme.palette.themePrimary} />
-    </Container>
+    </div>
   );
 };
