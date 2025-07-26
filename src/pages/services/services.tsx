@@ -121,7 +121,7 @@ export const ProfessionalSummary: React.FC<{
       case 'services':
         return 'My Services';
       case 'personal-training':
-        return 'Intentional Wellness & Personal Training';
+        return 'Personal Training, Health & Wellness';
       case 'education-training':
         return 'Coaching, Education & Leadership';
       case 'consulting':
@@ -140,27 +140,21 @@ export const ProfessionalSummary: React.FC<{
   const getSummary = () => {
     switch (currentView) {
       case 'about':
-        return (
-          <div
-            dangerouslySetInnerHTML={{
-              __html: SERVICES_EXPORTS.ABOUT_PROFESSIONAL_SUMMARY,
-            }}
-          />
-        );
+        return SERVICES_EXPORTS.ABOUT_PROFESSIONAL_SUMMARY;
       case 'services':
-        return 'I offer strategic, design-forward, and emotionally intelligent solutions that help individuals and businesses build sustainable success. Every service is rooted in clarity, transformation, and intentional architecture.';
+        return SERVICES_EXPORTS.SERVICES_SUMMARY;
       case 'education-training':
-        return 'Transformational coaching, founder mentorship, and emotionally intelligent team leadership for those who build with purpose.';
+        return SERVICES_EXPORTS.EDUCATION_TRAINING_SUMMARY;
       case 'personal-training':
-        return 'Fitness and life training through a systems lens. Tailored programs for founders and creatives to align body, mind, and mission.';
+        return SERVICES_EXPORTS.PERSONAL_TRAINING_SUMMARY;
       case 'consulting':
-        return 'Modular IT strategies, infrastructure planning, and tech stack alignment for startups, creators, and visionary brands.';
+        return SERVICES_EXPORTS.CONSULTING_SUMMARY;
       case 'business':
-        return 'Designing layered business ecosystems—from LLC structuring to asset protection—with a focus on longevity, tax efficiency, and legacy.';
+        return SERVICES_EXPORTS.BUSINESS_SUMMARY;
       case 'development':
-        return 'Crafting full-stack digital products using modern technologies—with an emphasis on modularity, usability, and long-term maintainability.';
+        return SERVICES_EXPORTS.DEVELOPMENT_SUMMARY;
       case 'design':
-        return 'End-to-end brand architecture that reflects your evolution. Emotionally intelligent UI/UX design and storytelling that resonates.';
+        return SERVICES_EXPORTS.DESIGN_SUMMARY;
       default:
         return SERVICES_EXPORTS.ABOUT_PROFESSIONAL_SUMMARY;
     }
@@ -194,7 +188,7 @@ export const ProfessionalSummary: React.FC<{
             color={theme.palette.neutralPrimary}
             marginBottom='2rem'
           >
-            {getSummary()}
+            <div dangerouslySetInnerHTML={{ __html: getSummary() }} />
           </Typography>
         </>
       ) : (
@@ -240,7 +234,7 @@ export const ProfessionalSummary: React.FC<{
             color={theme.palette.neutralPrimary}
             marginBottom='2rem'
           >
-            {getSummary()}
+            <div dangerouslySetInnerHTML={{ __html: getSummary() }} />
           </Typography>
         </>
       )}
@@ -270,7 +264,7 @@ export const ProfessionalSummary: React.FC<{
                   gridTemplateColumns: '1fr 1fr',
                   gap: theme.spacing.s,
                   width: '100%',
-                  padding: '0 0 0.5rem 0',
+                  padding: '0 0.5rem',
                 }}
               >
                 {pair.map((point) => (

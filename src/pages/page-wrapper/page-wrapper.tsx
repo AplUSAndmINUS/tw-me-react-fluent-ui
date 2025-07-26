@@ -20,7 +20,7 @@ const PAGE_CONFIGS = {
   },
   '/services/personal-training': {
     image: require('../../assets/images/PersonalTrainingPortrait.jpg'),
-    imageText: 'Health & Personal Training',
+    imageText: 'Personal Training & Wellness',
   },
   '/services/consulting': {
     image: require('../../assets/images/ConsultingPortrait.jpg'),

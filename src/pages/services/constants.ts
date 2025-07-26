@@ -1,7 +1,27 @@
 import { IAboutPercentagePoint, IAboutBulletPoint } from './services.types';
 
 const ABOUT_PROFESSIONAL_SUMMARY =
-  'Architect of transformative systems, brand experiences, and human-centric technology. I specialize in modular web development, integrated IT infrastructure, and scalable design ecosystems—with a focus on emotional clarity, strategic innovation, and long-term impact.<br /><br />As the founder of Fluxline, I bring together advanced architecture, creative storytelling, and intentional coaching to help clients build not just solutions—but philosophies that evolve with them..';
+  'Architect of transformative systems, brand experiences, and human-centric technology. I specialize in modular web development, integrated IT infrastructure, and scalable design ecosystems—with a focus on emotional clarity, strategic innovation, and long-term impact.<br /><br />As the founder of Fluxline, I bring together advanced architecture, creative storytelling, and intentional coaching to help clients build not just solutions—but philosophies that evolve with them.';
+
+const SERVICES_SUMMARY =
+  'I offer strategic, design-forward, and emotionally intelligent solutions that help individuals and businesses build sustainable success. Every service is rooted in clarity, transformation, and intentional architecture.<br /><br /><strong>Click on a service below to learn more!</strong>';
+
+const EDUCATION_TRAINING_SUMMARY = 'Transformational coaching, founder mentorship, and emotionally intelligent team leadership for those who build with purpose.';
+
+const PERSONAL_TRAINING_SUMMARY =
+  'Fitness and life training through a systems lens. Tailored programs for founders and creatives to align body, mind, and mission.';
+
+const BUSINESS_SUMMARY =
+  'Designing layered business ecosystems—from LLC structuring to asset protection—with a focus on longevity, tax efficiency, and legacy.';
+
+const CONSULTING_SUMMARY =
+  'Modular IT strategies, infrastructure planning, and tech stack alignment for startups, creators, and visionary brands.';
+
+const DEVELOPMENT_SUMMARY =
+  'Crafting full-stack digital products using modern technologies—with an emphasis on modularity, usability, and long-term maintainability.';
+
+const DESIGN_SUMMARY =
+  'End-to-end brand architecture and emotionally intelligent UI/UX design that reflects your evolution and resonates.';
 
 const ABOUT_BULLET_POINTS: IAboutBulletPoint[] = [
   {
@@ -144,13 +164,13 @@ const SERVICES_BULLET_POINTS: IAboutBulletPoint[] = [
   {
     name: 'Coaching, Education & Leadership',
     description:
-    'Transformational coaching, founder mentorship, and emotionally intelligent team leadership for those who build with purpose.',
+      'Transformational coaching, founder mentorship, and emotionally intelligent team leadership for those who build with purpose.',
     route: '/services/education-training',
   },
   {
     name: 'Intentional Wellness & Personal Training',
     description:
-    'Fitness and life training through a systems lens. Tailored programs for founders and creatives to align body, mind, and mission.',
+      'Fitness and life training through a systems lens. Tailored programs for founders and creatives to align body, mind, and mission.',
     route: '/services/personal-training',
   },
   {
@@ -163,32 +183,38 @@ const SERVICES_BULLET_POINTS: IAboutBulletPoint[] = [
 
 const EDUCATION_TRAINING_BULLET_POINTS: IAboutBulletPoint[] = [
   {
-    name: 'React Development',
-    description: 'Comprehensive training on React.js and its ecosystem',
+    name: '1-on-1 Coaching',
+    description:
+      'Personalized coaching sessions to help you achieve your goals',
   },
   {
-    name: 'TypeScript Fundamentals',
-    description: 'Learn TypeScript from basics to advanced concepts',
+    name: 'Livestream Workshops',
+    description:
+      'Interactive workshops covering a range of topics from design to development',
   },
   {
-    name: 'Design Systems',
-    description: 'Building scalable design systems for teams',
+    name: 'Live Demos & Workshops',
+    description:
+      'Hands-on sessions to learn new skills and technologies in real-time',
   },
   {
-    name: 'User Experience Design',
-    description: 'UX principles and practical application workshops',
+    name: 'Company-wide Training',
+    description:
+      'Tailored training programs for teams to enhance skills and productivity',
   },
   {
-    name: 'Agile Methodologies',
-    description: 'Understanding Agile principles and practices',
+    name: 'Modular Frameworks',
+    description:
+      'Flexible training modules that adapt to your learning pace and style',
   },
   {
-    name: 'Figma Prototyping',
-    description: 'Hands-on training in Figma for UI/UX design',
+    name: 'ITIL Best Practices',
+    description:
+      'Hands-on training in ITIL framework for IT service management',
   },
   {
     name: 'Web Performance Optimization',
-    description: 'Techniques to enhance web application performance',
+    description: 'Techniques to enhance website speed, usability, and SEO',
   },
   {
     name: 'Accessibility Best Practices',
@@ -200,25 +226,36 @@ const PERSONAL_TRAINING_BULLET_POINTS: IAboutBulletPoint[] = [
   {
     name: 'Personalized Fitness Plans',
     description:
-      'Custom workout and nutrition plans tailored to individual goals',
+      'Custom workout and nutrition plans tailored to your individual goals',
   },
   {
-    name: 'One-on-One Coaching',
+    name: '1-on-1 Coaching',
     description:
-      'Dedicated coaching sessions for personalized guidance and support',
+      'Dedicated coaching sessions in-person, online and hybrid for personalized guidance and support',
   },
   {
-    name: 'Health and Wellness',
+    name: 'Physical Training Regimens',
     description:
-      'Comprehensive programs focusing on physical and mental well-being',
+      'Structured training programs focusing on strength, endurance, and flexibility',
   },
   {
     name: 'Nutrition Advice',
     description: 'Guidance on healthy eating habits and meal planning',
   },
   {
+    name: 'Mindset Coaching and Support',
+    description:
+      'Mental strategies to enhance focus, motivation, and resilience',
+  },
+  {
+    name: 'Holistic Wellness Approach',
+    description:
+      'Integrating physical fitness with mental and emotional well-being',
+  },
+  {
     name: 'Online Training Programs',
-    description: 'Flexible online training options for remote clients',
+    description:
+      'Flexible training options that fit your schedule and lifestyle',
   },
 ];
 
@@ -246,7 +283,7 @@ const BUSINESS_BULLET_POINTS: IAboutBulletPoint[] = [
   {
     name: 'Brand Modularity',
     description: 'Creating flexible brand systems that adapt to change',
-  }
+  },
 ];
 
 const CONSULTING_BULLET_POINTS: IAboutBulletPoint[] = [
@@ -339,12 +376,19 @@ const SERVICES_EXPORTS = {
   ABOUT_PERCENTAGE_POINTS,
   ABOUT_PROFESSIONAL_SUMMARY,
   BUSINESS_BULLET_POINTS,
-  SERVICES_BULLET_POINTS,
-  PERSONAL_TRAINING_BULLET_POINTS,
-  EDUCATION_TRAINING_BULLET_POINTS,
+  BUSINESS_SUMMARY,
   CONSULTING_BULLET_POINTS,
-  DEVELOPMENT_BULLET_POINTS,
+  CONSULTING_SUMMARY,
   DESIGN_BULLET_POINTS,
+  DESIGN_SUMMARY,
+  DEVELOPMENT_BULLET_POINTS,
+  DEVELOPMENT_SUMMARY,
+  EDUCATION_TRAINING_BULLET_POINTS,
+  EDUCATION_TRAINING_SUMMARY,
+  PERSONAL_TRAINING_BULLET_POINTS,
+  PERSONAL_TRAINING_SUMMARY,
+  SERVICES_BULLET_POINTS,
+  SERVICES_SUMMARY,
 };
 
 export default SERVICES_EXPORTS;
