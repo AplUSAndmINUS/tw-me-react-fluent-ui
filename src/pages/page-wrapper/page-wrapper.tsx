@@ -35,7 +35,7 @@ const PAGE_CONFIGS = {
     imageText: 'Business & Legal Strategy',
   },
   '/services/design': {
-    image: 'https://picsum.photos/400/600?random=design',
+    image: require('../../assets/images/Portfolio1280x1815.jpg'),
     imageText: 'Brand & Experience Design',
   },
   '/blog': {
@@ -47,7 +47,7 @@ const PAGE_CONFIGS = {
     imageText: 'Contact Me',
   },
   '/books': {
-    image: 'https://picsum.photos/400/600?random=books',
+    image: require('../../assets/images/EducationTrainingPortrait.jpg'),
     imageText: 'Books',
   },
   '/events': {

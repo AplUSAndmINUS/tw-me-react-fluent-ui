@@ -262,112 +262,132 @@ const PERSONAL_TRAINING_BULLET_POINTS: IAboutBulletPoint[] = [
 const BUSINESS_BULLET_POINTS: IAboutBulletPoint[] = [
   {
     name: 'Business Structuring',
-    description: 'LLC structuring, asset protection, and tax efficiency',
+    description: 'LLC structuring, asset protection, and tax efficiency for long-term success',
   },
   {
     name: 'Legal Architecture',
-    description: 'Designing legal frameworks for business longevity',
+    description: 'Designing legal frameworks that support business growth and compliance',
   },
   {
     name: 'Strategic Planning',
-    description: 'Long-term business strategy and operational planning',
+    description: 'Long-term business strategies that align with your vision and goals',
   },
   {
     name: 'Financial Systems Design',
-    description: 'Building financial models and cash flow management systems',
+    description: 'Creating financial structures that optimize cash flow and investment',
   },
   {
     name: 'Brand Evolution Strategy',
-    description: 'Guiding brand growth through strategic pivots and innovation',
+    description: 'Guiding brands through growth phases with a focus on adaptability and resonance',
   },
   {
     name: 'Brand Modularity',
-    description: 'Creating flexible brand systems that adapt to change',
+    description: 'Designing brands that can flex and scale with your business and individual identity needs',
   },
 ];
 
 const CONSULTING_BULLET_POINTS: IAboutBulletPoint[] = [
   {
-    name: 'Technical & Cloud Architecture',
-    description: 'System design and technology stack recommendations',
-  },
-  {
-    name: 'Infrastructure Planning',
-    description: 'Scalable infrastructure solutions for startups',
+    name: 'IT Infrastructure Planning',
+    description: 'Building scalable and secure IT environments for startups and enterprises',
   },
   {
     name: 'Hybrid Compute Workflows',
-    description: 'Optimizing workflows across cloud and on-premises systems',
+    description: 'Integrating cloud and on-premises systems for optimal performance',
   },
   {
     name: 'Cloud Optimization',
-    description: 'Improving cloud infrastructure efficiency and cost',
+    description: 'Improving cloud performance and cost efficiency as your business grows',
   },
   {
     name: 'Systems Integration',
-    description: 'Connecting disparate systems for seamless operations',
+    description: 'Connecting disparate systems for seamless data flow',
   },
   {
     name: 'Scalable Ops Design',
-    description: 'Designing operations that grow with your business',
+    description: 'Building operations and infrastructure that grow with your business',
   },
   {
     name: 'Code Review & Optimization',
-    description: 'Performance improvements and best practices implementation',
+    description: 'Ensuring code quality and performance for high reliability and scalability',
   },
   {
     name: 'Team Process Improvement',
-    description: 'Agile methodologies and workflow optimization',
+    description: 'Enhancing team workflows and collaboration through Agile & Scrum methodologies',
   },
   {
     name: 'Digital Transformation & Optimization',
-    description: 'Strategic guidance for modernizing legacy systems',
+    description: 'Guiding businesses through digital change for improved efficiency and innovation',
   },
 ];
 
 const DEVELOPMENT_BULLET_POINTS: IAboutBulletPoint[] = [
   {
     name: 'Frontend Development',
-    description: 'React, TypeScript, and modern JavaScript frameworks',
+    description: 'React, TypeScript, Tailwind, SCSS, and modern JavaScript frameworks',
   },
   {
     name: 'Backend Systems',
-    description: 'Node.js, APIs, and database integration',
+    description: 'Node.js, MERN stack, APIs, and database integration',
   },
   {
-    name: 'API Development',
-    description: 'Building and integrating RESTful APIs',
+    name: 'CI/CD Pipelines',
+    description: 'Building and integrating continuous software delivery for automated testing and deployment',
   },
   {
-    name: 'UI/UX Design and Prototyping',
-    description: 'Creating user-friendly interfaces and interactive prototypes',
+    name: 'Cloud Infrastructure and Architecture',
+    description: 'Designing scalable, secure cloud environments for applications and services',
   },
   {
-    name: 'Cloud Solutions',
-    description: 'Azure, AWS deployment and cloud architecture',
+    name: 'Docker and Containerization',
+    description: 'Implementing Docker and microservices for consistent development and deployment environments',
   },
   {
     name: 'Mobile Applications',
     description: 'React Native and progressive web applications',
   },
+  {
+    name: 'Performance Optimization',
+    description: 'Improving application speed, usability, and SEO',
+  },
+  {
+    name: 'Accessibility Best Practices',
+    description: 'Ensuring digital products are inclusive and user-friendly for all',
+  },
 ];
 
 const DESIGN_BULLET_POINTS: IAboutBulletPoint[] = [
   {
+    name: 'Design Thinking & Strategy',
+    description: 'Applying design thinking principles to solve complex problems and drive innovation',
+  },
+  {
     name: 'User Interface Design',
-    description: 'Modern, accessible, and responsive UI design',
+    description: 'Creating intuitive and engaging interfaces that enhance and elevate the user experience',
   },
   {
-    name: 'User Experience Research',
-    description: 'User testing, interviews, and usability analysis',
+    name: 'Identity Systems',
+    description: 'Crafting cohesive brand identities that resonate with target audiences',
   },
   {
-    name: 'Prototyping',
-    description: 'Interactive prototypes and design validation',
+    name: 'Customer Journey & Empathy Mapping',
+    description: 'Mapping user journeys to understand needs, pain points, and opportunities for improvement',
   },
   {
-    name: 'Design Systems',
-    description: 'Scalable component libraries and style guides',
+    name: 'Responsive & Adaptive Design',
+    description: 'Ensuring designs are flexible and accessible across devices and platforms',
+  },
+  {
+    name: 'User-Centric Design',
+    description: 'Designing with empathy, focusing on user needs and emotional responses',
+  },
+  {
+    name: 'Wireframing & Prototyping',
+    description: 'Developing interactive prototypes to visualize and test design concepts',
+  },
+  {
+    name: 'Design Systems & Style Guides',
+    description: 'Building modular design systems for consistency and scalability across products',
   },
 ];
 

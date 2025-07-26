@@ -248,7 +248,7 @@ export const ProfessionalSummary: React.FC<{
         marginLeft='0'
         style={{ width: '100%', padding: '0 !important' }}
       >
-        {currentView === 'about' && <H2Title name='Core Capabilities' />}
+        {currentView === 'about' && <H2Title name='Core Capabilities & Expertise' />}
         {isMobile
           ? bulletPoints.map((point) => (
               <BulletPoint
