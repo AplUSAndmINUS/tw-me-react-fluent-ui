@@ -31,6 +31,8 @@ export const BookingsButton = ({
         width:
           animateSubHeader || orientation === 'portrait' ? '100%' : '20dvw',
         fontSize: `${orientation === 'mobile-landscape'} ? theme.typography.fonts.h6.fontSize : theme.typography.fonts.h4.fontSize}`,
+        fontWeight: '600', // Slightly bolder for better emphasis
+        boxShadow: '0 4px 8px rgba(0,0,0,0.12)', // Enhanced shadow for better visibility
         ...(willAnimate &&
           !animateSubHeader && {
             opacity: 0,
@@ -66,7 +68,7 @@ export const BookingsButton = ({
         }),
       }}
     >
-      Hire me!
+      Book a free consultation
     </FluentButton>
   );
 };
