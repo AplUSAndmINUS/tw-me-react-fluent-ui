@@ -655,6 +655,21 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     );
   };
 
+  // // Format the timestamp nicely
+  // const formatTimestamp = (date: Date | null) => {
+  //   if (!date) return '';
+  //   const now = new Date();
+  //   const diffMs = now.getTime() - date.getTime();
+  //   const diffSec = Math.floor(diffMs / 1000);
+
+  //   if (diffSec < 60) return `${diffSec}s ago`;
+  //   if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+
+  //   return date.toLocaleTimeString(undefined, {
+  //     hour: '2-digit',
+  //     minute: '2-digit',
+  //   });
+  // };
   // Show list view
   return (
     <Container>

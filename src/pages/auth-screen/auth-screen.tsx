@@ -57,6 +57,11 @@ const AuthScreen = () => {
   const { setPreference } = useUserPreferencesStore();
   const navigate = useNavigate();
 
+  // Set document title for auth screen
+  React.useEffect(() => {
+    document.title = 'TerenceWaters.com - Authentication';
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const result = await verifyPassword(password, AUTH_PASSWORD_HASH);
