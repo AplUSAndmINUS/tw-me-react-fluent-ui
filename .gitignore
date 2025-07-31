@@ -134,3 +134,6 @@ build
 .env
 .env.local
 env.local
+
+# Package lock files
+package-lock.json
