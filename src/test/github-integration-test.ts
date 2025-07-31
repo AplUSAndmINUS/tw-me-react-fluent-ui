@@ -101,7 +101,7 @@ export function testGitHubIntegration() {
   // Test repository data
   console.log('Repositories:', {
     count: mockGitHubRepositories.length,
-    languages: [...new Set(mockGitHubRepositories.map(r => r.language))],
+    languages: Array.from(new Set(mockGitHubRepositories.map(r => r.language))),
     totalStars: mockGitHubRepositories.reduce((sum, r) => sum + r.stargazersCount, 0),
   });
 

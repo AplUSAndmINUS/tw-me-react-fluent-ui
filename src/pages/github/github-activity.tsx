@@ -181,7 +181,6 @@ export const GitHubActivityPage: React.FC = () => {
                   date={new Date(repo.updatedAt)}
                   onClick={() => handleRepositoryClick(repo)}
                   viewType="grid"
-                  category={repo.language || 'No language'}
                   delay={0.1}
                 />
               ))}
