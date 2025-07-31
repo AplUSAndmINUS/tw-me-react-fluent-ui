@@ -556,10 +556,10 @@ const convertGitHubRepoToContentItem = (repo: GitHubRepository): ContentItem => 
         <li><strong>Last Updated:</strong> ${new Date(repo.updatedAt).toLocaleDateString()}</li>
         <li><strong>Created:</strong> ${new Date(repo.createdAt).toLocaleDateString()}</li>
       </ul>
-      <p><a href="${repo.htmlUrl}" target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
+      <p><a href="${repo.htmlUrl || repo.url}" target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
     `,
-    slug: repo.name,
-    url: repo.htmlUrl,
+    slug: repo.slug || repo.name,
+    url: repo.htmlUrl || repo.url,
     cloneUrl: repo.cloneUrl,
     stargazersCount: repo.stargazersCount,
     forksCount: repo.forksCount,

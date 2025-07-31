@@ -8,22 +8,25 @@
  */
 export interface GitHubRepository {
   id: number;
+  githubId: number;
   name: string;
   fullName: string;
   description?: string;
+  slug: string;
   url: string;
-  htmlUrl: string;
-  cloneUrl: string;
+  htmlUrl?: string;
+  cloneUrl?: string;
+  homepage?: string;
   language?: string;
   stargazersCount: number;
   forksCount: number;
-  watchersCount: number;
-  size: number;
+  watchersCount?: number;
+  size?: number;
   isPrivate: boolean;
   isFork: boolean;
-  isArchived: boolean;
-  isDisabled: boolean;
-  defaultBranch: string;
+  isArchived?: boolean;
+  isDisabled?: boolean;
+  defaultBranch?: string;
   createdAt: string;     // ISO string
   updatedAt: string;     // ISO string
   pushedAt?: string;     // ISO string
@@ -46,18 +49,24 @@ export interface GitHubRepository {
  */
 export interface GitHubActivityGridItem {
   date: string;          // ISO date string (YYYY-MM-DD)
-  count: number;         // Number of contributions
-  level: 0 | 1 | 2 | 3 | 4; // Contribution level for color intensity
+  contributionCount: number;         // Number of contributions
+  level?: 0 | 1 | 2 | 3 | 4; // Contribution level for color intensity (computed client-side)
+}
+
+/**
+ * GitHub Activity Grid week structure
+ */
+export interface GitHubActivityWeek {
+  week: string; // ISO date string
+  days: GitHubActivityGridItem[];
 }
 
 /**
  * GitHub Activity Grid response
  */
 export interface GitHubActivityGrid {
-  weeks: GitHubActivityGridItem[][];
+  weeks: GitHubActivityWeek[];
   totalContributions: number;
-  startDate: string;     // ISO date string
-  endDate: string;       // ISO date string
 }
 
 /**

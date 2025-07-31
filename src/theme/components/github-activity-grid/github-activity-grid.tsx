@@ -6,7 +6,7 @@
 import React from 'react';
 import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../hooks/useAppTheme';
-import { GitHubActivityGrid, GitHubActivityGridItem } from '../../../api/types';
+import { GitHubActivityGrid, GitHubActivityGridItem, GitHubActivityWeek } from '../../../api/types';
 import { Container } from '../../layouts/Container';
 import Typography from '../typography/typography';
 import { borderRadius, shadows } from '../../theme';
@@ -25,6 +25,31 @@ export const GitHubActivityGridComponent: React.FC<GitHubActivityGridProps> = ({
   showStats = true,
 }) => {
   const { theme } = useAppTheme();
+
+  // Compute contribution levels based on data
+  const computeContributionLevel = (contributionCount: number, maxContributions: number): 0 | 1 | 2 | 3 | 4 => {
+    if (contributionCount === 0) return 0;
+    if (maxContributions === 0) return 1;
+    
+    const ratio = contributionCount / maxContributions;
+    if (ratio <= 0.25) return 1;
+    if (ratio <= 0.5) return 2;
+    if (ratio <= 0.75) return 3;
+    return 4;
+  };
+
+  // Find max contributions for level calculation
+  const maxContributions = React.useMemo(() => {
+    let max = 0;
+    activityData.weeks.forEach(week => {
+      week.days.forEach(day => {
+        if (day.contributionCount > max) {
+          max = day.contributionCount;
+        }
+      });
+    });
+    return max;
+  }, [activityData]);
 
   // Color mapping for contribution levels
   const getContributionColor = (level: 0 | 1 | 2 | 3 | 4): string => {
@@ -137,16 +162,19 @@ export const GitHubActivityGridComponent: React.FC<GitHubActivityGridProps> = ({
       <Container className={gridStyles}>
         {activityData.weeks.map((week, weekIndex) => (
           <div key={weekIndex} className={weekStyles}>
-            {week.map((day, dayIndex) => (
-              <div
-                key={`${weekIndex}-${dayIndex}`}
-                className={dayStyles}
-                style={{
-                  backgroundColor: getContributionColor(day.level),
-                }}
-                title={`${formatDate(day.date)}: ${getContributionText(day.count)}`}
-              />
-            ))}
+            {week.days.map((day, dayIndex) => {
+              const level = computeContributionLevel(day.contributionCount, maxContributions);
+              return (
+                <div
+                  key={`${weekIndex}-${dayIndex}`}
+                  className={dayStyles}
+                  style={{
+                    backgroundColor: getContributionColor(level),
+                  }}
+                  title={`${formatDate(day.date)}: ${getContributionText(day.contributionCount)}`}
+                />
+              );
+            })}
           </div>
         ))}
       </Container>
