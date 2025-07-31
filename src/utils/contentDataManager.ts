@@ -63,23 +63,23 @@ export const isApiAvailable = (): boolean => {
 
     // Debug logging in development
     if (process.env.NODE_ENV === 'development') {
-      console.log('🔍 API Availability Check:', {
-        hasApiUrl,
-        hasApiKey,
-        hasCdnUrl,
-        isRealApiUrl,
-        isRealApiKey,
-        isAvailable,
-        apiUrl: apiUrl || 'NOT SET',
-        cdnUrl: cdnUrl || 'NOT SET',
-        apiKey: apiKey ? `SET (${apiKey.substring(0, 10)}...)` : 'NOT SET',
-        note: 'mock-dev-api and mock-tst-api are REAL endpoints (just with "mock" in the name)',
-      });
+      // console.log('🔍 API Availability Check:', {
+      //   hasApiUrl,
+      //   hasApiKey,
+      //   hasCdnUrl,
+      //   isRealApiUrl,
+      //   isRealApiKey,
+      //   isAvailable,
+      //   apiUrl: apiUrl || 'NOT SET',
+      //   cdnUrl: cdnUrl || 'NOT SET',
+      //   apiKey: apiKey ? `SET (${apiKey.substring(0, 10)}...)` : 'NOT SET',
+      //   note: 'mock-dev-api and mock-tst-api are REAL endpoints (just with "mock" in the name)',
+      // });
     }
 
     return isAvailable;
   } catch (error) {
-    console.error('Error checking API availability:', error);
+    // console.error('Error checking API availability:', error);
     return false;
   }
 };
@@ -290,28 +290,26 @@ export const useContentData = (contentType: string) => {
   // Debug logging - only log when values actually change
   React.useEffect(() => {
     if (process.env.NODE_ENV === 'development') {
-      const statusMessage = config.shouldUseApi
-        ? '🌐 Using real API data'
-        : '📋 Using mock data (API not configured or disabled)';
-
-      console.log(`🔍 Content Data Manager - ${contentType}:`, {
-        ...config,
-        contentType,
-        status: statusMessage,
-      });
+      // console.log(`🔍 Content Data Manager - ${contentType}:`, {
+      //   ...config,
+      //   contentType,
+      //   status: config.shouldUseApi
+      //     ? '🌐 Using real API data'
+      //     : '📋 Using mock data (API not configured or disabled)',
+      // });
     }
   }, [contentType, config]);
 
   const loadContent = React.useCallback(
     async (params?: any) => {
       if (!config.shouldUseApi) {
-        console.log(
-          `📋 Using mock data for ${contentType} (API not available or not enabled)`
-        );
+        // console.log(
+        //   `📋 Using mock data for ${contentType} (API not available or not enabled)`
+        // );
         return generateMockContent(contentType);
       }
 
-      console.log(`🌐 Loading real API data for ${contentType}`);
+      // console.log(`🌐 Loading real API data for ${contentType}`);
       try {
         switch (contentType) {
           case 'blog':
@@ -322,10 +320,10 @@ export const useContentData = (contentType: string) => {
               includeMedia: true,
               ...params,
             };
-            console.log('🔄 Fetching blog posts with params:', blogParams);
+            // console.log('🔄 Fetching blog posts with params:', blogParams);
             await blogPostsStore.fetchBlogPosts(blogParams);
             const blogPosts = blogPostsStore.getPublishedBlogPosts();
-            console.log('✅ Blog posts fetched:', blogPosts.length, 'posts');
+            // console.log('✅ Blog posts fetched:', blogPosts.length, 'posts');
             return blogPosts.map(convertBlogPostToContentItem);
 
           case 'books':
@@ -354,10 +352,10 @@ export const useContentData = (contentType: string) => {
             return generateMockContent(contentType);
         }
       } catch (error) {
-        console.warn(
-          `⚠️ Failed to load ${contentType} from API, falling back to mock data:`,
-          error
-        );
+        // console.warn(
+        //   `⚠️ Failed to load ${contentType} from API, falling back to mock data:`,
+        //   error
+        // );
         return generateMockContent(contentType);
       }
     },
@@ -380,13 +378,13 @@ export const useContentData = (contentType: string) => {
       try {
         switch (contentType) {
           case 'blog':
-            console.log(`🔄 Fetching single blog post: ${id}`);
+            // console.log(`🔄 Fetching single blog post: ${id}`);
             await blogPostsStore.fetchBlogPost(id, true);
             const blogPost = blogPostsStore.getBlogPost(id);
-            console.log(
-              '✅ Blog post fetched:',
-              blogPost ? 'found' : 'not found'
-            );
+            // console.log(
+            //   '✅ Blog post fetched:',
+            //   blogPost ? 'found' : 'not found'
+            // );
             return blogPost ? convertBlogPostToContentItem(blogPost) : null;
 
           case 'books':
@@ -406,10 +404,10 @@ export const useContentData = (contentType: string) => {
             return mockData.find((item) => item.id === id) || null;
         }
       } catch (error) {
-        console.warn(
-          `⚠️ Failed to load ${contentType} item ${id} from API, falling back to mock data:`,
-          error
-        );
+        // console.warn(
+        //   `⚠️ Failed to load ${contentType} item ${id} from API, falling back to mock data:`,
+        //   error
+        // );
         const mockData = generateMockContent(contentType);
         return mockData.find((item) => item.id === id) || null;
       }

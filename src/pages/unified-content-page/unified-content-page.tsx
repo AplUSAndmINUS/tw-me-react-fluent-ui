@@ -96,7 +96,6 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   const [displayPosts, setDisplayPosts] = React.useState<ContentItem[]>([]);
   const [post, setPost] = React.useState<ContentItem | null>(null);
   const [dataLoaded, setDataLoaded] = React.useState(false);
-  const [lastUpdated, setLastUpdated] = React.useState<Date | null>(null);
 
   // Triple-layer protection against infinite API calls
   const hasInitialized = React.useRef<string | false>(false);
@@ -122,11 +121,11 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   // Handler to retry loading content with debounce to prevent double-clicks
   const handleRetry = () => {
     if (isRetrying) {
-      console.log('⚠️ Already retrying, please wait...');
+      // console.log('⚠️ Already retrying, please wait...');
       return;
     }
 
-    console.log('🔄 Manually retrying API call...');
+    // console.log('🔄 Manually retrying API call...');
     setIsRetrying(true);
 
     // Clear any existing timeout
@@ -150,25 +149,17 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   React.useEffect(() => {
     // If the content type is changing, reset the state
     if (hasInitialized.current && hasInitialized.current !== contentType) {
-      console.log(
-        `🔄 Content type changed from ${hasInitialized.current} to ${contentType}, resetting state`
-      );
+      // console.log(
+      //   `🔄 Content type changed from ${hasInitialized.current} to ${contentType}, resetting state`
+      // );
       setDisplayPosts([]);
       setPost(null);
       setDataLoaded(false);
-      setLastUpdated(null);
       hasInitialized.current = false;
       loadingRef.current = false;
       isLoadingGlobalRef.current = false;
     }
   }, [contentType]);
-
-  // Update the lastUpdated timestamp whenever data is loaded
-  React.useEffect(() => {
-    if (dataLoaded) {
-      setLastUpdated(new Date());
-    }
-  }, [dataLoaded]);
 
   // Load content data with protection against infinite API calls
   React.useEffect(() => {
@@ -190,12 +181,12 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
       loadingRef.current = true;
       isLoadingGlobalRef.current = true;
 
-      console.log(
-        `🔄 [${currentContentType}] API Request started at ${new Date().toISOString()}`
-      );
+      // console.log(
+      //   `🔄 [${currentContentType}] API Request started at ${new Date().toISOString()}`
+      // );
 
       try {
-        console.log(`� [${currentContentType}] Fetching content...`);
+        // console.log(`� [${currentContentType}] Fetching content...`);
         const content = await loadContentFn();
 
         // Only update state if we're still on the same content type
@@ -205,42 +196,42 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
         ) {
           setDisplayPosts(content);
           setDataLoaded(true);
-          console.log(
-            `✅ [${currentContentType}] Content loaded successfully:`,
-            {
-              items: content.length,
-              timestamp: new Date().toISOString(),
-              sampleItem:
-                content.length > 0
-                  ? { id: content[0].id, title: content[0].title }
-                  : 'none',
-            }
-          );
+          // console.log(
+          //   `✅ [${currentContentType}] Content loaded successfully:`,
+          //   {
+          //     items: content.length,
+          //     timestamp: new Date().toISOString(),
+          //     sampleItem:
+          //       content.length > 0
+          //         ? { id: content[0].id, title: content[0].title }
+          //         : 'none',
+          //   }
+          // );
         } else {
-          console.warn(
-            `⚠️ [${currentContentType}] Content type changed during load, discarding results`
-          );
+          // console.warn(
+          //   `⚠️ [${currentContentType}] Content type changed during load, discarding results`
+          // );
         }
       } catch (err) {
-        console.error(`❌ [${currentContentType}] Error loading content:`, err);
+        // console.error(`❌ [${currentContentType}] Error loading content:`, err);
         // Fallback to mock data on error
         const mockContent = generateMockContent(currentContentType);
         setDisplayPosts(mockContent);
         setDataLoaded(true);
-        console.log(
-          `🔄 [${currentContentType}] Fallback to mock data:`,
-          mockContent.length,
-          'items'
-        );
+        // console.log(
+        //   `🔄 [${currentContentType}] Fallback to mock data:`,
+        //   mockContent.length,
+        //   'items'
+        // );
       } finally {
         // Always clean up loading state
         loadingRef.current = false;
         isLoadingGlobalRef.current = false;
         // Mark that we've initialized with this content type
         hasInitialized.current = currentContentType;
-        console.log(
-          `✓ [${currentContentType}] Loading operation complete at ${new Date().toISOString()}`
-        );
+        // console.log(
+        //   `✓ [${currentContentType}] Loading operation complete at ${new Date().toISOString()}`
+        // );
       }
     };
 
@@ -289,66 +280,66 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
       loadingRef.current = true;
       isLoadingGlobalRef.current = true;
 
-      console.log(
-        `🔄 [${currentContentType}/${currentId}] Detail request started at ${new Date().toISOString()}`
-      );
+      // console.log(
+      //   `🔄 [${currentContentType}/${currentId}] Detail request started at ${new Date().toISOString()}`
+      // );
 
       try {
-        console.log(
-          `� [${currentContentType}/${currentId}] Fetching detail content...`
-        );
+        // console.log(
+        //   `� [${currentContentType}/${currentId}] Fetching detail content...`
+        // );
         const detailPost = await loadSingleContentFn(currentId);
 
         if (detailPost) {
           setPost(detailPost);
           selectPostFn(detailPost);
-          console.log(
-            `✅ [${currentContentType}/${currentId}] Detail content loaded:`,
-            {
-              id: detailPost.id,
-              title: detailPost.title,
-              timestamp: new Date().toISOString(),
-            }
-          );
+          // console.log(
+          //   `✅ [${currentContentType}/${currentId}] Detail content loaded:`,
+          //   {
+          //     id: detailPost.id,
+          //     title: detailPost.title,
+          //     timestamp: new Date().toISOString(),
+          //   }
+          // );
         } else {
-          console.warn(
-            `⚠️ [${currentContentType}/${currentId}] No detail content found, navigating back`
-          );
+          // console.warn(
+          //   `⚠️ [${currentContentType}/${currentId}] No detail content found, navigating back`
+          // );
           navigateFn(`/${currentContentType}`);
         }
       } catch (err) {
-        console.error(
-          `❌ [${currentContentType}/${currentId}] Error loading detail:`,
-          err
-        );
+        // console.error(
+        //   `❌ [${currentContentType}/${currentId}] Error loading detail:`,
+        //   err
+        // );
 
         // Fallback to finding in existing posts
-        console.log(
-          `🔍 [${currentContentType}/${currentId}] Trying fallback to cached posts...`
-        );
+        // console.log(
+        //   `🔍 [${currentContentType}/${currentId}] Trying fallback to cached posts...`
+        // );
         const foundPost = currentDisplayPosts.find(
           (p) => p.id === currentId || p.slug === currentId
         );
 
         if (foundPost) {
-          console.log(
-            `✅ [${currentContentType}/${currentId}] Found in cached posts`
-          );
+          // console.log(
+          //   `✅ [${currentContentType}/${currentId}] Found in cached posts`
+          // );
           setPost(foundPost);
           selectPostFn(foundPost);
         } else {
-          console.warn(
-            `⚠️ [${currentContentType}/${currentId}] Not found in cache either, navigating back`
-          );
+          // console.warn(
+          //   `⚠️ [${currentContentType}/${currentId}] Not found in cache either, navigating back`
+          // );
           navigateFn(`/${currentContentType}`);
         }
       } finally {
         // Clean up loading flags
         loadingRef.current = false;
         isLoadingGlobalRef.current = false;
-        console.log(
-          `✓ [${currentContentType}/${currentId}] Detail loading complete at ${new Date().toISOString()}`
-        );
+        // console.log(
+        //   `✓ [${currentContentType}/${currentId}] Detail loading complete at ${new Date().toISOString()}`
+        // );
       }
     };
 
@@ -664,117 +655,26 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     );
   };
 
-  // Format the timestamp nicely
-  const formatTimestamp = (date: Date | null) => {
-    if (!date) return '';
-    const now = new Date();
-    const diffMs = now.getTime() - date.getTime();
-    const diffSec = Math.floor(diffMs / 1000);
+  // // Format the timestamp nicely
+  // const formatTimestamp = (date: Date | null) => {
+  //   if (!date) return '';
+  //   const now = new Date();
+  //   const diffMs = now.getTime() - date.getTime();
+  //   const diffSec = Math.floor(diffMs / 1000);
 
-    if (diffSec < 60) return `${diffSec}s ago`;
-    if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+  //   if (diffSec < 60) return `${diffSec}s ago`;
+  //   if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
 
-    return date.toLocaleTimeString(undefined, {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  };
-
-  // API status indicator component
-  const ApiStatusIndicator = React.memo(() => {
-    return (
-      <FadeUp key={'api-indicator'}>
-        <Container
-          style={{
-            padding: '0.5rem',
-            boxShadow: shadows.m,
-            backgroundColor: error
-              ? theme.palette.red
-              : theme.semanticColors.bodyBackground,
-            borderRadius: borderRadius.s,
-            marginBottom: '1rem',
-          }}
-          display='flex'
-          justifyContent='space-between'
-          alignItems='center'
-        >
-          <Container
-            display='flex'
-            justifyContent='flex-start'
-            alignItems='center'
-            gap='6px'
-            padding='1rem'
-          >
-            <Typography
-              variant='span'
-              color={theme.palette.neutralPrimary}
-              fontSize='0.9rem'
-              padding='1rem 0.5rem'
-              style={{ width: isMobile ? '200px' : '500px' }}
-            >
-              {error ? (
-                <>❌ API Error</>
-              ) : (
-                <>
-                  ✓ Using {isUsingApi ? 'real API data ' : 'mock data '}
-                  {displayPosts.length > 0
-                    ? `(${displayPosts.length} items)`
-                    : ''}
-                </>
-              )}
-            </Typography>
-
-            {lastUpdated && !error && (
-              <Container
-                style={{
-                  backgroundColor: theme.semanticColors.bodyBackground,
-                  padding: '2px 6px',
-                  borderRadius: borderRadius.s,
-                }}
-              >
-                <Typography
-                  variant='span'
-                  fontSize={theme.typography.fontSizes.clamp3}
-                  color={theme.palette.neutralSecondary}
-                >
-                  Updated {formatTimestamp(lastUpdated)}
-                </Typography>
-              </Container>
-            )}
-          </Container>
-
-          <Container display='flex' alignItems='center'>
-            {loadingRef.current && (
-              <Typography
-                variant='span'
-                color={theme.palette.themePrimary}
-                marginRight='8px'
-                style={{ animation: 'pulse 1.5s infinite' }}
-              >
-                ⏳
-              </Typography>
-            )}
-
-            {error && (
-              <FluentButton
-                onClick={handleRetry}
-                isDisabled={isRetrying || loadingRef.current}
-                variant='primary'
-                size='small'
-                text={isRetrying ? '⏳ Retrying...' : '🔄 Retry'}
-              />
-            )}
-          </Container>
-        </Container>
-      </FadeUp>
-    );
-  });
-
+  //   return date.toLocaleTimeString(undefined, {
+  //     hour: '2-digit',
+  //     minute: '2-digit',
+  //   });
+  // };
   // Show list view
   return (
     <Container>
       <FilterToolbar />
-      <ApiStatusIndicator />
+      {/* <ApiStatusIndicator /> */}
       <FadeUp key={viewType}>
         <LayoutGrid columns={columns} gap='1rem' margin='0 0 1.25rem 0'>
           {displayPosts.map(renderCard)}
