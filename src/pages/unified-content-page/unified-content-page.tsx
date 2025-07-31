@@ -96,7 +96,6 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   const [displayPosts, setDisplayPosts] = React.useState<ContentItem[]>([]);
   const [post, setPost] = React.useState<ContentItem | null>(null);
   const [dataLoaded, setDataLoaded] = React.useState(false);
-  const [lastUpdated, setLastUpdated] = React.useState<Date | null>(null);
 
   // Triple-layer protection against infinite API calls
   const hasInitialized = React.useRef<string | false>(false);
@@ -156,19 +155,11 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
       setDisplayPosts([]);
       setPost(null);
       setDataLoaded(false);
-      setLastUpdated(null);
       hasInitialized.current = false;
       loadingRef.current = false;
       isLoadingGlobalRef.current = false;
     }
   }, [contentType]);
-
-  // Update the lastUpdated timestamp whenever data is loaded
-  React.useEffect(() => {
-    if (dataLoaded) {
-      setLastUpdated(new Date());
-    }
-  }, [dataLoaded]);
 
   // Load content data with protection against infinite API calls
   React.useEffect(() => {
@@ -664,21 +655,21 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     );
   };
 
-  // Format the timestamp nicely
-  const formatTimestamp = (date: Date | null) => {
-    if (!date) return '';
-    const now = new Date();
-    const diffMs = now.getTime() - date.getTime();
-    const diffSec = Math.floor(diffMs / 1000);
+  // // Format the timestamp nicely
+  // const formatTimestamp = (date: Date | null) => {
+  //   if (!date) return '';
+  //   const now = new Date();
+  //   const diffMs = now.getTime() - date.getTime();
+  //   const diffSec = Math.floor(diffMs / 1000);
 
-    if (diffSec < 60) return `${diffSec}s ago`;
-    if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+  //   if (diffSec < 60) return `${diffSec}s ago`;
+  //   if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
 
-    return date.toLocaleTimeString(undefined, {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  };
+  //   return date.toLocaleTimeString(undefined, {
+  //     hour: '2-digit',
+  //     minute: '2-digit',
+  //   });
+  // };
 
   // Show list view
   return (
