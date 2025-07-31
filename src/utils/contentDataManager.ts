@@ -290,14 +290,9 @@ export const useContentData = (contentType: string) => {
   // Debug logging - only log when values actually change
   React.useEffect(() => {
     if (process.env.NODE_ENV === 'development') {
-      const statusMessage = config.shouldUseApi
-        ? '🌐 Using real API data'
-        : '📋 Using mock data (API not configured or disabled)';
-
       // console.log(`🔍 Content Data Manager - ${contentType}:`, {
       //   ...config,
       //   contentType,
-      //   status: statusMessage,
       // });
     }
   }, [contentType, config]);
