@@ -32,10 +32,17 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
           ? theme.palette.neutralTertiaryAlt
           : theme.semanticColors.bodyBackground,
         color: isComingSoon ? theme.palette.neutralPrimary : theme.palette.white,
+        minHeight: '200px',
+        height: '200px',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
       }}
     >
       <Typography
         variant='h2'
+        fontSize='1.5rem'
         color={theme.palette.themePrimary}
         textAlign='center'
         marginBottom='1rem'
@@ -44,7 +51,7 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
       </Typography>
       <Typography
         variant='h5'
-        fontSize='clamp(1rem, 2cqi, 2rem)'
+        fontSize='1rem'
         color={theme.palette.themeTertiary}
         textAlign='center'
       >
