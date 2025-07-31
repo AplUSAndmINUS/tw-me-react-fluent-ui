@@ -132,6 +132,9 @@ build
 .yarn/install-state.gz
 .pnp.*
 
+# Ignore package-lock.json when using yarn
+package-lock.json
+
 # Ignore SCSS module type definitions (auto-generated)
 *.module.scss.d.ts
 .env

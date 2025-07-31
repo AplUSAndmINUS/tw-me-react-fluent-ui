@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { AUTH_PASSWORD_HASH } from './constants';
 import { verifyPassword } from './constants';
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 
 import FluentInput from '../../theme/components/form-elements/input/input';
 import { FluentButton } from '../../theme/components/button/button';
@@ -56,6 +57,11 @@ const AuthScreen = () => {
   const [isLoading, setIsLoading] = React.useState(false);
   const { setPreference } = useUserPreferencesStore();
   const navigate = useNavigate();
+
+  // Set document title for auth screen
+  React.useEffect(() => {
+    document.title = 'TerenceWaters.com - Authentication';
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
