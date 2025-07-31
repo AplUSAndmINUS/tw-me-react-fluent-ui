@@ -130,6 +130,10 @@ const routes: RouteObject[] = [
         element: <UnifiedContentPage contentType='github' />,
         children: [
           {
+            path: 'activity',
+            element: <></>, // Activity view is handled by UnifiedContentPage
+          },
+          {
             path: ':id',
             element: <></>, // Content is handled by UnifiedContentPage
           },

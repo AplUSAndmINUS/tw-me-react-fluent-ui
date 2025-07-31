@@ -13,6 +13,7 @@ import { ContentSquare } from '../../theme/components/content-square/content-squ
 import { ROUTES } from '../../routing/constants';
 import Services from '../services/services';
 import ContactMe from '../contact-me/contact-me';
+import GitHubActivityPage from '../github/github-activity';
 import FluentSpinner from '../../theme/components/loading-spinner/loading-spinner';
 import FluentButton from '../../theme/components/button/button';
 import { Container } from '../../theme/layouts/Container';
@@ -513,6 +514,11 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     return <ContactMe />;
   }
 
+  // Special handling for GitHub activity route
+  if (contentType === 'github' && id === 'activity') {
+    return <GitHubActivityPage />;
+  }
+
   // If we have an ID, show the detail view
   if (id) {
     const displayPost = post || selectedPost;
@@ -774,6 +780,36 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   return (
     <Container>
       <FilterToolbar />
+      
+      {/* Special GitHub Activity Button for GitHub content type */}
+      {contentType === 'github' && (
+        <FadeUp>
+          <Container 
+            style={{
+              marginBottom: '1.5rem',
+              display: 'flex',
+              justifyContent: 'center',
+              gap: '1rem',
+              flexWrap: 'wrap',
+            }}
+          >
+            <FluentButton
+              onClick={() => navigate('/github/activity')}
+              variant="primary"
+              text="📊 View GitHub Activity Grid"
+              size="medium"
+            />
+            <FluentButton
+              onClick={() => window.open('https://github.com/aplusandminus', '_blank')}
+              variant="secondary"
+              isOutlined={true}
+              text="🔗 Visit GitHub Profile"
+              size="medium"
+            />
+          </Container>
+        </FadeUp>
+      )}
+      
       {/* <ApiStatusIndicator /> */}
       <FadeUp key={viewType}>
         <LayoutGrid columns={columns} gap='1rem' margin='0 0 1.25rem 0'>

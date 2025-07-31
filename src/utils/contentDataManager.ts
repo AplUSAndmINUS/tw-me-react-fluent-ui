@@ -14,6 +14,8 @@ import {
 import { useBlogPostsStore } from '../store/store-specs/blogPostsStore';
 import { useBooksStore } from '../store/store-specs/booksStore';
 import { usePortfolioPiecesStore } from '../store/store-specs/portfolioPiecesStore';
+import { useGitHubStore } from '../store/store-specs/githubStore';
+import { GitHubRepository } from '../api/types';
 import { faker } from '@faker-js/faker';
 
 // Feature flags for API integration
@@ -21,7 +23,7 @@ export const CONTENT_API_FLAGS = {
   blog: true, // Enable real blog API - we have credentials now!
   books: false, // Still use mock data
   portfolio: true, // Enable real portfolio API
-  github: false, // Enable real GitHub API
+  github: true, // Enable real GitHub API
   videos: false, // Still use mock data
   music: false, // Still use mock data
   livestreams: false, // Still use mock data
@@ -276,6 +278,7 @@ export const useContentData = (contentType: string) => {
   const blogPostsStore = useBlogPostsStore();
   const booksStore = useBooksStore();
   const portfolioStore = usePortfolioPiecesStore();
+  const githubStore = useGitHubStore();
 
   // Memoize the configuration to prevent unnecessary re-renders
   const config = React.useMemo(() => {
@@ -350,6 +353,23 @@ export const useContentData = (contentType: string) => {
               .getPublishedPortfolioPieces()
               .map(convertPortfolioToContentItem);
 
+          case 'github':
+            const githubParams = {
+              page: 1,
+              pageSize: 12,
+              type: 'public' as const,
+              sort: 'updated' as const,
+              direction: 'desc' as const,
+              includeArchived: false,
+              includeForks: true,
+              ...params,
+            };
+            // console.log('🔄 Fetching GitHub repositories with params:', githubParams);
+            await githubStore.fetchRepositories(githubParams);
+            const repositories = githubStore.getPublicRepositories();
+            // console.log('✅ GitHub repositories fetched:', repositories.length, 'repos');
+            return repositories.map(convertGitHubRepoToContentItem);
+
           default:
             return generateMockContent(contentType);
         }
@@ -367,6 +387,7 @@ export const useContentData = (contentType: string) => {
       blogPostsStore,
       booksStore,
       portfolioStore,
+      githubStore,
     ]
   );
 
@@ -401,6 +422,24 @@ export const useContentData = (contentType: string) => {
               ? convertPortfolioToContentItem(portfolioPiece)
               : null;
 
+          case 'github':
+            // For GitHub, we fetch all repositories and find the one with matching ID
+            // This is because GitHub API typically doesn't have single repo endpoint
+            const repoId = parseInt(id, 10);
+            if (isNaN(repoId)) {
+              return null;
+            }
+            
+            const repository = githubStore.getRepository(repoId);
+            if (repository) {
+              return convertGitHubRepoToContentItem(repository);
+            }
+            
+            // If not in cache, fetch all repositories first
+            await githubStore.fetchRepositories();
+            const foundRepository = githubStore.getRepository(repoId);
+            return foundRepository ? convertGitHubRepoToContentItem(foundRepository) : null;
+
           default:
             const mockData = generateMockContent(contentType);
             return mockData.find((item) => item.id === id) || null;
@@ -420,6 +459,7 @@ export const useContentData = (contentType: string) => {
       blogPostsStore,
       booksStore,
       portfolioStore,
+      githubStore,
     ]
   );
 
@@ -433,6 +473,8 @@ export const useContentData = (contentType: string) => {
         return booksStore.isLoadingList;
       case 'portfolio':
         return portfolioStore.isLoadingList;
+      case 'github':
+        return githubStore.isLoadingList;
       default:
         return false;
     }
@@ -442,6 +484,7 @@ export const useContentData = (contentType: string) => {
     blogPostsStore,
     booksStore,
     portfolioStore,
+    githubStore,
   ]);
 
   const getErrorState = React.useCallback(() => {
@@ -454,6 +497,8 @@ export const useContentData = (contentType: string) => {
         return booksStore.error;
       case 'portfolio':
         return portfolioStore.error;
+      case 'github':
+        return githubStore.error;
       default:
         return null;
     }
@@ -463,6 +508,7 @@ export const useContentData = (contentType: string) => {
     blogPostsStore,
     booksStore,
     portfolioStore,
+    githubStore,
   ]);
 
   return {
@@ -486,5 +532,41 @@ const convertPortfolioToContentItem = (portfolio: any): ContentItem => {
     author: portfolio.authorSlug,
     category: portfolio.category,
     content: portfolio.content,
+  };
+};
+
+// Convert GitHub Repository to ContentItem format
+const convertGitHubRepoToContentItem = (repo: GitHubRepository): ContentItem => {
+  return {
+    id: repo.id.toString(),
+    title: repo.name,
+    description: repo.description || 'No description provided',
+    imageUrl: repo.owner.avatarUrl,
+    imageAlt: `${repo.owner.login} avatar`,
+    date: new Date(repo.updatedAt),
+    author: repo.owner.login,
+    category: repo.language || 'Unknown',
+    content: `
+      <h3>${repo.name}</h3>
+      <p>${repo.description || 'No description provided'}</p>
+      <ul>
+        <li><strong>Language:</strong> ${repo.language || 'Not specified'}</li>
+        <li><strong>Stars:</strong> ${repo.stargazersCount}</li>
+        <li><strong>Forks:</strong> ${repo.forksCount}</li>
+        <li><strong>Last Updated:</strong> ${new Date(repo.updatedAt).toLocaleDateString()}</li>
+        <li><strong>Created:</strong> ${new Date(repo.createdAt).toLocaleDateString()}</li>
+      </ul>
+      <p><a href="${repo.htmlUrl}" target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
+    `,
+    slug: repo.name,
+    url: repo.htmlUrl,
+    cloneUrl: repo.cloneUrl,
+    stargazersCount: repo.stargazersCount,
+    forksCount: repo.forksCount,
+    language: repo.language,
+    topics: repo.topics,
+    isPrivate: repo.isPrivate,
+    isFork: repo.isFork,
+    isArchived: repo.isArchived,
   };
 };
