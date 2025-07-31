@@ -51,6 +51,9 @@ web_modules/
 # Optional npm cache directory
 .npm
 
+# Package lock files (use yarn.lock instead)
+package-lock.json
+
 # Optional eslint cache
 .eslintcache
 
