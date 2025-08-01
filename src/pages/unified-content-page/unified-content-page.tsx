@@ -579,25 +579,24 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     // For all card types, we'll show title on image when there's an image
     const shouldShowTitleOnImage = post.imageUrl || post.media ? true : false;
 
-    // For blog posts or portfolio items with images, possibly use specialized rendering
+    // For portfolio items with images, use specialized rendering when in large-tile view
     if (
-      (contentType === 'blog' || contentType === 'portfolio') &&
-      (post.imageUrl || post.media)
+      contentType === 'portfolio' &&
+      (post.imageUrl || post.media) &&
+      viewType === 'large-tile'
     ) {
-      // For large-tile view, consider using the image card view type
-      if (viewType === 'large-tile') {
-        return (
-          <UnifiedCard
-            key={post.id}
-            {...commonProps}
-            viewType='image'
-            imageText={post.title}
-            showTitleOnImage={true}
-            delay={0.1}
-            onClick={handleCardClick} // Explicitly pass onClick to ensure it's not lost
-          />
-        );
-      }
+      // For portfolio in large-tile view, use the image card view type
+      return (
+        <UnifiedCard
+          key={post.id}
+          {...commonProps}
+          viewType='image'
+          imageText={post.title}
+          showTitleOnImage={true}
+          delay={0.1}
+          onClick={handleCardClick} // Explicitly pass onClick to ensure it's not lost
+        />
+      );
     }
 
     // Create custom left children for small view type with image

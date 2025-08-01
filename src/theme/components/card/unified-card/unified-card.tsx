@@ -302,7 +302,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
       wordWrap: 'break-word' as const,
     };
 
-    // If leftChildren is provided, use it instead of the default image
+    // If leftChildren is provided, use it instead of the default image and ensure it's not clickable
     if (leftChildren) {
       return (
         <FadeIn duration={0.5} delay={delay}>
@@ -356,9 +356,23 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
           style={{
             ...imageContainerStyles,
             boxShadow: theme.shadows.cardImage,
+            cursor: onClick ? 'pointer' : 'default',
           }}
           data-container-name='card-image'
           data-container-type='inline-size'
+          onClick={onClick}
+          role={onClick ? "button" : undefined}
+          tabIndex={onClick ? 0 : undefined}
+          onKeyDown={
+            onClick
+              ? (e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onClick();
+                  }
+                }
+              : undefined
+          }
         >
           {imageText && showTitleOnImage && (
             <Typography variant='h3' style={textStyles}>

@@ -44,10 +44,6 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
   const { isMobile, isTablet, isDesktop, isLargeDesktop } = useDeviceType();
   const orientation = useDeviceOrientation();
 
-  const isColorblindMode = !['light', 'dark', 'high-contrast'].includes(
-    themeMode
-  );
-
   const isNotMobile =
     !isMobile ||
     isTablet ||
