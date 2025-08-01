@@ -594,6 +594,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
             imageText={post.title}
             showTitleOnImage={true}
             delay={0.1}
+            onClick={handleCardClick} // Explicitly pass onClick to ensure it's not lost
           />
         );
       }
