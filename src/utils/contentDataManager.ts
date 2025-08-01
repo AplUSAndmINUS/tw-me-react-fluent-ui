@@ -383,17 +383,26 @@ export const generateMockContent = (
         };
 
       case 'github':
+        // Generate more realistic GitHub repository names and descriptions
+        const techWords = ['react', 'node', 'vue', 'angular', 'typescript', 'python', 'java', 'kotlin', 'swift', 'go'];
+        const projectTypes = ['cli', 'api', 'app', 'lib', 'tool', 'framework', 'bot', 'server'];
+        const randomTech = faker.helpers.arrayElement(techWords);
+        const randomType = faker.helpers.arrayElement(projectTypes);
+        const repoName = `${randomTech}-${randomType}`;
+        
         return {
           ...baseContent,
-          title: `GitHub Project ${index + 1}`,
-          description: `An open source project showcasing development skills and contributions.`,
+          title: repoName,
+          description: `A ${randomTech} ${randomType} for ${faker.company.buzzVerb()}ing ${faker.company.buzzNoun()} with modern development practices.`,
           imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
-          imageAlt: `GitHub Project ${index + 1} Image`,
+          imageAlt: `${repoName} repository preview`,
           category: faker.helpers.arrayElement([
-            'Web Development',
-            'Mobile App',
-            'Library',
-            'Tool',
+            'TypeScript',
+            'JavaScript', 
+            'Python',
+            'Java',
+            'Go',
+            'Kotlin',
           ]),
         };
 
