@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useLocation } from 'react-router-dom';
 
 import { IExtendedTheme } from '../theme';
 
@@ -27,6 +28,10 @@ export const useLayoutConfig = (
   theme: IExtendedTheme,
   layoutPreference: 'left-handed' | 'right-handed'
 ): LayoutConfig => {
+  const location = useLocation();
+  const isOnboardingPage =
+    location.pathname.startsWith('/onboarding') ||
+    location.pathname.includes('/onboarding/');
   const isLeftHanded = layoutPreference === 'left-handed';
   const defaultColumns = useMemo(() => {
     if (isHomePage) {
@@ -176,7 +181,12 @@ export const useLayoutConfig = (
     placeItems:
       isHomePage && orientation === 'portrait' ? 'end center' : 'center',
     placeSelf: 'center',
-    placeContent: orientation === 'portrait' ? 'start' : 'center',
+    placeContent:
+      orientation === 'portrait'
+        ? isOnboardingPage
+          ? 'center'
+          : 'start'
+        : 'center',
     backgroundColor: theme.semanticColors.bodyBackground,
     backdropFilter: 'blur(8px)',
     zIndex: 1,
