@@ -76,7 +76,7 @@ const ContactForm: React.FC = () => {
   };
 
   return (
-    <Container maxWidth='800px'>
+    <Container maxWidth='1000px'>
       <Typography
         variant='h3'
         color={theme.palette.themePrimary}
@@ -89,6 +89,7 @@ const ContactForm: React.FC = () => {
         variant='p'
         color={theme.palette.neutralPrimary}
         marginBottom={theme.spacing.m}
+        noHyphens
       >
         I’d love to hear from you. Feel free to reach out via social media or
         use the contact form below to start a conversation. Whether you're
@@ -96,10 +97,15 @@ const ContactForm: React.FC = () => {
         or web development solutions—I’m happy to offer tailored guidance that
         aligns with your goals.
       </Typography>
-      <Typography variant='blockquote' color={theme.palette.neutralSecondary}>
-        Let’s build something intentional—just drop me a line below! Or if you
-        prefer, you may click the "Book a free consultation" button below to book a time with me
-        directly.
+      <Typography
+        variant='blockquote'
+        color={theme.palette.neutralSecondary}
+        noHyphens
+      >
+        Let’s build something intentional—click the{' '}
+        <strong>Book a free consultation</strong> button below! Or if you
+        prefer, just drop me a line by filling out the form below. I'll get back
+        to you within 24-48 hours.
       </Typography>
       <BookingsButton />
       <Typography

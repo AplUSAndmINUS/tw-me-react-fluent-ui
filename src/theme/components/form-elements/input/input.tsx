@@ -58,6 +58,7 @@ export const FluentInput: React.FC<FluentInputProps> = ({
   const inputStyles: Partial<ITextFieldStyles> = {
     root: {
       width: '100%',
+      maxWidth: '600px',
       fontFamily: theme.typography.fonts.body.fontFamily,
       fontVariationSettings: theme.typography.fonts.body.fontVariationSettings,
       marginBottom: theme.spacing.m,
