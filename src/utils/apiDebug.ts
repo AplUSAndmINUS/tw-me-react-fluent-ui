@@ -19,7 +19,7 @@ export const debugApiConfiguration = () => {
 };
 
 export const debugContentDataManager = async () => {
-  const { isApiAvailable, CONTENT_API_FLAGS, useContentData } = await import('./contentDataManager');
+  const { isApiAvailable, CONTENT_API_FLAGS } = await import('./contentDataManager');
   
   console.group('🔍 Content Data Manager Debug');
   
@@ -75,7 +75,7 @@ export const testGitHubApiCall = async () => {
       success: response.success,
       dataCount: response.data?.length || 0,
       pagination: response.pagination,
-      error: response.error,
+      // error: response.error, // Removed because 'error' does not exist on PaginatedApiResponse
     });
     
     if (response.data && response.data.length > 0) {
