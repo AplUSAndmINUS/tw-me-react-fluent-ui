@@ -1,6 +1,6 @@
 import React from 'react';
-import { useAppTheme } from '../../theme/hooks/useAppTheme';
-import { injectGlobalScrollbarStyles } from '../../theme/utils/scrollbarStyles';
+import { useAppTheme } from '../theme/hooks/useAppTheme';
+import { injectGlobalScrollbarStyles } from '../theme/utils/scrollbarStyles';
 
 const ScrollbarTest: React.FC = () => {
   const { theme } = useAppTheme();
