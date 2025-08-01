@@ -655,7 +655,7 @@ export const useAuthorData = () => {
 
   return {
     loadAuthorBySlug,
-    isLoading: authorsStore.isLoadingSingle,
+    isLoading: authorsStore.isLoading, // Use the existing loading property
     error: authorsStore.error,
     isUsingApi: isApiAvailable() && CONTENT_API_FLAGS.authors,
   };
