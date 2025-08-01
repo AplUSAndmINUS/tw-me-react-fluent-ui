@@ -294,7 +294,9 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
       left: '2rem',
       zIndex: theme.zIndices.above,
       color: isLight ? theme.palette.black : theme.palette.white,
-      fontSize: imageText ? theme.typography.fontSizes.clamp7 : theme.typography.fontSizes.clamp3,
+      fontSize: imageText
+        ? theme.typography.fontSizes.clamp7
+        : theme.typography.fontSizes.clamp3,
       textShadow: isLight ? 'none' : theme.typography.textShadows.cardImage,
       maxWidth: 'calc(100% - 2rem)',
       wordWrap: 'break-word' as const,
@@ -625,7 +627,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
                     margin: 0,
                     fontSize:
                       viewType === 'grid'
-                        ? theme.fonts.medium.fontSize
+                        ? theme.fonts.xLarge.fontSize
                         : theme.fonts.large.fontSize,
                   }}
                 >
