@@ -1,5 +1,6 @@
 import { FluentButton } from '../button';
 import { useDeviceOrientation } from '../../../hooks/useMediaQuery';
+import { useAppTheme } from '../../../hooks/useAppTheme';
 
 interface BookingsButtonProps {
   animateSubHeader?: boolean;
@@ -19,18 +20,26 @@ export const BookingsButton = ({
       'https://outlook.office.com/owa/calendar/Bookings@terencewaters.com/bookings/';
     window.open(url, '_blank');
   };
+  const { theme } = useAppTheme();
 
   return (
     <FluentButton
       variant='primary'
       onClick={bookingsButton}
       style={{
-        marginTop: '1rem',
+        marginTop: orientation === 'portrait' ? '0' : '1rem',
         marginBottom: isContactMePage ? '2rem !important' : '0 !important',
-        padding: '8px 16px',
+        padding: orientation === 'portrait' ? '16px 24px' : '12px 16px',
+        minHeight: orientation === 'portrait' ? '40px' : undefined,
+        minWidth: '250px',
+        maxWidth: '500px',
         width:
           animateSubHeader || orientation === 'portrait' ? '100%' : '20dvw',
-        fontSize: `${orientation === 'mobile-landscape'} ? theme.typography.fonts.h6.fontSize : theme.typography.fonts.h4.fontSize}`,
+        fontSize: `${
+          orientation === 'mobile-landscape'
+            ? theme.typography.fonts.h6.fontSize
+            : theme.typography.fonts.h4.fontSize
+        }`,
         fontWeight: '600', // Slightly bolder for better emphasis
         boxShadow: '0 4px 8px rgba(0,0,0,0.12)', // Enhanced shadow for better visibility
         ...(willAnimate &&

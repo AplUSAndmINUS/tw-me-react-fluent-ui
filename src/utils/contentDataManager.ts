@@ -455,6 +455,9 @@ export const useContentData = (contentType: string) => {
       // console.log(`🔍 Content Data Manager - ${contentType}:`, {
       //   ...config,
       //   contentType,
+      //   status: config.shouldUseApi
+      //     ? '🌐 Using real API data'
+      //     : '📋 Using mock data (API not configured or disabled)',
       // });
     }
   }, [contentType, config]);

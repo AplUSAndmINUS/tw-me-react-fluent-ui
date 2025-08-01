@@ -1,12 +1,13 @@
 import { IAboutPercentagePoint, IAboutBulletPoint } from './services.types';
 
 const ABOUT_PROFESSIONAL_SUMMARY =
-  'Architect of transformative systems, brand experiences, and human-centric technology. I specialize in modular web development, integrated IT infrastructure, and scalable design ecosystems—with a focus on emotional clarity, strategic innovation, and long-term impact.<br /><br />As the founder of Fluxline, I bring together advanced architecture, creative storytelling, and intentional coaching to help clients build not just solutions—but philosophies that evolve with them.';
+  'Hi there! I am an architect of transformative systems, brand experiences, and human-centric technology who specializes in modular web development, integrated IT infrastructure, and scalable design ecosystems—with a focus on emotional clarity, strategic innovation, and long-term impact.<br /><br />As the founder of <a href="https://www.fluxline.pro" target="_blank">Fluxline</a>, I bring together advanced architecture, creative storytelling, and intentional coaching to help clients build not just solutions but philosophies, brands, and living identities that evolve with them. Let\'s make your business and individual identity a reality!';
 
 const SERVICES_SUMMARY =
-  'I offer strategic, design-forward, and emotionally intelligent solutions that help individuals and businesses build sustainable success. Every service is rooted in clarity, transformation, and intentional architecture.<br /><br /><strong>Click on a service below to learn more!</strong>';
+  'I offer strategic, design-forward, and emotionally intelligent solutions that help individuals and businesses build their brand and identity. Every service I offer is rooted in progressive, intentional design and build to push you and your business forward. Click on a service below to learn more!';
 
-const EDUCATION_TRAINING_SUMMARY = 'Transformational coaching, founder mentorship, and emotionally intelligent team leadership for those who build with purpose.';
+const EDUCATION_TRAINING_SUMMARY =
+  'Transformational coaching, founder mentorship, and emotionally intelligent team leadership for those who build with purpose.';
 
 const PERSONAL_TRAINING_SUMMARY =
   'Fitness and life training through a systems lens. Tailored programs for founders and creatives to align body, mind, and mission.';
@@ -104,10 +105,6 @@ const ABOUT_PERCENTAGE_POINTS: IAboutPercentagePoint[] = [
     percentage: 97,
   },
   {
-    name: 'backend development',
-    percentage: 97,
-  },
-  {
     name: 'cross-functional team leadership',
     percentage: 96,
   },
@@ -124,16 +121,20 @@ const ABOUT_PERCENTAGE_POINTS: IAboutPercentagePoint[] = [
     percentage: 95,
   },
   {
+    name: 'backend development',
+    percentage: 94,
+  },
+  {
     name: 'business structuring',
     percentage: 94,
   },
   {
-    name: 'ai integration & automation',
-    percentage: 93,
+    name: 'qa & automation',
+    percentage: 92,
   },
   {
-    name: 'legal architecture',
-    percentage: 92,
+    name: 'ai integration',
+    percentage: 91,
   },
   {
     name: 'motion design',
@@ -262,42 +263,51 @@ const PERSONAL_TRAINING_BULLET_POINTS: IAboutBulletPoint[] = [
 const BUSINESS_BULLET_POINTS: IAboutBulletPoint[] = [
   {
     name: 'Business Structuring',
-    description: 'LLC structuring, asset protection, and tax efficiency for long-term success',
+    description:
+      'LLC structuring, asset protection, and tax efficiency for long-term success',
   },
   {
     name: 'Legal Architecture',
-    description: 'Designing legal frameworks that support business growth and compliance',
+    description:
+      'Designing legal frameworks that support business growth and compliance',
   },
   {
     name: 'Strategic Planning',
-    description: 'Long-term business strategies that align with your vision and goals',
+    description:
+      'Long-term business strategies that align with your vision and goals',
   },
   {
     name: 'Financial Systems Design',
-    description: 'Creating financial structures that optimize cash flow and investment',
+    description:
+      'Creating financial structures that optimize cash flow and investment',
   },
   {
     name: 'Brand Evolution Strategy',
-    description: 'Guiding brands through growth phases with a focus on adaptability and resonance',
+    description:
+      'Guiding brands through growth phases with a focus on adaptability and resonance',
   },
   {
     name: 'Brand Modularity',
-    description: 'Designing brands that can flex and scale with your business and individual identity needs',
+    description:
+      'Designing brands that can flex and scale with your business and individual identity needs',
   },
 ];
 
 const CONSULTING_BULLET_POINTS: IAboutBulletPoint[] = [
   {
     name: 'IT Infrastructure Planning',
-    description: 'Building scalable and secure IT environments for startups and enterprises',
+    description:
+      'Building scalable and secure IT environments for startups and enterprises',
   },
   {
     name: 'Hybrid Compute Workflows',
-    description: 'Integrating cloud and on-premises systems for optimal performance',
+    description:
+      'Integrating cloud and on-premises systems for optimal performance',
   },
   {
     name: 'Cloud Optimization',
-    description: 'Improving cloud performance and cost efficiency as your business grows',
+    description:
+      'Improving cloud performance and cost efficiency as your business grows',
   },
   {
     name: 'Systems Integration',
@@ -305,26 +315,31 @@ const CONSULTING_BULLET_POINTS: IAboutBulletPoint[] = [
   },
   {
     name: 'Scalable Ops Design',
-    description: 'Building operations and infrastructure that grow with your business',
+    description:
+      'Building operations and infrastructure that grow with your business',
   },
   {
     name: 'Code Review & Optimization',
-    description: 'Ensuring code quality and performance for high reliability and scalability',
+    description:
+      'Ensuring code quality and performance for high reliability and scalability',
   },
   {
     name: 'Team Process Improvement',
-    description: 'Enhancing team workflows and collaboration through Agile & Scrum methodologies',
+    description:
+      'Enhancing team workflows and collaboration through Agile & Scrum methodologies',
   },
   {
     name: 'Digital Transformation & Optimization',
-    description: 'Guiding businesses through digital change for improved efficiency and innovation',
+    description:
+      'Guiding businesses through digital change for improved efficiency and innovation',
   },
 ];
 
 const DEVELOPMENT_BULLET_POINTS: IAboutBulletPoint[] = [
   {
     name: 'Frontend Development',
-    description: 'React, TypeScript, Tailwind, SCSS, and modern JavaScript frameworks',
+    description:
+      'React, TypeScript, Tailwind, SCSS, and modern JavaScript frameworks',
   },
   {
     name: 'Backend Systems',
@@ -332,15 +347,18 @@ const DEVELOPMENT_BULLET_POINTS: IAboutBulletPoint[] = [
   },
   {
     name: 'CI/CD Pipelines',
-    description: 'Building and integrating continuous software delivery for automated testing and deployment',
+    description:
+      'Building and integrating continuous software delivery for automated testing and deployment',
   },
   {
     name: 'Cloud Infrastructure and Architecture',
-    description: 'Designing scalable, secure cloud environments for applications and services',
+    description:
+      'Designing scalable, secure cloud environments for applications and services',
   },
   {
     name: 'Docker and Containerization',
-    description: 'Implementing Docker and microservices for consistent development and deployment environments',
+    description:
+      'Implementing Docker and microservices for consistent development and deployment environments',
   },
   {
     name: 'Mobile Applications',
@@ -352,42 +370,51 @@ const DEVELOPMENT_BULLET_POINTS: IAboutBulletPoint[] = [
   },
   {
     name: 'Accessibility Best Practices',
-    description: 'Ensuring digital products are inclusive and user-friendly for all',
+    description:
+      'Ensuring digital products are inclusive and user-friendly for all',
   },
 ];
 
 const DESIGN_BULLET_POINTS: IAboutBulletPoint[] = [
   {
     name: 'Design Thinking & Strategy',
-    description: 'Applying design thinking principles to solve complex problems and drive innovation',
+    description:
+      'Applying design thinking principles to solve complex problems and drive innovation',
   },
   {
     name: 'User Interface Design',
-    description: 'Creating intuitive and engaging interfaces that enhance and elevate the user experience',
+    description:
+      'Creating intuitive and engaging interfaces that enhance and elevate the user experience',
   },
   {
     name: 'Identity Systems',
-    description: 'Crafting cohesive brand identities that resonate with target audiences',
+    description:
+      'Crafting cohesive brand identities that resonate with target audiences',
   },
   {
     name: 'Customer Journey & Empathy Mapping',
-    description: 'Mapping user journeys to understand needs, pain points, and opportunities for improvement',
+    description:
+      'Mapping user journeys to understand needs, pain points, and opportunities for improvement',
   },
   {
     name: 'Responsive & Adaptive Design',
-    description: 'Ensuring designs are flexible and accessible across devices and platforms',
+    description:
+      'Ensuring designs are flexible and accessible across devices and platforms',
   },
   {
     name: 'User-Centric Design',
-    description: 'Designing with empathy, focusing on user needs and emotional responses',
+    description:
+      'Designing with empathy, focusing on user needs and emotional responses',
   },
   {
     name: 'Wireframing & Prototyping',
-    description: 'Developing interactive prototypes to visualize and test design concepts',
+    description:
+      'Developing interactive prototypes to visualize and test design concepts',
   },
   {
     name: 'Design Systems & Style Guides',
-    description: 'Building modular design systems for consistency and scalability across products',
+    description:
+      'Building modular design systems for consistency and scalability across products',
   },
 ];
 

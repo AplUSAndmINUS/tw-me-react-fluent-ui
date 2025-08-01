@@ -22,7 +22,7 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
 
   return (
     <BaseCard
-      padding='4rem 2rem'
+      padding='2rem 1rem'
       onClick={onClick}
       elevation='medium'
       fullWidth
@@ -31,11 +31,19 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
         backgroundColor: isComingSoon
           ? theme.palette.neutralTertiaryAlt
           : theme.semanticColors.bodyBackground,
-        color: isComingSoon ? theme.palette.neutralPrimary : theme.palette.white,
+        color: isComingSoon
+          ? theme.palette.neutralPrimary
+          : theme.palette.white,
+        minHeight: '200px',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
       }}
     >
       <Typography
         variant='h2'
+        fontSize='clamp(1.5rem, 1dvw, 2.5rem)'
         color={theme.palette.themePrimary}
         textAlign='center'
         marginBottom='1rem'
@@ -44,7 +52,7 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
       </Typography>
       <Typography
         variant='h5'
-        fontSize='clamp(1rem, 2cqi, 2rem)'
+        fontSize='clamp(0.825rem, 2vw, 1.25rem)'
         color={theme.palette.themeTertiary}
         textAlign='center'
       >

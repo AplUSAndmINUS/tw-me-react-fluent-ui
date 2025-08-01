@@ -33,6 +33,7 @@ interface TypographyProps {
   textShadow?: string;
   textTransform?: string;
   opacity?: number;
+  noHyphens?: boolean;
   transform?: string;
   animation?: string;
   animationDelay?: string;
@@ -76,6 +77,7 @@ export const Typography: React.FC<TypographyProps> = ({
   textTransform,
   opacity,
   transform,
+  noHyphens = false,
   animation,
   animationDelay,
   animationDuration,
@@ -146,6 +148,7 @@ export const Typography: React.FC<TypographyProps> = ({
     ...(paddingLeft ? { paddingLeft } : {}),
     ...(paddingRight ? { paddingRight } : {}),
     ...(padding ? { padding } : {}),
+    ...(noHyphens ? { hyphens: 'none', wordBreak: 'keep-all', overflowWrap: 'normal' } : {}),
   };
 
   // List of allowed tags for safety (optional, but recommended)

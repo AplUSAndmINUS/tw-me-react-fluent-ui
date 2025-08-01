@@ -671,7 +671,6 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   //     minute: '2-digit',
   //   });
   // };
-
   // Show list view
   return (
     <Container>

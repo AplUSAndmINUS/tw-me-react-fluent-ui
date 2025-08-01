@@ -57,11 +57,19 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
     orientation === 'ultrawide' ||
     orientation === 'large-portrait';
 
-  // this is a complicated algorithm, but it must be done in this order
-  // and with these specific conditions for the buttons to show up correctly on all the views
-  // and to avoid any bugs or unexpected behavior
+  // Simplified logic for button colors
   const getThemeButtonColor = () => {
-    // 1. If mobile-landscape and not home page with menu not open, show white
+    // 1. Onboarding route always uses neutralPrimary
+    if (location.includes('onboarding')) {
+      return theme.palette.neutralPrimary;
+    }
+
+    // 2. For home page with no menus open, use white
+    if (isHomePage && !isMenuOpen && !isSettingsOpen) {
+      return theme.palette.white;
+    }
+
+    // 3. For mobile landscape on non-home pages without open menus, use white
     if (
       orientation === 'mobile-landscape' &&
       !isHomePage &&
@@ -71,53 +79,19 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
       return theme.palette.white;
     }
 
-    // 2. On the home page with no menu/settings open: always white
-    if (isHomePage && !isMenuOpen && !isSettingsOpen) {
-      return theme.palette.white;
-    }
-
-    // 3. Onboarding route: always themePrimary
-    if (location.includes('onboarding')) {
-      return theme.palette.themePrimary;
-    }
-
-    // 4. Not mobile, not home, and no menu/settings open: themePrimary
-    if (isNotMobile && !isHomePage && !isMenuOpen && !isSettingsOpen) {
-      return theme.palette.themePrimary;
-    }
-
-    // 5. Mobile, not home, no menu/settings open, and scrolled past: themePrimary
+    // 4. For standard mobile (non-landscape) on non-home pages without scrolling, use white
     if (
       !isNotMobile &&
       !isHomePage &&
       !isMenuOpen &&
       !isSettingsOpen &&
-      isScrolledPast
+      !isScrolledPast
     ) {
-      return theme.palette.themePrimary;
-    }
-
-    // 6. Mobile, not home, no menu/settings open: white
-    if (!isNotMobile && !isMenuOpen && !isSettingsOpen && !isHomePage) {
       return theme.palette.white;
     }
 
-    // 7. Special theme modes: themePrimary
-    if (themeMode !== 'light' && themeMode !== 'dark') {
-      return theme.palette.themePrimary;
-    }
-
-    // 8. Dark mode (not home), colorblind, or menu open (not settings): themePrimary
-    if (
-      (themeMode === 'dark' && !isHomePage) ||
-      isColorblindMode ||
-      (isMenuOpen && !isSettingsOpen)
-    ) {
-      return theme.palette.themePrimary;
-    }
-
-    // 9. Fallback: themePrimary
-    return theme.palette.themePrimary;
+    // 5. Default to neutralPrimary for all other cases
+    return theme.palette.neutralPrimary;
   };
 
   const getIconSize = () => {

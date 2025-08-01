@@ -259,13 +259,13 @@ const HomeContent: React.FC<{
             fontSize: 'clamp(2rem, 8cqi, 4rem)',
           }),
           ...(orientation === 'square' && {
-            fontSize: 'clamp(3rem, 12cqi, 6rem)',
+            fontSize: 'clamp(3rem, 12cqi, 5rem)',
           }),
           ...(orientation === 'mobile-landscape' && {
-            fontSize: 'clamp(2rem, 8cqi, 4rem)',
+            fontSize: 'clamp(2rem, 8cqi, 3rem)',
           }),
           ...(orientation === 'landscape' || orientation === 'ultrawide') && {
-            fontSize: 'clamp(3rem, 8cqi, 6rem)',
+            fontSize: 'clamp(3rem, 8cqi, 4.5rem)',
           },
         }}
       >
