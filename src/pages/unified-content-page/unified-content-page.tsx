@@ -55,6 +55,7 @@ interface UnifiedContentPageProps {
     | 'github'
     | 'livestreams'
     | 'portfolio'
+    | 'authors'
     | 'my-content'
     | 'services'
     | 'about'

@@ -10,18 +10,26 @@ import {
   BlogPostWithMediaDTO,
   BookDTO,
   BookWithMediaDTO,
+  PortfolioPieceDTO,
+  PortfolioPieceWithMediaDTO,
+  GitHubRepository,
+  AuthorDTO,
+  AuthorWithMediaDTO,
 } from '../api/types';
 import { useBlogPostsStore } from '../store/store-specs/blogPostsStore';
 import { useBooksStore } from '../store/store-specs/booksStore';
 import { usePortfolioPiecesStore } from '../store/store-specs/portfolioPiecesStore';
+import { useGitHubStore } from '../store/store-specs/githubStore';
+import { useAuthorsStore } from '../store/store-specs/authorsStore';
 import { faker } from '@faker-js/faker';
 
 // Feature flags for API integration
 export const CONTENT_API_FLAGS = {
   blog: true, // Enable real blog API - we have credentials now!
-  books: false, // Still use mock data
+  books: true, // Enable real books API 
   portfolio: true, // Enable real portfolio API
-  github: false, // Enable real GitHub API
+  github: true, // Enable real GitHub API
+  authors: true, // Enable real authors API
   videos: false, // Still use mock data
   music: false, // Still use mock data
   livestreams: false, // Still use mock data
@@ -145,6 +153,108 @@ export const convertBookToContentItem = (
     slug: bookData.slug,
     lastModified: new Date(bookData.lastModified),
     isPublished: bookData.status === 'Published',
+  };
+};
+
+// Convert Portfolio DTO to ContentItem format
+export const convertPortfolioToContentItem = (
+  portfolio: PortfolioPieceDTO | PortfolioPieceWithMediaDTO
+): ContentItem => {
+  // Handle both PortfolioPieceDTO and PortfolioPieceWithMediaDTO
+  const portfolioData = portfolio;
+  const mediaItems = 'mediaItems' in portfolio ? portfolio.mediaItems : [];
+
+  // Find featured image
+  const featuredImage = mediaItems.find(
+    (media) => media.id === portfolioData.featuredImageId
+  );
+
+  return {
+    id: portfolioData.slug,
+    title: portfolioData.title,
+    description: portfolioData.description,
+    imageUrl: featuredImage?.url || undefined,
+    imageAlt: featuredImage?.altText || `${portfolioData.title} image`,
+    date: new Date(portfolioData.publishDate),
+    author: portfolioData.authorSlug,
+    category: portfolioData.category,
+    content: portfolioData.content,
+    // Additional fields from DTO
+    status: portfolioData.status,
+    tags: portfolioData.tagsList,
+    slug: portfolioData.slug,
+    lastModified: new Date(portfolioData.lastModified),
+    isPublished: portfolioData.status === 'Published',
+  };
+};
+
+// Convert GitHub Repository to ContentItem format
+export const convertGitHubRepoToContentItem = (
+  repo: GitHubRepository
+): ContentItem => {
+  return {
+    id: repo.id.toString(),
+    title: repo.name,
+    description: repo.description || `${repo.name} - GitHub Repository`,
+    imageUrl: undefined, // GitHub repos don't have featured images
+    imageAlt: `${repo.name} repository`,
+    date: new Date(repo.updatedAt),
+    author: repo.owner.login,
+    category: repo.language || 'Other',
+    content: repo.description || '',
+    // Additional fields from GitHub API
+    url: repo.htmlUrl,
+    fullName: repo.fullName,
+    stargazersCount: repo.stargazersCount,
+    forksCount: repo.forksCount,
+    language: repo.language,
+    topics: repo.topics,
+    isPrivate: repo.isPrivate,
+    isFork: repo.isFork,
+    isArchived: repo.isArchived,
+    defaultBranch: repo.defaultBranch,
+    slug: repo.name,
+    lastModified: new Date(repo.updatedAt),
+    isPublished: !repo.isPrivate, // Public repos are "published"
+  };
+};
+
+// Convert Author DTO to ContentItem format
+export const convertAuthorToContentItem = (
+  author: AuthorDTO | AuthorWithMediaDTO
+): ContentItem => {
+  // Handle both AuthorDTO and AuthorWithMediaDTO
+  const authorData = author;
+  const mediaItems = 'mediaItems' in author ? author.mediaItems : [];
+
+  // Find profile image
+  const profileImage = mediaItems.find(
+    (media) => media.id === authorData.profileImageId
+  ) || (authorData.profileImageCdnUrl ? {
+    url: authorData.profileImageCdnUrl,
+    altText: `${authorData.displayName} profile image`
+  } : undefined);
+
+  return {
+    id: authorData.authorSlug,
+    title: authorData.displayName,
+    description: authorData.bio || `Author profile for ${authorData.displayName}`,
+    imageUrl: profileImage?.url || authorData.profileImageCdnUrl || undefined,
+    imageAlt: profileImage?.altText || `${authorData.displayName} profile image`,
+    date: new Date(), // Authors don't have a publish date, use current date
+    author: authorData.authorSlug,
+    category: 'Author',
+    content: authorData.bio || '',
+    // Additional fields from DTO
+    email: authorData.email,
+    website: authorData.website,
+    location: authorData.location,
+    slug: authorData.authorSlug,
+    firstName: authorData.firstName,
+    lastName: authorData.lastName,
+    username: authorData.username,
+    hasValidProfileImage: authorData.hasValidProfileImage,
+    isPublished: true, // Authors are always "published"
   };
 };
 
@@ -276,6 +386,8 @@ export const useContentData = (contentType: string) => {
   const blogPostsStore = useBlogPostsStore();
   const booksStore = useBooksStore();
   const portfolioStore = usePortfolioPiecesStore();
+  const githubStore = useGitHubStore();
+  const authorsStore = useAuthorsStore();
 
   // Memoize the configuration to prevent unnecessary re-renders
   const config = React.useMemo(() => {
@@ -345,6 +457,26 @@ export const useContentData = (contentType: string) => {
               .getPublishedPortfolioPieces()
               .map(convertPortfolioToContentItem);
 
+          case 'github':
+            await githubStore.fetchRepositories({
+              type: 'public',
+              includeArchived: false,
+              includeForks: true,
+              page: 1,
+              pageSize: 12,
+              ...params,
+            });
+            return githubStore.getAllRepositories().map(convertGitHubRepoToContentItem);
+
+          case 'authors':
+            await authorsStore.fetchAuthors({
+              page: 1,
+              pageSize: 12,
+              includeMedia: true,
+              ...params,
+            });
+            return authorsStore.getAllAuthors().map(convertAuthorToContentItem);
+
           default:
             return generateMockContent(contentType);
         }
@@ -362,6 +494,8 @@ export const useContentData = (contentType: string) => {
       blogPostsStore,
       booksStore,
       portfolioStore,
+      githubStore,
+      authorsStore,
     ]
   );
 
@@ -396,6 +530,17 @@ export const useContentData = (contentType: string) => {
               ? convertPortfolioToContentItem(portfolioPiece)
               : null;
 
+          case 'github':
+            // For GitHub, we need to fetch from the list since there's no single repo endpoint
+            await githubStore.fetchRepositories();
+            const repo = githubStore.getRepository(parseInt(id));
+            return repo ? convertGitHubRepoToContentItem(repo) : null;
+
+          case 'authors':
+            await authorsStore.fetchAuthor(id, true);
+            const author = authorsStore.getAuthor(id);
+            return author ? convertAuthorToContentItem(author) : null;
+
           default:
             const mockData = generateMockContent(contentType);
             return mockData.find((item) => item.id === id) || null;
@@ -415,6 +560,8 @@ export const useContentData = (contentType: string) => {
       blogPostsStore,
       booksStore,
       portfolioStore,
+      githubStore,
+      authorsStore,
     ]
   );
 
@@ -428,6 +575,10 @@ export const useContentData = (contentType: string) => {
         return booksStore.isLoadingList;
       case 'portfolio':
         return portfolioStore.isLoadingList;
+      case 'github':
+        return githubStore.isLoadingList;
+      case 'authors':
+        return authorsStore.isLoadingList;
       default:
         return false;
     }
@@ -437,6 +588,8 @@ export const useContentData = (contentType: string) => {
     blogPostsStore,
     booksStore,
     portfolioStore,
+    githubStore,
+    authorsStore,
   ]);
 
   const getErrorState = React.useCallback(() => {
@@ -449,6 +602,10 @@ export const useContentData = (contentType: string) => {
         return booksStore.error;
       case 'portfolio':
         return portfolioStore.error;
+      case 'github':
+        return githubStore.error;
+      case 'authors':
+        return authorsStore.error;
       default:
         return null;
     }
@@ -458,6 +615,8 @@ export const useContentData = (contentType: string) => {
     blogPostsStore,
     booksStore,
     portfolioStore,
+    githubStore,
+    authorsStore,
   ]);
 
   return {
@@ -469,17 +628,36 @@ export const useContentData = (contentType: string) => {
   };
 };
 
-// Placeholder converters for when we enable other APIs
-const convertPortfolioToContentItem = (portfolio: any): ContentItem => {
+// Additional helper function to get single author (specialized for authors)
+export const useAuthorData = () => {
+  const authorsStore = useAuthorsStore();
+  
+  const loadAuthorBySlug = React.useCallback(
+    async (slug: string, includeMedia: boolean = true) => {
+      if (!isApiAvailable() || !CONTENT_API_FLAGS.authors) {
+        // Return mock author data
+        const mockAuthors = generateMockContent('authors');
+        return mockAuthors.find((author) => author.id === slug) || null;
+      }
+
+      try {
+        await authorsStore.fetchAuthor(slug, includeMedia);
+        const author = authorsStore.getAuthor(slug);
+        return author ? convertAuthorToContentItem(author) : null;
+      } catch (error) {
+        // console.warn('Failed to load author from API, falling back to mock:', error);
+        const mockAuthors = generateMockContent('authors');
+        return mockAuthors.find((author) => author.id === slug) || null;
+      }
+    },
+    [authorsStore]
+  );
+
   return {
-    id: portfolio.slug,
-    title: portfolio.title,
-    description: portfolio.description,
-    imageUrl: portfolio.featuredImageUrl || undefined,
-    imageAlt: `${portfolio.title} image`,
-    date: new Date(portfolio.publishDate),
-    author: portfolio.authorSlug,
-    category: portfolio.category,
-    content: portfolio.content,
+    loadAuthorBySlug,
+    isLoading: authorsStore.isLoadingSingle,
+    error: authorsStore.error,
+    isUsingApi: isApiAvailable() && CONTENT_API_FLAGS.authors,
   };
 };
+
