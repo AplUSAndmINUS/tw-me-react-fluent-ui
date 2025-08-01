@@ -29,7 +29,7 @@ export const BookingsButton = ({
       style={{
         marginTop: orientation === 'portrait' ? '0' : '1rem',
         marginBottom: isContactMePage ? '2rem !important' : '0 !important',
-        padding: orientation === 'portrait' ? '16px 24px' : '12px 16px',
+        padding: '12px 16px',
         minHeight: orientation === 'portrait' ? '40px' : undefined,
         minWidth: '250px',
         maxWidth: '500px',
