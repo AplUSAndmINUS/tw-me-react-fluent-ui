@@ -166,6 +166,7 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({
           imageText={imageTextToDisplay}
           delay={0.1}
           useSpinner={true}
+          isViewportLeftPanel={true} // Mark this card as being in the ViewportGrid's left panel
         />
       }
       rightChildren={
