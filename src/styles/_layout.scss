@@ -451,6 +451,13 @@ body {
         padding: 0;
       }
     }
+    
+    // Limit max-width for viewport-right on very large screens
+    .viewport-right {
+      @include media-up('xxl') {
+        max-width: 1400px;
+      }
+    }
   }
 
   // RTL Support

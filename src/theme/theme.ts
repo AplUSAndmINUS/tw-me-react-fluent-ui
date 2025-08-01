@@ -215,9 +215,9 @@ export const typography = {
     clamp3: 'clamp(0.75rem, 1.5cqi, 0.75rem)',
     clamp4: 'clamp(1rem, 2cqi, 1rem)',
     clamp5: 'clamp(1.5rem, 3cqi, 1.5rem)',
-    clamp6: 'clamp(2rem, 4cqi, 2rem)',
-    clamp7: 'clamp(3rem, 6cqi, 3rem)',
-    clamp8: 'clamp(4rem, 8cqi, 4rem)',
+    clamp6: 'clamp(2rem, 4cqi, 2.5rem)',
+    clamp7: 'clamp(2.5rem, 6cqi, 3rem)',
+    clamp8: 'clamp(3.5rem, 8cqi, 4rem)',
   },
   fontWeights: {
     thin: 100,
@@ -371,7 +371,7 @@ export const typography = {
     body: {
       fontFamily:
         '"Roboto Flex", "San Francisco", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Roboto Flex", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
-      fontSize: 'clamp(1rem, 2cqi, 1.125rem)',
+      fontSize: 'clamp(1rem, 2cqi, 1.15rem)',
       fontWeight: '400' as '400',
       fontVariationSettings: '"wght" 400, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
