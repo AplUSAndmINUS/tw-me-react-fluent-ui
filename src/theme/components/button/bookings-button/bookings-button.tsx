@@ -28,6 +28,8 @@ export const BookingsButton = ({
         marginTop: '1rem',
         marginBottom: isContactMePage ? '2rem !important' : '0 !important',
         padding: '8px 16px',
+        minWidth: '250px',
+        maxWidth: '500px',
         width:
           animateSubHeader || orientation === 'portrait' ? '100%' : '20dvw',
         fontSize: `${orientation === 'mobile-landscape'} ? theme.typography.fonts.h6.fontSize : theme.typography.fonts.h4.fontSize}`,
