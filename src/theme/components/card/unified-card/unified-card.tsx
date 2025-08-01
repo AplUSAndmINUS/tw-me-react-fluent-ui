@@ -96,11 +96,11 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
       img.onload = () => {
         // Mark image as loaded first
         setImageLoaded(true);
-        
+
         // Only apply landscape detection when this card is in the ViewportGrid left panel
         if (isViewportLeftPanel) {
           const isImageLandscape = img.naturalWidth > img.naturalHeight;
-          
+
           // Create a proper animation sequence:
           // 1. First let the image fade in (show it in default state)
           // 2. Then animate the container to landscape orientation if needed
@@ -109,7 +109,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
             // Add proper timing for smooth animation sequence
             const fadeInTime = 300; // ms - time for image to fade in
             const containerTransitionDelay = fadeInTime + 50; // ms - slight pause after fade in
-            
+
             setTimeout(() => {
               // First animate the container dimensions
               setIsLandscape(true);
@@ -308,8 +308,8 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
       opacity: imageLoaded ? 1 : 0,
       // Image transitions should be timed differently than the container
       // Fade in quickly, but transform with a delay after container has started to change
-      transition: shouldReduceMotion 
-        ? 'none' 
+      transition: shouldReduceMotion
+        ? 'none'
         : `opacity 0.3s ease-out, 
            transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.15s`,
       minWidth: '100%',

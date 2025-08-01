@@ -78,7 +78,7 @@ export const ContentView: React.FC<{
         )}
         <AuthorTagline
           isMobile={isMobile}
-          author={post.author || 'Terence Waters'}
+          author={post.displayName || post.authorDisplayName || post.author || 'Terence Waters'}
           tagline={post.tagline}
         />
         <Typography
