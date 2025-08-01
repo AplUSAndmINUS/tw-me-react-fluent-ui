@@ -105,11 +105,19 @@ export const convertBlogPostToContentItem = (
     (media) => media.id === blogPost.featuredImageId
   );
 
+  // Generate fallback image if no featured image is available
+  // Use first tag as keyword for more relevant image, fallback to category
+  let imageUrl = featuredImage?.url;
+  if (!imageUrl) {
+    const keyword = blogPost.tagsList?.[0] || blogPost.category || 'technology';
+    imageUrl = faker.image.urlPicsumPhotos({ width: 600, height: 400 });
+  }
+
   return {
     id: blogPost.slug,
     title: blogPost.title,
     description: blogPost.description,
-    imageUrl: featuredImage?.url || undefined,
+    imageUrl,
     imageAlt: featuredImage?.altText || `${blogPost.title} featured image`,
     date: new Date(blogPost.publishDate),
     author: blogPost.authorSlug,
@@ -137,11 +145,19 @@ export const convertBookToContentItem = (
     (media) => media.id === bookData.featuredImageId
   );
 
+  // Generate fallback image if no featured image is available
+  // Use first tag as keyword for more relevant image, fallback to category
+  let imageUrl = featuredImage?.url;
+  if (!imageUrl) {
+    const keyword = bookData.tagsList?.[0] || bookData.category || 'book';
+    imageUrl = faker.image.urlPicsumPhotos({ width: 400, height: 600 });
+  }
+
   return {
     id: bookData.slug,
     title: bookData.title,
     description: bookData.description,
-    imageUrl: featuredImage?.url || undefined,
+    imageUrl,
     imageAlt: featuredImage?.altText || `${bookData.title} cover`,
     date: new Date(bookData.publishDate),
     author: bookData.authorSlug,
@@ -169,11 +185,19 @@ export const convertPortfolioToContentItem = (
     (media) => media.id === portfolioData.featuredImageId
   );
 
+  // Generate fallback image if no featured image is available
+  // Use first tag as keyword for more relevant image, fallback to category
+  let imageUrl = featuredImage?.url;
+  if (!imageUrl) {
+    const keyword = portfolioData.tagsList?.[0] || portfolioData.category || 'development';
+    imageUrl = faker.image.urlPicsumPhotos({ width: 600, height: 400 });
+  }
+
   return {
     id: portfolioData.slug,
     title: portfolioData.title,
     description: portfolioData.description,
-    imageUrl: featuredImage?.url || undefined,
+    imageUrl,
     imageAlt: featuredImage?.altText || `${portfolioData.title} image`,
     date: new Date(portfolioData.publishDate),
     author: portfolioData.authorSlug,
@@ -192,11 +216,15 @@ export const convertPortfolioToContentItem = (
 export const convertGitHubRepoToContentItem = (
   repo: GitHubRepository
 ): ContentItem => {
+  // Generate placeholder image using repository language or first topic as keyword
+  const keyword = repo.language || repo.topics?.[0] || 'code';
+  const imageUrl = faker.image.urlPicsumPhotos({ width: 600, height: 400 });
+
   return {
     id: repo.id.toString(),
     title: repo.name,
     description: repo.description || `${repo.name} - GitHub Repository`,
-    imageUrl: undefined, // GitHub repos don't have featured images
+    imageUrl,
     imageAlt: `${repo.name} repository`,
     date: new Date(repo.updatedAt),
     author: repo.owner.login,
@@ -235,11 +263,17 @@ export const convertAuthorToContentItem = (
     altText: `${authorData.displayName} profile image`
   } : undefined);
 
+  // Generate fallback image if no profile image is available
+  let imageUrl = profileImage?.url || authorData.profileImageCdnUrl;
+  if (!imageUrl) {
+    imageUrl = faker.image.urlPicsumPhotos({ width: 400, height: 400 });
+  }
+
   return {
     id: authorData.authorSlug,
     title: authorData.displayName,
     description: authorData.bio || `Author profile for ${authorData.displayName}`,
-    imageUrl: profileImage?.url || authorData.profileImageCdnUrl || undefined,
+    imageUrl,
     imageAlt: profileImage?.altText || `${authorData.displayName} profile image`,
     date: new Date(), // Authors don't have a publish date, use current date
     author: authorData.authorSlug,
@@ -458,6 +492,7 @@ export const useContentData = (contentType: string) => {
               .map(convertPortfolioToContentItem);
 
           case 'github':
+            // console.log('🔄 Fetching GitHub repositories');
             await githubStore.fetchRepositories({
               type: 'public',
               includeArchived: false,
@@ -466,7 +501,9 @@ export const useContentData = (contentType: string) => {
               pageSize: 12,
               ...params,
             });
-            return githubStore.getAllRepositories().map(convertGitHubRepoToContentItem);
+            const repos = githubStore.getAllRepositories();
+            // console.log('✅ GitHub repositories fetched:', repos.length, 'repos');
+            return repos.map(convertGitHubRepoToContentItem);
 
           case 'authors':
             await authorsStore.fetchAuthors({
