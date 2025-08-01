@@ -84,6 +84,9 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
   // Check if image is landscape and handle image loading
   React.useEffect(() => {
     if (imageUrl) {
+      // Reset loading state when imageUrl changes
+      setImageLoaded(false);
+
       const img = new Image();
       img.onload = () => {
         const isImageLandscape = img.naturalWidth > img.naturalHeight;
@@ -95,21 +98,20 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
         setImageLoaded(true);
       };
 
-      // For faster rendering on first load, mark as loaded after a timeout
-      const timer = setTimeout(() => {
-        if (!imageLoaded) {
-          setImageLoaded(true);
-        }
-      }, 500); // Short timeout to prevent long loading states
-
+      // Start loading the image
       img.src = imageUrl;
 
-      return () => clearTimeout(timer);
+      // No timeout to auto-mark as loaded - we want to wait for the actual image
+      return () => {
+        // Cleanup - cancel any pending image loads
+        img.onload = null;
+        img.onerror = null;
+      };
     } else {
       // If no image URL, consider it loaded
       setImageLoaded(true);
     }
-  }, [imageUrl, imageLoaded]);
+  }, [imageUrl]);
 
   // Content is ready when we have the required text data
   // Make content ready immediately for all view types
@@ -126,12 +128,13 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
   }, [title, viewType]);
 
   // Both image and content must be ready for card to show
-  // Updated to make cards show up more quickly without waiting for all conditions
+  // For image cards, we want to show the card immediately but with a loading overlay
+  // For other cards, we wait until both image and content are ready
   const isCardReady =
     !isLoading &&
-    (viewType === 'image' || viewType === 'grid'
-      ? true
-      : imageLoaded && contentReady);
+    (viewType === 'image' ||
+      viewType === 'grid' ||
+      (imageLoaded && contentReady));
 
   // Handle image card view
   if (viewType === 'image') {
@@ -342,7 +345,11 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
                 showLabel={false}
               />
             ) : (
-              <ProgressBar label='Loading...' autoCenter={false} />
+              <ImageLoadingSpinner
+                size='medium'
+                label='Loading image...'
+                showLabel={true}
+              />
             )}
           </div>
         </div>
@@ -361,7 +368,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
           data-container-name='card-image'
           data-container-type='inline-size'
           onClick={onClick}
-          role={onClick ? "button" : undefined}
+          role={onClick ? 'button' : undefined}
           tabIndex={onClick ? 0 : undefined}
           onKeyDown={
             onClick
@@ -374,6 +381,17 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
               : undefined
           }
         >
+          {/* Show loading spinner until image is loaded */}
+          {!imageLoaded && imageUrl && (
+            <div style={loadingStyle}>
+              <ImageLoadingSpinner
+                size='medium'
+                label='Loading image...'
+                showLabel={true}
+              />
+            </div>
+          )}
+
           {imageText && showTitleOnImage && (
             <Typography variant='h3' style={textStyles}>
               {imageText}

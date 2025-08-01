@@ -1,8 +1,9 @@
 import React from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import { UnifiedCard } from '../../theme/components/card';
 import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
+import { useContentFilterStore } from '../../store/store-specs/contentFilterStore';
 
 // Define page configurations
 const PAGE_CONFIGS = {
@@ -92,14 +93,19 @@ const EXCLUDED_PAGES = ['/'];
 interface PageWrapperProps {
   children: React.ReactNode;
   showImageTitle?: boolean; // Optional prop to override image title visibility
+  contentImage?: string; // Optional prop to override the image used in the left panel
 }
 
 export const PageWrapper: React.FC<PageWrapperProps> = ({
   children,
   showImageTitle,
+  contentImage,
 }) => {
   const location = useLocation();
   const orientation = useDeviceOrientation(); // Determine if we should show the title on the image card
+  const { selectedPost } = useContentFilterStore();
+  const { id } = useParams();
+
   // Hide title for services views except about view to prevent duplicate titles
   const shouldShowTitle = React.useMemo(() => {
     // If explicitly provided, use that value
@@ -134,19 +140,32 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({
   // Use NOT_FOUND_CONFIG for unmatched routes as a special case
   const config = currentConfig || NOT_FOUND_CONFIG;
 
+  // Use the selected post's image if available and we're in detail view
+  const imageToDisplay =
+    id && selectedPost && selectedPost.imageUrl
+      ? selectedPost.imageUrl
+      : contentImage || config.image;
+
+  // Use the selected post's title if available and we're in detail view
+  const imageTextToDisplay =
+    id && selectedPost && selectedPost.title
+      ? selectedPost.title
+      : config.imageText || '';
+
   return (
     <ViewportGrid
       leftChildren={
         <UnifiedCard
-          key={location.pathname} // Add key to reset animations on route change
+          key={location.pathname + (id || '')} // Add key to reset animations on route change
           id='imageCard' // Use consistent id for hooks compatibility
-          title={config.imageText || ''}
+          title={imageTextToDisplay}
           viewType='image'
-          imageUrl={config.image}
+          imageUrl={imageToDisplay}
           elevation='medium'
           showTitleOnImage={shouldShowTitle}
-          imageText={config.imageText}
+          imageText={imageTextToDisplay}
           delay={0.1}
+          useSpinner={true}
         />
       }
       rightChildren={

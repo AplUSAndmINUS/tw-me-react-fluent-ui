@@ -25,15 +25,17 @@ import { faker } from '@faker-js/faker';
 
 // Import debug utilities in development
 if (process.env.NODE_ENV === 'development') {
-  import('./apiDebug').then(debug => {
-    debug.debugApiConfiguration();
-  }).catch(console.error);
+  import('./apiDebug')
+    .then((debug) => {
+      debug.debugApiConfiguration();
+    })
+    .catch(console.error);
 }
 
 // Feature flags for API integration
 export const CONTENT_API_FLAGS = {
   blog: true, // Enable real blog API - we have credentials now!
-  books: true, // Enable real books API 
+  books: true, // Enable real books API
   portfolio: true, // Enable real portfolio API
   github: true, // Enable real GitHub API
   authors: true, // Enable real authors API
@@ -116,8 +118,24 @@ export const convertBlogPostToContentItem = (
   // Use first tag as keyword for more relevant image, fallback to category
   let imageUrl = featuredImage?.url;
   if (!imageUrl) {
-    const keyword = blogPost.tagsList?.[0] || blogPost.category || 'technology';
-    imageUrl = faker.image.urlPicsumPhotos({ width: 600, height: 400 });
+    // Get a valid keyword or use default as fallback
+    let keyword = 'technology'; // Default fallback
+
+    // Try to get first tag if available and not empty
+    if (blogPost.tagsList?.length > 0 && blogPost.tagsList[0]?.trim()) {
+      keyword = blogPost.tagsList[0];
+    }
+    // Otherwise try to use category if available and not empty
+    else if (blogPost.category?.trim()) {
+      keyword = blogPost.category;
+    }
+
+    // Set the seed based on keyword for consistent images
+    faker.seed(keyword.length * 100 + keyword.charCodeAt(0));
+    imageUrl = faker.image.urlPicsumPhotos({
+      width: 600,
+      height: 400,
+    });
   }
 
   return {
@@ -156,7 +174,20 @@ export const convertBookToContentItem = (
   // Use first tag as keyword for more relevant image, fallback to category
   let imageUrl = featuredImage?.url;
   if (!imageUrl) {
-    const keyword = bookData.tagsList?.[0] || bookData.category || 'book';
+    // Get a valid keyword or use default as fallback
+    let keyword = 'book'; // Default fallback
+
+    // Try to get first tag if available and not empty
+    if (bookData.tagsList?.length > 0 && bookData.tagsList[0]?.trim()) {
+      keyword = bookData.tagsList[0];
+    }
+    // Otherwise try to use category if available and not empty
+    else if (bookData.category?.trim()) {
+      keyword = bookData.category;
+    }
+
+    // Set the seed based on keyword for consistent images
+    faker.seed(keyword.length * 100 + keyword.charCodeAt(0));
     imageUrl = faker.image.urlPicsumPhotos({ width: 400, height: 600 });
   }
 
@@ -196,7 +227,23 @@ export const convertPortfolioToContentItem = (
   // Use first tag as keyword for more relevant image, fallback to category
   let imageUrl = featuredImage?.url;
   if (!imageUrl) {
-    const keyword = portfolioData.tagsList?.[0] || portfolioData.category || 'development';
+    // Get a valid keyword or use default as fallback
+    let keyword = 'development'; // Default fallback
+
+    // Try to get first tag if available and not empty
+    if (
+      portfolioData.tagsList?.length > 0 &&
+      portfolioData.tagsList[0]?.trim()
+    ) {
+      keyword = portfolioData.tagsList[0];
+    }
+    // Otherwise try to use category if available and not empty
+    else if (portfolioData.category?.trim()) {
+      keyword = portfolioData.category;
+    }
+
+    // Set the seed based on keyword for consistent images
+    faker.seed(keyword.length * 100 + keyword.charCodeAt(0));
     imageUrl = faker.image.urlPicsumPhotos({ width: 600, height: 400 });
   }
 
@@ -224,7 +271,19 @@ export const convertGitHubRepoToContentItem = (
   repo: GitHubRepository
 ): ContentItem => {
   // Generate placeholder image using repository language or first topic as keyword
-  const keyword = repo.language || repo.topics?.[0] || 'code';
+  let keyword = 'code'; // Default fallback
+
+  // Try to get language if available and not empty
+  if (repo.language?.trim()) {
+    keyword = repo.language;
+  }
+  // Otherwise try to get first topic if available and not empty
+  else if (repo.topics?.length > 0 && repo.topics[0]?.trim()) {
+    keyword = repo.topics[0];
+  }
+
+  // Set the seed based on keyword for consistent images
+  faker.seed(keyword.length * 100 + keyword.charCodeAt(0));
   const imageUrl = faker.image.urlPicsumPhotos({ width: 600, height: 400 });
 
   return {
@@ -263,25 +322,32 @@ export const convertAuthorToContentItem = (
   const mediaItems = 'mediaItems' in author ? author.mediaItems : [];
 
   // Find profile image
-  const profileImage = mediaItems.find(
-    (media) => media.id === authorData.profileImageId
-  ) || (authorData.profileImageCdnUrl ? {
-    url: authorData.profileImageCdnUrl,
-    altText: `${authorData.displayName} profile image`
-  } : undefined);
+  const profileImage =
+    mediaItems.find((media) => media.id === authorData.profileImageId) ||
+    (authorData.profileImageCdnUrl
+      ? {
+          url: authorData.profileImageCdnUrl,
+          altText: `${authorData.displayName} profile image`,
+        }
+      : undefined);
 
   // Generate fallback image if no profile image is available
   let imageUrl = profileImage?.url || authorData.profileImageCdnUrl;
   if (!imageUrl) {
+    // Use author name as seed for consistent author images
+    let seed = authorData.displayName || authorData.authorSlug || 'author';
+    faker.seed(seed.length * 100 + seed.charCodeAt(0));
     imageUrl = faker.image.urlPicsumPhotos({ width: 400, height: 400 });
   }
 
   return {
     id: authorData.authorSlug,
     title: authorData.displayName,
-    description: authorData.bio || `Author profile for ${authorData.displayName}`,
+    description:
+      authorData.bio || `Author profile for ${authorData.displayName}`,
     imageUrl,
-    imageAlt: profileImage?.altText || `${authorData.displayName} profile image`,
+    imageAlt:
+      profileImage?.altText || `${authorData.displayName} profile image`,
     date: new Date(), // Authors don't have a publish date, use current date
     author: authorData.authorSlug,
     category: 'Author',
@@ -391,12 +457,32 @@ export const generateMockContent = (
 
       case 'github':
         // Generate more realistic GitHub repository names and descriptions
-        const techWords = ['react', 'node', 'vue', 'angular', 'typescript', 'python', 'java', 'kotlin', 'swift', 'go'];
-        const projectTypes = ['cli', 'api', 'app', 'lib', 'tool', 'framework', 'bot', 'server'];
+        const techWords = [
+          'react',
+          'node',
+          'vue',
+          'angular',
+          'typescript',
+          'python',
+          'java',
+          'kotlin',
+          'swift',
+          'go',
+        ];
+        const projectTypes = [
+          'cli',
+          'api',
+          'app',
+          'lib',
+          'tool',
+          'framework',
+          'bot',
+          'server',
+        ];
         const randomTech = faker.helpers.arrayElement(techWords);
         const randomType = faker.helpers.arrayElement(projectTypes);
         const repoName = `${randomTech}-${randomType}`;
-        
+
         return {
           ...baseContent,
           title: repoName,
@@ -405,7 +491,7 @@ export const generateMockContent = (
           imageAlt: `${repoName} repository preview`,
           category: faker.helpers.arrayElement([
             'TypeScript',
-            'JavaScript', 
+            'JavaScript',
             'Python',
             'Java',
             'Go',
@@ -687,7 +773,7 @@ export const useContentData = (contentType: string) => {
 // Additional helper function to get single author (specialized for authors)
 export const useAuthorData = () => {
   const authorsStore = useAuthorsStore();
-  
+
   const loadAuthorBySlug = React.useCallback(
     async (slug: string, includeMedia: boolean = true) => {
       if (!isApiAvailable() || !CONTENT_API_FLAGS.authors) {
@@ -716,4 +802,3 @@ export const useAuthorData = () => {
     isUsingApi: isApiAvailable() && CONTENT_API_FLAGS.authors,
   };
 };
-
