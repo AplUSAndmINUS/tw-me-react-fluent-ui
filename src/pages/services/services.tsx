@@ -246,7 +246,7 @@ export const ProfessionalSummary: React.FC<{
                 style={{
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
-                  gap: theme.spacing.s,
+                  gap: theme.spacing.menuButton,
                   width: '100%',
                   padding: '0 0.5rem',
                 }}
