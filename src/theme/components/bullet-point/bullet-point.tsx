@@ -74,6 +74,7 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
           color={theme.palette.themePrimary}
           fontWeight={600}
           fontSize={theme.typography.fontSizes.clamp5}
+          noHyphens
         >
           {name}
         </Typography>
@@ -81,6 +82,7 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
           variant='p'
           textAlign='left'
           color={theme.palette.neutralPrimary}
+          noHyphens
         >
           {description}
         </Typography>

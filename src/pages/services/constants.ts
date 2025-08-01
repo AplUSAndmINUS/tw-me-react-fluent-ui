@@ -105,10 +105,6 @@ const ABOUT_PERCENTAGE_POINTS: IAboutPercentagePoint[] = [
     percentage: 97,
   },
   {
-    name: 'backend development',
-    percentage: 97,
-  },
-  {
     name: 'cross-functional team leadership',
     percentage: 96,
   },
@@ -125,16 +121,20 @@ const ABOUT_PERCENTAGE_POINTS: IAboutPercentagePoint[] = [
     percentage: 95,
   },
   {
+    name: 'backend development',
+    percentage: 94,
+  },
+  {
     name: 'business structuring',
     percentage: 94,
   },
   {
-    name: 'ai integration',
-    percentage: 91,
-  },
-  {
     name: 'qa & automation',
     percentage: 92,
+  },
+  {
+    name: 'ai integration',
+    percentage: 91,
   },
   {
     name: 'motion design',

@@ -455,7 +455,7 @@ body {
     // Limit max-width for viewport-right on very large screens
     .viewport-right {
       @include media-up('xxl') {
-        max-width: 1400px;
+        max-width: 1300px !important;
       }
     }
   }

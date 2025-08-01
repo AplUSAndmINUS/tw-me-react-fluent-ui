@@ -22,9 +22,9 @@ export const PercentageBullet: React.FC<PercentageBulletProps> = ({
   const animationDuration = 1500; // Increased from 1000 to 1500 ms to make it slower
 
   const getCircleColor = () => {
-    if (percentage >= 99) return theme.semanticColors.successText;
+    if (percentage >= 98) return theme.semanticColors.successText;
     if (percentage < 70) return theme.semanticColors.errorBackground;
-    if (percentage >= 70 && percentage <= 93) return theme.semanticColors.messageText;
+    if (percentage >= 70 && percentage <= 90) return theme.semanticColors.messageText;
     return theme.palette.themePrimary;
   };
 
@@ -82,7 +82,7 @@ export const PercentageBullet: React.FC<PercentageBulletProps> = ({
     hyphens: 'none',
     wordBreak: 'keep-all',
     overflowWrap: 'normal',
-    color: theme.palette.themePrimary,
+    color: getCircleColor(),
     fontFamily: theme.fonts.medium.fontFamily,
     fontWidth: theme.fonts.medium.fontWidth,
     fontStyle: theme.fonts.medium.fontStyle,

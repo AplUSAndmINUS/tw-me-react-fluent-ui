@@ -67,7 +67,7 @@ export const GetStarted: React.FC = () => {
         variant='p'
         textAlign='left'
         color={theme.palette.neutralPrimary}
-        marginBottom='2rem'
+        marginBottom='1rem'
       >
         I'd love to help you with your next project! Book a free consultation
         below.
@@ -185,6 +185,7 @@ export const ProfessionalSummary: React.FC<{
             textAlign='left'
             color={theme.palette.neutralPrimary}
             marginBottom='2rem'
+            noHyphens
           >
             <div dangerouslySetInnerHTML={{ __html: getSummary() }} />
           </Typography>
@@ -198,6 +199,7 @@ export const ProfessionalSummary: React.FC<{
             alignItems='center'
             paddingLeft='0'
             marginLeft='0'
+            marginBottom='1rem'
             gap={theme.spacing.s}
             style={{ padding: '0' }}
           >
@@ -211,6 +213,7 @@ export const ProfessionalSummary: React.FC<{
             textAlign='left'
             color={theme.palette.neutralPrimary}
             marginBottom='2rem'
+            noHyphens
           >
             <div dangerouslySetInnerHTML={{ __html: getSummary() }} />
           </Typography>
