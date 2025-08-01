@@ -40,7 +40,7 @@ const H3styles = ({
   const fontSize = `clamp(${1.5 * fontScale}rem, ${3 * fontScale}cqi, ${3 * fontScale}rem)`;
   return (
     <Typography
-      variant='h3'
+      variant='h5'
       textAlign='center'
       fontVariationSettings={
         textBold

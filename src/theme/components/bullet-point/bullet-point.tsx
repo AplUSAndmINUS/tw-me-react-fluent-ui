@@ -37,7 +37,7 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
           style={{
             flexShrink: 0,
             position: 'absolute',
-            left: '-20px',
+            left: '-36px',
             opacity: isHovered ? 0.9 : 0,
             transform: isHovered ? 'translateX(0)' : 'translateX(-5px)',
             transition:

@@ -78,10 +78,11 @@ const ContactForm: React.FC = () => {
   return (
     <Container maxWidth='1000px'>
       <Typography
-        variant='h3'
+        variant='h2'
+        textAlign='left'
         color={theme.palette.themePrimary}
-        marginBottom={theme.spacing.s}
-        style={{ marginTop: '1rem' }}
+        fontSize={theme.typography.fontSizes.clamp7}
+        fontVariationSettings='wght 400,wdth 300,slnt 0'
       >
         Let's connect!
       </Typography>
@@ -91,29 +92,19 @@ const ContactForm: React.FC = () => {
         marginBottom={theme.spacing.m}
         noHyphens
       >
-        I’d love to hear from you. Feel free to reach out via social media or
-        use the contact form below to start a conversation. Whether you're
-        seeking project estimates, personalized training, strategic consulting,
-        or web development solutions—I’m happy to offer tailored guidance that
-        aligns with your goals.
-      </Typography>
-      <Typography
-        variant='blockquote'
-        color={theme.palette.neutralSecondary}
-        noHyphens
-      >
-        Let’s build something intentional—click the{' '}
-        <strong>Book a free consultation</strong> button below! Or if you
-        prefer, just drop me a line by filling out the form below. I'll get back
-        to you within 24-48 hours.
+        Let's discuss your needs and goals! Whether you're seeking project
+        estimates, personalized training, strategic consulting, or web
+        development solutions—I'm happy to help. Send me a message or click the
+        button below to get started!
       </Typography>
       <BookingsButton />
       <Typography
-        variant='h3'
+        variant='h2'
+        textAlign='left'
         color={theme.palette.themePrimary}
-        marginTop={theme.spacing.xxl}
-        marginBottom={theme.spacing.s}
-        style={{ marginTop: '1rem' }}
+        margin='3rem 0 0'
+        fontSize={theme.typography.fontSizes.clamp7}
+        fontVariationSettings='wght 400,wdth 300,slnt 0'
       >
         Contact Me
       </Typography>

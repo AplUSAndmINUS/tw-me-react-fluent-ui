@@ -214,7 +214,7 @@ export const typography = {
     clamp2: 'clamp(0.5rem, 1cqi, 0.5rem)',
     clamp3: 'clamp(0.75rem, 1.5cqi, 0.75rem)',
     clamp4: 'clamp(1rem, 2cqi, 1rem)',
-    clamp5: 'clamp(1.5rem, 3cqi, 1.75rem)',
+    clamp5: 'clamp(1.25rem, 3cqi, 1.6rem)',
     clamp6: 'clamp(2rem, 4cqi, 2.5rem)',
     clamp7: 'clamp(2.5rem, 6cqi, 3rem)',
     clamp8: 'clamp(3.5rem, 8cqi, 4rem)',

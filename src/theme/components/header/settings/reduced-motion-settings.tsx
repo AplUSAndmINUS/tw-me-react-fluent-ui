@@ -5,7 +5,11 @@ import { useAppTheme } from '../../../hooks/useAppTheme';
 import { FluentToggle } from '../../form-elements/toggle/toggle';
 import { Container } from '../../../layouts/Container';
 
-export const ReducedMotionSettings: React.FC = () => {
+interface ReducedMotionSettingsProps {
+  isOnboarding?: boolean;
+}
+
+export const ReducedMotionSettings: React.FC<ReducedMotionSettingsProps> = ({ isOnboarding }) => {
   const { preferences, setPreference } = useUserPreferencesStore();
   const { theme } = useAppTheme();
 
@@ -38,6 +42,7 @@ export const ReducedMotionSettings: React.FC = () => {
       gap='0.5rem'
     >
       <FluentToggle
+        displayAsRow={isOnboarding}
         label='Enable reduced motion'
         checked={preferences.reducedMotion}
         onChange={handleToggleChange}
