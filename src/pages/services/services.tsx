@@ -12,7 +12,7 @@ import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 import { useAppTheme } from '../../theme/hooks/useAppTheme';
 import { useNavigate } from 'react-router-dom';
 import { BookingsButton } from '../../theme/components/button/bookings-button/bookings-button';
-import { BackButton } from '../../theme/components/back-button/back-button';
+import { NavigationArrow } from '../../theme/components/navigation-arrow/navigation-arrow';
 interface ServicesProps {
   currentView?:
     | 'about'
@@ -204,7 +204,12 @@ export const ProfessionalSummary: React.FC<{
             style={{ padding: '0' }}
           >
             {currentView !== 'about' && (
-              <BackButton navigate={() => navigate('/services')} />
+              <NavigationArrow
+                direction='backward'
+                navigate={() => navigate('/services')}
+                size='medium'
+                showBackground={false}
+              />
             )}
             <H2Title name={getTitle()} />
           </Container>
