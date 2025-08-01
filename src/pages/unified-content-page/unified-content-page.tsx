@@ -56,6 +56,7 @@ interface UnifiedContentPageProps {
     | 'github'
     | 'livestreams'
     | 'portfolio'
+    | 'authors'
     | 'my-content'
     | 'services'
     | 'about'
@@ -97,7 +98,6 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   const [displayPosts, setDisplayPosts] = React.useState<ContentItem[]>([]);
   const [post, setPost] = React.useState<ContentItem | null>(null);
   const [dataLoaded, setDataLoaded] = React.useState(false);
-  const [lastUpdated, setLastUpdated] = React.useState<Date | null>(null);
 
   // Triple-layer protection against infinite API calls
   const hasInitialized = React.useRef<string | false>(false);
@@ -157,19 +157,11 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
       setDisplayPosts([]);
       setPost(null);
       setDataLoaded(false);
-      setLastUpdated(null);
       hasInitialized.current = false;
       loadingRef.current = false;
       isLoadingGlobalRef.current = false;
     }
   }, [contentType]);
-
-  // Update the lastUpdated timestamp whenever data is loaded
-  React.useEffect(() => {
-    if (dataLoaded) {
-      setLastUpdated(new Date());
-    }
-  }, [dataLoaded]);
 
   // Load content data with protection against infinite API calls
   React.useEffect(() => {
@@ -593,24 +585,24 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     // For all card types, we'll show title on image when there's an image
     const shouldShowTitleOnImage = post.imageUrl || post.media ? true : false;
 
-    // For blog posts or portfolio items with images, possibly use specialized rendering
+    // For portfolio items with images, use specialized rendering when in large-tile view
     if (
-      (contentType === 'blog' || contentType === 'portfolio') &&
-      (post.imageUrl || post.media)
+      contentType === 'portfolio' &&
+      (post.imageUrl || post.media) &&
+      viewType === 'large-tile'
     ) {
-      // For large-tile view, consider using the image card view type
-      if (viewType === 'large-tile') {
-        return (
-          <UnifiedCard
-            key={post.id}
-            {...commonProps}
-            viewType='image'
-            imageText={post.title}
-            showTitleOnImage={true}
-            delay={0.1}
-          />
-        );
-      }
+      // For portfolio in large-tile view, use the image card view type
+      return (
+        <UnifiedCard
+          key={post.id}
+          {...commonProps}
+          viewType='image'
+          imageText={post.title}
+          showTitleOnImage={true}
+          delay={0.1}
+          onClick={handleCardClick} // Explicitly pass onClick to ensure it's not lost
+        />
+      );
     }
 
     // Create custom left children for small view type with image
@@ -670,112 +662,21 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     );
   };
 
-  // Format the timestamp nicely
-  const formatTimestamp = (date: Date | null) => {
-    if (!date) return '';
-    const now = new Date();
-    const diffMs = now.getTime() - date.getTime();
-    const diffSec = Math.floor(diffMs / 1000);
+  // // Format the timestamp nicely
+  // const formatTimestamp = (date: Date | null) => {
+  //   if (!date) return '';
+  //   const now = new Date();
+  //   const diffMs = now.getTime() - date.getTime();
+  //   const diffSec = Math.floor(diffMs / 1000);
 
-    if (diffSec < 60) return `${diffSec}s ago`;
-    if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+  //   if (diffSec < 60) return `${diffSec}s ago`;
+  //   if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
 
-    return date.toLocaleTimeString(undefined, {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  };
-
-  // API status indicator component
-  const ApiStatusIndicator = React.memo(() => {
-    return (
-      <FadeUp key={'api-indicator'}>
-        <Container
-          style={{
-            padding: '0.5rem',
-            boxShadow: shadows.m,
-            backgroundColor: error
-              ? theme.palette.red
-              : theme.semanticColors.bodyBackground,
-            borderRadius: borderRadius.s,
-            marginBottom: '1rem',
-          }}
-          display='flex'
-          justifyContent='space-between'
-          alignItems='center'
-        >
-          <Container
-            display='flex'
-            justifyContent='flex-start'
-            alignItems='center'
-            gap='6px'
-            padding='1rem'
-          >
-            <Typography
-              variant='span'
-              color={theme.palette.neutralPrimary}
-              fontSize='0.9rem'
-              padding='1rem 0.5rem'
-              style={{ width: isMobile ? '200px' : '500px' }}
-            >
-              {error ? (
-                <>❌ API Error</>
-              ) : (
-                <>
-                  ✓ Using {isUsingApi ? 'real API data ' : 'mock data '}
-                  {displayPosts.length > 0
-                    ? `(${displayPosts.length} items)`
-                    : ''}
-                </>
-              )}
-            </Typography>
-
-            {lastUpdated && !error && (
-              <Container
-                style={{
-                  backgroundColor: theme.semanticColors.bodyBackground,
-                  padding: '2px 6px',
-                  borderRadius: borderRadius.s,
-                }}
-              >
-                <Typography
-                  variant='span'
-                  fontSize={theme.typography.fontSizes.clamp3}
-                  color={theme.palette.neutralSecondary}
-                >
-                  Updated {formatTimestamp(lastUpdated)}
-                </Typography>
-              </Container>
-            )}
-          </Container>
-
-          <Container display='flex' alignItems='center'>
-            {loadingRef.current && (
-              <Typography
-                variant='span'
-                color={theme.palette.themePrimary}
-                marginRight='8px'
-                style={{ animation: 'pulse 1.5s infinite' }}
-              >
-                ⏳
-              </Typography>
-            )}
-
-            {error && (
-              <FluentButton
-                onClick={handleRetry}
-                isDisabled={isRetrying || loadingRef.current}
-                variant='primary'
-                size='small'
-                text={isRetrying ? '⏳ Retrying...' : '🔄 Retry'}
-              />
-            )}
-          </Container>
-        </Container>
-      </FadeUp>
-    );
-  });
-
+  //   return date.toLocaleTimeString(undefined, {
+  //     hour: '2-digit',
+  //     minute: '2-digit',
+  //   });
+  // };
   // Show list view
   return (
     <Container>

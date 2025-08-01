@@ -46,7 +46,7 @@ export const ThemeSettings: React.FC<ThemeSettingsProps> = ({
           'dark',
         ].includes(themeMode)}
       />
-      <ReducedMotionSettings />
+      <ReducedMotionSettings isOnboarding={isOnboarding} />
     </div>
   );
 };

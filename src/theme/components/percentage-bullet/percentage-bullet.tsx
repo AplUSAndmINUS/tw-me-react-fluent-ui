@@ -22,8 +22,9 @@ export const PercentageBullet: React.FC<PercentageBulletProps> = ({
   const animationDuration = 1500; // Increased from 1000 to 1500 ms to make it slower
 
   const getCircleColor = () => {
-    if (percentage < 50) return theme.palette.red;
-    if (percentage >= 50 && percentage < 80) return theme.palette.yellow;
+    if (percentage >= 98) return theme.semanticColors.successText;
+    if (percentage < 70) return theme.semanticColors.errorBackground;
+    if (percentage >= 70 && percentage <= 90) return theme.semanticColors.messageText;
     return theme.palette.themePrimary;
   };
 
@@ -63,18 +64,9 @@ export const PercentageBullet: React.FC<PercentageBulletProps> = ({
     transform: 'translate(-50%, -50%)',
     margin: '0',
     padding: '0.25rem',
-    color:
-      percentage < 50
-        ? theme.palette.red
-        : percentage >= 50 && percentage < 80
-          ? theme.palette.yellow
-          : theme.themeMode === 'dark' ||
-              theme.themeMode === 'grayscale-dark' ||
-              theme.themeMode === 'high-contrast'
-            ? theme.palette.white
-            : getCircleColor(),
+    color: getCircleColor(),
     fontWeight: 600,
-    fontVariationSettings: 'wght 600,wdth 300,slnt 0',
+    fontVariationSettings: theme.typography.fonts.h6.fontVariationSettings,
     fontFamily: theme.fonts.medium.fontFamily,
     fontWidth: theme.fonts.medium.fontWidth,
     fontStyle: theme.fonts.medium.fontStyle,
@@ -82,12 +74,15 @@ export const PercentageBullet: React.FC<PercentageBulletProps> = ({
   });
 
   const textClass = mergeStyles({
-    fontSize: '1.5rem',
+    fontSize: theme.typography.fontSizes.clamp5,
     textAlign: 'center',
     marginTop: '8px',
-    fontVariationSettings: 'wght 400,wdth 300,slnt 0',
+    fontVariationSettings: theme.typography.fonts.homeH3.fontVariationSettings,
     fontWeight: 400,
-    color: theme.palette.themePrimary,
+    hyphens: 'none',
+    wordBreak: 'keep-all',
+    overflowWrap: 'normal',
+    color: getCircleColor(),
     fontFamily: theme.fonts.medium.fontFamily,
     fontWidth: theme.fonts.medium.fontWidth,
     fontStyle: theme.fonts.medium.fontStyle,

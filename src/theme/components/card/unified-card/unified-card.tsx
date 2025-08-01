@@ -43,6 +43,8 @@ export interface UnifiedCardProps {
   // Optional style overrides
   imageContainerStyle?: React.CSSProperties;
   contentContainerStyle?: React.CSSProperties;
+  // Flag to indicate this card is used as the left panel in ViewportGrid
+  isViewportLeftPanel?: boolean;
 }
 
 export const UnifiedCard: React.FC<UnifiedCardProps> = ({
@@ -64,6 +66,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
   showTitleOnImage = false,
   imageContainerStyle,
   contentContainerStyle,
+  isViewportLeftPanel = false,
 }) => {
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
@@ -84,32 +87,57 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
   // Check if image is landscape and handle image loading
   React.useEffect(() => {
     if (imageUrl) {
+      // Reset loading state when imageUrl changes
+      setImageLoaded(false);
+      // Initially set isLandscape to false for clean animation
+      setIsLandscape(false);
+
       const img = new Image();
       img.onload = () => {
-        const isImageLandscape = img.naturalWidth > img.naturalHeight;
-        setIsLandscape(isImageLandscape);
-        setImageLoaded(true); // Mark image as loaded when it finishes loading
+        // Mark image as loaded first
+        setImageLoaded(true);
+
+        // Only apply landscape detection when this card is in the ViewportGrid left panel
+        if (isViewportLeftPanel) {
+          const isImageLandscape = img.naturalWidth > img.naturalHeight;
+
+          // Create a proper animation sequence:
+          // 1. First let the image fade in (show it in default state)
+          // 2. Then animate the container to landscape orientation if needed
+          // 3. Finally apply the transform scale to the image
+          if (isImageLandscape) {
+            // Add proper timing for smooth animation sequence
+            const fadeInTime = 300; // ms - time for image to fade in
+            const containerTransitionDelay = fadeInTime + 50; // ms - slight pause after fade in
+
+            setTimeout(() => {
+              // First animate the container dimensions
+              setIsLandscape(true);
+            }, containerTransitionDelay);
+          }
+        }
       };
       img.onerror = () => {
         // Still mark as loaded on error to prevent infinite loading state
         setImageLoaded(true);
       };
 
-      // For faster rendering on first load, mark as loaded after a timeout
-      const timer = setTimeout(() => {
-        if (!imageLoaded) {
-          setImageLoaded(true);
-        }
-      }, 500); // Short timeout to prevent long loading states
-
+      // Start loading the image
       img.src = imageUrl;
 
-      return () => clearTimeout(timer);
+      // No timeout to auto-mark as loaded - we want to wait for the actual image
+      return () => {
+        // Cleanup - cancel any pending image loads
+        img.onload = null;
+        img.onerror = null;
+        // Clear any pending timeouts
+        // (using anonymous function to avoid adding unneeded dependencies)
+      };
     } else {
       // If no image URL, consider it loaded
       setImageLoaded(true);
     }
-  }, [imageUrl, imageLoaded]);
+  }, [imageUrl, isViewportLeftPanel, shouldReduceMotion]);
 
   // Content is ready when we have the required text data
   // Make content ready immediately for all view types
@@ -126,12 +154,13 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
   }, [title, viewType]);
 
   // Both image and content must be ready for card to show
-  // Updated to make cards show up more quickly without waiting for all conditions
+  // For image cards, we want to show the card immediately but with a loading overlay
+  // For other cards, we wait until both image and content are ready
   const isCardReady =
     !isLoading &&
-    (viewType === 'image' || viewType === 'grid'
-      ? true
-      : imageLoaded && contentReady);
+    (viewType === 'image' ||
+      viewType === 'grid' ||
+      (imageLoaded && contentReady));
 
   // Handle image card view
   if (viewType === 'image') {
@@ -211,9 +240,10 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
       if (isLandscape) {
         const { aspectRatio, ...dimensionsWithoutAspectRatio } = baseDimensions;
 
-        // Ensure landscape images have proper dimensions even without aspectRatio
+        // For landscape orientation, provide specific dimensions that will animate well
         return {
           ...dimensionsWithoutAspectRatio,
+          // Use more consistent units to avoid jumpy transitions
           height:
             dimensionsWithoutAspectRatio.height ||
             (() => {
@@ -222,7 +252,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
                   return 'min(40vh, 250px)';
                 case 'tablet-portrait':
                 case 'large-portrait':
-                  return 'auto';
+                  return '300px'; // Use fixed height instead of auto for smoother transitions
                 case 'square':
                   return 'min(50vh, 300px)';
                 case 'mobile-landscape':
@@ -231,11 +261,15 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
                 case 'ultrawide':
                   return 'min(60vh, 400px)';
                 default:
-                  return 'auto';
+                  return '350px'; // Use fixed height instead of auto for smoother transitions
               }
             })(),
           minHeight: '200px',
+          // Use consistent aspect ratio approach
+          aspectRatio: '16/9', // Common landscape ratio
+          // Scale transform with easing
           transform: 'scale(1.3)',
+          // No transition needed here since we're adding it to the imageStyle
         };
       }
 
@@ -257,6 +291,10 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
         : theme.gradients.components.card.light,
       // Using data attribute instead of containerType for compatibility
       margin: '0 auto',
+      // Add smooth transition for all container properties that might change
+      transition: shouldReduceMotion
+        ? 'none'
+        : `all 0.6s cubic-bezier(0.25, 0.1, 0.25, 1)`,
       ...imageContainerStyle,
     };
 
@@ -268,7 +306,12 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
       display: 'block' as const,
       filter: filter,
       opacity: imageLoaded ? 1 : 0,
-      transition: shouldReduceMotion ? 'none' : 'opacity 0.3s ease-in-out',
+      // Image transitions should be timed differently than the container
+      // Fade in quickly, but transform with a delay after container has started to change
+      transition: shouldReduceMotion
+        ? 'none'
+        : `opacity 0.3s ease-out, 
+           transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.15s`,
       minWidth: '100%',
       minHeight: '100%',
       transform: cardDimensions.transform,
@@ -294,13 +337,15 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
       left: '2rem',
       zIndex: theme.zIndices.above,
       color: isLight ? theme.palette.black : theme.palette.white,
-      fontSize: imageText ? theme.typography.fontSizes.clamp7 : theme.typography.fontSizes.clamp3,
+      fontSize: imageText
+        ? 'clamp(2.5rem, 6cqi, 3.25rem)'
+        : theme.typography.fontSizes.clamp3,
       textShadow: isLight ? 'none' : theme.typography.textShadows.cardImage,
       maxWidth: 'calc(100% - 2rem)',
       wordWrap: 'break-word' as const,
     };
 
-    // If leftChildren is provided, use it instead of the default image
+    // If leftChildren is provided, use it instead of the default image and ensure it's not clickable
     if (leftChildren) {
       return (
         <FadeIn duration={0.5} delay={delay}>
@@ -340,7 +385,11 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
                 showLabel={false}
               />
             ) : (
-              <ProgressBar label='Loading...' autoCenter={false} />
+              <ImageLoadingSpinner
+                size='medium'
+                label='Loading image...'
+                showLabel={true}
+              />
             )}
           </div>
         </div>
@@ -354,10 +403,35 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
           style={{
             ...imageContainerStyles,
             boxShadow: theme.shadows.cardImage,
+            cursor: onClick ? 'pointer' : 'default',
           }}
           data-container-name='card-image'
           data-container-type='inline-size'
+          onClick={onClick}
+          role={onClick ? 'button' : undefined}
+          tabIndex={onClick ? 0 : undefined}
+          onKeyDown={
+            onClick
+              ? (e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onClick();
+                  }
+                }
+              : undefined
+          }
         >
+          {/* Show loading spinner until image is loaded */}
+          {!imageLoaded && imageUrl && (
+            <div style={loadingStyle}>
+              <ImageLoadingSpinner
+                size='medium'
+                label='Loading image...'
+                showLabel={true}
+              />
+            </div>
+          )}
+
           {imageText && showTitleOnImage && (
             <Typography variant='h3' style={textStyles}>
               {imageText}
@@ -625,7 +699,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
                     margin: 0,
                     fontSize:
                       viewType === 'grid'
-                        ? theme.fonts.medium.fontSize
+                        ? theme.fonts.xLarge.fontSize
                         : theme.fonts.large.fontSize,
                   }}
                 >

@@ -122,6 +122,16 @@ const routes: RouteObject[] = [
         ],
       },
       {
+        path: 'authors',
+        element: <UnifiedContentPage contentType='authors' />,
+        children: [
+          {
+            path: ':id',
+            element: <></>, // Content is handled by UnifiedContentPage
+          },
+        ],
+      },
+      {
         path: 'events',
         element: <Events />,
       },

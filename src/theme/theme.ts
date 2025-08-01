@@ -97,7 +97,7 @@ export const borderRadius = {
   xl: '2rem',
 
   container: {
-    tiny: 'clamp(0.25rem, 0.5cqi, 0.25rem',
+    tiny: 'clamp(0.25rem, 0.5cqi, 0.25rem)',
     small: 'clamp(0.5rem, 1cqi, 0.5rem)',
     medium: 'clamp(0.75rem, 1.5cqi, 0.75rem)',
     large: 'clamp(1rem, 2cqi, 1rem)',
@@ -214,10 +214,10 @@ export const typography = {
     clamp2: 'clamp(0.5rem, 1cqi, 0.5rem)',
     clamp3: 'clamp(0.75rem, 1.5cqi, 0.75rem)',
     clamp4: 'clamp(1rem, 2cqi, 1rem)',
-    clamp5: 'clamp(1.5rem, 3cqi, 1.5rem)',
-    clamp6: 'clamp(2rem, 4cqi, 2rem)',
-    clamp7: 'clamp(3rem, 6cqi, 3rem)',
-    clamp8: 'clamp(4rem, 8cqi, 4rem)',
+    clamp5: 'clamp(1.25rem, 3cqi, 1.6rem)',
+    clamp6: 'clamp(2rem, 4cqi, 2.5rem)',
+    clamp7: 'clamp(2.5rem, 6cqi, 3rem)',
+    clamp8: 'clamp(3.5rem, 8cqi, 4rem)',
   },
   fontWeights: {
     thin: 100,
@@ -371,7 +371,7 @@ export const typography = {
     body: {
       fontFamily:
         '"Roboto Flex", "San Francisco", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Roboto Flex", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
-      fontSize: 'clamp(1rem, 2cqi, 1.125rem)',
+    fontSize: 'clamp(1rem, 2cqi, 1.25rem)',
       fontWeight: '400' as '400',
       fontVariationSettings: '"wght" 400, "wdth" 100, "slnt" 0',
       letterSpacing: '0.1px',
@@ -990,7 +990,7 @@ export const grayscaleTheme: IExtendedTheme = createExtendedTheme(
       neutralQuaternaryAlt: '#E6E6E6', // Light backgrounds
       neutralDark: '#1A1A1A', // Dark text
       neutralLight: '#FFFFFF', // Light text
-      accent: '#808080', // Accent elements
+      accent: '#666666', // Accent elements
       black: '#000000',
       white: '#FFFFFF',
     },
@@ -1035,7 +1035,7 @@ export const grayscaleDarkTheme: IExtendedTheme = createExtendedTheme(
       neutralQuaternaryAlt: '#1a1a1a', // Very dark backgrounds
       neutralDark: '#f0f0f0', // Light text
       neutralLight: '#000000', // Black
-      accent: '#bfbfbf', // Accent elements (light gray)
+      accent: '#666666', // Accent elements (light gray)
       black: '#000000', // White
       white: '#ffffff', // Black
     },

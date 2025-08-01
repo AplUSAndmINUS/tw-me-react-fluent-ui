@@ -20,6 +20,52 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
   const { theme } = useAppTheme();
   const [isHovered, setIsHovered] = useState(false);
 
+  // Generate styles for the bullet point circle
+  const bulletStyle = {
+    flexShrink: 0,
+    marginTop: '0.25rem',
+    padding: '0 !important',
+    transition: 'transform 0.3s ease-in-out',
+    transform: isHovered && isHoverable ? 'scale(1.2)' : 'scale(1)',
+  };
+
+  // Generate a right arrow for clickable items
+  const renderArrow = () => {
+    if (isHoverable) {
+      return (
+        <div
+          style={{
+            flexShrink: 0,
+            position: 'absolute',
+            left: '-36px',
+            opacity: isHovered ? 0.9 : 0,
+            transform: isHovered ? 'translateX(0)' : 'translateX(-5px)',
+            transition:
+              'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)',
+            pointerEvents: 'none',
+            width: '36px',
+            height: '36px',
+            zIndex: 10,
+          }}
+        >
+          <svg
+            width='36'
+            height='36'
+            viewBox='0 0 24 24'
+            fill='none'
+            xmlns='http://www.w3.org/2000/svg'
+          >
+            <path
+              d='M12 4L10.59 5.41L16.17 11H4V13H16.17L10.59 18.59L12 20L20 12L12 4Z'
+              fill={theme.palette.themeDarker}
+            />
+          </svg>
+        </div>
+      );
+    }
+    return null;
+  };
+
   return (
     <Container
       display='flex'
@@ -33,16 +79,18 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
       onMouseLeave={() => setIsHovered(false)}
       style={{
         cursor: isHoverable ? 'pointer' : 'default',
-        boxShadow: isHovered && isHoverable ? theme.shadows.card : 'none',
-        padding: `${theme.spacing.s1} 0 ${theme.spacing.s1} ${theme.spacing.s}`,
-        transition: 'all 0.2s ease-in-out',
-        transform:
-          isHovered && isHoverable ? 'translateY(-2px)' : 'translateY(0)',
+        padding: `${theme.spacing.s1} ${isHoverable ? theme.spacing.s : '0'} ${theme.spacing.s1} ${isHoverable ? theme.spacing.s : '0'}`,
+        borderRadius: isHoverable ? '4px' : '0',
+        backgroundColor: 'transparent',
+        position: 'relative',
+        transform: isHovered && isHoverable ? 'translateX(6px)' : 'translateX(0)',
+        transition: 'transform 0.3s ease-in-out, background-color 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)',
       }}
     >
-      <div
-        style={{ flexShrink: 0, marginTop: '0.25rem', padding: '0 !important' }}
-      >
+      {/* Render arrow before bullet point only if hoverable */}
+      {isHoverable && renderArrow()}
+
+      <div style={bulletStyle}>
         <svg
           width='24'
           height='24'
@@ -55,10 +103,15 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
             cy='12'
             style={{
               fill: theme.palette.themePrimary,
+              transition: 'fill 0.3s ease-in-out',
+              ...(isHovered && isHoverable
+                ? { fill: theme.palette.themeDarker }
+                : {}),
             }}
           />
         </svg>
       </div>
+
       <Container
         display='flex'
         flexDirection='column'
@@ -74,6 +127,17 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
           color={theme.palette.themePrimary}
           fontWeight={600}
           fontSize={theme.typography.fontSizes.clamp5}
+          noHyphens
+          style={{
+            textDecoration: isHovered && isHoverable ? 'underline' : 'none',
+            textUnderlineOffset: '4px',
+            transition:
+              'color 0.3s ease-in-out, text-decoration 0.3s ease-in-out',
+            color:
+              isHovered && isHoverable
+                ? theme.palette.themeDarker
+                : theme.palette.themePrimary,
+          }}
         >
           {name}
         </Typography>
@@ -81,6 +145,7 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
           variant='p'
           textAlign='left'
           color={theme.palette.neutralPrimary}
+          noHyphens
         >
           {description}
         </Typography>

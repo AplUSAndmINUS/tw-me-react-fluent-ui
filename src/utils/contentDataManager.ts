@@ -10,21 +10,37 @@ import {
   BlogPostWithMediaDTO,
   BookDTO,
   BookWithMediaDTO,
+  PortfolioPieceDTO,
+  PortfolioPieceWithMediaDTO,
+  GitHubRepository,
+  AuthorDTO,
+  AuthorWithMediaDTO,
 } from '../api/types';
 import { useBlogPostsStore } from '../store/store-specs/blogPostsStore';
 import { useBooksStore } from '../store/store-specs/booksStore';
 import { usePortfolioPiecesStore } from '../store/store-specs/portfolioPiecesStore';
 import { useGitHubStore } from '../store/store-specs/githubStore';
 import { GitHubRepository, GitHubActivityGrid } from '../api/types';
+import { useAuthorsStore } from '../store/store-specs/authorsStore';
 import { faker } from '@faker-js/faker';
 import { mockGitHubActivity, mockGitHubRepositories } from '../test/github-integration-test';
+
+// Import debug utilities in development
+if (process.env.NODE_ENV === 'development') {
+  import('./apiDebug')
+    .then((debug) => {
+      debug.debugApiConfiguration();
+    })
+    .catch(console.error);
+}
 
 // Feature flags for API integration
 export const CONTENT_API_FLAGS = {
   blog: true, // Enable real blog API - we have credentials now!
-  books: false, // Still use mock data
+  books: true, // Enable real books API
   portfolio: true, // Enable real portfolio API
   github: true, // Enable real GitHub API
+  authors: true, // Enable real authors API
   videos: false, // Still use mock data
   music: false, // Still use mock data
   livestreams: false, // Still use mock data
@@ -219,11 +235,35 @@ export const convertBlogPostToContentItem = (
     (media) => media.id === blogPost.featuredImageId
   );
 
+  // Generate fallback image if no featured image is available
+  // Use first tag as keyword for more relevant image, fallback to category
+  let imageUrl = featuredImage?.url;
+  if (!imageUrl) {
+    // Get a valid keyword or use default as fallback
+    let keyword = 'technology'; // Default fallback
+
+    // Try to get first tag if available and not empty
+    if (blogPost.tagsList?.length > 0 && blogPost.tagsList[0]?.trim()) {
+      keyword = blogPost.tagsList[0];
+    }
+    // Otherwise try to use category if available and not empty
+    else if (blogPost.category?.trim()) {
+      keyword = blogPost.category;
+    }
+
+    // Set the seed based on keyword for consistent images
+    faker.seed(keyword.length * 100 + keyword.charCodeAt(0));
+    imageUrl = faker.image.urlPicsumPhotos({
+      width: 600,
+      height: 400,
+    });
+  }
+
   return {
     id: blogPost.slug,
     title: blogPost.title,
     description: blogPost.description,
-    imageUrl: featuredImage?.url || undefined,
+    imageUrl,
     imageAlt: featuredImage?.altText || `${blogPost.title} featured image`,
     date: new Date(blogPost.publishDate),
     author: blogPost.authorSlug,
@@ -251,11 +291,32 @@ export const convertBookToContentItem = (
     (media) => media.id === bookData.featuredImageId
   );
 
+  // Generate fallback image if no featured image is available
+  // Use first tag as keyword for more relevant image, fallback to category
+  let imageUrl = featuredImage?.url;
+  if (!imageUrl) {
+    // Get a valid keyword or use default as fallback
+    let keyword = 'book'; // Default fallback
+
+    // Try to get first tag if available and not empty
+    if (bookData.tagsList?.length > 0 && bookData.tagsList[0]?.trim()) {
+      keyword = bookData.tagsList[0];
+    }
+    // Otherwise try to use category if available and not empty
+    else if (bookData.category?.trim()) {
+      keyword = bookData.category;
+    }
+
+    // Set the seed based on keyword for consistent images
+    faker.seed(keyword.length * 100 + keyword.charCodeAt(0));
+    imageUrl = faker.image.urlPicsumPhotos({ width: 400, height: 600 });
+  }
+
   return {
     id: bookData.slug,
     title: bookData.title,
     description: bookData.description,
-    imageUrl: featuredImage?.url || undefined,
+    imageUrl,
     imageAlt: featuredImage?.altText || `${bookData.title} cover`,
     date: new Date(bookData.publishDate),
     author: bookData.authorSlug,
@@ -267,6 +328,161 @@ export const convertBookToContentItem = (
     slug: bookData.slug,
     lastModified: new Date(bookData.lastModified),
     isPublished: bookData.status === 'Published',
+  };
+};
+
+// Convert Portfolio DTO to ContentItem format
+export const convertPortfolioToContentItem = (
+  portfolio: PortfolioPieceDTO | PortfolioPieceWithMediaDTO
+): ContentItem => {
+  // Handle both PortfolioPieceDTO and PortfolioPieceWithMediaDTO
+  const portfolioData = portfolio;
+  const mediaItems = 'mediaItems' in portfolio ? portfolio.mediaItems : [];
+
+  // Find featured image
+  const featuredImage = mediaItems.find(
+    (media) => media.id === portfolioData.featuredImageId
+  );
+
+  // Generate fallback image if no featured image is available
+  // Use first tag as keyword for more relevant image, fallback to category
+  let imageUrl = featuredImage?.url;
+  if (!imageUrl) {
+    // Get a valid keyword or use default as fallback
+    let keyword = 'development'; // Default fallback
+
+    // Try to get first tag if available and not empty
+    if (
+      portfolioData.tagsList?.length > 0 &&
+      portfolioData.tagsList[0]?.trim()
+    ) {
+      keyword = portfolioData.tagsList[0];
+    }
+    // Otherwise try to use category if available and not empty
+    else if (portfolioData.category?.trim()) {
+      keyword = portfolioData.category;
+    }
+
+    // Set the seed based on keyword for consistent images
+    faker.seed(keyword.length * 100 + keyword.charCodeAt(0));
+    imageUrl = faker.image.urlPicsumPhotos({ width: 600, height: 400 });
+  }
+
+  return {
+    id: portfolioData.slug,
+    title: portfolioData.title,
+    description: portfolioData.description,
+    imageUrl,
+    imageAlt: featuredImage?.altText || `${portfolioData.title} image`,
+    date: new Date(portfolioData.publishDate),
+    author: portfolioData.authorSlug,
+    category: portfolioData.category,
+    content: portfolioData.content,
+    // Additional fields from DTO
+    status: portfolioData.status,
+    tags: portfolioData.tagsList,
+    slug: portfolioData.slug,
+    lastModified: new Date(portfolioData.lastModified),
+    isPublished: portfolioData.status === 'Published',
+  };
+};
+
+// Convert GitHub Repository to ContentItem format
+export const convertGitHubRepoToContentItem = (
+  repo: GitHubRepository
+): ContentItem => {
+  // Generate placeholder image using repository language or first topic as keyword
+  let keyword = 'code'; // Default fallback
+
+  // Try to get language if available and not empty
+  if (repo.language?.trim()) {
+    keyword = repo.language;
+  }
+  // Otherwise try to get first topic if available and not empty
+  else if (repo.topics?.length > 0 && repo.topics[0]?.trim()) {
+    keyword = repo.topics[0];
+  }
+
+  // Set the seed based on keyword for consistent images
+  faker.seed(keyword.length * 100 + keyword.charCodeAt(0));
+  const imageUrl = faker.image.urlPicsumPhotos({ width: 600, height: 400 });
+
+  return {
+    id: repo.id.toString(),
+    title: repo.name,
+    description: repo.description || `${repo.name} - GitHub Repository`,
+    imageUrl,
+    imageAlt: `${repo.name} repository`,
+    date: new Date(repo.updatedAt),
+    author: repo.owner.login,
+    category: repo.language || 'Other',
+    content: repo.description || '',
+    // Additional fields from GitHub API
+    url: repo.htmlUrl,
+    fullName: repo.fullName,
+    stargazersCount: repo.stargazersCount,
+    forksCount: repo.forksCount,
+    language: repo.language,
+    topics: repo.topics,
+    isPrivate: repo.isPrivate,
+    isFork: repo.isFork,
+    isArchived: repo.isArchived,
+    defaultBranch: repo.defaultBranch,
+    slug: repo.name,
+    lastModified: new Date(repo.updatedAt),
+    isPublished: !repo.isPrivate, // Public repos are "published"
+  };
+};
+
+// Convert Author DTO to ContentItem format
+export const convertAuthorToContentItem = (
+  author: AuthorDTO | AuthorWithMediaDTO
+): ContentItem => {
+  // Handle both AuthorDTO and AuthorWithMediaDTO
+  const authorData = author;
+  const mediaItems = 'mediaItems' in author ? author.mediaItems : [];
+
+  // Find profile image
+  const profileImage =
+    mediaItems.find((media) => media.id === authorData.profileImageId) ||
+    (authorData.profileImageCdnUrl
+      ? {
+          url: authorData.profileImageCdnUrl,
+          altText: `${authorData.displayName} profile image`,
+        }
+      : undefined);
+
+  // Generate fallback image if no profile image is available
+  let imageUrl = profileImage?.url || authorData.profileImageCdnUrl;
+  if (!imageUrl) {
+    // Use author name as seed for consistent author images
+    let seed = authorData.displayName || authorData.authorSlug || 'author';
+    faker.seed(seed.length * 100 + seed.charCodeAt(0));
+    imageUrl = faker.image.urlPicsumPhotos({ width: 400, height: 400 });
+  }
+
+  return {
+    id: authorData.authorSlug,
+    title: authorData.displayName,
+    description:
+      authorData.bio || `Author profile for ${authorData.displayName}`,
+    imageUrl,
+    imageAlt:
+      profileImage?.altText || `${authorData.displayName} profile image`,
+    date: new Date(), // Authors don't have a publish date, use current date
+    author: authorData.authorSlug,
+    category: 'Author',
+    content: authorData.bio || '',
+    // Additional fields from DTO
+    email: authorData.email,
+    website: authorData.website,
+    location: authorData.location,
+    slug: authorData.authorSlug,
+    firstName: authorData.firstName,
+    lastName: authorData.lastName,
+    username: authorData.username,
+    hasValidProfileImage: authorData.hasValidProfileImage,
+    isPublished: true, // Authors are always "published"
   };
 };
 
@@ -361,17 +577,46 @@ export const generateMockContent = (
         };
 
       case 'github':
+        // Generate more realistic GitHub repository names and descriptions
+        const techWords = [
+          'react',
+          'node',
+          'vue',
+          'angular',
+          'typescript',
+          'python',
+          'java',
+          'kotlin',
+          'swift',
+          'go',
+        ];
+        const projectTypes = [
+          'cli',
+          'api',
+          'app',
+          'lib',
+          'tool',
+          'framework',
+          'bot',
+          'server',
+        ];
+        const randomTech = faker.helpers.arrayElement(techWords);
+        const randomType = faker.helpers.arrayElement(projectTypes);
+        const repoName = `${randomTech}-${randomType}`;
+
         return {
           ...baseContent,
-          title: `GitHub Project ${index + 1}`,
-          description: `An open source project showcasing development skills and contributions.`,
+          title: repoName,
+          description: `A ${randomTech} ${randomType} for ${faker.company.buzzVerb()}ing ${faker.company.buzzNoun()} with modern development practices.`,
           imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
-          imageAlt: `GitHub Project ${index + 1} Image`,
+          imageAlt: `${repoName} repository preview`,
           category: faker.helpers.arrayElement([
-            'Web Development',
-            'Mobile App',
-            'Library',
-            'Tool',
+            'TypeScript',
+            'JavaScript',
+            'Python',
+            'Java',
+            'Go',
+            'Kotlin',
           ]),
         };
 
@@ -399,6 +644,7 @@ export const useContentData = (contentType: string) => {
   const booksStore = useBooksStore();
   const portfolioStore = usePortfolioPiecesStore();
   const githubStore = useGitHubStore();
+  const authorsStore = useAuthorsStore();
 
   // Memoize the configuration to prevent unnecessary re-renders
   const config = React.useMemo(() => {
@@ -413,14 +659,12 @@ export const useContentData = (contentType: string) => {
   // Debug logging - only log when values actually change
   React.useEffect(() => {
     if (process.env.NODE_ENV === 'development') {
-      const statusMessage = config.shouldUseApi
-        ? '🌐 Using real API data'
-        : '📋 Using mock data (API not configured or disabled)';
-
       // console.log(`🔍 Content Data Manager - ${contentType}:`, {
       //   ...config,
       //   contentType,
-      //   status: statusMessage,
+      //   status: config.shouldUseApi
+      //     ? '🌐 Using real API data'
+      //     : '📋 Using mock data (API not configured or disabled)',
       // });
     }
   }, [contentType, config]);
@@ -489,6 +733,27 @@ export const useContentData = (contentType: string) => {
             const repositories = githubStore.getPublicRepositories();
             // console.log('✅ GitHub repositories fetched:', repositories.length, 'repos');
             return repositories.map(convertGitHubRepoToContentItem);
+            // console.log('🔄 Fetching GitHub repositories');
+            await githubStore.fetchRepositories({
+              type: 'public',
+              includeArchived: false,
+              includeForks: true,
+              page: 1,
+              pageSize: 12,
+              ...params,
+            });
+            const repos = githubStore.getAllRepositories();
+            // console.log('✅ GitHub repositories fetched:', repos.length, 'repos');
+            return repos.map(convertGitHubRepoToContentItem);
+
+          case 'authors':
+            await authorsStore.fetchAuthors({
+              page: 1,
+              pageSize: 12,
+              includeMedia: true,
+              ...params,
+            });
+            return authorsStore.getAllAuthors().map(convertAuthorToContentItem);
 
           default:
             return generateMockContent(contentType);
@@ -508,6 +773,7 @@ export const useContentData = (contentType: string) => {
       booksStore,
       portfolioStore,
       githubStore,
+      authorsStore,
     ]
   );
 
@@ -559,6 +825,15 @@ export const useContentData = (contentType: string) => {
             await githubStore.fetchRepositories();
             const foundRepository = githubStore.getRepository(repoId);
             return foundRepository ? convertGitHubRepoToContentItem(foundRepository) : null;
+            // For GitHub, we need to fetch from the list since there's no single repo endpoint
+            await githubStore.fetchRepositories();
+            const repo = githubStore.getRepository(parseInt(id));
+            return repo ? convertGitHubRepoToContentItem(repo) : null;
+
+          case 'authors':
+            await authorsStore.fetchAuthor(id, true);
+            const author = authorsStore.getAuthor(id);
+            return author ? convertAuthorToContentItem(author) : null;
 
           default:
             const mockData = generateMockContent(contentType);
@@ -580,6 +855,7 @@ export const useContentData = (contentType: string) => {
       booksStore,
       portfolioStore,
       githubStore,
+      authorsStore,
     ]
   );
 
@@ -595,6 +871,8 @@ export const useContentData = (contentType: string) => {
         return portfolioStore.isLoadingList;
       case 'github':
         return githubStore.isLoadingList;
+      case 'authors':
+        return authorsStore.isLoadingList;
       default:
         return false;
     }
@@ -605,6 +883,7 @@ export const useContentData = (contentType: string) => {
     booksStore,
     portfolioStore,
     githubStore,
+    authorsStore,
   ]);
 
   const getErrorState = React.useCallback(() => {
@@ -619,6 +898,8 @@ export const useContentData = (contentType: string) => {
         return portfolioStore.error;
       case 'github':
         return githubStore.error;
+      case 'authors':
+        return authorsStore.error;
       default:
         return null;
     }
@@ -629,6 +910,7 @@ export const useContentData = (contentType: string) => {
     booksStore,
     portfolioStore,
     githubStore,
+    authorsStore,
   ]);
 
   return {
@@ -692,16 +974,36 @@ export const useGitHubData = () => {
 
 // Placeholder converters for when we enable other APIs
 const convertPortfolioToContentItem = (portfolio: any): ContentItem => {
+// Additional helper function to get single author (specialized for authors)
+export const useAuthorData = () => {
+  const authorsStore = useAuthorsStore();
+
+  const loadAuthorBySlug = React.useCallback(
+    async (slug: string, includeMedia: boolean = true) => {
+      if (!isApiAvailable() || !CONTENT_API_FLAGS.authors) {
+        // Return mock author data
+        const mockAuthors = generateMockContent('authors');
+        return mockAuthors.find((author) => author.id === slug) || null;
+      }
+
+      try {
+        await authorsStore.fetchAuthor(slug, includeMedia);
+        const author = authorsStore.getAuthor(slug);
+        return author ? convertAuthorToContentItem(author) : null;
+      } catch (error) {
+        // console.warn('Failed to load author from API, falling back to mock:', error);
+        const mockAuthors = generateMockContent('authors');
+        return mockAuthors.find((author) => author.id === slug) || null;
+      }
+    },
+    [authorsStore]
+  );
+
   return {
-    id: portfolio.slug,
-    title: portfolio.title,
-    description: portfolio.description,
-    imageUrl: portfolio.featuredImageUrl || undefined,
-    imageAlt: `${portfolio.title} image`,
-    date: new Date(portfolio.publishDate),
-    author: portfolio.authorSlug,
-    category: portfolio.category,
-    content: portfolio.content,
+    loadAuthorBySlug,
+    isLoading: authorsStore.isLoading, // Use the existing loading property
+    error: authorsStore.error,
+    isUsingApi: isApiAvailable() && CONTENT_API_FLAGS.authors,
   };
 };
 

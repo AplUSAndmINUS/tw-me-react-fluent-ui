@@ -3,12 +3,16 @@ import { Outlet } from 'react-router-dom';
 
 import { useAppTheme } from '../hooks/useAppTheme';
 import useBackgroundImage from '../hooks/useBackgroundImage';
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import Header from '../components/header/header';
 // import { useUserPreferencesStore } from '../../store/store-specs/userPreferencesStore';
 
 const InitialLayout: React.FC = () => {
   console.log('[InitialLayout] RENDER');
   const { theme, themeMode } = useAppTheme();
+
+  // Dynamic document title management
+  useDocumentTitle();
 
   // Background image management - moved here so it runs on all pages
   useBackgroundImage();

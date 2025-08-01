@@ -12,7 +12,7 @@ import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
 import { useAppTheme } from '../../theme/hooks/useAppTheme';
 import { useNavigate } from 'react-router-dom';
 import { BookingsButton } from '../../theme/components/button/bookings-button/bookings-button';
-import { BackButton } from '../../theme/components/back-button/back-button';
+import { NavigationArrow } from '../../theme/components/navigation-arrow/navigation-arrow';
 interface ServicesProps {
   currentView?:
     | 'about'
@@ -39,7 +39,7 @@ const H2Title = ({
       variant='h2'
       textAlign='left'
       color={theme.palette.themePrimary}
-      margin='1rem 0'
+      margin='1rem 0 0.5rem 0'
       fontSize={theme.typography.fontSizes.clamp7}
       fontVariationSettings='wght 400,wdth 300,slnt 0'
       style={style}
@@ -67,7 +67,7 @@ export const GetStarted: React.FC = () => {
         variant='p'
         textAlign='left'
         color={theme.palette.neutralPrimary}
-        marginBottom='2rem'
+        marginBottom='1rem'
       >
         I'd love to help you with your next project! Book a free consultation
         below.
@@ -185,6 +185,7 @@ export const ProfessionalSummary: React.FC<{
             textAlign='left'
             color={theme.palette.neutralPrimary}
             marginBottom='2rem'
+            noHyphens
           >
             <div dangerouslySetInnerHTML={{ __html: getSummary() }} />
           </Typography>
@@ -198,11 +199,17 @@ export const ProfessionalSummary: React.FC<{
             alignItems='center'
             paddingLeft='0'
             marginLeft='0'
+            marginBottom='1rem'
             gap={theme.spacing.s}
             style={{ padding: '0' }}
           >
             {currentView !== 'about' && (
-              <BackButton navigate={() => navigate('/services')} />
+              <NavigationArrow
+                direction='backward'
+                navigate={() => navigate('/services')}
+                size='medium'
+                showBackground={false}
+              />
             )}
             <H2Title name={getTitle()} />
           </Container>
@@ -211,6 +218,7 @@ export const ProfessionalSummary: React.FC<{
             textAlign='left'
             color={theme.palette.neutralPrimary}
             marginBottom='2rem'
+            noHyphens
           >
             <div dangerouslySetInnerHTML={{ __html: getSummary() }} />
           </Typography>
@@ -243,7 +251,7 @@ export const ProfessionalSummary: React.FC<{
                 style={{
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
-                  gap: theme.spacing.s,
+                  gap: theme.spacing.menuButton,
                   width: '100%',
                   padding: '0 0.5rem',
                 }}
