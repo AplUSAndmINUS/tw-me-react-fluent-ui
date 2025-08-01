@@ -23,6 +23,13 @@ import { useGitHubStore } from '../store/store-specs/githubStore';
 import { useAuthorsStore } from '../store/store-specs/authorsStore';
 import { faker } from '@faker-js/faker';
 
+// Import debug utilities in development
+if (process.env.NODE_ENV === 'development') {
+  import('./apiDebug').then(debug => {
+    debug.debugApiConfiguration();
+  }).catch(console.error);
+}
+
 // Feature flags for API integration
 export const CONTENT_API_FLAGS = {
   blog: true, // Enable real blog API - we have credentials now!
