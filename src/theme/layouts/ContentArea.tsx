@@ -116,9 +116,10 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
     }
 
     return {
-      initial: { opacity: 0 },
+      initial: { opacity: 1 },
       animate: { opacity: 1 },
       exit: { opacity: 0 },
+      fadeIn: { opacity: 1 },
     };
   };
 
@@ -129,7 +130,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
 
     return {
       duration: 0.3,
-      ease: 'easeOut' as const,
+      ease: 'easeInOut' as const,
       type: 'tween' as const,
     };
   };
@@ -139,8 +140,8 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
   return (
     <motion.div
       className={`viewport-${position} ${position === 'right' ? scrollbarClassName : ''}`}
-      initial={variants.initial}
-      animate={variants.animate}
+      initial={isEntering && !shouldReduceMotion ? { opacity: 0 } : variants.initial}
+      animate={isEntering && !shouldReduceMotion ? variants.fadeIn : variants.animate}
       exit={variants.exit}
       transition={getTransition()}
       style={{
