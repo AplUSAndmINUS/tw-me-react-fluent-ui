@@ -119,7 +119,7 @@ export const ContentView: React.FC<ContentViewProps> = ({ post, contentType = ''
         </Typography>
       </BaseCard>
       <Container
-        padding={isMobile ? '1rem 0' : `0 ${theme.spacing.xl}`}
+        padding={isMobile ? '1rem 0' : `0 calc(${theme.spacing.xl} + ${theme.spacing.l})`}
       >
         <Container
           display='flex'
