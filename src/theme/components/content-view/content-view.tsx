@@ -11,15 +11,43 @@ import { FluentButton } from '../button/button';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { useContentFilterStore } from '../../../store/store-specs/contentFilterStore';
 import { useIsMobile, useIsTablet } from '../../hooks/useMediaQuery';
+import { ContentItem } from '../../../pages/unified-content-page/unified-content-page';
+import { getNavigationInfo, getListButtonText, getBasePath } from '../../../utils/contentNavigation';
 
-export const ContentView: React.FC<{
+export interface ContentViewProps {
   post: any; // Replace 'any' with the actual type of post
-}> = ({ post }) => {
+  contentType?: string;
+  allPosts?: ContentItem[];
+}
+
+export const ContentView: React.FC<ContentViewProps> = ({ post, contentType = '', allPosts = [] }) => {
   const { theme } = useAppTheme();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
   const { goBackToList } = useContentFilterStore();
+
+  // Get navigation information
+  const navigationInfo = getNavigationInfo(allPosts, post.id);
+  const listButtonText = getListButtonText(contentType);
+  const basePath = getBasePath(contentType);
+
+  // Navigation handlers
+  const handlePreviousPost = () => {
+    if (navigationInfo.previousPost) {
+      navigate(`${basePath}/${navigationInfo.previousPost.id}`);
+    }
+  };
+
+  const handleNextPost = () => {
+    if (navigationInfo.nextPost) {
+      navigate(`${basePath}/${navigationInfo.nextPost.id}`);
+    }
+  };
+
+  const handleBackToList = () => {
+    goBackToList(navigate);
+  };
 
   // Content container styles that apply the layout
   const contentContainerStyles = {
@@ -93,31 +121,96 @@ export const ContentView: React.FC<{
       <Container
         padding={isMobile ? '1rem 0' : `0 ${theme.spacing.xl}`}
       >
-        <FluentButton
-          variant='secondary'
-          size='small'
-          onClick={() => goBackToList(navigate)}
-          style={{
-            marginBottom: theme.spacing.m,
-            display: 'flex',
-            alignItems: 'center',
-            gap: theme.spacing.s1,
-          }}
+        <Container
+          display='flex'
+          flexDirection={isMobile ? 'column' : 'row'}
+          justifyContent='space-between'
+          alignItems={isMobile ? 'stretch' : 'center'}
+          gap={theme.spacing.m}
         >
-          <FluentIcon
-            iconName='ChevronLeft'
-            size='small'
-            color={theme.isInverted ? 'black' : 'white'}
-          />
-          <Typography
-            variant='h5'
-            fontSize={theme.typography.fontSizes.clamp4}
-            color={theme.semanticColors.bodyBackground}
-            padding='0.5rem'
+          {/* Previous and Next buttons container */}
+          <Container
+            display='flex'
+            gap={theme.spacing.s}
+            justifyContent={isMobile ? 'center' : 'flex-start'}
           >
-            Go Back
-          </Typography>
-        </FluentButton>
+            {navigationInfo.hasPrevious && (
+              <FluentButton
+                variant='secondary'
+                size='small'
+                onClick={handlePreviousPost}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: theme.spacing.s1,
+                }}
+              >
+                <FluentIcon
+                  iconName='ChevronLeft'
+                  size='small'
+                  color={theme.isInverted ? 'black' : 'white'}
+                />
+                <Typography
+                  variant='h5'
+                  fontSize={theme.typography.fontSizes.clamp4}
+                  color={theme.semanticColors.bodyBackground}
+                  padding='0.5rem'
+                >
+                  <span style={{ fontSize: '0.9em' }}>&lt;&lt;</span> go back
+                </Typography>
+              </FluentButton>
+            )}
+            
+            {navigationInfo.hasNext && (
+              <FluentButton
+                variant='secondary'
+                size='small'
+                onClick={handleNextPost}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: theme.spacing.s1,
+                }}
+              >
+                <Typography
+                  variant='h5'
+                  fontSize={theme.typography.fontSizes.clamp4}
+                  color={theme.semanticColors.bodyBackground}
+                  padding='0.5rem'
+                >
+                  next entry <span style={{ fontSize: '0.9em' }}>&gt;&gt;</span>
+                </Typography>
+                <FluentIcon
+                  iconName='ChevronRight'
+                  size='small'
+                  color={theme.isInverted ? 'black' : 'white'}
+                />
+              </FluentButton>
+            )}
+          </Container>
+
+          {/* Back to list button */}
+          <FluentButton
+            variant='secondary'
+            size='small'
+            onClick={handleBackToList}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: theme.spacing.s1,
+              marginLeft: isMobile ? 0 : 'auto',
+            }}
+          >
+            <Typography
+              variant='h5'
+              fontSize={theme.typography.fontSizes.clamp4}
+              color={theme.semanticColors.bodyBackground}
+              padding='0.5rem'
+            >
+              {listButtonText}
+            </Typography>
+          </FluentButton>
+        </Container>
       </Container>
     </Container>
   );

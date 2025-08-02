@@ -517,7 +517,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
         />
       );
     }
-    return <ContentView post={displayPost} />;
+    return <ContentView post={displayPost} contentType={contentType} allPosts={displayPosts} />;
   }
 
   // If calendar is open, show calendar
