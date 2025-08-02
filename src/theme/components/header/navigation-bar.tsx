@@ -54,9 +54,9 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
     ...typographyStyles.pageTitle,
     textAlign: readingDirection === 'rtl' ? 'right' : 'left',
     transform: `translateY(${isScrolledPast ? '0' : '20px'})`,
-    opacity: isScrolledPast ? 1 : 0,
+    opacity: isScrolledPast && !isMenuOpen && !isSettingsOpen ? 1 : 0,
     transition: 'transform 0.3s ease-in-out, opacity 0.3s ease-in-out',
-    visibility: isScrolledPast ? 'visible' : 'hidden',
+    visibility: isScrolledPast && !isMenuOpen && !isSettingsOpen ? 'visible' : 'hidden',
     pointerEvents: 'auto',
   } as React.CSSProperties;
 
