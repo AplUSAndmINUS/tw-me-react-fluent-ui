@@ -104,10 +104,11 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
   const isLeftHanded = pendingLayout === 'left-handed';
 
   // Determine if hire me button should be shown based on orientation
-  const shouldShowHireMeButton =
+  const shouldShowHireMeButton = !isMenuOpen && !isSettingsOpen && (
     orientation === 'landscape' ||
     orientation === 'large-portrait' ||
-    orientation === 'ultrawide';
+    orientation === 'ultrawide'
+  );
 
   const menuStyles = {
     menuButtonWithText: {
