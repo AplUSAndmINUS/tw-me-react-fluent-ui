@@ -8,6 +8,7 @@ import {
   useIsTablet,
 } from '../hooks/useMediaQuery';
 import { useLayoutConfig } from '../hooks/useLayoutConfig';
+import { useContentScrollable } from '../hooks/useContentScrollable';
 import { BackgroundLayer } from './BackgroundLayer';
 import { ContentArea } from './ContentArea';
 import { LayoutGrid } from './LayoutGrid';
@@ -56,6 +57,10 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   const orientation = useDeviceOrientation();
   const isXLScreen = useIsLargeDesktop();
   const isTablet = useIsTablet();
+
+  // Create ref for right content area to detect scrollability
+  const rightContentRef = React.useRef<HTMLDivElement>(null);
+  const isRightContentScrollable = useContentScrollable(rightContentRef);
 
   // console.log('ViewportGrid Props:', {
   //   isHomePage,
@@ -167,6 +172,16 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
     return baseClasses.join(' ');
   }, [className, reversed, imagePosition, fullscreen, nested]);
 
+  // Calculate placeItems for right content based on tablet status and scrollability
+  const rightPlaceItems = React.useMemo(() => {
+    if (!isTablet) {
+      return placeItemsRight;
+    }
+    
+    // For tablets, use 'center' if content is not scrollable, 'start' if scrollable
+    return isRightContentScrollable ? 'start' : 'center';
+  }, [isTablet, isRightContentScrollable, placeItemsRight]);
+
   return (
     <LayoutGrid
       className={classes}
@@ -218,6 +233,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
 
       {shouldShowRightChildren && rightChildren && (
         <ContentArea
+          ref={rightContentRef}
           position='right'
           orientation={orientation}
           isHomePage={isHomePage}
@@ -234,7 +250,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
                   //     layoutPreference === 'left-handed'
                   //   ? '1 / 2' // Move to left side in mobile landscape + left-handed
                   '2 / -1', // Default position
-            placeItems: isTablet ? 'start' : placeItemsRight, // allows for entire contents to be scrollable on tablet
+            placeItems: rightPlaceItems, // Use calculated placeItems based on tablet status and scrollability
             marginTop: isTablet ? '3rem' : '0', // adjusts marginTop for tablet only
             paddingLeft: isTablet ? '1.5rem' : '0', // adjusts paddingLeft for tablet only
             paddingRight: isTablet || orientation === 'tablet-portrait' ? '1.125rem' : '0', // Increased right padding to prevent scrollbar overlap

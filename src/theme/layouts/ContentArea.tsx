@@ -24,7 +24,7 @@ interface ContentAreaProps {
   style?: React.CSSProperties;
 }
 
-export const ContentArea: React.FC<ContentAreaProps> = ({
+export const ContentArea = React.forwardRef<HTMLDivElement, ContentAreaProps>(({
   children,
   position,
   orientation,
@@ -34,7 +34,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
   layoutPreference,
   nested,
   style,
-}) => {
+}, ref) => {
   const isLargeDesktop = useIsLargeDesktop();
   const { shouldReduceMotion } = useReducedMotion();
   const { theme } = useAppTheme();
@@ -106,6 +106,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
 
   return (
     <div
+      ref={ref}
       className={`viewport-${position} ${position === 'right' ? scrollbarClassName : ''}`}
       style={{
         ...(nested ? { padding: 0 } : {}),
@@ -152,4 +153,6 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
       {children}
     </div>
   );
-};
+});
+
+ContentArea.displayName = 'ContentArea';
