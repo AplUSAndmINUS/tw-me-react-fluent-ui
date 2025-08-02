@@ -234,10 +234,10 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
                   //     layoutPreference === 'left-handed'
                   //   ? '1 / 2' // Move to left side in mobile landscape + left-handed
                   '2 / -1', // Default position
-            placeItems: placeItemsRight,
+            placeItems: isTablet ? 'start' : placeItemsRight, // allows for entire contents to be scrollable on tablet
             marginTop: isTablet ? '3rem' : '0', // adjusts marginTop for tablet only
-            paddingLeft: isTablet ? '1rem' : '0', // adjusts paddingLeft for tablet only
-            paddingRight: isTablet || orientation === 'tablet-portrait' ? '1.5rem' : '0', // Increased right padding to prevent scrollbar overlap
+            paddingLeft: isTablet ? '1.5rem' : '0', // adjusts paddingLeft for tablet only
+            paddingRight: isTablet || orientation === 'tablet-portrait' ? '1.125rem' : '0', // Increased right padding to prevent scrollbar overlap
           }}
         >
           {rightChildren}

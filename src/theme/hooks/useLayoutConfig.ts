@@ -90,7 +90,7 @@ export const useLayoutConfig = (
       case 'square':
         return { left: 4, right: 8 };
       case 'tablet-portrait':
-        return { left: 4, right: 8 }; // Changed from { left: 5, right: 7 } to give more space to text
+        return { left: 5, right: 7 }; 
       case 'large-portrait':
         return { left: 4, right: 8 };
       case 'landscape':
