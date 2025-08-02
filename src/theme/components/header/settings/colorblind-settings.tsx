@@ -50,17 +50,28 @@ export const ColorblindSettings: React.FC<{ isOnboarding?: boolean }> = ({
     },
   };
 
-  // Responsive width for onboarding: 100% on mobile, 50% on desktop
-  const getOnboardingStyles = (): Partial<IDropdownStyles> => {
-    if (!isOnboarding) return {};
-    
-    return {
+  // Compute styles based on current context
+  const computeStyles = (): Partial<IDropdownStyles> => {
+    // Base styles that apply in all contexts
+    const baseStyles: Partial<IDropdownStyles> = {
       ...colorBlindStyles,
-      root: {
-        ...colorBlindStyles.root,
-        width: isMobile ? '100%' : '50%',
-      },
     };
+
+    // Add onboarding-specific styles if needed
+    if (isOnboarding) {
+      return {
+        ...baseStyles,
+        root: {
+          // Use optional chaining and ensure we're dealing with an object
+          ...(colorBlindStyles.root && typeof colorBlindStyles.root === 'object'
+            ? colorBlindStyles.root
+            : {}),
+          width: isMobile ? '100%' : '50%', // Responsive width for onboarding
+        },
+      };
+    }
+
+    return baseStyles;
   };
 
   return (
@@ -73,11 +84,7 @@ export const ColorblindSettings: React.FC<{ isOnboarding?: boolean }> = ({
       }
       onChange={handleColorblindChange}
       disabled={theme.themeMode === 'high-contrast'}
-      styles={
-        isOnboarding
-          ? getOnboardingStyles()
-          : undefined
-      }
+      styles={computeStyles()}
     />
   );
 };
