@@ -39,6 +39,7 @@ export const CONTENT_API_FLAGS = {
   portfolio: true, // Enable real portfolio API
   github: true, // Enable real GitHub API
   authors: true, // Enable real authors API
+  contact: true, // Enable real contact API
   videos: false, // Still use mock data
   music: false, // Still use mock data
   livestreams: false, // Still use mock data
