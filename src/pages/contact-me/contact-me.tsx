@@ -176,8 +176,26 @@ const ContactForm: React.FC = () => {
         Contact Me
       </Typography>
 
+      {/* Contact form temporarily disabled due to backend issues */}
+      <Typography
+        variant='p'
+        color={theme.palette.orange}
+        marginBottom={theme.spacing.m}
+        padding={theme.spacing.m}
+        style={{
+          backgroundColor: theme.palette.neutralLighterAlt,
+          borderRadius: theme.borderRadius.container.button,
+          border: `1px solid ${theme.palette.orange}`,
+        }}
+      >
+        🚧 The contact form is temporarily unavailable while we resolve backend issues. Please use the booking button above or contact me directly via email. Thank you for your patience!
+      </Typography>
+
+      {/* 
+      TODO: Re-enable contact form once backend issues are resolved
+      
       {/* Show API status for development */}
-      {process.env.NODE_ENV === 'development' && (
+      {/*process.env.NODE_ENV === 'development' && (
         <Typography
           variant='p'
           color={isContactApiAvailable ? theme.palette.green : theme.palette.orange}
@@ -186,10 +204,10 @@ const ContactForm: React.FC = () => {
         >
           API Status: {isContactApiAvailable ? 'Connected' : 'Using fallback mode'}
         </Typography>
-      )}
+      )*/}
 
       {/* Show success message */}
-      {submitSuccess && (
+      {/*submitSuccess && (
         <Typography
           variant='p'
           color={theme.palette.green}
@@ -203,10 +221,10 @@ const ContactForm: React.FC = () => {
         >
           ✅ Message sent successfully! Thank you for contacting me.
         </Typography>
-      )}
+      )*/}
 
       {/* Show error message */}
-      {error && (
+      {/*error && (
         <Typography
           variant='p'
           color={theme.palette.red}
@@ -220,9 +238,9 @@ const ContactForm: React.FC = () => {
         >
           ❌ {error}
         </Typography>
-      )}
+      )*/}
 
-      <form onSubmit={handleSubmit}>
+      {/*<form onSubmit={handleSubmit}>
         <FluentInput
           type='text'
           label='name'
@@ -269,7 +287,7 @@ const ContactForm: React.FC = () => {
         >
           {isSubmitting ? 'Sending...' : 'Send'}
         </FluentButton>
-      </form>
+      </form>*/}
     </Container>
   );
 };
