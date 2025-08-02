@@ -8,6 +8,7 @@ $breakpoints: (
   'lg': 1024px,
   'xl': 1366px,
   'xxl': 1920px,
+  'xxxl': 2560px,
 );
 
 // Grid System
@@ -481,6 +482,31 @@ body {
     .viewport-right {
       @include media-up('xxl') {
         max-width: 1300px !important;
+      }
+      
+      // Further constraints for ultra-high resolution screens
+      @include media-up('xxxl') {
+        max-width: 1200px !important;
+      }
+    }
+    
+    // Add overall container constraints for high-resolution screens
+    @include media-up('xxl') {
+      max-width: 1600px;
+      margin: 0 auto;
+      
+      // Add some elegant padding to create white space
+      &:not(.fullscreen) {
+        padding: 2rem 4rem;
+      }
+    }
+    
+    // Even more constrained for 4K+ screens
+    @include media-up('xxxl') {
+      max-width: 1800px;
+      
+      &:not(.fullscreen) {
+        padding: 2rem 6rem;
       }
     }
   }

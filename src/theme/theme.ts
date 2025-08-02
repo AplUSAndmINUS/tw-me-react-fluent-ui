@@ -37,7 +37,8 @@ export const breakpoints = {
   md: 768, // tablet
   lg: 1024, // small desktop / iPad Pro
   xl: 1366, // large desktop
-  xxl: 1920, // high-resolutiondesktop
+  xxl: 1920, // high-resolution desktop
+  xxxl: 2560, // 4K/ultra-high-resolution desktop
 };
 
 // Media queries
@@ -47,7 +48,8 @@ export const mediaQueries = {
   md: `(min-width: ${breakpoints.md}px) and (max-width: ${breakpoints.lg - 1}px)`,
   lg: `(min-width: ${breakpoints.lg}px) and (max-width: ${breakpoints.xl - 1}px)`,
   xl: `(min-width: ${breakpoints.xl}px) and (max-width: ${breakpoints.xxl - 1}px)`,
-  xxl: `(min-width: ${breakpoints.xxl}px)`,
+  xxl: `(min-width: ${breakpoints.xxl}px) and (max-width: ${breakpoints.xxxl - 1}px)`,
+  xxxl: `(min-width: ${breakpoints.xxxl}px)`,
 };
 
 // Spacing System in rems

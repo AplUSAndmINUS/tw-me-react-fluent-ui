@@ -136,6 +136,9 @@ export const useLayoutConfig = (
     layoutPreference,
   ]);
 
+  // Determine if we're on a high-resolution screen that needs content constraints
+  const isHighResolutionScreen = isXLScreen; // This covers screens >= 1366px
+  
   const containerStyle: React.CSSProperties = {
     alignItems: 'anchor-center',
     WebkitAlignItems: 'center',
@@ -153,6 +156,14 @@ export const useLayoutConfig = (
         ? '100vh'
         : undefined,
     width: '100%',
+    // Add max-width constraint for high-resolution screens to create elegant layout
+    maxWidth: isHighResolutionScreen && (orientation === 'landscape' || orientation === 'ultrawide') 
+      ? '1600px' // Constrain overall layout width on large screens
+      : '100%',
+    // Center the container when max-width is applied
+    margin: isHighResolutionScreen && (orientation === 'landscape' || orientation === 'ultrawide')
+      ? '0 auto'
+      : undefined,
     padding: nested
       ? undefined
       : orientation === 'portrait'

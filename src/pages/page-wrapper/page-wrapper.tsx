@@ -2,7 +2,7 @@ import React from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { ViewportGrid } from '../../theme/layouts/ViewportGrid';
 import { UnifiedCard } from '../../theme/components/card';
-import { useDeviceOrientation } from '../../theme/hooks/useMediaQuery';
+import { useDeviceOrientation, useIsLargeDesktop } from '../../theme/hooks/useMediaQuery';
 import { useContentFilterStore } from '../../store/store-specs/contentFilterStore';
 
 // Define page configurations
@@ -103,6 +103,7 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({
 }) => {
   const location = useLocation();
   const orientation = useDeviceOrientation(); // Determine if we should show the title on the image card
+  const isLargeDesktop = useIsLargeDesktop(); // Detect high-resolution screens
   const { selectedPost } = useContentFilterStore();
   const { id } = useParams();
 
@@ -177,8 +178,12 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({
               orientation === 'portrait'
                 ? '100%'
                 : orientation === 'ultrawide'
-                  ? '40dvw'
-                  : '62dvw',
+                  ? isLargeDesktop 
+                    ? '800px' // More constrained for very large screens
+                    : '40dvw'
+                  : isLargeDesktop
+                    ? '900px' // Constrain content on large desktop screens
+                    : '62dvw',
             paddingRight: '0',
             // Add overflow handling to prevent text from overlapping
             overflowX: 'hidden',
