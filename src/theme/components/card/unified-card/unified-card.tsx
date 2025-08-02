@@ -338,10 +338,10 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
       zIndex: theme.zIndices.above,
       color: isLight ? theme.palette.black : theme.palette.white,
       fontSize: imageText
-        ? 'clamp(2.5rem, 6cqi, 3.25rem)'
+        ? 'clamp(2.5rem, 4cqi, 3.25rem)'
         : theme.typography.fontSizes.clamp3,
       textShadow: isLight ? 'none' : theme.typography.textShadows.cardImage,
-      maxWidth: 'calc(100% - 2rem)',
+      maxWidth: 'calc(100% - 3rem)',
       wordWrap: 'break-word' as const,
     };
 
