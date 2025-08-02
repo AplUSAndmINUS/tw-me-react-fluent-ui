@@ -96,7 +96,7 @@ export const BookingsButton = ({
         ...style,
       }}
     >
-      {isNavigationButton ? 'Hire me!' : 'Book a free consultation'}
+      {isNavigationButton ? 'Book a consultation' : 'Book a free consultation'}
     </FluentButton>
   );
 };
