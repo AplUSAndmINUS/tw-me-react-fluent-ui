@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 
 import { useIsLargeDesktop } from '../hooks/useMediaQuery';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -78,17 +79,46 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
     return {};
   };
 
+  // Get animation variants for Framer Motion
+  const getAnimationVariants = () => {
+    if (shouldReduceMotion) {
+      return {
+        initial: { opacity: 1 },
+        animate: { opacity: 1 },
+        exit: { opacity: 1 },
+      };
+    }
+
+    return {
+      initial: { opacity: 0 },
+      animate: { opacity: 1 },
+      exit: { opacity: 0 },
+    };
+  };
+
+  const getTransition = () => {
+    if (shouldReduceMotion) {
+      return { duration: 0 };
+    }
+
+    return {
+      duration: 0.3,
+      ease: 'easeOut' as const,
+      type: 'tween' as const,
+    };
+  };
+
+  const variants = getAnimationVariants();
+
   return (
-    <div
+    <motion.div
       className={`viewport-${position}`}
+      initial={variants.initial}
+      animate={isEntering ? variants.animate : variants.initial}
+      exit={variants.exit}
+      transition={getTransition()}
       style={{
         ...(nested ? { padding: 0 } : {}),
-        ...(isEntering && !shouldReduceMotion
-          ? {
-              animation: 'fadeIn 0.3s ease-in-out',
-              animationFillMode: 'forwards',
-            }
-          : {}),
         textAlign: isHomePage
           ? 'center'
           : readingDirection === 'rtl'
@@ -124,6 +154,6 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
       }}
     >
       {children}
-    </div>
+    </motion.div>
   );
 };
