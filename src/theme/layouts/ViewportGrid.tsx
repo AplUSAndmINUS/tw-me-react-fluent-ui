@@ -237,7 +237,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
             placeItems: placeItemsRight,
             marginTop: isTablet ? '3rem' : '0', // adjusts marginTop for tablet only
             paddingLeft: isTablet ? '1rem' : '0', // adjusts paddingLeft for tablet only
-            paddingRight: isTablet ? '1rem' : '0', // adjusts paddingRight for tablet only
+            paddingRight: isTablet || orientation === 'tablet-portrait' ? '1.5rem' : '0', // Increased right padding to prevent scrollbar overlap
           }}
         >
           {rightChildren}

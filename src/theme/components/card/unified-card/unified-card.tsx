@@ -197,7 +197,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
               aspectRatio: '4/5',
               width: '100%',
               maxWidth: '100%',
-              minWidth: '275px',
+              minWidth: '200px', // Reduced from 275px to allow better shrinking
             };
           case 'large-portrait':
             return {
@@ -213,7 +213,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
               aspectRatio: '4/5',
               width: '100%',
               maxWidth: '100%',
-              minWidth: '300px',
+              minWidth: '250px', // Reduced from 300px for better responsiveness
             };
           case 'mobile-landscape':
             return {

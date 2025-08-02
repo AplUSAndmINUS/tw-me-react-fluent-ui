@@ -184,6 +184,10 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({
               orientation === 'tablet-portrait'
                 ? '2rem'
                 : '0',
+            // Add overflow handling to prevent text from overlapping
+            overflowX: 'hidden',
+            wordWrap: 'break-word',
+            minWidth: 0, // Allow shrinking
           }}
         >
           {children}
