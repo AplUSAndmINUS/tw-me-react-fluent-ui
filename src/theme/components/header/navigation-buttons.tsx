@@ -173,7 +173,7 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
         display: 'flex',
         flexDirection:
           isMobileLandscape || isLeftHanded ? 'row-reverse' : 'row',
-        gap: '1rem',
+        gap: isScrolledPast ? 0 : '1rem',
         pointerEvents: 'auto',
         opacity: fadeStage === 'in' ? 1 : 0,
         transition: 'opacity 0.3s',
