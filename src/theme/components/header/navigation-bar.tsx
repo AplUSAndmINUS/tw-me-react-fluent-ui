@@ -50,6 +50,8 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
     }
   }, [layoutPreference, pendingLayout]);
 
+  const shouldShowBackdrop = isScrolledPast && !isMenuOpen && !isSettingsOpen;
+
   const pageTitleStyles = {
     ...typographyStyles.pageTitle,
     textAlign: readingDirection === 'rtl' ? 'right' : 'left',
@@ -82,13 +84,13 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
       style={{
         zIndex: theme.zIndices.menu + 1,
         backgroundColor:
-          isScrolledPast && !isMenuOpen && !isSettingsOpen
+          shouldShowBackdrop
             ? theme.isInverted
               ? 'rgba(37, 37, 37, 0.9)'
               : 'rgba(255, 255, 255, 0.8)'
             : 'transparent',
         backdropFilter:
-          isScrolledPast && !isMenuOpen && !isSettingsOpen
+          shouldShowBackdrop
             ? 'blur(10px)'
             : 'none',
         transition: 'all 0.2s ease-in-out',
