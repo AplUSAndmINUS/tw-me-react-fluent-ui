@@ -172,15 +172,20 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
     return baseClasses.join(' ');
   }, [className, reversed, imagePosition, fullscreen, nested]);
 
-  // Calculate placeItems for right content based on tablet status and scrollability
+  // Calculate placeItems for right content based on device orientation and scrollability
   const rightPlaceItems = React.useMemo(() => {
-    if (!isTablet) {
+    // Only apply scrollability logic to non-mobile-portrait devices
+    // Mobile portrait devices work correctly with the original placeItemsRight prop
+    if (orientation === 'portrait') {
       return placeItemsRight;
     }
     
-    // For tablets, use 'center' if content is not scrollable, 'start' if scrollable
+    // For all other devices (tablet-portrait, large-portrait, mobile-landscape, 
+    // ultrawide, square, landscape), use scrollability-based logic:
+    // - 'start' if content is scrollable (prevents content cutoff at top)
+    // - 'center' if content is not scrollable (provides better visual centering)
     return isRightContentScrollable ? 'start' : 'center';
-  }, [isTablet, isRightContentScrollable, placeItemsRight]);
+  }, [orientation, isRightContentScrollable, placeItemsRight]);
 
   return (
     <LayoutGrid
@@ -250,7 +255,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
                   //     layoutPreference === 'left-handed'
                   //   ? '1 / 2' // Move to left side in mobile landscape + left-handed
                   '2 / -1', // Default position
-            placeItems: rightPlaceItems, // Use calculated placeItems based on tablet status and scrollability
+            placeItems: rightPlaceItems, // Use calculated placeItems based on device orientation and scrollability
             marginTop: isTablet ? '3rem' : '0', // adjusts marginTop for tablet only
             paddingLeft: isTablet ? '1.5rem' : '0', // adjusts paddingLeft for tablet only
             paddingRight: isTablet || orientation === 'tablet-portrait' ? '1.125rem' : '0', // Increased right padding to prevent scrollbar overlap
