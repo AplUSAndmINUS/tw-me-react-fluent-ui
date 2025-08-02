@@ -140,7 +140,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
     <motion.div
       className={`viewport-${position} ${position === 'right' ? scrollbarClassName : ''}`}
       initial={variants.initial}
-      animate={isEntering ? variants.animate : variants.initial}
+      animate={variants.animate}
       exit={variants.exit}
       transition={getTransition()}
       style={{
