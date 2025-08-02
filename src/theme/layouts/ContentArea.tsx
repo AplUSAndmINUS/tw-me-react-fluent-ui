@@ -138,13 +138,11 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
 
   return (
     <motion.div
-      className={`viewport-${position}`}
+      className={`viewport-${position} ${position === 'right' ? scrollbarClassName : ''}`}
       initial={variants.initial}
       animate={isEntering ? variants.animate : variants.initial}
       exit={variants.exit}
       transition={getTransition()}
-    <div
-      className={`viewport-${position} ${position === 'right' ? scrollbarClassName : ''}`}
       style={{
         ...(nested ? { padding: 0 } : {}),
         textAlign: isHomePage
