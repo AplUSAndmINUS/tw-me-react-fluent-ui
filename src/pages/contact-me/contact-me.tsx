@@ -7,6 +7,7 @@ import { Container } from '../../theme/layouts/Container';
 // import { FluentButton } from '../../theme/components/button/button';
 import { BookingsButton } from '../../theme/components/button/bookings-button/bookings-button';
 import { useContactStore } from '../../store/store-specs/contactStore';
+import { useIsMobile } from '../../theme/hooks/useMediaQuery';
 // import { CONTENT_API_FLAGS, isApiAvailable } from '../../utils/contentDataManager';
 
 // interface FormValidation {
@@ -17,6 +18,7 @@ import { useContactStore } from '../../store/store-specs/contactStore';
 
 const ContactForm: React.FC = () => {
   const { theme } = useAppTheme();
+  const isMobile = useIsMobile();
   
   // Use Zustand contact store
   const {
@@ -151,6 +153,7 @@ const ContactForm: React.FC = () => {
         color={theme.palette.themePrimary}
         fontSize={theme.typography.fontSizes.clamp7}
         fontVariationSettings='wght 400,wdth 300,slnt 0'
+        marginTop={isMobile ? theme.spacing.m : undefined}
       >
         Let's connect!
       </Typography>
