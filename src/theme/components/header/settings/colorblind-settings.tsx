@@ -3,6 +3,7 @@ import React from 'react';
 import { IDropdownOption, IDropdownStyles } from '@fluentui/react';
 
 import { useAppTheme } from '../../../hooks/useAppTheme';
+import { useIsMobile } from '../../../hooks/useMediaQuery';
 import FluentDropdown from '../../form-elements/dropdown/dropdown';
 import { ThemeMode } from '../../../theme';
 
@@ -10,6 +11,7 @@ export const ColorblindSettings: React.FC<{ isOnboarding?: boolean }> = ({
   isOnboarding = false,
 }) => {
   const { theme, themeMode, setThemeMode } = useAppTheme();
+  const isMobile = useIsMobile();
 
   const colorblindOptions: IDropdownOption[] = [
     { key: 'none', text: 'None' },
@@ -48,6 +50,19 @@ export const ColorblindSettings: React.FC<{ isOnboarding?: boolean }> = ({
     },
   };
 
+  // Responsive width for onboarding: 100% on mobile, 50% on desktop
+  const getOnboardingStyles = (): Partial<IDropdownStyles> => {
+    if (!isOnboarding) return {};
+    
+    return {
+      ...colorBlindStyles,
+      root: {
+        ...colorBlindStyles.root,
+        width: isMobile ? '100%' : '50%',
+      },
+    };
+  };
+
   return (
     <FluentDropdown
       label='Colorblindness Mode'
@@ -60,7 +75,7 @@ export const ColorblindSettings: React.FC<{ isOnboarding?: boolean }> = ({
       disabled={theme.themeMode === 'high-contrast'}
       styles={
         isOnboarding
-          ? { ...colorBlindStyles, root: { width: '50%' } }
+          ? getOnboardingStyles()
           : undefined
       }
     />
