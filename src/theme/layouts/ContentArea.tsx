@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 
 import { useIsLargeDesktop } from '../hooks/useMediaQuery';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { useAppTheme } from '../hooks/useAppTheme';
+import { injectGlobalScrollbarStyles } from '../utils/scrollbarStyles';
 
 interface ContentAreaProps {
   children: React.ReactNode;
@@ -36,6 +38,30 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
 }) => {
   const isLargeDesktop = useIsLargeDesktop();
   const { shouldReduceMotion } = useReducedMotion();
+  const { theme } = useAppTheme();
+  
+  // Generate unique class name for scrollbar styling
+  const scrollbarClassName = `content-area-${position}-scrollbar`;
+  
+  // Apply custom scrollbar styles when component mounts or theme changes
+  React.useEffect(() => {
+    // Only apply scrollbar styles for right content area that will have overflow
+    if (position === 'right') {
+      injectGlobalScrollbarStyles(theme, scrollbarClassName);
+    }
+    
+    // Cleanup function to remove styles when component unmounts
+    return () => {
+      if (position === 'right') {
+        const styleId = `scrollbar-styles-${scrollbarClassName}`;
+        const existingStyle = document.getElementById(styleId);
+        if (existingStyle) {
+          existingStyle.remove();
+        }
+      }
+    };
+  }, [theme, position, scrollbarClassName]);
+  
   // Check if children contain card with image view type (either old ImageCard or UnifiedCard with viewType='image')
   const hasCardImage = React.Children.toArray(children).some(
     (child) =>
@@ -117,6 +143,8 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
       animate={isEntering ? variants.animate : variants.initial}
       exit={variants.exit}
       transition={getTransition()}
+    <div
+      className={`viewport-${position} ${position === 'right' ? scrollbarClassName : ''}`}
       style={{
         ...(nested ? { padding: 0 } : {}),
         textAlign: isHomePage
