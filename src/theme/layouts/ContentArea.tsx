@@ -24,7 +24,7 @@ interface ContentAreaProps {
   style?: React.CSSProperties;
 }
 
-export const ContentArea: React.FC<ContentAreaProps> = ({
+export const ContentArea = React.forwardRef<HTMLDivElement, ContentAreaProps>(({
   children,
   position,
   orientation,
@@ -34,7 +34,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
   layoutPreference,
   nested,
   style,
-}) => {
+}, ref) => {
   const isLargeDesktop = useIsLargeDesktop();
   const { shouldReduceMotion } = useReducedMotion();
   const { theme } = useAppTheme();
@@ -106,6 +106,7 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
 
   return (
     <div
+      ref={ref}
       className={`viewport-${position} ${position === 'right' ? scrollbarClassName : ''}`}
       style={{
         ...(nested ? { padding: 0 } : {}),
@@ -136,6 +137,8 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
               ? '95dvh'
               : orientation === 'square'
                 ? 'clamp(0px, 90vh, 900px)' // Using clamp instead of min for better cross-environment support
+                : orientation === 'tablet-portrait'
+                ? 'clamp(0px, 100vh, 850px)' // Smaller height to not run into menu buttons on tablet-portrait
                 : 'clamp(0px, 100vh, 950px)', // Using clamp instead of min for better cross-environment support
         overflowY: hasCardImage
           ? 'clip'
@@ -152,4 +155,6 @@ export const ContentArea: React.FC<ContentAreaProps> = ({
       {children}
     </div>
   );
-};
+});
+
+ContentArea.displayName = 'ContentArea';
