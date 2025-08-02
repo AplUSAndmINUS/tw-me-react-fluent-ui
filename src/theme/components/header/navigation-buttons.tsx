@@ -6,6 +6,7 @@ import { useHoverState } from '../../hooks/useHoverState';
 import { ROUTES } from '../../../routing/constants';
 import { useDeviceType, useDeviceOrientation } from '../../hooks/useMediaQuery';
 import { NavigationButton } from '../navigation-button/navigation-button';
+import { BookingsButton } from '../button/bookings-button/bookings-button';
 interface NavigationButtonsProps {
   onSettingsClick: () => void;
   onMenuClick: () => void;
@@ -101,6 +102,11 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
   };
 
   const isLeftHanded = pendingLayout === 'left-handed';
+
+  // Determine if hire me button should be shown based on orientation
+  const shouldShowHireMeButton = orientation === 'landscape' || 
+                                orientation === 'large-portrait' || 
+                                orientation === 'ultrawide';
 
   const menuStyles = {
     menuButtonWithText: {
@@ -227,6 +233,20 @@ export const NavigationButtons: React.FC<NavigationButtonsProps> = ({
           transform: `${isSettingsHovered ? 'rotate(90deg)' : 'rotate(0)'} ${isSettingsOpen ? 'rotate(0)' : 'rotate(-180deg)'}`,
         }}
       />
+
+      {/* Hire Me Button - only show on landscape, large-portrait, and ultrawide */}
+      {shouldShowHireMeButton && (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            marginLeft: '8px',
+            marginRight: '8px',
+          }}
+        >
+          <BookingsButton isNavigationButton={true} />
+        </div>
+      )}
 
       {/* Menu Button */}
       <NavigationButton
