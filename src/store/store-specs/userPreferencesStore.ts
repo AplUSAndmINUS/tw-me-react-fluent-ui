@@ -47,7 +47,7 @@ const getFontScaleFromSize = (size?: string): number => {
 // Default preferences
 const defaultPreferences: UserPreferences = {
   backgroundImage: 'one',
-  fontScale: 1,
+  fontScale: 0.9,
   minFontScale: 0.8,
   maxFontScale: 1.5,
   reducedMotion: false,

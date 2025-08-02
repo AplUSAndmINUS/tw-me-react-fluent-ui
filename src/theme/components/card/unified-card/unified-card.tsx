@@ -227,7 +227,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
           case 'ultrawide':
           default:
             return {
-              maxHeight: '550px',
+              maxHeight: '500px',
               aspectRatio: '4/5',
               width: '100%',
               maxWidth: '100%',
