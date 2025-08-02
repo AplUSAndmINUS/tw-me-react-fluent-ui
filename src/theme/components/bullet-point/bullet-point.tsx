@@ -27,7 +27,8 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
     marginTop: '0.25rem',
     padding: '0 !important',
     transition: 'transform 0.3s ease-in-out',
-    transform: (isHovered || isFocused) && isHoverable ? 'scale(1.2)' : 'scale(1)',
+    transform:
+      (isHovered || isFocused) && isHoverable ? 'scale(1.2)' : 'scale(1)',
   };
 
   // Generate a right arrow for clickable items
@@ -38,9 +39,10 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
           style={{
             flexShrink: 0,
             position: 'absolute',
-            left: '-36px',
+            left: '-24px',
             opacity: isHovered || isFocused ? 0.9 : 0,
-            transform: isHovered || isFocused ? 'translateX(0)' : 'translateX(-5px)',
+            transform:
+              isHovered || isFocused ? 'translateX(0)' : 'translateX(-5px)',
             transition:
               'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)',
             pointerEvents: 'none',
@@ -77,14 +79,21 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
         paddingLeft: '0',
         paddingRight: '0',
         cursor: isHoverable ? 'pointer' : 'default',
-        padding: `${theme.spacing.s1} ${isHoverable ? theme.spacing.s : '0'} ${theme.spacing.s1} ${isHoverable ? theme.spacing.s : '0'}`,
+        padding: `${theme.spacing.s1} ${isHoverable ? theme.spacing.m : '0'} ${theme.spacing.s1} ${isHoverable ? theme.spacing.s : '0'}`,
         borderRadius: isHoverable ? '4px' : '0',
         backgroundColor: 'transparent',
         position: 'relative',
-        transform: (isHovered || isFocused) && isHoverable ? 'translateX(6px)' : 'translateX(0)',
-        transition: 'transform 0.3s ease-in-out, background-color 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)',
+        transform:
+          (isHovered || isFocused) && isHoverable
+            ? 'translateX(6px)'
+            : 'translateX(0)',
+        transition:
+          'transform 0.3s ease-in-out, background-color 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)',
         // Focus outline styles
-        outline: isFocused && isHoverable ? `2px solid ${theme.palette.themePrimary}` : 'none',
+        outline:
+          isFocused && isHoverable
+            ? `2px solid ${theme.palette.themePrimary}`
+            : 'none',
         outlineOffset: '2px',
       }}
       tabIndex={isHoverable ? 0 : undefined}
@@ -144,7 +153,8 @@ export const BulletPoint: React.FC<BulletPointProps> = ({
           fontSize={theme.typography.fontSizes.clamp5}
           noHyphens
           style={{
-            textDecoration: (isHovered || isFocused) && isHoverable ? 'underline' : 'none',
+            textDecoration:
+              (isHovered || isFocused) && isHoverable ? 'underline' : 'none',
             textUnderlineOffset: '4px',
             transition:
               'color 0.3s ease-in-out, text-decoration 0.3s ease-in-out',

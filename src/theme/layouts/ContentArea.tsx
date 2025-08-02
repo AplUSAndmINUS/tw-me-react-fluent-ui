@@ -137,6 +137,8 @@ export const ContentArea = React.forwardRef<HTMLDivElement, ContentAreaProps>(({
               ? '95dvh'
               : orientation === 'square'
                 ? 'clamp(0px, 90vh, 900px)' // Using clamp instead of min for better cross-environment support
+                : orientation === 'tablet-portrait'
+                ? 'clamp(0px, 100vh, 850px)' // Smaller height to not run into menu buttons on tablet-portrait
                 : 'clamp(0px, 100vh, 950px)', // Using clamp instead of min for better cross-environment support
         overflowY: hasCardImage
           ? 'clip'
