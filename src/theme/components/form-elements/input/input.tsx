@@ -80,27 +80,27 @@ export const FluentInput: React.FC<FluentInputProps> = ({
       },
       selectors: {
         ':hover': {
-          borderColor: theme.palette.themePrimary,
+          borderColor: error ? theme.palette.red : theme.palette.themePrimary,
         },
         ':focus': {
-          borderColor: theme.palette.themePrimary,
+          borderColor: error ? theme.palette.red : theme.palette.themePrimary,
           outline: 'none',
         },
       },
     },
     fieldGroup: {
-      borderColor: theme.palette.neutralTertiary,
+      borderColor: error ? theme.palette.red : theme.palette.neutralTertiary,
       borderRadius: theme.borderRadius.container.button,
       backgroundColor: theme.semanticColors.bodyBackground,
       padding: theme.spacing.l1,
       transition: 'all 0.2s ease-in-out',
       selectors: {
         ':hover': {
-          borderColor: theme.palette.themePrimary,
+          borderColor: error ? theme.palette.red : theme.palette.themePrimary,
         },
         ':focus-within': {
-          borderColor: theme.palette.themePrimary,
-          boxShadow: `0 0 0 1px ${theme.palette.themePrimary}`,
+          borderColor: error ? theme.palette.red : theme.palette.themePrimary,
+          boxShadow: `0 0 0 1px ${error ? theme.palette.red : theme.palette.themePrimary}`,
         },
         '&.ms-TextField-fieldGroup.is-disabled': {
           backgroundColor: theme.palette.neutralLighter,
@@ -108,10 +108,16 @@ export const FluentInput: React.FC<FluentInputProps> = ({
         },
       },
     },
+    errorMessage: {
+      color: theme.palette.red,
+      fontSize: theme.typography.fonts.small.fontSize,
+      marginTop: theme.spacing.s1,
+    },
     subComponentStyles: {
       label: {
         root: {
           color:
+            error ? theme.palette.red :
             theme.themeMode === 'high-contrast'
               ? theme.palette.white
               : theme.palette.themePrimary,
@@ -144,7 +150,9 @@ export const FluentInput: React.FC<FluentInputProps> = ({
         styles={inputStyles}
         name={name}
         label={label}
-        type={type}
+        type={type === 'textarea' ? undefined : type}
+        multiline={type === 'textarea'}
+        rows={type === 'textarea' ? 4 : undefined}
         id={id}
         value={value}
         disabled={disabled}
@@ -157,7 +165,7 @@ export const FluentInput: React.FC<FluentInputProps> = ({
         step={step}
         pattern={pattern}
         errorMessage={
-          errorMessage ? (error ? 'Invalid input' : errorMessage) : null
+          errorMessage ? (error ? errorMessage : errorMessage) : null
         }
         description={description}
         autoComplete={autoComplete}

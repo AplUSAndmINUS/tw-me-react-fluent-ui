@@ -38,7 +38,7 @@ export const BookingsButton = ({
         minWidth: '250px',
         maxWidth: '500px',
         width:
-          animateSubHeader || orientation === 'portrait' ? '100%' : '30dvw',
+          animateSubHeader || orientation === 'portrait' ? '100%' : 'auto',
         fontSize: `${
           orientation === 'mobile-landscape'
             ? theme.typography.fonts.h6.fontSize
