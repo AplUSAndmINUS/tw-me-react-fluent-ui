@@ -9,7 +9,7 @@ const H1styles = ({
   text: string;
 }) => {
   const { theme, fontScale } = useAppTheme();
-  const fontSize = `clamp(${3.25 * fontScale}rem, ${4 * fontScale}cqi, ${4.5 * fontScale}rem)`;
+  const fontSize = `clamp(${3 * fontScale}rem, ${3 * fontScale}cqi, ${4 * fontScale}rem)`;
   return (
     <Typography
       variant='h1'
@@ -19,6 +19,7 @@ const H1styles = ({
       textShadow={theme.typography.textShadows.h2}
       marginBottom={`clamp(${1 * fontScale}rem, ${1 * fontScale}cqi, ${2 * fontScale}rem)`}
       className={className}
+      noHyphens
     >
       {text}
     </Typography>
@@ -37,7 +38,7 @@ const H3styles = ({
   textBold?: boolean;
 }) => {
   const { theme, fontScale } = useAppTheme();
-  const fontSize = `clamp(${1.5 * fontScale}rem, ${3 * fontScale}cqi, ${3 * fontScale}rem)`;
+  const fontSize = `clamp(${1.5 * fontScale}rem, ${2 * fontScale}cqi, ${2.5 * fontScale}rem)`;
   return (
     <Typography
       variant='h5'
@@ -51,6 +52,7 @@ const H3styles = ({
       color={theme.palette.neutralPrimary}
       className={className}
       marginBottom={marginBottom}
+      noHyphens
     >
       {text}
     </Typography>
@@ -81,6 +83,7 @@ const H5styles = ({
       className={className}
       marginTop={marginTop}
       marginBottom={marginBottom}
+      noHyphens
     >
       {text}
     </Typography>

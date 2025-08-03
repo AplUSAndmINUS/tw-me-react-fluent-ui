@@ -197,7 +197,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
               aspectRatio: '4/5',
               width: '100%',
               maxWidth: '100%',
-              minWidth: '275px',
+              minWidth: '200px', // Reduced from 275px to allow better shrinking
             };
           case 'large-portrait':
             return {
@@ -213,7 +213,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
               aspectRatio: '4/5',
               width: '100%',
               maxWidth: '100%',
-              minWidth: '300px',
+              minWidth: '250px', // Reduced from 300px for better responsiveness
             };
           case 'mobile-landscape':
             return {
@@ -227,7 +227,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
           case 'ultrawide':
           default:
             return {
-              maxHeight: '550px',
+              maxHeight: '500px',
               aspectRatio: '4/5',
               width: '100%',
               maxWidth: '100%',
@@ -338,10 +338,10 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
       zIndex: theme.zIndices.above,
       color: isLight ? theme.palette.black : theme.palette.white,
       fontSize: imageText
-        ? 'clamp(2.5rem, 6cqi, 3.25rem)'
+        ? 'clamp(2.5rem, 4cqi, 3.25rem)'
         : theme.typography.fontSizes.clamp3,
       textShadow: isLight ? 'none' : theme.typography.textShadows.cardImage,
-      maxWidth: 'calc(100% - 2rem)',
+      maxWidth: 'calc(100% - 3rem)',
       wordWrap: 'break-word' as const,
     };
 

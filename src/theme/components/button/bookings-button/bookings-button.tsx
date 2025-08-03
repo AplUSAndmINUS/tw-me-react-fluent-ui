@@ -6,12 +6,16 @@ interface BookingsButtonProps {
   animateSubHeader?: boolean;
   isContactMePage?: boolean;
   willAnimate?: boolean; // Add this to indicate if animation will happen
+  style?: React.CSSProperties; // Add style prop for custom styling
+  isNavigationButton?: boolean; // Add prop to indicate if used in navigation
 }
 
 export const BookingsButton = ({
   animateSubHeader,
   willAnimate,
   isContactMePage = false,
+  style,
+  isNavigationButton = false,
 }: BookingsButtonProps) => {
   const orientation = useDeviceOrientation();
 
@@ -34,7 +38,7 @@ export const BookingsButton = ({
         minWidth: '250px',
         maxWidth: '500px',
         width:
-          animateSubHeader || orientation === 'portrait' ? '100%' : '30dvw',
+          animateSubHeader || orientation === 'portrait' ? '100%' : 'auto',
         fontSize: `${
           orientation === 'mobile-landscape'
             ? theme.typography.fonts.h6.fontSize
@@ -75,9 +79,24 @@ export const BookingsButton = ({
         ...(orientation === 'mobile-landscape' && {
           fontSize: 'clamp(1.2rem, 3.2cqi, 1.5rem)',
         }),
+        // Apply navigation-specific styles when used in navigation
+        ...(isNavigationButton && {
+          margin: '0',
+          padding: '8px 12px',
+          minWidth: 'auto',
+          width: 'auto',
+          fontSize: '14px',
+          fontWeight: '500',
+          height: '36px',
+          boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+          marginTop: '0',
+          marginBottom: '0',
+        }),
+        // Apply custom style overrides
+        ...style,
       }}
     >
-      Book a free consultation
+      {isNavigationButton ? 'Book a consultation' : 'Book a free consultation'}
     </FluentButton>
   );
 };
