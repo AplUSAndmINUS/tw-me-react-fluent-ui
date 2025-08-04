@@ -178,7 +178,7 @@ export const ContentView: React.FC<ContentViewProps> = ({
           style={{
             color: theme.palette.neutralPrimary,
             margin: isMobile ? '0 0 1rem 0' : '1rem 0',
-            fontFamily: 'Roboto Flex, sans-serif',
+            fontFamily: theme.typography.fontFamily,
           }}
         />
       </BaseCard>
