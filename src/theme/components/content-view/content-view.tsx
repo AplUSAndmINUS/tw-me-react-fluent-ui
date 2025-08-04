@@ -1,6 +1,7 @@
 import React from 'react';
 import { isDayjs } from 'dayjs';
 import { useNavigate } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
 
 import { BaseCard } from '../card/base-card/base-card';
 import { useAppTheme } from '../../hooks/useAppTheme';
@@ -22,12 +23,14 @@ export interface ContentViewProps {
   post: any; // Replace 'any' with the actual type of post
   contentType?: string;
   allPosts?: ContentItem[];
+  format?: 'markdown' | 'html'; // New prop to specify content format
 }
 
 export const ContentView: React.FC<ContentViewProps> = ({
   post,
   contentType = '',
   allPosts = [],
+  format = 'html', // Default to HTML for backward compatibility
 }) => {
   const { theme } = useAppTheme();
   const navigate = useNavigate();
@@ -122,14 +125,22 @@ export const ContentView: React.FC<ContentViewProps> = ({
           }
           tagline={post.tagline}
         />
-        <Typography
-          variant='p'
-          style={{ lineHeight: '1.6' }}
-          color={theme.palette.neutralPrimary}
-          margin={isMobile ? '0 0 1rem 0' : '1rem 0'}
+        {/* Content display with conditional rendering based on format */}
+        <div
+          style={{
+            lineHeight: '1.6',
+            color: theme.palette.neutralPrimary,
+            margin: isMobile ? '0 0 1rem 0' : '1rem 0',
+            fontSize: theme.typography.fontSizes.medium,
+            fontFamily: theme.typography.fontFamilies.default,
+          }}
         >
-          {post.description}
-        </Typography>
+          {format === 'markdown' ? (
+            <ReactMarkdown>{post.description}</ReactMarkdown>
+          ) : (
+            <div dangerouslySetInnerHTML={{ __html: post.description }} />
+          )}
+        </div>
       </BaseCard>
       <Container
         padding={
