@@ -111,15 +111,11 @@ export const ContentArea = React.forwardRef<HTMLDivElement, ContentAreaProps>(
   return (
     <div
       ref={ref}
-      className={`viewport-${position} ${position === 'right' ? scrollbarClassName : ''}`}
+      className={`viewport-${position} ${position === 'right' ? scrollbarClassName : ''} ${
+        isEntering && !shouldReduceMotion ? 'fade-in' : ''
+      }`}
       style={{
         ...(nested ? { padding: 0 } : {}),
-        ...(isEntering && !shouldReduceMotion
-          ? {
-              opacity: 0,
-              animation: 'fadeIn 0.3s ease-in-out forwards',
-            }
-          : {}),
         textAlign: isHomePage
           ? 'center'
           : readingDirection === 'rtl'

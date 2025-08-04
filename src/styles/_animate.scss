@@ -52,15 +52,42 @@
 }
 
 .fade-in {
-  animation: fadeIn 0.5s ease-in-out;
+  opacity: 0;
+  animation: fadeIn 0.3s ease-in-out forwards;
+  /* Ensure Safari/Firefox handle animation properly */
+  -webkit-animation: fadeIn 0.3s ease-in-out forwards;
+  -moz-animation: fadeIn 0.3s ease-in-out forwards;
+  animation-fill-mode: forwards;
+  -webkit-animation-fill-mode: forwards;
+  -moz-animation-fill-mode: forwards;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
+    -webkit-animation: none;
+    -moz-animation: none;
     opacity: 1;
   }
 }
 
 @keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@-moz-keyframes fadeIn {
   from {
     opacity: 0;
   }
