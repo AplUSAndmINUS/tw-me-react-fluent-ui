@@ -128,11 +128,14 @@ export const ContentView: React.FC<ContentViewProps> = ({
         {/* Content display with conditional rendering based on format */}
         <div
           style={{
+            fontFamily: theme.typography.fontFamilies.default || 
+              '"Roboto Flex", "San Francisco", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
+            fontSize: theme.typography.fontSizes.medium || 'clamp(1rem, 2cqi, 1.25rem)',
+            fontWeight: '400',
+            letterSpacing: '0.1px',
             lineHeight: '1.6',
             color: theme.palette.neutralPrimary,
             margin: isMobile ? '0 0 1rem 0' : '1rem 0',
-            fontSize: theme.typography.fontSizes.medium,
-            fontFamily: theme.typography.fontFamilies.default,
           }}
         >
           {format === 'markdown' ? (
