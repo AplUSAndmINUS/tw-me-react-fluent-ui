@@ -478,6 +478,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
                   key={route.path}
                   name={route.name}
                   isComingSoon={shouldShowComingSoon}
+                  isExternal={route.isExternal || false}
                   date={
                     shouldShowComingSoon
                       ? 'Coming Soon!'
