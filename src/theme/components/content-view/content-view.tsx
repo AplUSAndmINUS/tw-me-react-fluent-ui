@@ -12,7 +12,11 @@ import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { useContentFilterStore } from '../../../store/store-specs/contentFilterStore';
 import { useIsMobile, useIsTablet } from '../../hooks/useMediaQuery';
 import { ContentItem } from '../../../pages/unified-content-page/unified-content-page';
-import { getNavigationInfo, getListButtonText, getBasePath } from '../../../utils/contentNavigation';
+import {
+  getNavigationInfo,
+  getListButtonText,
+  getBasePath,
+} from '../../../utils/contentNavigation';
 
 export interface ContentViewProps {
   post: any; // Replace 'any' with the actual type of post
@@ -20,7 +24,11 @@ export interface ContentViewProps {
   allPosts?: ContentItem[];
 }
 
-export const ContentView: React.FC<ContentViewProps> = ({ post, contentType = '', allPosts = [] }) => {
+export const ContentView: React.FC<ContentViewProps> = ({
+  post,
+  contentType = '',
+  allPosts = [],
+}) => {
   const { theme } = useAppTheme();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
@@ -106,7 +114,12 @@ export const ContentView: React.FC<ContentViewProps> = ({ post, contentType = ''
         )}
         <AuthorTagline
           isMobile={isMobile}
-          author={post.displayName || post.authorDisplayName || post.author || 'Terence Waters'}
+          author={
+            post.displayName ||
+            post.authorDisplayName ||
+            post.author ||
+            'Terence Waters'
+          }
           tagline={post.tagline}
         />
         <Typography
@@ -119,20 +132,26 @@ export const ContentView: React.FC<ContentViewProps> = ({ post, contentType = ''
         </Typography>
       </BaseCard>
       <Container
-        padding={isMobile ? '1rem 0' : `0 calc(${theme.spacing.xl} + ${theme.spacing.l})`}
+        padding={
+          isMobile
+            ? '1rem 0'
+            : `0 calc(${theme.spacing.xl} + ${theme.spacing.l})`
+        }
       >
         <Container
           display='flex'
-          flexDirection={isMobile ? 'column' : 'row'}
+          flexDirection='row'
           justifyContent='space-between'
-          alignItems={isMobile ? 'stretch' : 'center'}
+          alignItems='center'
           gap={theme.spacing.m}
+          padding={isMobile ? '0' : `0 ${theme.spacing.xl} ${theme.spacing.l}`}
         >
           {/* Previous and Next buttons container */}
           <Container
             display='flex'
             gap={theme.spacing.s}
-            justifyContent={isMobile ? 'center' : 'flex-start'}
+            justifyContent='flex-start'
+            alignItems='center'
           >
             {navigationInfo.hasPrevious && (
               <FluentButton
@@ -156,11 +175,11 @@ export const ContentView: React.FC<ContentViewProps> = ({ post, contentType = ''
                   color={theme.semanticColors.bodyBackground}
                   padding='0.5rem'
                 >
-                  <span style={{ fontSize: '0.9em' }}>&lt;&lt;</span> go back
+                  go back
                 </Typography>
               </FluentButton>
             )}
-            
+
             {navigationInfo.hasNext && (
               <FluentButton
                 variant='secondary'
@@ -178,7 +197,7 @@ export const ContentView: React.FC<ContentViewProps> = ({ post, contentType = ''
                   color={theme.semanticColors.bodyBackground}
                   padding='0.5rem'
                 >
-                  next entry <span style={{ fontSize: '0.9em' }}>&gt;&gt;</span>
+                  next entry
                 </Typography>
                 <FluentIcon
                   iconName='ChevronRight'
@@ -198,7 +217,8 @@ export const ContentView: React.FC<ContentViewProps> = ({ post, contentType = ''
               display: 'flex',
               alignItems: 'center',
               gap: theme.spacing.s1,
-              marginLeft: isMobile ? 0 : 'auto',
+              margin: '0 auto',
+              minWidth: isMobile ? '150px' : '200px',
             }}
           >
             <Typography
