@@ -3,7 +3,7 @@ import { isDayjs } from 'dayjs';
 import { useNavigate } from 'react-router-dom';
 import { MDXProvider } from '@mdx-js/react';
 import ReactMarkdown from 'react-markdown';
-import parse from 'html-react-parser';
+import DOMPurify from 'dompurify';
 
 import { BaseCard } from '../card/base-card/base-card';
 import { useAppTheme } from '../../hooks/useAppTheme';
@@ -21,6 +21,69 @@ import {
   getBasePath,
 } from '../../../utils/contentNavigation';
 
+// Use dynamic import for html-react-parser
+// @ts-ignore - will be imported dynamically
+const parse = async (content: string) => {
+  try {
+    const htmlReactParser = await import('html-react-parser');
+    return htmlReactParser.default(content);
+  } catch (error) {
+    console.error('Error parsing HTML:', error);
+    return content; // Fallback to plain text if parsing fails
+  }
+};
+
+// Implementation of MDX component handler
+// This hook compiles MDX content to React components
+const useMDXComponent = (mdxContent: string) => {
+  const [Component, setComponent] = React.useState<React.ComponentType | null>(null);
+
+  React.useEffect(() => {
+    // Compile the MDX content
+    const compileAndSetComponent = async () => {
+      if (!mdxContent) {
+        setComponent(() => () => null);
+        return;
+      }
+
+      try {
+        // Use the MDX compiler to transform the MDX string to a component
+        const { compile } = await import('@mdx-js/mdx');
+
+        // Create a string that exports the MDX as a React component
+        const code = String(
+          await compile(mdxContent, {
+            outputFormat: 'function-body',
+            development: process.env.NODE_ENV !== 'production',
+          })
+        );
+
+        // Create a function that returns the MDX component
+        // eslint-disable-next-line no-new-func, @typescript-eslint/no-implied-eval
+        const fn = new Function(
+          'React',
+          'MDXProvider',
+          `${code}; return MDXContent;`
+        );
+
+        // Create the component
+        const MDXComponent = fn(React, MDXProvider);
+        setComponent(() => MDXComponent);
+      } catch (error) {
+        console.error('Error compiling MDX:', error);
+
+        // Fallback to ReactMarkdown if compilation fails
+        setComponent(() => () => <ReactMarkdown>{mdxContent}</ReactMarkdown>);
+      }
+    };
+
+    compileAndSetComponent();
+  }, [mdxContent]);
+
+  // Return a component that renders either the compiled MDX or a loading state
+  return Component || (() => <div>Loading MDX content...</div>);
+};
+
 // ContentRenderer component to handle different content formats
 const ContentRenderer: React.FC<{
   content: string;
@@ -33,6 +96,25 @@ const ContentRenderer: React.FC<{
     ...style,
   };
 
+  // Always call React hooks at the top level, even if we don't always use the result
+  const MDXContentComponent = useMDXComponent(content);
+
+  // State for HTML parsing - defined at the top level to avoid conditional hook calls
+  const [parsedContent, setParsedContent] = React.useState<
+    string | React.ReactElement | React.ReactNode
+  >(content);
+
+  // Effect for HTML parsing - defined at the top level to avoid conditional hook calls
+  React.useEffect(() => {
+    if (format === 'html') {
+      // Sanitize and parse HTML content
+      const sanitizedContent = DOMPurify.sanitize(content);
+      parse(sanitizedContent).then((result) => {
+        setParsedContent(result);
+      });
+    }
+  }, [content, format]);
+
   switch (format) {
     case 'markdown':
       return (
@@ -41,21 +123,22 @@ const ContentRenderer: React.FC<{
         </div>
       );
     case 'mdx': {
-      const MDXContent = useMDXComponent(content);
       return (
         <div style={baseStyles} className={className}>
           <MDXProvider>
-            <MDXContent />
+            {MDXContentComponent && <MDXContentComponent />}
           </MDXProvider>
         </div>
       );
     }
-    case 'html':
+    case 'html': {
       return (
         <div style={baseStyles} className={className}>
-          {parse(content)}
+          {/* Content is sanitized with DOMPurify before parsing */}
+          {parsedContent}
         </div>
       );
+    }
     case 'text':
     default:
       return (
@@ -106,6 +189,8 @@ export const ContentView: React.FC<ContentViewProps> = ({
   const handleBackToList = () => {
     goBackToList(navigate);
   };
+
+  // No duplicate useMDXComponent declaration needed here
 
   // Content container styles that apply the layout
   const contentContainerStyles = {
@@ -178,7 +263,7 @@ export const ContentView: React.FC<ContentViewProps> = ({
           style={{
             color: theme.palette.neutralPrimary,
             margin: isMobile ? '0 0 1rem 0' : '1rem 0',
-            fontFamily: theme.typography.fontFamily,
+            fontFamily: theme.typography.fontFamilies.base,
           }}
         />
       </BaseCard>
