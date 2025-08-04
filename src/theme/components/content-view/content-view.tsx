@@ -40,14 +40,16 @@ const ContentRenderer: React.FC<{
           <ReactMarkdown>{content}</ReactMarkdown>
         </div>
       );
-    case 'mdx':
+    case 'mdx': {
+      const MDXContent = useMDXComponent(content);
       return (
         <div style={baseStyles} className={className}>
           <MDXProvider>
-            <ReactMarkdown>{content}</ReactMarkdown>
+            <MDXContent />
           </MDXProvider>
         </div>
       );
+    }
     case 'html':
       return (
         <div style={baseStyles} className={className}>
