@@ -1,4 +1,5 @@
 import React from 'react';
+import dayjs from 'dayjs';
 import { useParams, useNavigate, Outlet } from 'react-router-dom';
 import { SpinnerSize } from '@fluentui/react/lib/Spinner';
 
@@ -482,7 +483,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
                   date={
                     shouldShowComingSoon
                       ? 'Coming Soon!'
-                      : new Date().toISOString()
+                      : dayjs().format('DD MMM, YYYY')
                   }
                   onClick={
                     route.isComingSoon && !route.isExternal

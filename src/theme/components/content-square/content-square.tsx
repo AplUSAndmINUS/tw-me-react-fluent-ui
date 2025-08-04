@@ -72,8 +72,10 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
           ) : (
             <>{date}</>
           )
+        ) : date instanceof Date ? (
+          dayjs(date).format('DD MMM, YYYY')
         ) : (
-          date instanceof Date ? dayjs(date).format('DD MMM, YYYY') : <>{date}</>
+          <>{date}</>
         )}
       </Typography>
     </BaseCard>
