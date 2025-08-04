@@ -17,7 +17,7 @@ const OnboardingAccessibility: React.FC = () => {
   return (
     <Container display='flex' flexDirection='column' alignItems='center'>
       <H1styles text={`looking good! ${HAPPY_EMOJI}`} />
-      <H3styles text='finally, select an option if you wish to specify colorblindness or grayscale.' marginBottom='1rem' />
+      <H3styles text='Select colorblindness or grayscale if needed.' marginBottom='1rem' />
       <H5styles text='(this will change the color scheme and set the screen to light mode)' marginBottom='2rem' />
       <ColorblindSettings isOnboarding />
       <ButtonArray

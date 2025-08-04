@@ -17,7 +17,7 @@ const OnboardingFontSize: React.FC = () => {
     <Container display='flex' flexDirection='column' alignItems='center'>
       <H1styles text={`Great, ${userFirstName}!`} />
       <H3styles
-        text="I've automatically selected a font size that works best for your device."
+        text="Font size automatically optimized for your device."
         marginBottom='1rem'
       />
       <H3styles
