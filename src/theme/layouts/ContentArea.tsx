@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 import { useIsLargeDesktop } from '../hooks/useMediaQuery';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -109,47 +108,18 @@ export const ContentArea = React.forwardRef<HTMLDivElement, ContentAreaProps>(
       return {};
     };
 
-  // Get animation variants for Framer Motion
-  const getAnimationVariants = () => {
-    if (shouldReduceMotion) {
-      return {
-        initial: { opacity: 1 },
-        animate: { opacity: 1 },
-        exit: { opacity: 1 },
-      };
-    }
-
-    return {
-      initial: { opacity: 1 },
-      animate: { opacity: 1 },
-      exit: { opacity: 0 },
-      fadeIn: { opacity: 1 },
-    };
-  };
-
-  const getTransition = () => {
-    if (shouldReduceMotion) {
-      return { duration: 0 };
-    }
-
-    return {
-      duration: 0.3,
-      ease: 'easeInOut' as const,
-      type: 'tween' as const,
-    };
-  };
-
-  const variants = getAnimationVariants();
-
   return (
-    <motion.div
+    <div
+      ref={ref}
       className={`viewport-${position} ${position === 'right' ? scrollbarClassName : ''}`}
-      initial={isEntering && !shouldReduceMotion ? { opacity: 0 } : variants.initial}
-      animate={isEntering && !shouldReduceMotion ? variants.fadeIn : variants.animate}
-      exit={variants.exit}
-      transition={getTransition()}
       style={{
         ...(nested ? { padding: 0 } : {}),
+        ...(isEntering && !shouldReduceMotion
+          ? {
+              opacity: 0,
+              animation: 'fadeIn 0.3s ease-in-out forwards',
+            }
+          : {}),
         textAlign: isHomePage
           ? 'center'
           : readingDirection === 'rtl'
@@ -171,7 +141,13 @@ export const ContentArea = React.forwardRef<HTMLDivElement, ContentAreaProps>(
               ? '95dvh'
               : orientation === 'square'
                 ? 'clamp(0px, 90vh, 900px)' // Using clamp instead of min for better cross-environment support
-                : 'clamp(0px, 100vh, 950px)', // Using clamp instead of min for better cross-environment support
+                : orientation === 'tablet-portrait'
+                  ? 'clamp(0px, 100vh, 850px)' // Smaller height to not run into menu buttons on tablet-portrait
+                  : orientation === 'ultrawide' || orientation === 'landscape'
+                    ? 'clamp(0px, 100vh, 800px)' // Using clamp instead of min for better cross-environment support
+                    : orientation === 'large-portrait'
+                      ? 'clamp(0px, 100vh, 1200px)'
+                      : '100vh',
         overflowY: hasCardImage
           ? 'clip'
           : orientation === 'portrait' ||
@@ -185,65 +161,8 @@ export const ContentArea = React.forwardRef<HTMLDivElement, ContentAreaProps>(
       }}
     >
       {children}
-    </motion.div>
+    </div>
   );
-};
-=======
-    return (
-      <div
-        ref={ref}
-        className={`viewport-${position} ${position === 'right' ? scrollbarClassName : ''}`}
-        style={{
-          ...(nested ? { padding: 0 } : {}),
-          ...(isEntering && !shouldReduceMotion
-            ? {
-                animation: 'fadeIn 0.3s ease-in-out',
-                animationFillMode: 'forwards',
-              }
-            : {}),
-          textAlign: isHomePage
-            ? 'center'
-            : readingDirection === 'rtl'
-              ? 'right'
-              : 'left',
-          display: 'grid',
-          placeItems: getPlaceItems(),
-          maxWidth: isLargeDesktop ? '60dvw' : '100%',
-          width: '100%',
-          // Ensure content never overflows horizontally
-          minWidth: 0, // Allow flex shrinking
-          wordWrap: 'break-word',
-          overflowWrap: 'break-word',
-          hyphens: 'auto',
-          height:
-            orientation === 'portrait'
-              ? 'auto'
-              : orientation === 'mobile-landscape'
-                ? '95dvh'
-                : orientation === 'square'
-                  ? 'clamp(0px, 90vh, 900px)' // Using clamp instead of min for better cross-environment support
-                  : orientation === 'tablet-portrait'
-                    ? 'clamp(0px, 100vh, 850px)' // Smaller height to not run into menu buttons on tablet-portrait
-                    : orientation === 'ultrawide' || orientation === 'landscape'
-                      ? 'clamp(0px, 100vh, 800px)' // Using clamp instead of min for better cross-environment support
-                      : orientation === 'large-portrait'
-                        ? 'clamp(0px, 100vh, 1200px)'
-                        : '100vh',
-          overflowY: hasCardImage
-            ? 'clip'
-            : orientation === 'portrait' ||
-                (orientation === 'mobile-landscape' && isHomePage)
-              ? 'clip'
-              : 'auto',
-          overflowX: 'clip',
-          transform: getTransform(),
-          ...getPadding(),
-          ...style,
-        }}
-      >
-        {children}
-      </div>
-    );
   }
 );
 
