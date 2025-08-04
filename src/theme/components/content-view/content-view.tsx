@@ -1,6 +1,9 @@
 import React from 'react';
 import { isDayjs } from 'dayjs';
 import { useNavigate } from 'react-router-dom';
+import { MDXProvider } from '@mdx-js/react';
+import ReactMarkdown from 'react-markdown';
+import parse from 'html-react-parser';
 
 import { BaseCard } from '../card/base-card/base-card';
 import { useAppTheme } from '../../hooks/useAppTheme';
@@ -18,16 +21,64 @@ import {
   getBasePath,
 } from '../../../utils/contentNavigation';
 
+// ContentRenderer component to handle different content formats
+const ContentRenderer: React.FC<{
+  content: string;
+  format?: 'markdown' | 'mdx' | 'html' | 'text';
+  style?: React.CSSProperties;
+  className?: string;
+}> = ({ content, format = 'text', style, className }) => {
+  const baseStyles: React.CSSProperties = {
+    lineHeight: '1.6',
+    ...style,
+  };
+
+  switch (format) {
+    case 'markdown':
+      return (
+        <div style={baseStyles} className={className}>
+          <ReactMarkdown>{content}</ReactMarkdown>
+        </div>
+      );
+    case 'mdx':
+      return (
+        <div style={baseStyles} className={className}>
+          <MDXProvider>
+            <ReactMarkdown>{content}</ReactMarkdown>
+          </MDXProvider>
+        </div>
+      );
+    case 'html':
+      return (
+        <div 
+          style={baseStyles} 
+          className={className}
+        >
+          {parse(content)}
+        </div>
+      );
+    case 'text':
+    default:
+      return (
+        <div style={baseStyles} className={className}>
+          {content}
+        </div>
+      );
+  }
+};
+
 export interface ContentViewProps {
   post: any; // Replace 'any' with the actual type of post
   contentType?: string;
   allPosts?: ContentItem[];
+  format?: 'markdown' | 'mdx' | 'html' | 'text'; // Content format specification
 }
 
 export const ContentView: React.FC<ContentViewProps> = ({
   post,
   contentType = '',
   allPosts = [],
+  format = 'text', // Default to plain text for backward compatibility
 }) => {
   const { theme } = useAppTheme();
   const navigate = useNavigate();
@@ -122,14 +173,14 @@ export const ContentView: React.FC<ContentViewProps> = ({
           }
           tagline={post.tagline}
         />
-        <Typography
-          variant='p'
-          style={{ lineHeight: '1.6' }}
-          color={theme.palette.neutralPrimary}
-          margin={isMobile ? '0 0 1rem 0' : '1rem 0'}
-        >
-          {post.description}
-        </Typography>
+        <ContentRenderer
+          content={post.description}
+          format={format}
+          style={{
+            color: theme.palette.neutralPrimary,
+            margin: isMobile ? '0 0 1rem 0' : '1rem 0',
+          }}
+        />
       </BaseCard>
       <Container
         padding={
