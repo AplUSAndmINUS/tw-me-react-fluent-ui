@@ -7,6 +7,7 @@ interface Routes {
   isComingSoon?: boolean;
   isExternal?: boolean;
   isHidden?: boolean;
+  externalUrl?: string;
 }
 
 export const ROUTES: Routes[] = [
@@ -68,7 +69,7 @@ export const ROUTES: Routes[] = [
     isMenuItem: false,
     isContentScreen: false,
   },
-  { name: 'github', path: 'github', isMenuItem: false, isContentScreen: true, isComingSoon: true },
+  { name: 'github', path: 'github', isMenuItem: false, isContentScreen: true, isComingSoon: false, isExternal: true, externalUrl: 'https://github.com/AplUSAndmINUS' },
   {
     name: 'books',
     path: 'books',
