@@ -974,6 +974,18 @@ export const useGitHubData = () => {
 
 // Placeholder converters for when we enable other APIs
 const convertPortfolioToContentItem = (portfolio: any): ContentItem => {
+  return {
+    id: portfolio.id?.toString() || 'unknown',
+    title: portfolio.title || 'Untitled',
+    description: portfolio.description || '',
+    imageUrl: portfolio.imageUrl || '',
+    imageAlt: portfolio.imageAlt || portfolio.title || 'Portfolio item',
+    date: portfolio.date ? new Date(portfolio.date) : new Date(),
+    author: portfolio.author || '',
+    category: portfolio.category || 'Portfolio',
+    content: portfolio.content || '',
+  };
+};
 // Additional helper function to get single author (specialized for authors)
 export const useAuthorData = () => {
   const authorsStore = useAuthorsStore();

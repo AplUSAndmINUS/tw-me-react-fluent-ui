@@ -16,7 +16,6 @@ import Typography from '../../theme/components/typography/typography';
 import { useGitHubStore } from '../../store/store-specs/githubStore';
 import { useAppTheme } from '../../theme/hooks/useAppTheme';
 import { useIsMobile, useIsTablet } from '../../theme/hooks/useMediaQuery';
-import { borderRadius, shadows } from '../../theme/theme';
 import { FadeUp } from '../../theme/components/animations/fade-animations';
 
 export const GitHubActivityPage: React.FC = () => {
@@ -83,7 +82,8 @@ export const GitHubActivityPage: React.FC = () => {
           display: 'flex', 
           justifyContent: 'center', 
           alignItems: 'center', 
-          minHeight: '400px' 
+          minHeight: '400px',
+          padding: theme.spacing.l,
         }}
       >
         <FluentSpinner
@@ -100,18 +100,19 @@ export const GitHubActivityPage: React.FC = () => {
       <Container
         style={{
           textAlign: 'center',
-          padding: '2rem',
+          padding: theme.spacing.xl,
           margin: '0 auto',
           backgroundColor: theme.palette.neutralLighter,
-          borderRadius: borderRadius.l,
-          boxShadow: shadows.m,
+          borderRadius: theme.borderRadius.l,
+          boxShadow: theme.shadows.m,
+          maxWidth: '600px',
         }}
       >
         <Typography
           variant="h2"
-          color={theme.palette.red}
-          fontSize={theme.typography.fontSizes.clamp5}
-          marginBottom="1rem"
+          color={theme.semanticColors.errorText}
+          fontSize={theme.typography.fonts.large.fontSize}
+          marginBottom={theme.spacing.m}
         >
           ⚠️
         </Typography>
@@ -119,15 +120,17 @@ export const GitHubActivityPage: React.FC = () => {
         <Typography
           variant="h2"
           color={theme.palette.themePrimary}
-          marginBottom="1rem"
+          marginBottom={theme.spacing.m}
+          style={theme.typography.fonts.h3}
         >
           Error Loading GitHub Data
         </Typography>
 
         <Typography
           variant="p"
-          marginBottom="1rem"
+          marginBottom={theme.spacing.m}
           color={theme.palette.neutralSecondary}
+          style={theme.typography.fonts.body}
         >
           {hasError || 'Unable to load GitHub activity and repositories.'}
         </Typography>
@@ -145,7 +148,7 @@ export const GitHubActivityPage: React.FC = () => {
   const gridColumns = isMobile ? 1 : isTablet ? 2 : 3;
 
   return (
-    <Container style={{ padding: '0 1rem' }}>
+    <Container style={{ padding: `0 ${theme.spacing.m}` }}>
       {/* GitHub Activity Grid */}
       {activityGrid && (
         <FadeUp>
@@ -160,16 +163,17 @@ export const GitHubActivityPage: React.FC = () => {
       {/* Repository Grid */}
       {repositories_list.length > 0 && (
         <FadeUp>
-          <Container style={{ marginTop: '2rem' }}>
+          <Container style={{ marginTop: theme.spacing.xl }}>
             <Typography 
               variant="h3" 
               color={theme.palette.themePrimary}
-              marginBottom="1rem"
+              marginBottom={theme.spacing.m}
+              style={theme.typography.fonts.h3}
             >
               Recent Repositories
             </Typography>
             
-            <LayoutGrid columns={gridColumns} gap="1rem">
+            <LayoutGrid columns={gridColumns} gap={theme.spacing.m}>
               {repositories_list.slice(0, 12).map((repo) => (
                 <UnifiedCard
                   key={repo.id}
@@ -193,10 +197,10 @@ export const GitHubActivityPage: React.FC = () => {
       <FadeUp>
         <Container 
           style={{ 
-            marginTop: '2rem',
+            marginTop: theme.spacing.xl,
             display: 'flex',
             justifyContent: 'center',
-            gap: '1rem',
+            gap: theme.spacing.m,
             flexWrap: 'wrap',
           }}
         >

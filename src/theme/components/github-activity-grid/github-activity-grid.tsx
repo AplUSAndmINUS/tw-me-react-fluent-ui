@@ -6,10 +6,10 @@
 import React from 'react';
 import { mergeStyles } from '@fluentui/react';
 import { useAppTheme } from '../../hooks/useAppTheme';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { GitHubActivityGrid, GitHubActivityGridItem, GitHubActivityWeek } from '../../../api/types';
 import { Container } from '../../layouts/Container';
 import Typography from '../typography/typography';
-import { borderRadius, shadows } from '../../theme';
 
 interface GitHubActivityGridProps {
   activityData: GitHubActivityGrid;
@@ -25,6 +25,7 @@ export const GitHubActivityGridComponent: React.FC<GitHubActivityGridProps> = ({
   showStats = true,
 }) => {
   const { theme } = useAppTheme();
+  const isMobile = useMediaQuery('sm', 'less-than');
 
   // Compute contribution levels based on data
   const computeContributionLevel = (contributionCount: number, maxContributions: number): 0 | 1 | 2 | 3 | 4 => {
@@ -72,12 +73,13 @@ export const GitHubActivityGridComponent: React.FC<GitHubActivityGridProps> = ({
   const gridContainerStyles = mergeStyles({
     display: 'flex',
     flexDirection: 'column',
-    gap: '1rem',
-    padding: '1.5rem',
+    gap: theme.spacing.m,
+    padding: theme.spacing.l,
     backgroundColor: theme.semanticColors.bodyBackground,
-    borderRadius: borderRadius.l,
-    boxShadow: shadows.m,
+    borderRadius: theme.borderRadius.l,
+    boxShadow: theme.shadows.card,
     border: `1px solid ${theme.palette.neutralTertiaryAlt}`,
+    transition: theme.animations.transitions.card,
   });
 
   const gridStyles = mergeStyles({
@@ -86,27 +88,41 @@ export const GitHubActivityGridComponent: React.FC<GitHubActivityGridProps> = ({
     gap: '2px',
     maxWidth: '100%',
     overflow: 'auto',
-    padding: '1rem',
+    padding: theme.spacing.m,
     backgroundColor: theme.palette.neutralLighterAlt,
-    borderRadius: borderRadius.s,
+    borderRadius: theme.borderRadius.s,
+    // Responsive adjustments for mobile
+    [theme.mediaQueries.xs]: {
+      gap: '1px',
+      padding: theme.spacing.s,
+    },
   });
 
   const weekStyles = mergeStyles({
     display: 'flex',
     flexDirection: 'column',
     gap: '2px',
+    // Responsive gap for mobile
+    [theme.mediaQueries.xs]: {
+      gap: '1px',
+    },
   });
 
   const dayStyles = mergeStyles({
-    width: '12px',
-    height: '12px',
-    borderRadius: '2px',
+    width: isMobile ? '8px' : '12px',
+    height: isMobile ? '8px' : '12px',
+    borderRadius: theme.borderRadius.container.tiny,
     cursor: 'pointer',
-    transition: 'all 0.2s ease-in-out',
+    transition: theme.animations.transitions.button,
     border: `1px solid ${theme.palette.neutralTertiaryAlt}`,
     ':hover': {
       transform: 'scale(1.2)',
-      boxShadow: shadows.s,
+      boxShadow: theme.shadows.s,
+      zIndex: theme.zIndices.tooltip,
+    },
+    ':focus': {
+      outline: `2px solid ${theme.palette.themePrimary}`,
+      outlineOffset: '2px',
     },
   });
 
@@ -115,25 +131,31 @@ export const GitHubActivityGridComponent: React.FC<GitHubActivityGridProps> = ({
     justifyContent: 'space-between',
     alignItems: 'center',
     flexWrap: 'wrap',
-    gap: '1rem',
-    marginTop: '1rem',
-    padding: '1rem',
+    gap: theme.spacing.m,
+    marginTop: theme.spacing.m,
+    padding: theme.spacing.m,
     backgroundColor: theme.palette.neutralLighterAlt,
-    borderRadius: borderRadius.s,
+    borderRadius: theme.borderRadius.s,
+    // Stack on mobile
+    [theme.mediaQueries.xs]: {
+      flexDirection: 'column',
+      alignItems: 'flex-start',
+      gap: theme.spacing.s,
+    },
   });
 
   const legendStyles = mergeStyles({
     display: 'flex',
     alignItems: 'center',
-    gap: '0.5rem',
-    fontSize: theme.typography.fonts.small.fontSize,
+    gap: theme.spacing.xs,
+    ...theme.typography.fonts.small,
     color: theme.palette.neutralSecondary,
   });
 
   const legendItemStyles = mergeStyles({
     display: 'flex',
     alignItems: 'center',
-    gap: '0.25rem',
+    gap: theme.spacing.xxs,
   });
 
   const formatDate = (dateString: string): string => {
@@ -159,9 +181,9 @@ export const GitHubActivityGridComponent: React.FC<GitHubActivityGridProps> = ({
         </Typography>
       )}
 
-      <Container className={gridStyles}>
+      <Container className={gridStyles} role="grid" aria-label="GitHub contribution activity grid">
         {activityData.weeks.map((week, weekIndex) => (
-          <div key={weekIndex} className={weekStyles}>
+          <div key={weekIndex} className={weekStyles} role="row">
             {week.days.map((day, dayIndex) => {
               const level = computeContributionLevel(day.contributionCount, maxContributions);
               return (
@@ -172,6 +194,9 @@ export const GitHubActivityGridComponent: React.FC<GitHubActivityGridProps> = ({
                     backgroundColor: getContributionColor(level),
                   }}
                   title={`${formatDate(day.date)}: ${getContributionText(day.contributionCount)}`}
+                  role="gridcell"
+                  tabIndex={0}
+                  aria-label={`${formatDate(day.date)}: ${getContributionText(day.contributionCount)}`}
                 />
               );
             })}
@@ -195,12 +220,13 @@ export const GitHubActivityGridComponent: React.FC<GitHubActivityGridProps> = ({
               <div key={level} className={legendItemStyles}>
                 <div
                   style={{
-                    width: '10px',
-                    height: '10px',
+                    width: isMobile ? '8px' : '10px',
+                    height: isMobile ? '8px' : '10px',
                     backgroundColor: getContributionColor(level as 0 | 1 | 2 | 3 | 4),
-                    borderRadius: '2px',
+                    borderRadius: theme.borderRadius.container.tiny,
                     border: `1px solid ${theme.palette.neutralTertiaryAlt}`,
                   }}
+                  aria-hidden="true"
                 />
               </div>
             ))}
