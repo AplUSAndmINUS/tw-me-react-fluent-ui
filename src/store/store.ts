@@ -12,6 +12,7 @@ import { useMediaStore } from './store-specs/mediaStore';
 import { useBooksStore } from './store-specs/booksStore';
 import { useContactStore } from './store-specs/contactStore';
 import { useCombinedApiStore } from './store-specs/combinedApiStore';
+import { useSubscribeStore } from './store-specs/subscribeStore';
 
 // Export individual stores for direct use
 export {
@@ -23,6 +24,7 @@ export {
   useBooksStore,
   useContactStore,
   useCombinedApiStore,
+  useSubscribeStore,
 };
 
 // Export convenience hooks
