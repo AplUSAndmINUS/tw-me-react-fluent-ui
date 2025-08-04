@@ -461,20 +461,33 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
         >
           {ROUTES.map((route) => {
             if (route.isContentScreen) {
+              // Special handling for GitHub: show "Coming Soon!" but enable external link
+              const isGitHub = route.name === 'github';
+              const shouldShowComingSoon = route.isComingSoon || isGitHub;
+              
+              const handleClick = () => {
+                if (route.isExternal && route.externalUrl) {
+                  window.open(route.externalUrl, '_blank', 'noopener,noreferrer');
+                } else if (!route.isComingSoon) {
+                  navigate(`/${route.path}`);
+                }
+              };
+
               return (
                 <ContentSquare
                   key={route.path}
                   name={route.name}
-                  isComingSoon={!!route.isComingSoon}
+                  isComingSoon={shouldShowComingSoon}
+                  isExternal={route.isExternal || false}
                   date={
-                    route.isComingSoon
+                    shouldShowComingSoon
                       ? 'Coming Soon!'
                       : new Date().toISOString()
                   }
                   onClick={
-                    route.isComingSoon
+                    route.isComingSoon && !route.isExternal
                       ? undefined
-                      : () => navigate(`/${route.path}`)
+                      : handleClick
                   }
                 />
               );
