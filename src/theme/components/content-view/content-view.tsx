@@ -14,6 +14,7 @@ import { FluentButton } from '../button/button';
 import { FluentIcon } from '../fluent-icon/fluent-icon';
 import { useContentFilterStore } from '../../../store/store-specs/contentFilterStore';
 import { useIsMobile, useIsTablet } from '../../hooks/useMediaQuery';
+import { useContentFormatDetection } from '../../hooks/useContentFormatDetection';
 import { ContentItem } from '../../../pages/unified-content-page/unified-content-page';
 import {
   getNavigationInfo,
@@ -21,22 +22,22 @@ import {
   getBasePath,
 } from '../../../utils/contentNavigation';
 
-// Use dynamic import for html-react-parser
-// @ts-ignore - will be imported dynamically
-const parse = async (content: string) => {
-  try {
-    const htmlReactParser = await import('html-react-parser');
-    return htmlReactParser.default(content);
-  } catch (error) {
-    console.error('Error parsing HTML:', error);
-    return content; // Fallback to plain text if parsing fails
-  }
-};
+/**
+ * Content rendering approach:
+ * - Markdown: Uses ReactMarkdown library
+ * - MDX: Uses MDXProvider and dynamic compilation
+ * - HTML: Uses DOMPurify + dangerouslySetInnerHTML
+ * - Text: Rendered as plain text
+ * 
+ * Format is auto-detected if not explicitly provided
+ */
 
 // Implementation of MDX component handler
 // This hook compiles MDX content to React components
 const useMDXComponent = (mdxContent: string) => {
-  const [Component, setComponent] = React.useState<React.ComponentType | null>(null);
+  const [Component, setComponent] = React.useState<React.ComponentType | null>(
+    null
+  );
 
   React.useEffect(() => {
     // Compile the MDX content
@@ -90,41 +91,40 @@ const ContentRenderer: React.FC<{
   format?: 'markdown' | 'mdx' | 'html' | 'text';
   style?: React.CSSProperties;
   className?: string;
-}> = ({ content, format = 'text', style, className }) => {
+}> = ({ content, format, style, className }) => {
   const baseStyles: React.CSSProperties = {
     lineHeight: '1.6',
     ...style,
   };
 
+  // Auto-detect the content format if not explicitly specified
+  const detectedFormat = useContentFormatDetection(content);
+  const contentFormat = format || detectedFormat;
+
+  // Log the detected format if it was auto-detected (helpful for debugging)
+  React.useEffect(() => {
+    if (!format && detectedFormat !== 'text') {
+      console.log(
+        `[ContentRenderer] Auto-detected format: ${detectedFormat} for content starting with: "${content.slice(0, 30)}..."`
+      );
+    }
+  }, [format, detectedFormat, content]);
+
   // Always call React hooks at the top level, even if we don't always use the result
   const MDXContentComponent = useMDXComponent(content);
 
-  // State for HTML parsing - defined at the top level to avoid conditional hook calls
-  const [parsedContent, setParsedContent] = React.useState<
-    string | React.ReactElement | React.ReactNode
-  >(content);
+  // We don't need the HTML parser state anymore since we're using dangerouslySetInnerHTML directly
 
-  // Effect for HTML parsing - defined at the top level to avoid conditional hook calls
-  React.useEffect(() => {
-    if (format === 'html') {
-      // Sanitize and parse HTML content
-      const sanitizedContent = DOMPurify.sanitize(content);
-      parse(sanitizedContent).then((result) => {
-        setParsedContent(result);
-      });
-    }
-  }, [content, format]);
-
-  switch (format) {
+  switch (contentFormat) {
     case 'markdown':
       return (
-        <div style={baseStyles} className={className}>
+        <div style={baseStyles} className={`markdown-content ${className || ''}`}>
           <ReactMarkdown>{content}</ReactMarkdown>
         </div>
       );
     case 'mdx': {
       return (
-        <div style={baseStyles} className={className}>
+        <div style={baseStyles} className={`mdx-content ${className || ''}`}>
           <MDXProvider>
             {MDXContentComponent && <MDXContentComponent />}
           </MDXProvider>
@@ -132,17 +132,33 @@ const ContentRenderer: React.FC<{
       );
     }
     case 'html': {
+      // Sanitize the HTML first for security
+      const sanitizedContent = typeof content === 'string' 
+        ? DOMPurify.sanitize(content, {
+            ADD_ATTR: ['target', 'rel'], // Allow target and rel attributes for links
+            FORBID_TAGS: ['script', 'style', 'iframe'], // Extra safety: block potentially dangerous tags
+            FORBID_ATTR: ['onerror', 'onload', 'onclick'] // Block event handlers
+          }) 
+        : '';
+
       return (
-        <div style={baseStyles} className={className}>
-          {/* Content is sanitized with DOMPurify before parsing */}
-          {parsedContent}
+        <div
+          style={baseStyles}
+          className={`html-content ${className || ''}`}
+          dangerouslySetInnerHTML={{ __html: sanitizedContent }}
+        >
+          {/* Content is sanitized with DOMPurify before rendering */}
         </div>
       );
     }
     case 'text':
     default:
+      // For plain text, preserve whitespace and line breaks
       return (
-        <div style={baseStyles} className={className}>
+        <div 
+          style={{...baseStyles, whiteSpace: 'pre-wrap'}}
+          className={`text-content ${className || ''}`}
+        >
           {content}
         </div>
       );
@@ -257,9 +273,21 @@ export const ContentView: React.FC<ContentViewProps> = ({
           }
           tagline={post.tagline}
         />
+        {post.description && (
+          <>
+            <Typography
+              variant='p'
+              fontSize={theme.typography.fontFamilies.base}
+              color={theme.palette.neutralSecondary}
+            >
+              {post.description}
+            </Typography>
+            <hr />
+          </>
+        )}
         <ContentRenderer
-          content={post.description}
-          format={format}
+          content={post.content}
+          format={format} // Pass the explicit format if provided, otherwise auto-detect
           style={{
             color: theme.palette.neutralPrimary,
             margin: isMobile ? '0 0 1rem 0' : '1rem 0',

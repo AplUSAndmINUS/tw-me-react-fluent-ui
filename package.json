@@ -22,7 +22,6 @@
     "dompurify": "^3.2.6",
     "dotenv": "^16.5.0",
     "framer-motion": "^12.23.0",
-    "html-react-parser": "^5.2.6",
     "mongoose": "^8.15.0",
     "prettier": "^3.5.3",
     "react": "^19.1.0",
