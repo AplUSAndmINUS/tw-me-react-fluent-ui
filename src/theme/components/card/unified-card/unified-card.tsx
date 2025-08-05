@@ -187,13 +187,13 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
         switch (deviceOrientation) {
           case 'portrait':
             return {
-              maxHeight: '425px',
+              maxHeight: '350px',
               aspectRatio: '1/1',
               width: '90dvw',
             };
           case 'tablet-portrait':
             return {
-              maxHeight: '360px',
+              maxHeight: '325px',
               aspectRatio: '4/5',
               width: '100%',
               maxWidth: '100%',
@@ -209,7 +209,7 @@ export const UnifiedCard: React.FC<UnifiedCardProps> = ({
             };
           case 'square':
             return {
-              maxHeight: '450px',
+              maxHeight: '400px',
               aspectRatio: '4/5',
               width: '100%',
               maxWidth: '100%',

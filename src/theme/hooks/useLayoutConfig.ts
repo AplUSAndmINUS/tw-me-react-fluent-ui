@@ -90,7 +90,7 @@ export const useLayoutConfig = (
       case 'square':
         return { left: 4, right: 8 };
       case 'tablet-portrait':
-        return { left: 5, right: 7 }; 
+        return { left: 5, right: 7 };
       case 'large-portrait':
         return { left: 4, right: 8 };
       case 'landscape':
@@ -155,11 +155,11 @@ export const useLayoutConfig = (
     width: '100%',
     padding: nested
       ? undefined
-      : orientation === 'portrait'
+      : orientation === 'portrait' ||
+          orientation === 'tablet-portrait' ||
+          orientation === 'mobile-landscape'
         ? theme.spacing.m
-        : orientation === 'mobile-landscape'
-          ? theme.spacing.m
-          : theme.spacing.l,
+        : theme.spacing.l,
     gap:
       orientation === 'portrait' ||
       orientation === 'mobile-landscape' ||

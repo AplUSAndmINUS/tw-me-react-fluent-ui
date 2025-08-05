@@ -10,6 +10,7 @@ interface ContentSquareProps {
   date: string | Date;
   onClick?: () => void;
   isComingSoon: boolean;
+  isExternal?: boolean;
 }
 
 export const ContentSquare: React.FC<ContentSquareProps> = ({
@@ -17,6 +18,7 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
   date,
   onClick,
   isComingSoon,
+  isExternal = false,
 }) => {
   const { theme } = useAppTheme();
 
@@ -27,10 +29,11 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
       elevation='medium'
       fullWidth
       style={{
-        cursor: isComingSoon ? 'not-allowed' : 'pointer',
-        backgroundColor: isComingSoon
-          ? theme.palette.neutralTertiaryAlt
-          : theme.semanticColors.bodyBackground,
+        cursor: isComingSoon && !isExternal ? 'not-allowed' : 'pointer',
+        backgroundColor:
+          isComingSoon && !isExternal
+            ? theme.palette.neutralTertiaryAlt
+            : theme.semanticColors.bodyBackground,
         color: isComingSoon
           ? theme.palette.neutralPrimary
           : theme.palette.white,
@@ -55,8 +58,25 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
         fontSize='clamp(0.825rem, 2vw, 1.25rem)'
         color={theme.palette.themeTertiary}
         textAlign='center'
+        noHyphens
       >
-        {date === 'Coming Soon!' ? date : dayjs(date).format('DD MMM, YYYY')}
+        {isExternal ? (
+          date === 'Coming Soon!' ? (
+            <>
+              coming soon!
+              <br />
+              click here to access
+              <br />
+              my github
+            </>
+          ) : (
+            <>{date}</>
+          )
+        ) : date instanceof Date ? (
+          dayjs(date).format('DD MMM, YYYY')
+        ) : (
+          <>{date}</>
+        )}
       </Typography>
     </BaseCard>
   );
