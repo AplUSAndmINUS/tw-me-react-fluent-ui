@@ -16,9 +16,14 @@ export const AuthorTagline: React.FC<AuthorTaglineProps> = ({
   author,
   tagline,
   socialIcons,
-  isMobile
+  isMobile,
 }) => {
   const { theme } = useAppTheme();
+
+  // Debug logging for author information
+  React.useEffect(() => {
+    console.log('[AuthorTagline] Received author:', author);
+  }, [author]);
 
   return (
     <Container
@@ -50,7 +55,11 @@ export const AuthorTagline: React.FC<AuthorTaglineProps> = ({
           {tagline}
         </Typography>
       )}
-      {socialIcons ? <div>{socialIcons}</div> : <SocialLinks isAuthorTagline={true} />}
+      {socialIcons ? (
+        <div>{socialIcons}</div>
+      ) : (
+        <SocialLinks isAuthorTagline={true} />
+      )}
     </Container>
   );
 };

@@ -21,6 +21,7 @@ import {
   getListButtonText,
   getBasePath,
 } from '../../../utils/contentNavigation';
+import { debugAuthorResolution, resolveAuthorName } from '../../../utils/authorUtils';
 
 /**
  * Content rendering approach:
@@ -340,6 +341,14 @@ export const ContentView: React.FC<ContentViewProps> = ({
     width: '100%',
   };
 
+  console.log('[ContentView] Rendering post:', post);
+
+  // Add debugging for author resolution
+  console.log(
+    '[ContentView] Author resolution debug:',
+    debugAuthorResolution(post)
+  );
+
   return (
     <Container style={contentContainerStyles}>
       <BaseCard
@@ -382,12 +391,7 @@ export const ContentView: React.FC<ContentViewProps> = ({
         )}
         <AuthorTagline
           isMobile={isMobile}
-          author={
-            post.displayName ||
-            post.authorDisplayName ||
-            post.author ||
-            'Terence Waters'
-          }
+          author={resolveAuthorName(post)}
           tagline={post.tagline}
         />
         {post.description && (
