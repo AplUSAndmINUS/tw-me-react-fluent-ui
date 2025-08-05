@@ -39,8 +39,9 @@ export const CONTENT_API_FLAGS = {
   blog: true, // Enable real blog API - we have credentials now!
   books: true, // Enable real books API
   portfolio: true, // Enable real portfolio API
-  github: true, // Enable real GitHub API
+  github: false, // Disabled - GitHub API still returning mock data, will enable when AplUSAndmINUS data is available
   authors: true, // Enable real authors API
+  contact: true, // Enable real contact API
   videos: false, // Still use mock data
   music: false, // Still use mock data
   livestreams: false, // Still use mock data
@@ -254,8 +255,8 @@ export const convertBlogPostToContentItem = (
     // Set the seed based on keyword for consistent images
     faker.seed(keyword.length * 100 + keyword.charCodeAt(0));
     imageUrl = faker.image.urlPicsumPhotos({
-      width: 600,
-      height: 400,
+      width: 1200,
+      height: 800,
     });
   }
 
@@ -309,7 +310,7 @@ export const convertBookToContentItem = (
 
     // Set the seed based on keyword for consistent images
     faker.seed(keyword.length * 100 + keyword.charCodeAt(0));
-    imageUrl = faker.image.urlPicsumPhotos({ width: 400, height: 600 });
+    imageUrl = faker.image.urlPicsumPhotos({ width: 1200, height: 1800 });
   }
 
   return {
@@ -365,7 +366,7 @@ export const convertPortfolioToContentItem = (
 
     // Set the seed based on keyword for consistent images
     faker.seed(keyword.length * 100 + keyword.charCodeAt(0));
-    imageUrl = faker.image.urlPicsumPhotos({ width: 600, height: 400 });
+    imageUrl = faker.image.urlPicsumPhotos({ width: 1200, height: 800 });
   }
 
   return {
@@ -405,7 +406,7 @@ export const convertGitHubRepoToContentItem = (
 
   // Set the seed based on keyword for consistent images
   faker.seed(keyword.length * 100 + keyword.charCodeAt(0));
-  const imageUrl = faker.image.urlPicsumPhotos({ width: 600, height: 400 });
+  const imageUrl = faker.image.urlPicsumPhotos({ width: 1200, height: 800 });
 
   return {
     id: repo.id.toString(),
@@ -458,7 +459,7 @@ export const convertAuthorToContentItem = (
     // Use author name as seed for consistent author images
     let seed = authorData.displayName || authorData.authorSlug || 'author';
     faker.seed(seed.length * 100 + seed.charCodeAt(0));
-    imageUrl = faker.image.urlPicsumPhotos({ width: 400, height: 400 });
+    imageUrl = faker.image.urlPicsumPhotos({ width: 1200, height: 1200 });
   }
 
   return {
@@ -506,7 +507,7 @@ export const generateMockContent = (
           ...baseContent,
           title: `Portfolio Project ${index + 1}`,
           description: `This is a portfolio project showcasing my skills in development and design.`,
-          imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
+          imageUrl: faker.image.urlPicsumPhotos({ width: 1200, height: 800 }),
           imageAlt: `Portfolio Project ${index + 1} Image`,
           category: faker.helpers.arrayElement([
             'Web Development',
@@ -521,7 +522,7 @@ export const generateMockContent = (
           ...baseContent,
           title: `Book Title ${index + 1}`,
           description: `An engaging book about various topics and insights.`,
-          imageUrl: faker.image.urlPicsumPhotos({ width: 400, height: 600 }),
+          imageUrl: faker.image.urlPicsumPhotos({ width: 1200, height: 1800 }),
           imageAlt: `Book ${index + 1} Cover`,
           category: faker.helpers.arrayElement([
             'Fiction',
@@ -536,7 +537,7 @@ export const generateMockContent = (
           ...baseContent,
           title: `Video Content ${index + 1}`,
           description: `An informative video covering interesting topics.`,
-          imageUrl: faker.image.urlPicsumPhotos({ width: 800, height: 450 }),
+          imageUrl: faker.image.urlPicsumPhotos({ width: 1920, height: 1080 }),
           imageAlt: `Video ${index + 1} Thumbnail`,
           category: faker.helpers.arrayElement([
             'Tutorial',
@@ -551,7 +552,7 @@ export const generateMockContent = (
           ...baseContent,
           title: `Music Track ${index + 1}`,
           description: `A musical composition with unique style and creativity.`,
-          imageUrl: faker.image.urlPicsumPhotos({ width: 500, height: 500 }),
+          imageUrl: faker.image.urlPicsumPhotos({ width: 1200, height: 1200 }),
           imageAlt: `Music Track ${index + 1} Cover`,
           category: faker.helpers.arrayElement([
             'Electronic',
@@ -566,7 +567,7 @@ export const generateMockContent = (
           ...baseContent,
           title: `Livestream ${index + 1}`,
           description: `A live streaming session covering various topics and interactions.`,
-          imageUrl: faker.image.urlPicsumPhotos({ width: 800, height: 450 }),
+          imageUrl: faker.image.urlPicsumPhotos({ width: 1920, height: 1080 }),
           imageAlt: `Livestream ${index + 1} Thumbnail`,
           category: faker.helpers.arrayElement([
             'Live Coding',
@@ -608,7 +609,7 @@ export const generateMockContent = (
           ...baseContent,
           title: repoName,
           description: `A ${randomTech} ${randomType} for ${faker.company.buzzVerb()}ing ${faker.company.buzzNoun()} with modern development practices.`,
-          imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
+          imageUrl: faker.image.urlPicsumPhotos({ width: 1200, height: 800 }),
           imageAlt: `${repoName} repository preview`,
           category: faker.helpers.arrayElement([
             'TypeScript',
@@ -625,7 +626,7 @@ export const generateMockContent = (
           ...baseContent,
           title: `${contentType.charAt(0).toUpperCase() + contentType.slice(1)} Post ${index + 1}`,
           description: `This is a ${contentType} post with interesting content and insights.`,
-          imageUrl: faker.image.urlPicsumPhotos({ width: 600, height: 400 }),
+          imageUrl: faker.image.urlPicsumPhotos({ width: 1200, height: 800 }),
           imageAlt: `${contentType} Post ${index + 1} Image`,
           category: faker.helpers.arrayElement([
             'Technology',

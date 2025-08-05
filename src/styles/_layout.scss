@@ -257,6 +257,31 @@ body {
   @extend .grid-container;
   width: 100%;
 
+  // Specific fixes for tablet portrait text overlap issue
+  @media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+    // Ensure better responsive behavior on tablet portrait
+    .viewport-left {
+      // Allow the left container to shrink more aggressively
+      min-width: 0 !important;
+      max-width: 35%; // Limit left column to prevent text overlap
+      
+      // Image card specific adjustments for tablet portrait
+      #imageCard {
+        min-width: 200px !important; // Override any larger minWidth
+        max-width: 100%;
+        width: 100% !important;
+      }
+    }
+    
+    .viewport-right {
+      // Ensure text area has enough space and proper overflow handling
+      min-width: 65%;
+      padding-right: 2rem; // Extra padding to prevent scrollbar overlap
+      overflow-x: hidden; // Prevent horizontal overflow
+      word-wrap: break-word; // Handle long words
+    }
+  }
+
   // Animation states
   .viewport-left,
   .viewport-right {

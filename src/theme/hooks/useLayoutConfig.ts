@@ -155,11 +155,11 @@ export const useLayoutConfig = (
     width: '100%',
     padding: nested
       ? undefined
-      : orientation === 'portrait'
+      : orientation === 'portrait' ||
+          orientation === 'tablet-portrait' ||
+          orientation === 'mobile-landscape'
         ? theme.spacing.m
-        : orientation === 'mobile-landscape'
-          ? theme.spacing.m
-          : theme.spacing.l,
+        : theme.spacing.l,
     gap:
       orientation === 'portrait' ||
       orientation === 'mobile-landscape' ||

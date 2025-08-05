@@ -8,6 +8,7 @@ interface UserPreferences {
   fontScale: number;
   minFontScale: number;
   maxFontScale: number;
+  fontScaleManuallySet: boolean; // Track if user has manually changed font scale
   reducedMotion: boolean;
   highContrast: boolean;
   themeMode: ThemeMode;
@@ -47,9 +48,10 @@ const getFontScaleFromSize = (size?: string): number => {
 // Default preferences
 const defaultPreferences: UserPreferences = {
   backgroundImage: 'one',
-  fontScale: 1,
+  fontScale: 0.9,
   minFontScale: 0.8,
   maxFontScale: 1.5,
+  fontScaleManuallySet: false, // Initially not manually set
   reducedMotion: false,
   highContrast: false,
   themeMode: 'light',
@@ -98,9 +100,23 @@ export const useUserPreferencesStore = create<UserPreferencesState>()(
         }),
       setPreference: (key, value) => {
         console.log('Setting preference:', key, value);
-        set((state) => ({
-          preferences: { ...state.preferences, [key]: value },
-        }));
+        set((state) => {
+          // If user is specifically setting fontScale, mark it as manually set
+          if (key === 'fontScale') {
+            return {
+              preferences: {
+                ...state.preferences,
+                [key]: value,
+                fontScaleManuallySet: true,
+              },
+            };
+          }
+
+          // For other preferences, just update normally
+          return {
+            preferences: { ...state.preferences, [key]: value },
+          };
+        });
       },
       setBackgroundImage: (image) => {
         console.log('Setting background image to:', image);
@@ -182,6 +198,26 @@ export const useUserPreferencesStore = create<UserPreferencesState>()(
             },
           };
         }
+
+        // If we're here with existing preferences but no fontScaleManuallySet field,
+        // we need to determine if the fontScale has been manually set based on if
+        // it differs from the default
+        if (
+          persistedState?.preferences &&
+          !('fontScaleManuallySet' in persistedState.preferences)
+        ) {
+          const hasDefaultFontScale =
+            persistedState.preferences.fontScale === 0.9;
+
+          return {
+            ...persistedState,
+            preferences: {
+              ...persistedState.preferences,
+              fontScaleManuallySet: !hasDefaultFontScale, // If it's not default, assume it was manually set
+            },
+          };
+        }
+
         return persistedState;
       },
       partialize: (state) => ({ preferences: state.preferences }),

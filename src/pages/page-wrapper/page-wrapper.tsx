@@ -179,11 +179,11 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({
                 : orientation === 'ultrawide'
                   ? '40dvw'
                   : '62dvw',
-            paddingRight:
-              orientation === 'large-portrait' ||
-              orientation === 'tablet-portrait'
-                ? '2rem'
-                : '0',
+            paddingRight: '0',
+            // Add overflow handling to prevent text from overlapping
+            overflowX: 'hidden',
+            wordWrap: 'break-word',
+            minWidth: 0, // Allow shrinking
           }}
         >
           {children}
