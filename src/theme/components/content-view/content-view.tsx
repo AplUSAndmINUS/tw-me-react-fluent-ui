@@ -28,7 +28,7 @@ import {
  * - MDX: Uses MDXProvider and dynamic compilation
  * - HTML: Uses DOMPurify + dangerouslySetInnerHTML
  * - Text: Rendered as plain text
- * 
+ *
  * Format is auto-detected if not explicitly provided
  */
 
@@ -99,16 +99,46 @@ const ContentRenderer: React.FC<{
 
   // Auto-detect the content format if not explicitly specified
   const detectedFormat = useContentFormatDetection(content);
+
+  // Use explicitly provided format or detected format
+  // This is a critical part - ensure format is only used if explicitly provided
   const contentFormat = format || detectedFormat;
 
-  // Log the detected format if it was auto-detected (helpful for debugging)
+  // Enhanced logging for debugging content format issues
   React.useEffect(() => {
-    if (!format && detectedFormat !== 'text') {
+    // Log debug information about content format
+    console.log(
+      `[ContentRenderer] Content format decision:
+      - Explicitly provided format: ${format || 'none'}
+      - Auto-detected format: ${detectedFormat}
+      - Final format being used: ${contentFormat}
+      - Content type check: ${typeof content}
+      - Content length: ${content?.length || 0} characters
+      `
+    );
+
+    if (content) {
       console.log(
-        `[ContentRenderer] Auto-detected format: ${detectedFormat} for content starting with: "${content.slice(0, 30)}..."`
+        `[ContentRenderer] Content preview: "${content.slice(0, 100)}..."`
       );
     }
-  }, [format, detectedFormat, content]);
+
+    // For HTML content specifically, log sanitized output
+    if (contentFormat === 'html') {
+      const sanitized = DOMPurify.sanitize(content || '');
+      console.log(
+        `[ContentRenderer] Sanitized HTML: "${sanitized.slice(0, 100)}..."`
+      );
+
+      // Additional debug for HTML content
+      console.log(`[ContentRenderer] HTML content characteristics:
+        - Original contains < character: ${(content || '').includes('<')}
+        - Original contains > character: ${(content || '').includes('>')}
+        - Original contains <p> tag: ${(content || '').includes('<p>')}
+        - Original contains <div> tag: ${(content || '').includes('<div>')}
+      `);
+    }
+  }, [format, detectedFormat, contentFormat, content]);
 
   // Always call React hooks at the top level, even if we don't always use the result
   const MDXContentComponent = useMDXComponent(content);
@@ -117,46 +147,124 @@ const ContentRenderer: React.FC<{
 
   switch (contentFormat) {
     case 'markdown':
-      return (
-        <div style={baseStyles} className={`markdown-content ${className || ''}`}>
-          <ReactMarkdown>{content}</ReactMarkdown>
-        </div>
-      );
+      try {
+        return (
+          <div
+            style={baseStyles}
+            className={`markdown-content ${className || ''}`}
+          >
+            <ReactMarkdown>{content}</ReactMarkdown>
+          </div>
+        );
+      } catch (error) {
+        console.error(
+          '[ContentRenderer] Error rendering Markdown content:',
+          error
+        );
+        // Fallback to plain text if Markdown rendering fails
+        return (
+          <div
+            style={{ ...baseStyles, whiteSpace: 'pre-wrap' }}
+            className={`markdown-content-fallback ${className || ''}`}
+          >
+            {content}
+          </div>
+        );
+      }
     case 'mdx': {
-      return (
-        <div style={baseStyles} className={`mdx-content ${className || ''}`}>
-          <MDXProvider>
-            {MDXContentComponent && <MDXContentComponent />}
-          </MDXProvider>
-        </div>
-      );
+      try {
+        return (
+          <div style={baseStyles} className={`mdx-content ${className || ''}`}>
+            <MDXProvider>
+              {MDXContentComponent && <MDXContentComponent />}
+            </MDXProvider>
+          </div>
+        );
+      } catch (error) {
+        console.error('[ContentRenderer] Error rendering MDX content:', error);
+        // Fallback to markdown if MDX rendering fails
+        return (
+          <div
+            style={baseStyles}
+            className={`mdx-content-fallback ${className || ''}`}
+          >
+            <ReactMarkdown>{content}</ReactMarkdown>
+          </div>
+        );
+      }
     }
     case 'html': {
-      // Sanitize the HTML first for security
-      const sanitizedContent = typeof content === 'string' 
-        ? DOMPurify.sanitize(content, {
-            ADD_ATTR: ['target', 'rel'], // Allow target and rel attributes for links
-            FORBID_TAGS: ['script', 'style', 'iframe'], // Extra safety: block potentially dangerous tags
-            FORBID_ATTR: ['onerror', 'onload', 'onclick'] // Block event handlers
-          }) 
-        : '';
+      // Ensure we're working with a string
+      const htmlContent = typeof content === 'string' ? content : '';
 
-      return (
-        <div
-          style={baseStyles}
-          className={`html-content ${className || ''}`}
-          dangerouslySetInnerHTML={{ __html: sanitizedContent }}
-        >
-          {/* Content is sanitized with DOMPurify before rendering */}
-        </div>
+      console.log(
+        '[ContentRenderer] Processing HTML content:',
+        htmlContent.slice(0, 100)
       );
+
+      // Sanitize the HTML for security but keep all safe tags and attributes
+      const sanitizedContent = DOMPurify.sanitize(htmlContent, {
+        ADD_ATTR: ['target', 'rel', 'class', 'id', 'style'], // Allow common attributes
+        FORBID_TAGS: ['script', 'iframe'], // Block only dangerous tags
+        FORBID_ATTR: ['onerror', 'onload', 'onclick', 'onmouseover'], // Block event handlers
+        USE_PROFILES: { html: true }, // Use the HTML profile (more permissive)
+      });
+
+      // If sanitizing removed everything meaningful, it might not be valid HTML
+      const strippedHtml = sanitizedContent.replace(/<[^>]*>/g, '').trim();
+      const hasActualContent = strippedHtml.length > 0;
+
+      console.log(`[ContentRenderer] HTML rendering: 
+        - Original content length: ${htmlContent.length} chars
+        - Sanitized content length: ${sanitizedContent.length} chars
+        - Content without HTML tags: ${strippedHtml.length} chars
+        - Sample of sanitized HTML: ${sanitizedContent.slice(0, 100)}
+      `);
+
+      // Check if we actually have HTML tags after sanitization
+      const hasHtmlTags = sanitizedContent !== strippedHtml;
+      if (!hasHtmlTags) {
+        console.log(
+          '[ContentRenderer] Warning: No HTML tags found after sanitization'
+        );
+      }
+
+      // If after sanitization we've lost all HTML tags, something might be wrong
+      // In this case, we'll force a warning but still try to render the sanitized content
+      if (sanitizedContent.indexOf('<') === -1) {
+        console.warn(
+          '[ContentRenderer] Critical warning: All HTML tags were removed during sanitization!'
+        );
+      }
+
+      // We need to decide whether to use dangerouslySetInnerHTML or render fallback content
+      // We can't do both in the same div (that's what's causing the error)
+      if (hasActualContent) {
+        return (
+          <div
+            style={{ ...baseStyles, wordBreak: 'break-word' }}
+            className={`html-content ${className || ''}`}
+            dangerouslySetInnerHTML={{ __html: sanitizedContent }}
+          />
+        );
+      } else {
+        // Fallback when there's no actual content
+        return (
+          <div
+            style={{ ...baseStyles, wordBreak: 'break-word' }}
+            className={`html-content ${className || ''}`}
+          >
+            <p>No HTML content to display</p>
+          </div>
+        );
+      }
     }
     case 'text':
     default:
       // For plain text, preserve whitespace and line breaks
       return (
-        <div 
-          style={{...baseStyles, whiteSpace: 'pre-wrap'}}
+        <div
+          style={{ ...baseStyles, whiteSpace: 'pre-wrap' }}
           className={`text-content ${className || ''}`}
         >
           {content}
@@ -169,15 +277,24 @@ export interface ContentViewProps {
   post: any; // Replace 'any' with the actual type of post
   contentType?: string;
   allPosts?: ContentItem[];
-  format?: 'markdown' | 'mdx' | 'html' | 'text'; // Content format specification
+  format?: 'markdown' | 'mdx' | 'html' | 'text'; // Content format specification (optional - will auto-detect if not provided)
 }
 
 export const ContentView: React.FC<ContentViewProps> = ({
   post,
   contentType = '',
   allPosts = [],
-  format = 'text', // Default to plain text for backward compatibility
+  format, // Don't set a default - let auto-detection work
 }) => {
+  // Debug log the props passed to ContentView
+  React.useEffect(() => {
+    console.log('[ContentView] Props received:', {
+      postId: post?.id,
+      contentType,
+      format,
+      contentPreview: post?.content?.slice(0, 50),
+    });
+  }, [post, contentType, format]);
   const { theme } = useAppTheme();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
@@ -287,7 +404,7 @@ export const ContentView: React.FC<ContentViewProps> = ({
         )}
         <ContentRenderer
           content={post.content}
-          format={format} // Pass the explicit format if provided, otherwise auto-detect
+          format={format} // Only pass the format if explicitly provided
           style={{
             color: theme.palette.neutralPrimary,
             margin: isMobile ? '0 0 1rem 0' : '1rem 0',
