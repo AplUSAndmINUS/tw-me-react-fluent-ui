@@ -188,12 +188,13 @@ export const SubscribeModal: React.FC<SubscribeModalProps> = ({
       opacity: 1,
       y: 0,
       scale: 1,
-      transition: {
-        type: 'spring',
-        stiffness: shouldReduceMotion ? 1000 : 300,
-        damping: shouldReduceMotion ? 100 : 25,
-        duration: shouldReduceMotion ? 0 : 0.4,
-      },
+      transition: shouldReduceMotion 
+        ? { duration: 0 }
+        : { 
+            type: 'spring' as const,
+            stiffness: 300,
+            damping: 25,
+          },
     },
     exit: {
       opacity: 0,
