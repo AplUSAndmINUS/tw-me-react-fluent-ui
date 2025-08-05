@@ -42,9 +42,10 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "begin": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
+    "prebegin": "node setup-dev.js",
+    "begin": "react-app-rewired start",
+    "build": "react-app-rewired build",
+    "test": "react-app-rewired test",
     "eject": "react-scripts eject",
     "scss-types": "typed-scss-modules src/**/*.module.scss --includePaths src",
     "scss-types:watch": "typed-scss-modules src/**/*.module.scss --includePaths src --watch",
@@ -72,12 +73,14 @@
   },
   "resolutions": {
     "nth-check": "^2.1.1",
-    "postcss": "^8.4.31"
+    "postcss": "^8.4.31",
+    "webpack-dev-server": "^5.2.1"
   },
   "devDependencies": {
     "@faker-js/faker": "^9.9.0",
     "@types/react-transition-group": "^4.4.12",
     "concurrently": "^9.1.2",
+    "react-app-rewired": "^2.2.1",
     "ts-node": "^10.9.2",
     "typed-scss-modules": "^8.1.1"
   }
