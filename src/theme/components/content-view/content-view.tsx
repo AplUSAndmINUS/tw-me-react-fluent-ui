@@ -21,7 +21,10 @@ import {
   getListButtonText,
   getBasePath,
 } from '../../../utils/contentNavigation';
-import { debugAuthorResolution, resolveAuthorName } from '../../../utils/authorUtils';
+import {
+  // debugAuthorResolution,
+  resolveAuthorName,
+} from '../../../utils/authorUtils';
 
 /**
  * Content rendering approach:
@@ -108,6 +111,7 @@ const ContentRenderer: React.FC<{
   // Enhanced logging for debugging content format issues
   React.useEffect(() => {
     // Log debug information about content format
+    /* DEBUG LOGS - Commented out to reduce console noise
     console.log(
       `[ContentRenderer] Content format decision:
       - Explicitly provided format: ${format || 'none'}
@@ -139,6 +143,7 @@ const ContentRenderer: React.FC<{
         - Original contains <div> tag: ${(content || '').includes('<div>')}
       `);
     }
+    */
   }, [format, detectedFormat, contentFormat, content]);
 
   // Always call React hooks at the top level, even if we don't always use the result
@@ -198,10 +203,12 @@ const ContentRenderer: React.FC<{
       // Ensure we're working with a string
       const htmlContent = typeof content === 'string' ? content : '';
 
+      /* DEBUG LOG - Commented out to reduce console noise
       console.log(
         '[ContentRenderer] Processing HTML content:',
         htmlContent.slice(0, 100)
       );
+      */
 
       // Sanitize the HTML for security but keep all safe tags and attributes
       const sanitizedContent = DOMPurify.sanitize(htmlContent, {
@@ -215,20 +222,24 @@ const ContentRenderer: React.FC<{
       const strippedHtml = sanitizedContent.replace(/<[^>]*>/g, '').trim();
       const hasActualContent = strippedHtml.length > 0;
 
+      /* DEBUG LOG - Commented out to reduce console noise
       console.log(`[ContentRenderer] HTML rendering: 
         - Original content length: ${htmlContent.length} chars
         - Sanitized content length: ${sanitizedContent.length} chars
         - Content without HTML tags: ${strippedHtml.length} chars
         - Sample of sanitized HTML: ${sanitizedContent.slice(0, 100)}
       `);
+      */
 
       // Check if we actually have HTML tags after sanitization
-      const hasHtmlTags = sanitizedContent !== strippedHtml;
+      // const hasHtmlTags = sanitizedContent !== strippedHtml;
+      /* DEBUG LOG - Commented out to reduce console noise
       if (!hasHtmlTags) {
         console.log(
           '[ContentRenderer] Warning: No HTML tags found after sanitization'
         );
       }
+      */
 
       // If after sanitization we've lost all HTML tags, something might be wrong
       // In this case, we'll force a warning but still try to render the sanitized content
@@ -289,12 +300,14 @@ export const ContentView: React.FC<ContentViewProps> = ({
 }) => {
   // Debug log the props passed to ContentView
   React.useEffect(() => {
+    /* DEBUG LOG - Commented out to reduce console noise
     console.log('[ContentView] Props received:', {
       postId: post?.id,
       contentType,
       format,
       contentPreview: post?.content?.slice(0, 50),
     });
+    */
   }, [post, contentType, format]);
   const { theme } = useAppTheme();
   const navigate = useNavigate();
@@ -341,6 +354,7 @@ export const ContentView: React.FC<ContentViewProps> = ({
     width: '100%',
   };
 
+  /* DEBUG LOGS - Commented out to reduce console noise
   console.log('[ContentView] Rendering post:', post);
 
   // Add debugging for author resolution
@@ -348,6 +362,7 @@ export const ContentView: React.FC<ContentViewProps> = ({
     '[ContentView] Author resolution debug:',
     debugAuthorResolution(post)
   );
+  */
 
   return (
     <Container style={contentContainerStyles}>

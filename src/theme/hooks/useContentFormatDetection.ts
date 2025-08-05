@@ -18,10 +18,12 @@ export const useContentFormatDetection = (content: string): ContentFormat => {
       return false;
     }
 
+    /* DEBUG LOG - Commented out to reduce console noise
     // Enhanced debugging to see what we're checking
     console.log(
       `[FormatDetection] Checking HTML format for content: "${str.slice(0, 50)}..."`
     );
+    */
 
     // 1. First check for HTML patterns that are most clear and definitive
     // Look for complete HTML tags with content between them
@@ -29,9 +31,11 @@ export const useContentFormatDetection = (content: string): ContentFormat => {
 
     // Check for complete HTML elements first (opening and closing tags)
     if (completeTagPattern.test(str)) {
+      /* DEBUG LOG - Commented out to reduce console noise
       console.log(
         '[FormatDetection] HTML detected: found complete HTML elements with closing tags'
       );
+      */
       return true;
     }
 
@@ -77,9 +81,11 @@ export const useContentFormatDetection = (content: string): ContentFormat => {
       imgCheck ||
       styleCheck
     ) {
+      /* DEBUG LOG - Commented out to reduce console noise
       console.log(
         '[FormatDetection] HTML detected through specific element checks'
       );
+      */
       return true;
     }
 
@@ -95,19 +101,25 @@ export const useContentFormatDetection = (content: string): ContentFormat => {
 
     // Check for any HTML tag
     if (commonHtmlElements.test(str)) {
+      /* DEBUG LOG - Commented out to reduce console noise
       console.log(
         '[FormatDetection] HTML detected through common element check'
       );
+      */
       return true;
     }
 
     // More general HTML tag check as a last resort
     if (htmlTagRegex.test(str)) {
+      /* DEBUG LOG - Commented out to reduce console noise
       console.log('[FormatDetection] HTML detected through general tag regex');
+      */
       return true;
     }
 
+    /* DEBUG LOG - Commented out to reduce console noise
     console.log('[FormatDetection] No HTML patterns detected');
+    */
     return false;
   };
 
