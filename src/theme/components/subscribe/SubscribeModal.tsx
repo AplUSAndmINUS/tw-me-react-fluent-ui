@@ -10,10 +10,10 @@ import {
 } from '@fluentui/react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-import { useAppTheme } from '../../../theme/hooks/useAppTheme';
-import { useReducedMotion } from '../../../theme/hooks/useReducedMotion';
-import { FluentButton } from '../../../theme/components/button/button';
-import { FadeUp } from '../../../theme/components/animations/fade-animations';
+import { useAppTheme } from '../../hooks/useAppTheme';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { FluentButton } from '../../components/button/button';
+import { FadeUp } from '../../components/animations/fade-animations';
 import { useSubscribeStore } from '../../../store/store-specs/subscribeStore';
 import { useUserPreferencesStore } from '../../../store/store-specs/userPreferencesStore';
 
