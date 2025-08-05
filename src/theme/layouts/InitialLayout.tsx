@@ -5,6 +5,7 @@ import { useAppTheme } from '../hooks/useAppTheme';
 import useBackgroundImage from '../hooks/useBackgroundImage';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import Header from '../components/header/header';
+import PageNavigationStepper from '../components/page-navigation-stepper/page-navigation-stepper';
 // import { useUserPreferencesStore } from '../../store/store-specs/userPreferencesStore';
 
 const InitialLayout: React.FC = () => {
@@ -42,6 +43,7 @@ const InitialLayout: React.FC = () => {
     <div>
       <Header />
       <Outlet />
+      <PageNavigationStepper />
     </div>
   );
 };
