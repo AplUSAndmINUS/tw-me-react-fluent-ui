@@ -12,6 +12,8 @@ interface PageNavigationStepperProps {
   className?: string;
 }
 
+export type { PageNavigationStepperProps };
+
 export const PageNavigationStepper: React.FC<PageNavigationStepperProps> = ({
   className = '',
 }) => {
@@ -84,17 +86,23 @@ export const PageNavigationStepper: React.FC<PageNavigationStepperProps> = ({
 
   // Scroll detection to show stepper only at bottom
   useEffect(() => {
+    let timeoutId: NodeJS.Timeout;
+
     const handleScroll = () => {
-      const scrollHeight = document.documentElement.scrollHeight;
-      const scrollTop = document.documentElement.scrollTop;
-      const clientHeight = document.documentElement.clientHeight;
-      
-      // Show stepper when user scrolls to within 150px of the bottom
-      const isAtBottom = scrollTop + clientHeight >= scrollHeight - 150;
-      
-      // Only show if we have a next route and not on excluded pages
-      const shouldShow = isAtBottom && nextRoute !== null && !isExcludedPage;
-      setIsVisible(shouldShow);
+      // Debounce scroll events
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        const scrollHeight = document.documentElement.scrollHeight;
+        const scrollTop = document.documentElement.scrollTop;
+        const clientHeight = document.documentElement.clientHeight;
+        
+        // Show stepper when user scrolls to within 150px of the bottom
+        const isAtBottom = scrollTop + clientHeight >= scrollHeight - 150;
+        
+        // Only show if we have a next route and not on excluded pages
+        const shouldShow = isAtBottom && nextRoute !== null && !isExcludedPage;
+        setIsVisible(shouldShow);
+      }, 50); // 50ms debounce
     };
 
     // Initial check after a small delay to ensure page is fully rendered
@@ -105,6 +113,7 @@ export const PageNavigationStepper: React.FC<PageNavigationStepperProps> = ({
 
     return () => {
       clearTimeout(initialCheck);
+      clearTimeout(timeoutId);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
@@ -126,6 +135,29 @@ export const PageNavigationStepper: React.FC<PageNavigationStepperProps> = ({
     }
   };
 
+  // Handle touch gestures for mobile
+  const handleTouchStart = (event: React.TouchEvent) => {
+    const touch = event.touches[0];
+    setTouchStart({ x: touch.clientX, y: touch.clientY });
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent) => {
+    if (!touchStart) return;
+
+    const touch = event.changedTouches[0];
+    const deltaY = touch.clientY - touchStart.y;
+    const deltaX = Math.abs(touch.clientX - touchStart.x);
+
+    // If it's a downward swipe and not too much horizontal movement
+    if (deltaY > 30 && deltaX < 50) {
+      handleNavigation();
+    }
+
+    setTouchStart(null);
+  };
+
+  const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(null);
+
   // Don't render if no next route or on excluded pages
   if (!nextRoute || isExcludedPage) {
     return null;
@@ -137,6 +169,8 @@ export const PageNavigationStepper: React.FC<PageNavigationStepperProps> = ({
         className={styles.stepper}
         onClick={handleNavigation}
         onWheel={handleWheelScroll}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => {
@@ -145,6 +179,7 @@ export const PageNavigationStepper: React.FC<PageNavigationStepperProps> = ({
             handleNavigation();
           }
         }}
+        aria-label={`Navigate to ${nextRoute.name} page`}
         style={{
           visibility: isVisible ? 'visible' : 'hidden',
           opacity: isVisible ? 1 : 0,
@@ -167,6 +202,9 @@ export const PageNavigationStepper: React.FC<PageNavigationStepperProps> = ({
           iconName="ChevronDown"
           size="medium"
           color={theme.palette.themePrimary}
+          style={{
+            transition: 'transform 0.2s ease-in-out',
+          }}
         />
       </div>
     </FadeIn>
