@@ -3,18 +3,18 @@ import React from 'react';
 import { useAppTheme } from '../../theme/hooks/useAppTheme';
 import { Typography } from '../../theme/components/typography/typography';
 import { Container } from '../../theme/layouts/Container';
-// import { FluentInput } from '../../theme/components/form-elements/input/input';
-// import { FluentButton } from '../../theme/components/button/button';
+import { FluentInput } from '../../theme/components/form-elements/input/input';
+import { FluentButton } from '../../theme/components/button/button';
 import { BookingsButton } from '../../theme/components/button/bookings-button/bookings-button';
 import { useContactStore } from '../../store/store-specs/contactStore';
 import { useIsMobile } from '../../theme/hooks/useMediaQuery';
-// import { CONTENT_API_FLAGS, isApiAvailable } from '../../utils/contentDataManager';
+import { CONTENT_API_FLAGS, isApiAvailable } from '../../utils/contentDataManager';
 
-// interface FormValidation {
-//   name: string | null;
-//   email: string | null;
-//   message: string | null;
-// }
+interface FormValidation {
+  name: string | null;
+  email: string | null;
+  message: string | null;
+}
 
 const ContactForm: React.FC = () => {
   const { theme } = useAppTheme();
@@ -22,118 +22,119 @@ const ContactForm: React.FC = () => {
   
   // Use Zustand contact store
   const {
-    // formData,
-    // isSubmitting,
+    formData,
+    isSubmitting,
     submitSuccess,
-    // error,
-    // setFormData,
-    // submitContactForm,
-    // resetForm,
-    // clearErrors,
+    error,
+    setFormData,
+    submitContactForm,
+    resetForm,
+    clearErrors,
     clearSubmissionStatus,
   } = useContactStore();
 
   // Local validation state for real-time feedback
-  // const [validationErrors, setValidationErrors] = React.useState<FormValidation>({
-  //   name: null,
-  //   email: null,
-  //   message: null,
-  // });
+  const [validationErrors, setValidationErrors] = React.useState<FormValidation>({
+    name: null,
+    email: null,
+    message: null,
+  });
 
-  // const [hasBeenSubmitted, setHasBeenSubmitted] = React.useState(false);
+  const [hasBeenSubmitted, setHasBeenSubmitted] = React.useState(false);
 
   // Check if API is available
-  // const isContactApiAvailable = React.useMemo(() => {
-  //   return CONTENT_API_FLAGS.contact && isApiAvailable();
-  // }, []);
+  const isContactApiAvailable = React.useMemo(() => {
+    return CONTENT_API_FLAGS.contact && isApiAvailable();
+  }, []);
 
   // Validate individual fields
-  // const validateField = React.useCallback((fieldName: string, value: string): string | null => {
-  //   switch (fieldName) {
-  //     case 'name':
-  //       if (!value || value.trim().length < 2) {
-  //         return 'Name is required and must be at least 2 characters';
-  //       }
-  //       return null;
-  //     case 'email':
-  //       if (!value || value.trim().length === 0) {
-  //         return 'Email is required';
-  //       }
-  //       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  //       if (!emailRegex.test(value.trim())) {
-  //         return 'Please enter a valid email address';
-  //       }
-  //       return null;
-  //     case 'message':
-  //       if (!value || value.trim().length < 10) {
-  //         return 'Message is required and must be at least 10 characters';
-  //       }
-  //       return null;
-  //     default:
-  //       return null;
-  //   }
-  // }, []);
+  const validateField = React.useCallback((fieldName: string, value: string): string | null => {
+    switch (fieldName) {
+      case 'name':
+        if (!value || value.trim().length < 2) {
+          return 'Name is required and must be at least 2 characters';
+        }
+        return null;
+      case 'email':
+        if (!value || value.trim().length === 0) {
+          return 'Email is required';
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(value.trim())) {
+          return 'Please enter a valid email address';
+        }
+        return null;
+      case 'message':
+        if (!value || value.trim().length < 10) {
+          return 'Message is required and must be at least 10 characters';
+        }
+        return null;
+      default:
+        return null;
+    }
+  }, []);
 
   // Validate all fields
-  // const validateAllFields = React.useCallback(() => {
-  //   const errors: FormValidation = {
-  //     name: validateField('name', formData.name),
-  //     email: validateField('email', formData.email),
-  //     message: validateField('message', formData.message),
-  //   };
-  //   setValidationErrors(errors);
-  //   return !errors.name && !errors.email && !errors.message;
-  // }, [formData, validateField]);
+  const validateAllFields = React.useCallback(() => {
+    const errors: FormValidation = {
+      name: validateField('name', formData.name),
+      email: validateField('email', formData.email),
+      message: validateField('message', formData.message),
+    };
+    setValidationErrors(errors);
+    return !errors.name && !errors.email && !errors.message;
+  }, [formData, validateField]);
 
-  // TO DO: Implement real-time validation
-  // const handleChange = (fieldName: string) => (value: string) => {
-  //   // Update the store
-  //   setFormData({ [fieldName]: value });
+  // Handle real-time validation
+  const handleChange = (fieldName: string) => (value: string) => {
+    // Update the store
+    setFormData({ [fieldName]: value });
     
-  //   // Clear previous errors when user starts typing
-  //   clearErrors();
+    // Clear previous errors when user starts typing
+    clearErrors();
     
-  //   // Real-time validation if form has been submitted
-  //   if (hasBeenSubmitted) {
-  //     const error = validateField(fieldName, value);
-  //     setValidationErrors(prev => ({
-  //       ...prev,
-  //       [fieldName]: error,
-  //     }));
-  //   }
-  // };
+    // Real-time validation if form has been submitted
+    if (hasBeenSubmitted) {
+      const error = validateField(fieldName, value);
+      setValidationErrors(prev => ({
+        ...prev,
+        [fieldName]: error,
+      }));
+    }
+  };
 
-  // const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-  //   event.preventDefault();
-  //   setHasBeenSubmitted(true);
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setHasBeenSubmitted(true);
 
-  //   // Clear previous submission status
-  //   clearSubmissionStatus();
+    // Clear previous submission status
+    clearSubmissionStatus();
 
-  //   // Validate all fields
-  //   if (!validateAllFields()) {
-  //     return;
-  //   }
+    // Validate all fields
+    if (!validateAllFields()) {
+      return;
+    }
 
-  //   if (!isContactApiAvailable) {
-  //     // Fallback for when API is not available
-  //     console.log('API not available, using fallback submission:', formData);
-  //     alert('Contact form submission is currently unavailable. Please try again later or contact directly via email.');
-  //     return;
-  //   }
+    if (!isContactApiAvailable) {
+      // Fallback for when API is not available
+      console.log('API not available, using fallback submission:', formData);
+      alert('Contact form submission is currently unavailable. Please try again later or contact directly via email.');
+      return;
+    }
 
-  //   try {
-  //     const success = await submitContactForm();
-  //     if (success) {
-  //       // Reset form and validation on successful submission
-  //       setValidationErrors({ name: null, email: null, message: null });
-  //       setHasBeenSubmitted(false);
-  //       alert('Message sent successfully! Thank you for contacting me.');
-  //     }
-  //   } catch (err) {
-  //     console.error('Form submission error:', err);
-  //   }
-  // };
+    try {
+      const success = await submitContactForm();
+      if (success) {
+        // Reset form and validation on successful submission
+        setValidationErrors({ name: null, email: null, message: null });
+        setHasBeenSubmitted(false);
+        resetForm();
+        alert('Message sent successfully! Thank you for contacting me.');
+      }
+    } catch (err) {
+      console.error('Form submission error:', err);
+    }
+  };
 
   // Clear success status after a delay
   React.useEffect(() => {
@@ -180,71 +181,55 @@ const ContactForm: React.FC = () => {
         Contact Me Form
       </Typography>
 
-      {/* Contact form temporarily disabled due to backend issues */}
-      <Typography
-        variant='p'
-        color={theme.palette.orangeLighter}
-        marginBottom={theme.spacing.m}
-        padding={theme.spacing.m}
-        style={{
-          background: 'linear-gradient(90deg, #fcf0e0ff 80%, #fcdfbbff 100%)',
-          borderRadius: theme.borderRadius.container.button,
-          border: `1px solid ${theme.palette.orangeLighter}`,
-        }}
-      >
-        🚧 Coming soon! For now, please click the booking button above to get in touch with me.
-      </Typography>
-
-      {/* 
-      TODO: Re-enable contact form once backend issues are resolved
+      {/* Contact form is now enabled and ready to use */}
       
       {/* Show API status for development */}
-      {/*process.env.NODE_ENV === 'development' && (
+      {process.env.NODE_ENV === 'development' && (
         <Typography
           variant='p'
-          color={isContactApiAvailable ? theme.palette.green : theme.palette.orange}
+          color={isContactApiAvailable ? theme.semanticColors.successText : theme.palette.orange}
           marginBottom={theme.spacing.s}
-          fontSize={theme.typography.fontSizes.small}
+          fontSize={theme.typography.fontSizes.xs}
         >
           API Status: {isContactApiAvailable ? 'Connected' : 'Using fallback mode'}
         </Typography>
-      )*/}
+      )}
 
       {/* Show success message */}
-      {/*submitSuccess && (
+      {submitSuccess && (
         <Typography
           variant='p'
-          color={theme.palette.green}
+          color={theme.semanticColors.successText}
           marginBottom={theme.spacing.m}
           padding={theme.spacing.m}
           style={{
-            backgroundColor: theme.palette.greenLight,
+            backgroundColor: theme.semanticColors.successBackground,
             borderRadius: theme.borderRadius.container.button,
-            border: `1px solid ${theme.palette.green}`,
+            border: `1px solid ${theme.semanticColors.successText}`,
           }}
         >
           ✅ Message sent successfully! Thank you for contacting me.
         </Typography>
-      )*/}
+      )}
 
       {/* Show error message */}
-      {/*error && (
+      {error && (
         <Typography
           variant='p'
-          color={theme.palette.red}
+          color={theme.semanticColors.errorText}
           marginBottom={theme.spacing.m}
           padding={theme.spacing.m}
           style={{
-            backgroundColor: theme.palette.redLight,
+            backgroundColor: theme.semanticColors.errorBackground,
             borderRadius: theme.borderRadius.container.button,
-            border: `1px solid ${theme.palette.red}`,
+            border: `1px solid ${theme.semanticColors.errorText}`,
           }}
         >
           ❌ {error}
         </Typography>
-      )*/}
+      )}
 
-      {/*<form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit}>
         <FluentInput
           type='text'
           label='name'
@@ -291,7 +276,7 @@ const ContactForm: React.FC = () => {
         >
           {isSubmitting ? 'Sending...' : 'Send'}
         </FluentButton>
-      </form>*/}
+      </form>
     </Container>
   );
 };
