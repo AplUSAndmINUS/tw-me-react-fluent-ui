@@ -18,7 +18,6 @@ export * from './contact';
 // API Client types
 export interface ApiClientConfig {
   baseUrl: string;
-  apiKey: string;
   cdnBaseUrl: string;
   environment: 'development' | 'staging' | 'production';
   timeout?: number;
@@ -42,6 +41,5 @@ export interface RequestOptions {
 export interface EnvironmentConfig {
   apiBaseUrl: string;
   cdnBaseUrl: string;
-  apiKey: string;
   environment: 'development' | 'staging' | 'production';
 }

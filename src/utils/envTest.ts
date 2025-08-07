@@ -8,7 +8,6 @@ export const testEnvironmentVariables = () => {
 
   const envVars = {
     REACT_APP_API_BASE_URL: process.env.REACT_APP_API_BASE_URL,
-    REACT_APP_API_KEY: process.env.REACT_APP_API_KEY,
     REACT_APP_CDN_BASE_URL: process.env.REACT_APP_CDN_BASE_URL,
     REACT_APP_ENVIRONMENT: process.env.REACT_APP_ENVIRONMENT,
     REACT_APP_BRANCH: process.env.REACT_APP_BRANCH,
@@ -17,11 +16,7 @@ export const testEnvironmentVariables = () => {
 
   console.log('Raw Environment Variables:');
   Object.entries(envVars).forEach(([key, value]) => {
-    if (key.includes('API_KEY') && value) {
-      console.log(`  ${key}: ${value.substring(0, 10)}...`);
-    } else {
-      console.log(`  ${key}: ${value || 'NOT SET'}`);
-    }
+    console.log(`  ${key}: ${value || 'NOT SET'}`);
   });
 
   const allSet = Object.entries(envVars)

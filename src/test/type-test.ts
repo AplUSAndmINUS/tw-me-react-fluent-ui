@@ -29,7 +29,6 @@ import {
 // Test type definitions with sample data
 const testConfig: ApiClientConfig = {
   baseUrl: 'https://api.example.com',
-  apiKey: 'test-key',
   cdnBaseUrl: 'https://cdn.example.com',
   environment: 'development',
   timeout: 30000,

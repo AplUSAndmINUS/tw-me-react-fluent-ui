@@ -66,12 +66,11 @@ export function createApiConfig(): ApiClientConfig {
   const config: EnvironmentConfig = {
     apiBaseUrl: process.env.REACT_APP_API_BASE_URL || '',
     cdnBaseUrl: process.env.REACT_APP_CDN_BASE_URL || '',
-    apiKey: process.env.REACT_APP_API_KEY || '',
     environment,
   };
 
   // If environment variables are missing, use defaults based on environment
-  if (!config.apiBaseUrl || !config.apiKey || !config.cdnBaseUrl) {
+  if (!config.apiBaseUrl || !config.cdnBaseUrl) {
     console.warn(
       'Some API environment variables are missing, using defaults for',
       environment
@@ -79,7 +78,6 @@ export function createApiConfig(): ApiClientConfig {
     const envDefaults = getEnvironmentConfig(environment);
     config.apiBaseUrl = config.apiBaseUrl || envDefaults.baseUrl || '';
     config.cdnBaseUrl = config.cdnBaseUrl || envDefaults.cdnBaseUrl || '';
-    config.apiKey = config.apiKey || 'mock-api-key-for-development';
   }
 
   try {
@@ -94,7 +92,6 @@ export function createApiConfig(): ApiClientConfig {
 
   return {
     baseUrl: config.apiBaseUrl,
-    apiKey: config.apiKey,
     cdnBaseUrl: config.cdnBaseUrl,
     environment: config.environment,
     timeout: getTimeoutForEnvironment(config.environment),
@@ -113,12 +110,6 @@ export function validateApiConfig(config: Partial<ApiClientConfig>): string[] {
     errors.push('baseUrl is required');
   } else if (!isValidUrl(config.baseUrl)) {
     errors.push('baseUrl must be a valid URL');
-  }
-
-  if (!config.apiKey) {
-    errors.push('apiKey is required');
-  } else if (typeof config.apiKey !== 'string' || config.apiKey.length < 10) {
-    errors.push('apiKey must be a string with at least 10 characters');
   }
 
   if (!config.cdnBaseUrl) {
@@ -160,7 +151,6 @@ function validateEnvironmentConfig(config: EnvironmentConfig): void {
   const requiredVars = [
     { key: 'apiBaseUrl', env: 'REACT_APP_API_BASE_URL' },
     { key: 'cdnBaseUrl', env: 'REACT_APP_CDN_BASE_URL' },
-    { key: 'apiKey', env: 'REACT_APP_API_KEY' },
   ];
 
   const missingVars = requiredVars.filter(
@@ -265,7 +255,6 @@ export function createTestConfig(
 ): ApiClientConfig {
   return mergeWithEnvironmentDefaults({
     baseUrl: 'https://mock-dev-api.terencewaters.com',
-    apiKey: 'test-api-key-12345',
     cdnBaseUrl: 'https://twmedia-cdn.azureedge.net',
     environment: 'development',
     enableLogging: true,

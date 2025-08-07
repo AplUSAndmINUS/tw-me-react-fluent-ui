@@ -20,10 +20,6 @@ export const debugApiConfig = () => {
     process.env.REACT_APP_CDN_BASE_URL || 'NOT SET'
   );
   console.log(
-    '  REACT_APP_API_KEY:',
-    process.env.REACT_APP_API_KEY ? 'SET (hidden)' : 'NOT SET'
-  );
-  console.log(
     '  REACT_APP_ENVIRONMENT:',
     process.env.REACT_APP_ENVIRONMENT || 'NOT SET'
   );
@@ -41,7 +37,6 @@ export const debugApiConfig = () => {
       const config = createApiConfig();
       console.log('  baseUrl:', config.baseUrl);
       console.log('  cdnBaseUrl:', config.cdnBaseUrl);
-      console.log('  apiKey:', config.apiKey ? 'SET (hidden)' : 'NOT SET');
       console.log('  environment:', config.environment);
       console.log('  timeout:', config.timeout);
       console.log('  enableLogging:', config.enableLogging);
@@ -55,7 +50,7 @@ export const debugApiConfig = () => {
       '  Note: mock-dev-api.terencewaters.com and mock-tst-api.terencewaters.com are REAL endpoints'
     );
     console.log(
-      '  Check environment variables: REACT_APP_API_BASE_URL, REACT_APP_API_KEY, REACT_APP_CDN_BASE_URL'
+      '  Check environment variables: REACT_APP_API_BASE_URL, REACT_APP_CDN_BASE_URL'
     );
   }
 

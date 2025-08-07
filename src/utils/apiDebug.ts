@@ -12,7 +12,6 @@ export const debugApiConfiguration = () => {
   console.log('- REACT_APP_ENVIRONMENT:', process.env.REACT_APP_ENVIRONMENT);
   console.log('- REACT_APP_API_BASE_URL:', process.env.REACT_APP_API_BASE_URL || 'NOT SET');
   console.log('- REACT_APP_CDN_BASE_URL:', process.env.REACT_APP_CDN_BASE_URL || 'NOT SET');
-  console.log('- REACT_APP_API_KEY:', process.env.REACT_APP_API_KEY ? `SET (${process.env.REACT_APP_API_KEY.substring(0, 10)}...)` : 'NOT SET');
   console.log('- REACT_APP_BRANCH:', process.env.REACT_APP_BRANCH || 'NOT SET');
   
   console.groupEnd();

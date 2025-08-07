@@ -43,7 +43,6 @@ export class ApiClient extends BaseApiClient {
     const config: EnvironmentConfig = {
       apiBaseUrl: process.env.REACT_APP_API_BASE_URL || '',
       cdnBaseUrl: process.env.REACT_APP_CDN_BASE_URL || '',
-      apiKey: process.env.REACT_APP_API_KEY || '',
       environment:
         (process.env.REACT_APP_ENVIRONMENT as
           | 'development'
@@ -63,13 +62,8 @@ export class ApiClient extends BaseApiClient {
       );
     }
 
-    if (!config.apiKey) {
-      throw new Error('REACT_APP_API_KEY environment variable is required');
-    }
-
     const clientConfig: ApiClientConfig = {
       baseUrl: config.apiBaseUrl,
-      apiKey: config.apiKey,
       cdnBaseUrl: config.cdnBaseUrl,
       environment: config.environment,
       timeout: 30000,
@@ -86,7 +80,6 @@ export class ApiClient extends BaseApiClient {
   static create(config: Partial<ApiClientConfig>): ApiClient {
     const defaultConfig: ApiClientConfig = {
       baseUrl: 'https://api.terencewaters.com',
-      apiKey: '',
       cdnBaseUrl: 'https://twmedia-cdn.azureedge.net',
       environment: 'production',
       timeout: 30000,
@@ -96,10 +89,6 @@ export class ApiClient extends BaseApiClient {
 
     const mergedConfig = { ...defaultConfig, ...config };
 
-    if (!mergedConfig.apiKey) {
-      throw new Error('API key is required');
-    }
-
     return new ApiClient(mergedConfig);
   }
 
@@ -107,8 +96,7 @@ export class ApiClient extends BaseApiClient {
    * Create API client for specific environment
    */
   static forEnvironment(
-    environment: 'development' | 'staging' | 'production',
-    apiKey: string
+    environment: 'development' | 'staging' | 'production'
   ): ApiClient {
     const environmentConfigs = {
       development: {
@@ -132,7 +120,6 @@ export class ApiClient extends BaseApiClient {
 
     const config: ApiClientConfig = {
       ...envConfig,
-      apiKey,
       environment,
       timeout: 30000,
       retryAttempts: 3,

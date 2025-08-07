@@ -27,7 +27,6 @@ export class BaseApiClient {
       timeout: this.config.timeout || 30000,
       headers: {
         'Content-Type': 'application/json',
-        'x-api-key': this.config.apiKey,
       },
     });
 
