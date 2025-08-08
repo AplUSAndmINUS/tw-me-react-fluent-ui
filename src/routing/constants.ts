@@ -25,6 +25,9 @@ export const ROUTES: Routes[] = [
     path: 'portfolio',
     isMenuItem: false,
     isContentScreen: true,
+    isComingSoon: true,
+    isExternal: true,
+    externalUrl: 'https://behance.net/aplusandminus',
   },
   {
     name: 'services',
