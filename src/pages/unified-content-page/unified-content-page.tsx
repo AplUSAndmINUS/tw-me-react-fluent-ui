@@ -480,6 +480,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
                   name={route.name}
                   isComingSoon={shouldShowComingSoon}
                   isExternal={route.isExternal || false}
+                  externalSiteName={route.name === 'github' ? 'github' : route.name === 'portfolio' ? 'behance portfolio' : route.name}
                   date={
                     shouldShowComingSoon
                       ? 'Coming Soon!'

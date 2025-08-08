@@ -11,6 +11,7 @@ interface ContentSquareProps {
   onClick?: () => void;
   isComingSoon: boolean;
   isExternal?: boolean;
+  externalSiteName?: string;
 }
 
 export const ContentSquare: React.FC<ContentSquareProps> = ({
@@ -19,6 +20,7 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
   onClick,
   isComingSoon,
   isExternal = false,
+  externalSiteName,
 }) => {
   const { theme } = useAppTheme();
 
@@ -67,7 +69,7 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
               <br />
               click here to access
               <br />
-              my github
+              my {externalSiteName || name}
             </>
           ) : (
             <>{date}</>
