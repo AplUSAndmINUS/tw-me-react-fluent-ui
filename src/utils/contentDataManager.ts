@@ -49,14 +49,12 @@ export const CONTENT_API_FLAGS = {
 export const isApiAvailable = (): boolean => {
   try {
     const apiUrl = process.env.REACT_APP_API_BASE_URL;
-    const apiKey = process.env.REACT_APP_API_KEY;
     const cdnUrl = process.env.REACT_APP_CDN_BASE_URL;
 
     const hasApiUrl = !!apiUrl;
-    const hasApiKey = !!apiKey;
     const hasCdnUrl = !!cdnUrl;
 
-    // For development, we need to check if the API URLs and keys are real
+    // For development, we need to check if the API URLs are real
     // Note: mock-dev-api and mock-tst-api are actually REAL API endpoints (just with "mock" in the name)
     const isRealApiUrl =
       hasApiUrl &&
@@ -67,30 +65,17 @@ export const isApiAvailable = (): boolean => {
       !apiUrl.includes('localhost') &&
       !apiUrl.includes('placeholder');
 
-    const isRealApiKey =
-      hasApiKey &&
-      apiKey !== 'mock-api-key-for-development' &&
-      apiKey !== 'test-api-key-12345' &&
-      apiKey !== 'your-api-key-here' &&
-      !apiKey.includes('placeholder') &&
-      !apiKey.includes('your-') &&
-      apiKey.length > 20; // Real API keys are typically longer
-
-    const isAvailable =
-      hasApiUrl && hasApiKey && hasCdnUrl && isRealApiUrl && isRealApiKey;
+    const isAvailable = hasApiUrl && hasCdnUrl && isRealApiUrl;
 
     // Debug logging in development
     if (process.env.NODE_ENV === 'development') {
       // console.log('🔍 API Availability Check:', {
       //   hasApiUrl,
-      //   hasApiKey,
       //   hasCdnUrl,
       //   isRealApiUrl,
-      //   isRealApiKey,
       //   isAvailable,
       //   apiUrl: apiUrl || 'NOT SET',
       //   cdnUrl: cdnUrl || 'NOT SET',
-      //   apiKey: apiKey ? `SET (${apiKey.substring(0, 10)}...)` : 'NOT SET',
       //   note: 'mock-dev-api and mock-tst-api are REAL endpoints (just with "mock" in the name)',
       // });
     }

@@ -8,7 +8,6 @@ export const testEnvironmentVariables = () => {
 
   const envVars = {
     REACT_APP_API_BASE_URL: process.env.REACT_APP_API_BASE_URL,
-    REACT_APP_API_KEY: process.env.REACT_APP_API_KEY,
     REACT_APP_CDN_BASE_URL: process.env.REACT_APP_CDN_BASE_URL,
     REACT_APP_ENVIRONMENT: process.env.REACT_APP_ENVIRONMENT,
     REACT_APP_BRANCH: process.env.REACT_APP_BRANCH,
@@ -17,29 +16,25 @@ export const testEnvironmentVariables = () => {
 
   console.log('Raw Environment Variables:');
   Object.entries(envVars).forEach(([key, value]) => {
-    if (key.includes('API_KEY') && value) {
-      console.log(`  ${key}: ${value.substring(0, 10)}...`);
-    } else {
-      console.log(`  ${key}: ${value || 'NOT SET'}`);
-    }
+    console.log(`  ${key}: ${value || 'NOT SET'}`);
   });
 
-  const allSet = Object.entries(envVars)
-    .filter(([key]) => key.startsWith('REACT_APP_'))
-    .every(([_, value]) => !!value);
+  const requiredVars = ['REACT_APP_API_BASE_URL', 'REACT_APP_CDN_BASE_URL'];
+  const allRequiredSet = requiredVars.every(key => !!envVars[key as keyof typeof envVars]);
 
-  console.log(`\n✅ All REACT_APP_ variables set: ${allSet}`);
+  console.log(`\n✅ All required REACT_APP_ variables set: ${allRequiredSet}`);
 
-  if (!allSet) {
-    console.log('❌ Missing environment variables detected!');
+  if (!allRequiredSet) {
+    console.log('❌ Missing required environment variables detected!');
     console.log('💡 Make sure:');
     console.log('   1. File is named .env.local (with dot)');
     console.log('   2. React dev server has been restarted');
     console.log('   3. Variables start with REACT_APP_');
+    console.log('   4. Required: REACT_APP_API_BASE_URL, REACT_APP_CDN_BASE_URL');
   }
 
   console.groupEnd();
-  return allSet;
+  return allRequiredSet;
 };
 
 // Auto-run in development
