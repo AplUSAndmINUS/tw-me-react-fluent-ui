@@ -25,6 +25,10 @@ import {
   // debugAuthorResolution,
   resolveAuthorName,
 } from '../../../utils/authorUtils';
+import {
+  createBlogTypographyStyles,
+  createContentContainerStyles,
+} from '../../utils/blogTypography';
 
 /**
  * Content rendering approach:
@@ -96,8 +100,12 @@ const ContentRenderer: React.FC<{
   style?: React.CSSProperties;
   className?: string;
 }> = ({ content, format, style, className }) => {
+  const { theme } = useAppTheme();
+  const blogStyles = createBlogTypographyStyles(theme);
+  
   const baseStyles: React.CSSProperties = {
     lineHeight: '1.6',
+    ...createContentContainerStyles(theme),
     ...style,
   };
 
@@ -149,6 +157,239 @@ const ContentRenderer: React.FC<{
   // Always call React hooks at the top level, even if we don't always use the result
   const MDXContentComponent = useMDXComponent(content);
 
+  // Create CSS styles for blog typography that can be applied to rendered content
+  const createBlogTypographyCSS = () => {
+    const styles = `
+      .blog-content h1 {
+        font-family: ${blogStyles.h1.fontFamily};
+        font-size: ${blogStyles.h1.fontSize};
+        font-weight: ${blogStyles.h1.fontWeight};
+        line-height: ${blogStyles.h1.lineHeight};
+        color: ${blogStyles.h1.color};
+        margin-top: ${blogStyles.h1.marginTop};
+        margin-bottom: ${blogStyles.h1.marginBottom};
+        font-variation-settings: ${blogStyles.h1.fontVariationSettings};
+        letter-spacing: ${blogStyles.h1.letterSpacing};
+      }
+      
+      .blog-content h2 {
+        font-family: ${blogStyles.h2.fontFamily};
+        font-size: ${blogStyles.h2.fontSize};
+        font-weight: ${blogStyles.h2.fontWeight};
+        line-height: ${blogStyles.h2.lineHeight};
+        color: ${blogStyles.h2.color};
+        margin-top: ${blogStyles.h2.marginTop};
+        margin-bottom: ${blogStyles.h2.marginBottom};
+        font-variation-settings: ${blogStyles.h2.fontVariationSettings};
+        letter-spacing: ${blogStyles.h2.letterSpacing};
+      }
+      
+      .blog-content h3 {
+        font-family: ${blogStyles.h3.fontFamily};
+        font-size: ${blogStyles.h3.fontSize};
+        font-weight: ${blogStyles.h3.fontWeight};
+        line-height: ${blogStyles.h3.lineHeight};
+        color: ${blogStyles.h3.color};
+        margin-top: ${blogStyles.h3.marginTop};
+        margin-bottom: ${blogStyles.h3.marginBottom};
+        font-variation-settings: ${blogStyles.h3.fontVariationSettings};
+        letter-spacing: ${blogStyles.h3.letterSpacing};
+      }
+      
+      .blog-content h4 {
+        font-family: ${blogStyles.h4.fontFamily};
+        font-size: ${blogStyles.h4.fontSize};
+        font-weight: ${blogStyles.h4.fontWeight};
+        line-height: ${blogStyles.h4.lineHeight};
+        color: ${blogStyles.h4.color};
+        margin-top: ${blogStyles.h4.marginTop};
+        margin-bottom: ${blogStyles.h4.marginBottom};
+        font-variation-settings: ${blogStyles.h4.fontVariationSettings};
+        letter-spacing: ${blogStyles.h4.letterSpacing};
+      }
+      
+      .blog-content h5 {
+        font-family: ${blogStyles.h5.fontFamily};
+        font-size: ${blogStyles.h5.fontSize};
+        font-weight: ${blogStyles.h5.fontWeight};
+        line-height: ${blogStyles.h5.lineHeight};
+        color: ${blogStyles.h5.color};
+        margin-top: ${blogStyles.h5.marginTop};
+        margin-bottom: ${blogStyles.h5.marginBottom};
+        font-variation-settings: ${blogStyles.h5.fontVariationSettings};
+        letter-spacing: ${blogStyles.h5.letterSpacing};
+      }
+      
+      .blog-content h6 {
+        font-family: ${blogStyles.h6.fontFamily};
+        font-size: ${blogStyles.h6.fontSize};
+        font-weight: ${blogStyles.h6.fontWeight};
+        line-height: ${blogStyles.h6.lineHeight};
+        color: ${blogStyles.h6.color};
+        margin-top: ${blogStyles.h6.marginTop};
+        margin-bottom: ${blogStyles.h6.marginBottom};
+        font-variation-settings: ${blogStyles.h6.fontVariationSettings};
+        letter-spacing: ${blogStyles.h6.letterSpacing};
+        text-transform: ${blogStyles.h6.textTransform};
+      }
+      
+      .blog-content p {
+        font-family: ${blogStyles.paragraph.fontFamily};
+        font-size: ${blogStyles.paragraph.fontSize};
+        font-weight: ${blogStyles.paragraph.fontWeight};
+        line-height: ${blogStyles.paragraph.lineHeight};
+        color: ${blogStyles.paragraph.color};
+        margin-bottom: ${blogStyles.paragraph.marginBottom};
+        font-variation-settings: ${blogStyles.paragraph.fontVariationSettings};
+        letter-spacing: ${blogStyles.paragraph.letterSpacing};
+      }
+      
+      .blog-content blockquote {
+        font-family: ${blogStyles.blockquote.fontFamily};
+        font-size: ${blogStyles.blockquote.fontSize};
+        font-weight: ${blogStyles.blockquote.fontWeight};
+        line-height: ${blogStyles.blockquote.lineHeight};
+        color: ${blogStyles.blockquote.color};
+        margin-top: ${blogStyles.blockquote.marginTop};
+        margin-bottom: ${blogStyles.blockquote.marginBottom};
+        margin-left: ${blogStyles.blockquote.marginLeft};
+        padding-left: ${blogStyles.blockquote.paddingLeft};
+        border-left: ${blogStyles.blockquote.borderLeft};
+        font-style: ${blogStyles.blockquote.fontStyle};
+        font-variation-settings: ${blogStyles.blockquote.fontVariationSettings};
+      }
+      
+      .blog-content code {
+        font-family: ${blogStyles.code.fontFamily};
+        font-size: ${blogStyles.code.fontSize};
+        font-weight: ${blogStyles.code.fontWeight};
+        line-height: ${blogStyles.code.lineHeight};
+        color: ${blogStyles.code.color};
+        background-color: ${blogStyles.code.backgroundColor};
+        padding: ${blogStyles.code.padding};
+        border-radius: ${blogStyles.code.borderRadius};
+        border: ${blogStyles.code.border};
+      }
+      
+      .blog-content pre {
+        font-family: ${blogStyles.pre.fontFamily};
+        font-size: ${blogStyles.pre.fontSize};
+        font-weight: ${blogStyles.pre.fontWeight};
+        line-height: ${blogStyles.pre.lineHeight};
+        color: ${blogStyles.pre.color};
+        background-color: ${blogStyles.pre.backgroundColor};
+        padding: ${blogStyles.pre.padding};
+        border-radius: ${blogStyles.pre.borderRadius};
+        border: ${blogStyles.pre.border};
+        overflow: ${blogStyles.pre.overflow};
+        margin-top: ${blogStyles.pre.marginTop};
+        margin-bottom: ${blogStyles.pre.marginBottom};
+      }
+      
+      .blog-content pre code {
+        background-color: transparent;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+      }
+      
+      .blog-content ul, .blog-content ol {
+        font-family: ${blogStyles.list.fontFamily};
+        font-size: ${blogStyles.list.fontSize};
+        font-weight: ${blogStyles.list.fontWeight};
+        line-height: ${blogStyles.list.lineHeight};
+        color: ${blogStyles.list.color};
+        margin-bottom: ${blogStyles.list.marginBottom};
+        padding-left: ${blogStyles.list.paddingLeft};
+        font-variation-settings: ${blogStyles.list.fontVariationSettings};
+      }
+      
+      .blog-content li {
+        margin-bottom: ${blogStyles.listItem.marginBottom};
+      }
+      
+      .blog-content a {
+        color: ${blogStyles.link.color};
+        text-decoration: ${blogStyles.link.textDecoration};
+        font-weight: ${blogStyles.link.fontWeight};
+        transition: ${blogStyles.link.transition};
+      }
+      
+      .blog-content a:hover {
+        color: ${theme.palette.linkHovered};
+        text-decoration: none;
+      }
+      
+      .blog-content a:visited {
+        color: ${theme.palette.neutralSecondary};
+      }
+      
+      .blog-content strong, .blog-content b {
+        font-weight: ${blogStyles.strong.fontWeight};
+        font-variation-settings: ${blogStyles.strong.fontVariationSettings};
+      }
+      
+      .blog-content em, .blog-content i {
+        font-style: ${blogStyles.em.fontStyle};
+        font-variation-settings: ${blogStyles.em.fontVariationSettings};
+      }
+      
+      .blog-content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: ${theme.borderRadius.m};
+        margin: ${theme.spacing.m} 0;
+        box-shadow: ${theme.shadows.s};
+      }
+      
+      .blog-content hr {
+        border: none;
+        height: 1px;
+        background-color: ${theme.palette.neutralTertiaryAlt};
+        margin: ${theme.spacing.xl} 0;
+      }
+      
+      .blog-content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: ${theme.spacing.m} 0;
+        font-family: ${blogStyles.paragraph.fontFamily};
+        font-size: ${blogStyles.paragraph.fontSize};
+        line-height: ${blogStyles.paragraph.lineHeight};
+      }
+      
+      .blog-content th, .blog-content td {
+        padding: ${theme.spacing.s} ${theme.spacing.m};
+        border: 1px solid ${theme.palette.neutralTertiaryAlt};
+        text-align: left;
+      }
+      
+      .blog-content th {
+        background-color: ${theme.palette.neutralLighter};
+        font-weight: ${blogStyles.strong.fontWeight};
+      }
+    `;
+    return styles;
+  };
+
+  // Inject styles for this content
+  React.useEffect(() => {
+    const styleId = 'blog-typography-styles';
+    let styleElement = document.getElementById(styleId) as HTMLStyleElement;
+    
+    if (!styleElement) {
+      styleElement = document.createElement('style');
+      styleElement.id = styleId;
+      document.head.appendChild(styleElement);
+    }
+    
+    styleElement.textContent = createBlogTypographyCSS();
+    
+    return () => {
+      // Don't remove on cleanup as other components might be using it
+    };
+  }, [theme]); // Re-inject when theme changes
+
   // We don't need the HTML parser state anymore since we're using dangerouslySetInnerHTML directly
 
   switch (contentFormat) {
@@ -157,7 +398,7 @@ const ContentRenderer: React.FC<{
         return (
           <div
             style={baseStyles}
-            className={`markdown-content ${className || ''}`}
+            className={`blog-content markdown-content ${className || ''}`}
           >
             <ReactMarkdown>{content}</ReactMarkdown>
           </div>
@@ -171,7 +412,7 @@ const ContentRenderer: React.FC<{
         return (
           <div
             style={{ ...baseStyles, whiteSpace: 'pre-wrap' }}
-            className={`markdown-content-fallback ${className || ''}`}
+            className={`blog-content markdown-content-fallback ${className || ''}`}
           >
             {content}
           </div>
@@ -180,7 +421,10 @@ const ContentRenderer: React.FC<{
     case 'mdx': {
       try {
         return (
-          <div style={baseStyles} className={`mdx-content ${className || ''}`}>
+          <div 
+            style={baseStyles} 
+            className={`blog-content mdx-content ${className || ''}`}
+          >
             <MDXProvider>
               {MDXContentComponent && <MDXContentComponent />}
             </MDXProvider>
@@ -192,7 +436,7 @@ const ContentRenderer: React.FC<{
         return (
           <div
             style={baseStyles}
-            className={`mdx-content-fallback ${className || ''}`}
+            className={`blog-content mdx-content-fallback ${className || ''}`}
           >
             <ReactMarkdown>{content}</ReactMarkdown>
           </div>
@@ -255,7 +499,7 @@ const ContentRenderer: React.FC<{
         return (
           <div
             style={{ ...baseStyles, wordBreak: 'break-word' }}
-            className={`html-content ${className || ''}`}
+            className={`blog-content html-content ${className || ''}`}
             dangerouslySetInnerHTML={{ __html: sanitizedContent }}
           />
         );
@@ -264,7 +508,7 @@ const ContentRenderer: React.FC<{
         return (
           <div
             style={{ ...baseStyles, wordBreak: 'break-word' }}
-            className={`html-content ${className || ''}`}
+            className={`blog-content html-content ${className || ''}`}
           >
             <p>No HTML content to display</p>
           </div>
@@ -277,7 +521,7 @@ const ContentRenderer: React.FC<{
       return (
         <div
           style={{ ...baseStyles, whiteSpace: 'pre-wrap' }}
-          className={`text-content ${className || ''}`}
+          className={`blog-content text-content ${className || ''}`}
         >
           {content}
         </div>
@@ -341,7 +585,7 @@ export const ContentView: React.FC<ContentViewProps> = ({
 
   // Content container styles that apply the layout
   const contentContainerStyles = {
-    maxWidth: isMobile ? '100%' : isTablet ? '600px' : '58dvw',
+    maxWidth: isMobile ? '100%' : isTablet ? '700px' : '800px',
     margin: '0 auto',
     padding: theme.spacing.m,
     borderRadius: theme.effects.roundedCorner4,
@@ -353,6 +597,9 @@ export const ContentView: React.FC<ContentViewProps> = ({
     margin: isMobile ? '0' : theme.spacing.l,
     width: '100%',
   };
+
+  // Blog-specific typography styles for better readability
+  const blogStyles = createBlogTypographyStyles(theme);
 
   /* DEBUG LOGS - Commented out to reduce console noise
   console.log('[ContentView] Rendering post:', post);
@@ -373,24 +620,27 @@ export const ContentView: React.FC<ContentViewProps> = ({
         padding={isMobile ? theme.spacing.m : theme.spacing.xl}
       >
         <Typography
-          variant='h2'
-          fontSize={theme.typography.fontSizes.xl}
-          color={theme.palette.themePrimary}
+          variant='h1'
           style={{
-            marginTop: isMobile ? theme.spacing.m : theme.spacing.s,
-            marginBottom: isMobile ? theme.spacing.xxs : theme.spacing.s2,
+            ...blogStyles.h1,
+            marginTop: isMobile ? theme.spacing.s : theme.spacing.m,
+            marginBottom: isMobile ? theme.spacing.s : theme.spacing.l,
           }}
         >
           {post.title}
         </Typography>
         {post.date && (
           <Typography
-            variant='h5'
-            fontSize={theme.typography.fontSizes.clamp4}
-            color={theme.palette.themeTertiary}
+            variant='h6'
             style={{
-              marginBottom: isMobile ? 0 : theme.spacing.s,
+              ...blogStyles.h6,
+              marginBottom: isMobile ? theme.spacing.s : theme.spacing.m,
               display: 'block',
+              color: theme.palette.neutralSecondary,
+              fontSize: isMobile 
+                ? 'clamp(0.875rem, 2cqi, 1rem)' 
+                : 'clamp(1rem, 2.5cqi, 1.125rem)',
+              textTransform: 'none',
             }}
           >
             {isDayjs(post.date)
@@ -413,22 +663,29 @@ export const ContentView: React.FC<ContentViewProps> = ({
           <>
             <Typography
               variant='p'
-              fontSize={theme.typography.fontFamilies.base}
-              color={theme.palette.neutralSecondary}
+              style={{
+                ...blogStyles.paragraph,
+                color: theme.palette.neutralSecondary,
+                fontSize: isMobile 
+                  ? 'clamp(1.05rem, 2.6cqi, 1.175rem)' 
+                  : 'clamp(1.175rem, 2.9cqi, 1.3rem)',
+                fontStyle: 'italic',
+                marginBottom: isMobile ? theme.spacing.m : theme.spacing.l,
+              }}
             >
               {post.description}
             </Typography>
-            <hr />
+            <hr style={{
+              border: 'none',
+              height: '1px',
+              backgroundColor: theme.palette.neutralTertiaryAlt,
+              margin: `${isMobile ? theme.spacing.m : theme.spacing.l} 0`,
+            }} />
           </>
         )}
         <ContentRenderer
           content={post.content}
           format={format} // Only pass the format if explicitly provided
-          style={{
-            color: theme.palette.neutralPrimary,
-            margin: isMobile ? '0 0 1rem 0' : '1rem 0',
-            fontFamily: theme.typography.fontFamilies.base,
-          }}
         />
       </BaseCard>
       <Container
