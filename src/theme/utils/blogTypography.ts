@@ -184,17 +184,10 @@ export const createBlogTypographyStyles = (theme: IExtendedTheme): BlogTypograph
       marginBottom: isMobile ? theme.spacing.xs : theme.spacing.s,
     },
     link: {
-      color: theme.palette.link,
+      color: theme.semanticColors.link,
       textDecoration: 'underline',
       fontWeight: theme.typography.fontWeights.medium,
       transition: 'color 0.2s ease-in-out',
-      '&:hover': {
-        color: theme.palette.linkHovered,
-        textDecoration: 'none',
-      },
-      '&:visited': {
-        color: theme.palette.neutralSecondary,
-      },
     },
     strong: {
       fontWeight: theme.typography.fontWeights.semiBold,

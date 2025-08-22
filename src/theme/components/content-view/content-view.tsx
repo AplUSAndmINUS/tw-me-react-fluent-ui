@@ -316,7 +316,7 @@ const ContentRenderer: React.FC<{
       }
       
       .blog-content a:hover {
-        color: ${theme.palette.linkHovered};
+        color: ${theme.semanticColors.linkHovered};
         text-decoration: none;
       }
       
