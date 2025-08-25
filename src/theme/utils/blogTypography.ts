@@ -27,15 +27,16 @@ export interface BlogTypographyStyles {
  * Creates blog-specific typography styles that enhance readability
  * while maintaining consistency with the existing theme
  */
-export const createBlogTypographyStyles = (theme: IExtendedTheme): BlogTypographyStyles => {
-  const isMobile = window.innerWidth <= 768;
-  const isTablet = window.innerWidth <= 1024;
+export const createBlogTypographyStyles = (
+  theme: IExtendedTheme
+): BlogTypographyStyles => {
+  const isMobile = window.innerWidth <= theme.breakpoints.md;
 
   return {
     h1: {
       fontFamily: theme.typography.fontFamilies.h1,
-      fontSize: isMobile 
-        ? 'clamp(1.75rem, 5cqi, 2.25rem)' 
+      fontSize: isMobile
+        ? 'clamp(1.75rem, 5cqi, 2.25rem)'
         : 'clamp(2.25rem, 6cqi, 3rem)',
       fontWeight: theme.typography.fontWeights.bold,
       lineHeight: theme.typography.lineHeights.tight,
@@ -47,8 +48,8 @@ export const createBlogTypographyStyles = (theme: IExtendedTheme): BlogTypograph
     },
     h2: {
       fontFamily: theme.typography.fontFamilies.h2,
-      fontSize: isMobile 
-        ? 'clamp(1.5rem, 4cqi, 1.875rem)' 
+      fontSize: isMobile
+        ? 'clamp(1.5rem, 4cqi, 1.875rem)'
         : 'clamp(1.875rem, 5cqi, 2.5rem)',
       fontWeight: theme.typography.fontWeights.semiBold,
       lineHeight: theme.typography.lineHeights.tight,
@@ -60,8 +61,8 @@ export const createBlogTypographyStyles = (theme: IExtendedTheme): BlogTypograph
     },
     h3: {
       fontFamily: theme.typography.fontFamilies.h3,
-      fontSize: isMobile 
-        ? 'clamp(1.25rem, 3.5cqi, 1.5rem)' 
+      fontSize: isMobile
+        ? 'clamp(1.25rem, 3.5cqi, 1.5rem)'
         : 'clamp(1.5rem, 4cqi, 2rem)',
       fontWeight: theme.typography.fontWeights.medium,
       lineHeight: theme.typography.lineHeights.tight,
@@ -73,8 +74,8 @@ export const createBlogTypographyStyles = (theme: IExtendedTheme): BlogTypograph
     },
     h4: {
       fontFamily: theme.typography.fontFamilies.h4,
-      fontSize: isMobile 
-        ? 'clamp(1.125rem, 3cqi, 1.25rem)' 
+      fontSize: isMobile
+        ? 'clamp(1.125rem, 3cqi, 1.25rem)'
         : 'clamp(1.25rem, 3.5cqi, 1.5rem)',
       fontWeight: theme.typography.fontWeights.medium,
       lineHeight: theme.typography.lineHeights.normal,
@@ -86,8 +87,8 @@ export const createBlogTypographyStyles = (theme: IExtendedTheme): BlogTypograph
     },
     h5: {
       fontFamily: theme.typography.fontFamilies.h5,
-      fontSize: isMobile 
-        ? 'clamp(1rem, 2.5cqi, 1.125rem)' 
+      fontSize: isMobile
+        ? 'clamp(1rem, 2.5cqi, 1.125rem)'
         : 'clamp(1.125rem, 3cqi, 1.25rem)',
       fontWeight: theme.typography.fontWeights.medium,
       lineHeight: theme.typography.lineHeights.normal,
@@ -99,8 +100,8 @@ export const createBlogTypographyStyles = (theme: IExtendedTheme): BlogTypograph
     },
     h6: {
       fontFamily: theme.typography.fontFamilies.h6,
-      fontSize: isMobile 
-        ? 'clamp(0.875rem, 2cqi, 1rem)' 
+      fontSize: isMobile
+        ? 'clamp(0.875rem, 2cqi, 1rem)'
         : 'clamp(1rem, 2.5cqi, 1.125rem)',
       fontWeight: theme.typography.fontWeights.semiBold,
       lineHeight: theme.typography.lineHeights.normal,
@@ -113,8 +114,8 @@ export const createBlogTypographyStyles = (theme: IExtendedTheme): BlogTypograph
     },
     paragraph: {
       fontFamily: theme.typography.fontFamilies.p,
-      fontSize: isMobile 
-        ? 'clamp(1rem, 2.5cqi, 1.125rem)' 
+      fontSize: isMobile
+        ? 'clamp(1rem, 2.5cqi, 1.125rem)'
         : 'clamp(1.125rem, 2.75cqi, 1.25rem)',
       fontWeight: theme.typography.fontWeights.regular,
       lineHeight: theme.typography.lineHeights.relaxed,
@@ -125,8 +126,8 @@ export const createBlogTypographyStyles = (theme: IExtendedTheme): BlogTypograph
     },
     blockquote: {
       fontFamily: theme.typography.fontFamilies.p,
-      fontSize: isMobile 
-        ? 'clamp(1.125rem, 2.75cqi, 1.25rem)' 
+      fontSize: isMobile
+        ? 'clamp(1.125rem, 2.75cqi, 1.25rem)'
         : 'clamp(1.25rem, 3cqi, 1.375rem)',
       fontWeight: theme.typography.fontWeights.regular,
       lineHeight: theme.typography.lineHeights.relaxed,
@@ -141,8 +142,8 @@ export const createBlogTypographyStyles = (theme: IExtendedTheme): BlogTypograph
     },
     code: {
       fontFamily: theme.typography.fontFamilies.mono,
-      fontSize: isMobile 
-        ? 'clamp(0.875rem, 2cqi, 0.9375rem)' 
+      fontSize: isMobile
+        ? 'clamp(0.875rem, 2cqi, 0.9375rem)'
         : 'clamp(0.9375rem, 2.25cqi, 1rem)',
       fontWeight: theme.typography.fontWeights.regular,
       lineHeight: theme.typography.lineHeights.normal,
@@ -154,8 +155,8 @@ export const createBlogTypographyStyles = (theme: IExtendedTheme): BlogTypograph
     },
     pre: {
       fontFamily: theme.typography.fontFamilies.mono,
-      fontSize: isMobile 
-        ? 'clamp(0.875rem, 2cqi, 0.9375rem)' 
+      fontSize: isMobile
+        ? 'clamp(0.875rem, 2cqi, 0.9375rem)'
         : 'clamp(0.9375rem, 2.25cqi, 1rem)',
       fontWeight: theme.typography.fontWeights.regular,
       lineHeight: theme.typography.lineHeights.normal,
@@ -170,8 +171,8 @@ export const createBlogTypographyStyles = (theme: IExtendedTheme): BlogTypograph
     },
     list: {
       fontFamily: theme.typography.fontFamilies.p,
-      fontSize: isMobile 
-        ? 'clamp(1rem, 2.5cqi, 1.125rem)' 
+      fontSize: isMobile
+        ? 'clamp(1rem, 2.5cqi, 1.125rem)'
         : 'clamp(1.125rem, 2.75cqi, 1.25rem)',
       fontWeight: theme.typography.fontWeights.regular,
       lineHeight: theme.typography.lineHeights.relaxed,
@@ -205,7 +206,7 @@ export const createBlogTypographyStyles = (theme: IExtendedTheme): BlogTypograph
  */
 export const getResponsiveContentSpacing = (theme: IExtendedTheme) => {
   const isMobile = window.innerWidth <= 768;
-  
+
   return {
     articlePadding: isMobile ? theme.spacing.m : theme.spacing.xl,
     sectionSpacing: isMobile ? theme.spacing.l : theme.spacing.xxl,
@@ -217,21 +218,23 @@ export const getResponsiveContentSpacing = (theme: IExtendedTheme) => {
 /**
  * Content container styles for better typography presentation
  */
-export const createContentContainerStyles = (theme: IExtendedTheme): React.CSSProperties => {
+export const createContentContainerStyles = (
+  theme: IExtendedTheme
+): React.CSSProperties => {
   const isMobile = window.innerWidth <= 768;
   const isTablet = window.innerWidth <= 1024;
-  
+
   return {
-    maxWidth: isMobile ? '100%' : isTablet ? '700px' : '800px',
+    maxWidth: isMobile ? '100%' : isTablet ? '700px' : '900px',
     margin: '0 auto',
-    padding: isMobile ? theme.spacing.m : theme.spacing.xl,
+    padding: isMobile ? theme.spacing.m : `${theme.spacing.xl} 0`,
     lineHeight: theme.typography.lineHeights.relaxed,
-    
+
     // Better text rendering
     textRendering: 'optimizeLegibility',
     WebkitFontSmoothing: 'antialiased',
     MozOsxFontSmoothing: 'grayscale',
-    
+
     // Improved readability
     wordBreak: 'break-word',
     hyphens: 'auto',

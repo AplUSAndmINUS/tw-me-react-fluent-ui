@@ -102,7 +102,7 @@ const ContentRenderer: React.FC<{
 }> = ({ content, format, style, className }) => {
   const { theme } = useAppTheme();
   const blogStyles = createBlogTypographyStyles(theme);
-  
+
   const baseStyles: React.CSSProperties = {
     lineHeight: '1.6',
     ...createContentContainerStyles(theme),
@@ -158,7 +158,7 @@ const ContentRenderer: React.FC<{
   const MDXContentComponent = useMDXComponent(content);
 
   // Create CSS styles for blog typography that can be applied to rendered content
-  const createBlogTypographyCSS = () => {
+  const createBlogTypographyCSS = React.useCallback(() => {
     const styles = `
       .blog-content h1 {
         font-family: ${blogStyles.h1.fontFamily};
@@ -182,6 +182,7 @@ const ContentRenderer: React.FC<{
         margin-bottom: ${blogStyles.h2.marginBottom};
         font-variation-settings: ${blogStyles.h2.fontVariationSettings};
         letter-spacing: ${blogStyles.h2.letterSpacing};
+        text-shadow: none;
       }
       
       .blog-content h3 {
@@ -370,25 +371,24 @@ const ContentRenderer: React.FC<{
       }
     `;
     return styles;
-  };
-
+  }, [blogStyles, theme]);
   // Inject styles for this content
   React.useEffect(() => {
     const styleId = 'blog-typography-styles';
     let styleElement = document.getElementById(styleId) as HTMLStyleElement;
-    
+
     if (!styleElement) {
       styleElement = document.createElement('style');
       styleElement.id = styleId;
       document.head.appendChild(styleElement);
     }
-    
+
     styleElement.textContent = createBlogTypographyCSS();
-    
+
     return () => {
       // Don't remove on cleanup as other components might be using it
     };
-  }, [theme]); // Re-inject when theme changes
+  }, [createBlogTypographyCSS, theme]); // Re-inject when theme changes
 
   // We don't need the HTML parser state anymore since we're using dangerouslySetInnerHTML directly
 
@@ -421,8 +421,8 @@ const ContentRenderer: React.FC<{
     case 'mdx': {
       try {
         return (
-          <div 
-            style={baseStyles} 
+          <div
+            style={baseStyles}
             className={`blog-content mdx-content ${className || ''}`}
           >
             <MDXProvider>
@@ -585,7 +585,7 @@ export const ContentView: React.FC<ContentViewProps> = ({
 
   // Content container styles that apply the layout
   const contentContainerStyles = {
-    maxWidth: isMobile ? '100%' : isTablet ? '700px' : '800px',
+    maxWidth: isMobile ? '100%' : isTablet ? '700px' : '1000px',
     margin: '0 auto',
     padding: theme.spacing.m,
     borderRadius: theme.effects.roundedCorner4,
@@ -637,8 +637,8 @@ export const ContentView: React.FC<ContentViewProps> = ({
               marginBottom: isMobile ? theme.spacing.s : theme.spacing.m,
               display: 'block',
               color: theme.palette.neutralSecondary,
-              fontSize: isMobile 
-                ? 'clamp(0.875rem, 2cqi, 1rem)' 
+              fontSize: isMobile
+                ? 'clamp(0.875rem, 2cqi, 1rem)'
                 : 'clamp(1rem, 2.5cqi, 1.125rem)',
               textTransform: 'none',
             }}
@@ -666,8 +666,8 @@ export const ContentView: React.FC<ContentViewProps> = ({
               style={{
                 ...blogStyles.paragraph,
                 color: theme.palette.neutralSecondary,
-                fontSize: isMobile 
-                  ? 'clamp(1.05rem, 2.6cqi, 1.175rem)' 
+                fontSize: isMobile
+                  ? 'clamp(1.05rem, 2.6cqi, 1.175rem)'
                   : 'clamp(1.175rem, 2.9cqi, 1.3rem)',
                 fontStyle: 'italic',
                 marginBottom: isMobile ? theme.spacing.m : theme.spacing.l,
@@ -675,12 +675,14 @@ export const ContentView: React.FC<ContentViewProps> = ({
             >
               {post.description}
             </Typography>
-            <hr style={{
-              border: 'none',
-              height: '1px',
-              backgroundColor: theme.palette.neutralTertiaryAlt,
-              margin: `${isMobile ? theme.spacing.m : theme.spacing.l} 0`,
-            }} />
+            <hr
+              style={{
+                border: 'none',
+                height: '1px',
+                backgroundColor: theme.palette.neutralTertiaryAlt,
+                margin: `${isMobile ? theme.spacing.m : theme.spacing.l} 0`,
+              }}
+            />
           </>
         )}
         <ContentRenderer
