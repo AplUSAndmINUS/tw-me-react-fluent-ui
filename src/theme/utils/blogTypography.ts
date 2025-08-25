@@ -235,8 +235,12 @@ export const createContentContainerStyles = (
     WebkitFontSmoothing: 'antialiased',
     MozOsxFontSmoothing: 'grayscale',
 
-    // Improved readability
-    wordBreak: 'break-word',
-    hyphens: 'auto',
+    // Improved readability - prevent word breaks and hyphens
+    wordBreak: 'normal',
+    overflowWrap: 'anywhere', // Ensures text wraps only between words when possible
+    wordWrap: 'normal', // Legacy property for compatibility
+    hyphens: 'none', // Ensures no hyphenation
+    WebkitHyphens: 'none', // Safari/WebKit support
+    msHyphens: 'none', // IE/Edge support
   };
 };
