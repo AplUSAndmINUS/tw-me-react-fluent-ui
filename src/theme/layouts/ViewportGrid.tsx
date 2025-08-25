@@ -32,6 +32,7 @@ interface ViewportGridProps {
   rightMaxWidth?: string | number;
   isHomePage?: boolean;
   backgroundImage?: 'one' | 'two';
+  isUnifiedContentDetailPage?: boolean; // New prop to indicate unified content detail page
 }
 
 export const ViewportGrid: React.FC<ViewportGridProps> = ({
@@ -49,6 +50,7 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
   nested = false,
   isHomePage = false,
   backgroundImage = 'one',
+  isUnifiedContentDetailPage = false, // Default to false
 }) => {
   const { layoutPreference, readingDirection, theme, themeMode } =
     useAppTheme();
@@ -180,12 +182,18 @@ export const ViewportGrid: React.FC<ViewportGridProps> = ({
       return placeItemsRight;
     }
     
+    // For unified content detail pages (blog posts, portfolio items), always use 'start'
+    // to ensure content is accessible from the top, regardless of scrollability detection
+    if (isUnifiedContentDetailPage) {
+      return 'start';
+    }
+    
     // For all other devices (tablet-portrait, large-portrait, mobile-landscape, 
     // ultrawide, square, landscape), use scrollability-based logic:
     // - 'start' if content is scrollable (prevents content cutoff at top)
     // - 'center' if content is not scrollable (provides better visual centering)
     return isRightContentScrollable ? 'start' : 'center';
-  }, [orientation, isRightContentScrollable, placeItemsRight]);
+  }, [orientation, isRightContentScrollable, placeItemsRight, isUnifiedContentDetailPage]);
 
   return (
     <LayoutGrid

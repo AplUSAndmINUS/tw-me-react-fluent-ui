@@ -127,6 +127,31 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({
   // Check if current path should use the wrapper
   const shouldUseWrapper = !EXCLUDED_PAGES.includes(location.pathname);
 
+  // Detect if we're on a unified content detail page
+  const isUnifiedContentDetailPage = React.useMemo(() => {
+    // Must have an ID parameter to be a detail page
+    if (!id) {
+      return false;
+    }
+
+    const pathname = location.pathname;
+    
+    // List of unified content paths that use UnifiedContentPage component
+    const unifiedContentPaths = [
+      '/blog',
+      '/books', 
+      '/authors',
+      '/github',
+      '/music',
+      '/videos',
+      '/livestreams',
+      '/portfolio'
+    ];
+
+    // Check if the current path (without the ID) matches any unified content path
+    return unifiedContentPaths.some(path => pathname.startsWith(path + '/'));
+  }, [id, location.pathname]);
+
   // Get configuration for current page
   const currentConfig =
     PAGE_CONFIGS[location.pathname as keyof typeof PAGE_CONFIGS];
@@ -190,6 +215,7 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({
         </div>
       }
       respectLayoutPreference={true}
+      isUnifiedContentDetailPage={isUnifiedContentDetailPage} // Pass the flag
     />
   );
 };

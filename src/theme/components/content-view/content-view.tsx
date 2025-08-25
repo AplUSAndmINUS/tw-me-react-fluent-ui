@@ -352,6 +352,13 @@ export const ContentView: React.FC<ContentViewProps> = ({
     padding: isMobile ? theme.spacing.m : theme.spacing.xl,
     margin: isMobile ? '0' : theme.spacing.l,
     width: '100%',
+    // For non-mobile devices, set a max height and enable scrolling within the card
+    ...(isMobile ? {} : {
+      maxHeight: 'calc(100vh - 8rem)', // Leave space for navigation buttons
+      overflowY: 'auto' as const,
+      display: 'flex',
+      flexDirection: 'column' as const,
+    }),
   };
 
   /* DEBUG LOGS - Commented out to reduce console noise
@@ -372,64 +379,79 @@ export const ContentView: React.FC<ContentViewProps> = ({
         interactive={false}
         padding={isMobile ? theme.spacing.m : theme.spacing.xl}
       >
-        <Typography
-          variant='h2'
-          fontSize={theme.typography.fontSizes.xl}
-          color={theme.palette.themePrimary}
-          style={{
-            marginTop: isMobile ? theme.spacing.m : theme.spacing.s,
-            marginBottom: isMobile ? theme.spacing.xxs : theme.spacing.s2,
-          }}
-        >
-          {post.title}
-        </Typography>
-        {post.date && (
+        {/* Header content that should always be visible */}
+        <div style={{ flexShrink: 0 }}>
           <Typography
-            variant='h5'
-            fontSize={theme.typography.fontSizes.clamp4}
-            color={theme.palette.themeTertiary}
+            variant='h2'
+            fontSize={theme.typography.fontSizes.xl}
+            color={theme.palette.themePrimary}
             style={{
-              marginBottom: isMobile ? 0 : theme.spacing.s,
-              display: 'block',
+              marginTop: isMobile ? theme.spacing.m : theme.spacing.s,
+              marginBottom: isMobile ? theme.spacing.xxs : theme.spacing.s2,
             }}
           >
-            {isDayjs(post.date)
-              ? post.date.format('DD MMM, YYYY')
-              : new Date(post.date)
-                  .toLocaleDateString('en-GB', {
-                    day: '2-digit',
-                    month: 'short',
-                    year: 'numeric',
-                  })
-                  .toLowerCase()}
+            {post.title}
           </Typography>
-        )}
-        <AuthorTagline
-          isMobile={isMobile}
-          author={resolveAuthorName(post)}
-          tagline={post.tagline}
-        />
-        {post.description && (
-          <>
+          {post.date && (
             <Typography
-              variant='p'
-              fontSize={theme.typography.fontFamilies.base}
-              color={theme.palette.neutralSecondary}
+              variant='h5'
+              fontSize={theme.typography.fontSizes.clamp4}
+              color={theme.palette.themeTertiary}
+              style={{
+                marginBottom: isMobile ? 0 : theme.spacing.s,
+                display: 'block',
+              }}
             >
-              {post.description}
+              {isDayjs(post.date)
+                ? post.date.format('DD MMM, YYYY')
+                : new Date(post.date)
+                    .toLocaleDateString('en-GB', {
+                      day: '2-digit',
+                      month: 'short',
+                      year: 'numeric',
+                    })
+                    .toLowerCase()}
             </Typography>
-            <hr />
-          </>
-        )}
-        <ContentRenderer
-          content={post.content}
-          format={format} // Only pass the format if explicitly provided
+          )}
+          <AuthorTagline
+            isMobile={isMobile}
+            author={resolveAuthorName(post)}
+            tagline={post.tagline}
+          />
+          {post.description && (
+            <>
+              <Typography
+                variant='p'
+                fontSize={theme.typography.fontFamilies.base}
+                color={theme.palette.neutralSecondary}
+              >
+                {post.description}
+              </Typography>
+              <hr />
+            </>
+          )}
+        </div>
+        
+        {/* Scrollable content area for non-mobile devices */}
+        <div 
           style={{
-            color: theme.palette.neutralPrimary,
-            margin: isMobile ? '0 0 1rem 0' : '1rem 0',
-            fontFamily: theme.typography.fontFamilies.base,
+            ...(isMobile ? {} : {
+              flex: 1,
+              overflowY: 'auto',
+              minHeight: 0, // Allow shrinking
+            })
           }}
-        />
+        >
+          <ContentRenderer
+            content={post.content}
+            format={format} // Only pass the format if explicitly provided
+            style={{
+              color: theme.palette.neutralPrimary,
+              margin: isMobile ? '0 0 1rem 0' : '1rem 0',
+              fontFamily: theme.typography.fontFamilies.base,
+            }}
+          />
+        </div>
       </BaseCard>
       <Container
         padding={
