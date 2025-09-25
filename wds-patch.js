@@ -11,7 +11,7 @@ const webpackDevServerConfigPath = require.resolve(
 
 // Check if the file exists
 if (fs.existsSync(webpackDevServerConfigPath)) {
-  console.log(
+  // console.log(
     'Patching webpack-dev-server configuration for compatibility with version 5.x...'
   );
 
@@ -118,7 +118,7 @@ if (fs.existsSync(webpackDevServerConfigPath)) {
       'patched-webpackDevServer.config.js'
     );
     fs.writeFileSync(patchedFilePath, newContent, 'utf8');
-    console.log(
+    // console.log(
       `Patched webpack-dev-server configuration saved to ${patchedFilePath}`
     );
 
@@ -128,18 +128,18 @@ if (fs.existsSync(webpackDevServerConfigPath)) {
       const backupPath = `${webpackDevServerConfigPath}.bak`;
       if (!fs.existsSync(backupPath)) {
         fs.copyFileSync(webpackDevServerConfigPath, backupPath);
-        console.log(`Original configuration backed up to ${backupPath}`);
+        // console.log(`Original configuration backed up to ${backupPath}`);
       }
 
       // Copy the patched file over the original
       fs.copyFileSync(patchedFilePath, webpackDevServerConfigPath);
-      console.log('Patched webpack-dev-server configuration has been applied');
+      // console.log('Patched webpack-dev-server configuration has been applied');
     } catch (error) {
       console.error('Failed to apply patch:', error);
       process.exit(1);
     }
   } else {
-    console.log(
+    // console.log(
       'Webpack dev server configuration appears to be already compatible with version 5.x'
     );
   }

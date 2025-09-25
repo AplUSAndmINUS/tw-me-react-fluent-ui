@@ -32,20 +32,20 @@ const DEFAULT_PORT = parseInt(process.env.PORT, 10) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 
 if (process.env.HOST) {
-  console.log(
+  // console.log(
     chalk.cyan(
       `Attempting to bind to HOST environment variable: ${chalk.yellow(
         chalk.bold(process.env.HOST)
       )}`
     )
   );
-  console.log(
+  // console.log(
     `If this was unintentional, check that you haven't mistakenly set it in your shell.`
   );
-  console.log(
+  // console.log(
     `Learn more here: ${chalk.yellow('https://cra.link/advanced-config')}`
   );
-  console.log();
+  // console.log();
 }
 
 // We attempt to use the default port but if it is busy, we offer the user to
@@ -98,7 +98,7 @@ choosePort(HOST, DEFAULT_PORT)
         clearConsole();
       }
 
-      console.log(chalk.cyan('Starting the development server...\n'));
+      // console.log(chalk.cyan('Starting the development server...\n'));
       openBrowser(urls.localUrlForBrowser);
     });
 
@@ -119,7 +119,7 @@ choosePort(HOST, DEFAULT_PORT)
   })
   .catch((err) => {
     if (err && err.message) {
-      console.log(err.message);
+      // console.log(err.message);
     }
     process.exit(1);
   });

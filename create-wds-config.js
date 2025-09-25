@@ -97,12 +97,12 @@ try {
   const backupPath = `${webpackDevServerConfigPath}.bak`;
   if (!fs.existsSync(backupPath)) {
     fs.copyFileSync(webpackDevServerConfigPath, backupPath);
-    console.log(`Original configuration backed up to ${backupPath}`);
+    // console.log(`Original configuration backed up to ${backupPath}`);
   }
 
   // Write the custom configuration
   fs.writeFileSync(webpackDevServerConfigPath, content, 'utf8');
-  console.log(
+  // console.log(
     `Custom webpack-dev-server configuration has been applied to ${webpackDevServerConfigPath}`
   );
 } catch (error) {
