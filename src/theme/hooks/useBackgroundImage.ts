@@ -33,16 +33,16 @@ const useBackgroundImage = () => {
     const prevWasOnboarding = prevPath?.includes('/onboarding');
 
     // console.log(
-      `[useBackgroundImage] Navigation: ${prevPath} -> ${currentPath}`
-    );
+    //   `[useBackgroundImage] Navigation: ${prevPath} -> ${currentPath}`
+    // );
 
     // On first mount only (not re-mounts), read from localStorage if available
     if (!hasInitializedRef.current) {
       const stored = localStorage.getItem(BACKGROUND_STORAGE_KEY);
       if (stored && (stored === 'one' || stored === 'two')) {
         // console.log(
-          `[useBackgroundImage] First mount, restoring background: ${stored}`
-        );
+        //   `[useBackgroundImage] First mount, restoring background: ${stored}`
+        // );
         setCurrentBackground(stored as 'one' | 'two');
       } else {
         // console.log(`[useBackgroundImage] First mount, starting with: one`);
@@ -67,14 +67,14 @@ const useBackgroundImage = () => {
         'one';
       const newBackground = currentStoredBackground === 'one' ? 'two' : 'one';
       // console.log(
-        `[useBackgroundImage] Returning to home: toggling ${currentStoredBackground} -> ${newBackground}`
-      );
+      //   `[useBackgroundImage] Returning to home: toggling ${currentStoredBackground} -> ${newBackground}`
+      // );
       setCurrentBackground(newBackground);
       localStorage.setItem(BACKGROUND_STORAGE_KEY, newBackground);
     } else if (prevWasOnboarding && isHomePage) {
       // console.log(
-        `[useBackgroundImage] Coming from onboarding: keeping background as ${currentBackground}`
-      );
+      //   `[useBackgroundImage] Coming from onboarding: keeping background as ${currentBackground}`
+      // );
     }
 
     prevPathRef.current = currentPath;
@@ -89,21 +89,21 @@ const useBackgroundImage = () => {
       const currentTheme = themeRef.current;
 
       // console.log(
-        `[useBackgroundImage] Theme effect - Home: ${isHomePage}, Current theme: ${currentTheme}, Original stored: ${originalTheme}`
-      );
+      //   `[useBackgroundImage] Theme effect - Home: ${isHomePage}, Current theme: ${currentTheme}, Original stored: ${originalTheme}`
+      // );
 
       if (!isHomePage) {
         // Not on home page - restore original theme if we forced dark mode
         if (originalTheme && currentTheme === 'dark') {
           // console.log(
-            `[useBackgroundImage] Not on home page: Restoring original theme: ${originalTheme}`
-          );
+          //   `[useBackgroundImage] Not on home page: Restoring original theme: ${originalTheme}`
+          // );
           localStorage.removeItem(ORIGINAL_THEME_KEY);
           setPreference('themeMode', originalTheme);
         } else {
           // console.log(
-            `[useBackgroundImage] Not on home page, no theme changes needed`
-          );
+          //   `[useBackgroundImage] Not on home page, no theme changes needed`
+          // );
         }
         return;
       }
@@ -111,19 +111,19 @@ const useBackgroundImage = () => {
       // On home page - always force dark mode (looks better on both backgrounds!)
       if (currentTheme !== 'dark' && !originalTheme) {
         // console.log(
-          `[useBackgroundImage] Home page + not dark mode: Forcing dark mode (was ${currentTheme})`
-        );
+        //   `[useBackgroundImage] Home page + not dark mode: Forcing dark mode (was ${currentTheme})`
+        // );
         localStorage.setItem(ORIGINAL_THEME_KEY, currentTheme);
         setPreference('themeMode', 'dark');
       } else if (currentTheme !== 'dark' && originalTheme) {
         // console.log(
-          `[useBackgroundImage] Home page + original theme stored: Forcing dark mode`
-        );
+        //   `[useBackgroundImage] Home page + original theme stored: Forcing dark mode`
+        // );
         setPreference('themeMode', 'dark');
       } else {
         // console.log(
-          `[useBackgroundImage] Home page + already dark mode, no changes needed`
-        );
+        //   `[useBackgroundImage] Home page + already dark mode, no changes needed`
+        // );
       }
     }, 100); // Delay to ensure any navigation state updates have completed
 

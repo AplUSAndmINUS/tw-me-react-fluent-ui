@@ -41,8 +41,8 @@ export const useDefaultFontScale = () => {
           },
         }));
         // console.log(
-          `Default font scale set to ${newDefaultScale} based on device type: ${isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'}`
-        );
+        //   `Default font scale set to ${newDefaultScale} based on device type: ${isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'}`
+        // );
       }
     }
   }, [isMobile, isTablet, orientation, fontScaleManuallySet, fontScale]);

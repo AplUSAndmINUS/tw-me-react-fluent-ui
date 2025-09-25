@@ -33,13 +33,13 @@ const useTypewriter = (text: string, baseSpeed = 150, minSpeed = 40) => {
   // Reset count and speed when text changes
   React.useEffect(() => {
     // console.log(
-      '[useTypewriter] RESET: text changed to',
-      text,
-      'baseSpeed:',
-      baseSpeed,
-      'shouldReduceMotion:',
-      shouldReduceMotion
-    );
+    //   '[useTypewriter] RESET: text changed to',
+    //   text,
+    //   'baseSpeed:',
+    //   baseSpeed,
+    //   'shouldReduceMotion:',
+    //   shouldReduceMotion
+    // );
     setCount(shouldReduceMotion ? text.length : 0);
     setSpeed(baseSpeed);
   }, [text, baseSpeed, shouldReduceMotion]);
@@ -65,12 +65,12 @@ const useTypewriter = (text: string, baseSpeed = 150, minSpeed = 40) => {
       const jitter = Math.floor(Math.random() * 21) - 10;
       const nextSpeed = Math.max(minSpeed, profileSpeed + jitter);
       // console.log('[useTypewriter] Typing:', {
-        count,
-        char: text[count],
-        speed,
-        nextSpeed,
-        text,
-      });
+      //   count,
+      //   char: text[count],
+      //   speed,
+      //   nextSpeed,
+      //   text,
+      // });
       const timeout = setTimeout(() => {
         setCount(count + 1);
         setSpeed(nextSpeed);
@@ -82,12 +82,12 @@ const useTypewriter = (text: string, baseSpeed = 150, minSpeed = 40) => {
   }, [count, text, speed, baseSpeed, minSpeed, shouldReduceMotion]);
 
   // console.log('[useTypewriter] RETURN:', {
-    count,
-    text,
-    speed,
-    minSpeed,
-    baseSpeed,
-  });
+  //   count,
+  //   text,
+  //   speed,
+  //   minSpeed,
+  //   baseSpeed,
+  // });
   // console.log('[useTypewriter] END function call');
   return text.slice(0, count);
 };
