@@ -305,6 +305,14 @@ const ContentRenderer: React.FC<{
         font-variation-settings: ${blogStyles.list.fontVariationSettings};
       }
       
+      .blog-content ul {
+        list-style: disc;
+      }
+      
+      .blog-content ol {
+        list-style: decimal;
+      }
+      
       .blog-content li {
         margin-bottom: ${blogStyles.listItem.marginBottom};
       }
