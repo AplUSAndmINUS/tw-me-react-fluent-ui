@@ -116,21 +116,18 @@ const testMediaUpload: MediaUploadRequest = {
 // Test GitHub types
 const testRepository: GitHubRepository = {
   id: 1,
+  githubId: 1,
   name: 'test-repo',
   fullName: 'user/test-repo',
   description: 'Test repository',
+  slug: 'test-repo',
   url: 'https://github.com/user/test-repo',
   htmlUrl: 'https://github.com/user/test-repo',
   cloneUrl: 'https://github.com/user/test-repo.git',
   stargazersCount: 10,
   forksCount: 2,
-  watchersCount: 5,
-  size: 1024,
   isPrivate: false,
   isFork: false,
-  isArchived: false,
-  isDisabled: false,
-  defaultBranch: 'main',
   createdAt: new Date().toISOString(),
   updatedAt: new Date().toISOString(),
   topics: ['typescript', 'react'],
@@ -142,6 +139,25 @@ const testRepository: GitHubRepository = {
   },
 };
 
+const testActivityGrid: GitHubActivityGrid = {
+  weeks: [
+    {
+      week: '2024-01-01',
+      days: [
+        {
+          date: '2024-01-01',
+          contributionCount: 5,
+        },
+        {
+          date: '2024-01-02',
+          contributionCount: 0,
+        },
+      ],
+    },
+  ],
+  totalContributions: 5,
+};
+
 // Function to test type compatibility
 function validateTypes() {
   console.log('Type validation successful!');
@@ -150,6 +166,7 @@ function validateTypes() {
   console.log('Blog Post:', testBlogPost.title);
   console.log('Response:', testApiResponse.success);
   console.log('Repository:', testRepository.name);
+  console.log('Activity Grid:', testActivityGrid.totalContributions);
 }
 
 export default validateTypes;

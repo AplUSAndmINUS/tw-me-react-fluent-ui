@@ -14,6 +14,7 @@ import { ContentSquare } from '../../theme/components/content-square/content-squ
 import { ROUTES } from '../../routing/constants';
 import Services from '../services/services';
 import ContactMe from '../contact-me/contact-me';
+import GitHubActivityPage from '../github/github-activity';
 import FluentSpinner from '../../theme/components/loading-spinner/loading-spinner';
 import FluentButton from '../../theme/components/button/button';
 import { Container } from '../../theme/layouts/Container';
@@ -374,18 +375,18 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
         size='md'
         style={{
           textAlign: 'center',
-          padding: '2rem',
+          padding: theme.spacing.xl,
           margin: '0 auto',
           backgroundColor: theme.palette.neutralLighter,
-          borderRadius: borderRadius.l,
-          boxShadow: shadows.m,
+          borderRadius: theme.borderRadius.l,
+          boxShadow: theme.shadows.m,
         }}
       >
         <Typography
           variant='h2'
-          color={theme.palette.red}
-          fontSize={theme.typography.fontSizes.clamp5}
-          marginBottom='1rem'
+          color={theme.semanticColors.errorText}
+          fontSize={theme.typography.fonts.large.fontSize}
+          marginBottom={theme.spacing.m}
         >
           ⚠️
         </Typography>
@@ -393,7 +394,8 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
         <Typography
           variant='h2'
           color={theme.palette.themePrimary}
-          marginBottom='1rem'
+          marginBottom={theme.spacing.m}
+          style={theme.typography.fonts.h3}
         >
           Error Loading Content
         </Typography>
@@ -401,17 +403,17 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
         <Container
           style={{
             backgroundColor: theme.palette.neutralLighterAlt,
-            padding: '1rem',
-            borderRadius: borderRadius.s,
-            marginBottom: '1rem',
+            padding: theme.spacing.m,
+            borderRadius: theme.borderRadius.s,
+            marginBottom: theme.spacing.m,
             overflowX: 'auto',
             textAlign: 'left',
           }}
         >
           <Typography
             variant='pre'
-            fontFamily='monospace'
-            fontSize='0.9rem'
+            fontFamily={theme.typography.fontFamilies.mono}
+            fontSize={theme.typography.fonts.small.fontSize}
             color={theme.palette.neutralPrimary}
           >
             {error.toString()}
@@ -420,15 +422,16 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
 
         <Typography
           variant='p'
-          marginBottom='1rem'
+          marginBottom={theme.spacing.m}
           color={theme.palette.neutralSecondary}
+          style={theme.typography.fonts.body}
         >
           {isUsingApi
             ? "The API request failed. You'll see mock data instead."
             : 'Using mock data since API mode is disabled.'}
         </Typography>
 
-        <Container display='flex' justifyContent='center' gap='1rem'>
+        <Container display='flex' justifyContent='center' gap={theme.spacing.m}>
           <FluentButton
             onClick={handleRetry}
             disabled={isRetrying}
@@ -517,6 +520,11 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   // Special handling for contact-me: render ContactMe component
   if (contentType === 'contact-me') {
     return <ContactMe />;
+  }
+
+  // Special handling for GitHub activity route
+  if (contentType === 'github' && id === 'activity') {
+    return <GitHubActivityPage />;
   }
 
   // If we have an ID, show the detail view
@@ -689,9 +697,39 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
   return (
     <Container>
       <FilterToolbar />
+      
+      {/* Special GitHub Activity Button for GitHub content type */}
+      {contentType === 'github' && (
+        <FadeUp>
+          <Container 
+            style={{
+              marginBottom: theme.spacing.l,
+              display: 'flex',
+              justifyContent: 'center',
+              gap: theme.spacing.m,
+              flexWrap: 'wrap',
+            }}
+          >
+            <FluentButton
+              onClick={() => navigate('/github/activity')}
+              variant="primary"
+              text="📊 View GitHub Activity Grid"
+              size="medium"
+            />
+            <FluentButton
+              onClick={() => window.open('https://github.com/aplusandminus', '_blank')}
+              variant="secondary"
+              isOutlined={true}
+              text="🔗 Visit GitHub Profile"
+              size="medium"
+            />
+          </Container>
+        </FadeUp>
+      )}
+      
       {/* <ApiStatusIndicator /> */}
       <FadeUp key={viewType}>
-        <LayoutGrid columns={columns} gap='1rem' margin='0 0 1.25rem 0'>
+        <LayoutGrid columns={columns} gap={theme.spacing.m} margin={`0 0 ${theme.spacing.l} 0`}>
           {displayPosts.map(renderCard)}
         </LayoutGrid>
       </FadeUp>

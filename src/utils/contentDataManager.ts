@@ -20,8 +20,10 @@ import { useBlogPostsStore } from '../store/store-specs/blogPostsStore';
 import { useBooksStore } from '../store/store-specs/booksStore';
 import { usePortfolioPiecesStore } from '../store/store-specs/portfolioPiecesStore';
 import { useGitHubStore } from '../store/store-specs/githubStore';
+import { GitHubRepository, GitHubActivityGrid } from '../api/types';
 import { useAuthorsStore } from '../store/store-specs/authorsStore';
 import { faker } from '@faker-js/faker';
+import { mockGitHubActivity, mockGitHubRepositories } from '../test/github-integration-test';
 
 // Import debug utilities in development
 if (process.env.NODE_ENV === 'development') {
@@ -102,7 +104,126 @@ export const isApiAvailable = (): boolean => {
   }
 };
 
-// Convert API DTOs to ContentItem format
+// Generate mock GitHub activity data
+export const generateMockGitHubActivity = (): GitHubActivityGrid => {
+  // Return the predefined mock data with some variations
+  const weeks = [];
+  const today = new Date();
+  const startDate = new Date(today);
+  startDate.setDate(today.getDate() - (52 * 7)); // Start 52 weeks ago
+  
+  let totalContributions = 0;
+  
+  for (let weekIndex = 0; weekIndex < 52; weekIndex++) {
+    const weekStart = new Date(startDate);
+    weekStart.setDate(startDate.getDate() + (weekIndex * 7));
+    
+    const days = [];
+    for (let dayIndex = 0; dayIndex < 7; dayIndex++) {
+      const currentDate = new Date(weekStart);
+      currentDate.setDate(weekStart.getDate() + dayIndex);
+      
+      // Generate realistic contribution patterns (more activity on weekdays)
+      const isWeekend = currentDate.getDay() === 0 || currentDate.getDay() === 6;
+      const baseChance = isWeekend ? 0.3 : 0.7;
+      const hasActivity = Math.random() < baseChance;
+      
+      let contributionCount = 0;
+      if (hasActivity) {
+        // Generate between 1-15 contributions, weighted towards lower numbers
+        contributionCount = Math.floor(Math.random() * Math.random() * 15) + 1;
+      }
+      
+      totalContributions += contributionCount;
+      
+      days.push({
+        date: currentDate.toISOString().split('T')[0],
+        contributionCount,
+      });
+    }
+    
+    weeks.push({
+      week: weekStart.toISOString().split('T')[0],
+      days,
+    });
+  }
+  
+  return {
+    weeks,
+    totalContributions,
+  };
+};
+
+// Generate mock GitHub repositories
+export const generateMockGitHubRepositories = (count: number = 12): GitHubRepository[] => {
+  if (count <= mockGitHubRepositories.length) {
+    return mockGitHubRepositories.slice(0, count);
+  }
+  
+  // Start with predefined repositories and generate additional ones if needed
+  const repositories = [...mockGitHubRepositories];
+  const languages = ['TypeScript', 'JavaScript', 'Python', 'Java', 'C#', 'Go', 'Rust', 'PHP', 'Ruby', 'Swift'];
+  const topics = [
+    'react', 'typescript', 'nodejs', 'api', 'web', 'mobile', 'frontend', 'backend',
+    'fullstack', 'database', 'cloud', 'microservices', 'docker', 'kubernetes',
+    'machine-learning', 'ai', 'data-science', 'devops', 'automation', 'testing'
+  ];
+  
+  for (let i = mockGitHubRepositories.length; i < count; i++) {
+    const language = faker.helpers.arrayElement(languages);
+    const repoTopics = faker.helpers.arrayElements(topics, { min: 1, max: 4 });
+    const createdDate = faker.date.past({ years: 3 });
+    const updatedDate = faker.date.between({ from: createdDate, to: new Date() });
+    
+    repositories.push({
+      id: i + 1,
+      githubId: i + 1000,
+      name: faker.lorem.slug({ min: 2, max: 4 }),
+      fullName: `aplusandminus/${faker.lorem.slug({ min: 2, max: 4 })}`,
+      description: faker.lorem.sentence({ min: 6, max: 12 }),
+      slug: faker.lorem.slug({ min: 2, max: 4 }),
+      url: `https://github.com/aplusandminus/${faker.lorem.slug({ min: 2, max: 4 })}`,
+      htmlUrl: `https://github.com/aplusandminus/${faker.lorem.slug({ min: 2, max: 4 })}`,
+      cloneUrl: `https://github.com/aplusandminus/${faker.lorem.slug({ min: 2, max: 4 })}.git`,
+      stargazersCount: faker.number.int({ min: 0, max: 100 }),
+      forksCount: faker.number.int({ min: 0, max: 20 }),
+      watchersCount: faker.number.int({ min: 0, max: 50 }),
+      size: faker.number.int({ min: 100, max: 10000 }),
+      defaultBranch: 'main',
+      openIssuesCount: faker.number.int({ min: 0, max: 15 }),
+      isPrivate: faker.datatype.boolean({ probability: 0.2 }),
+      isFork: faker.datatype.boolean({ probability: 0.1 }),
+      isArchived: faker.datatype.boolean({ probability: 0.05 }),
+      isDisabled: false,
+      pushedAt: updatedDate.toISOString(),
+      createdAt: createdDate.toISOString(),
+      updatedAt: updatedDate.toISOString(),
+      homepage: faker.datatype.boolean({ probability: 0.3 }) ? faker.internet.url() : null,
+      language,
+      topics: repoTopics,
+      visibility: 'public',
+      allowForking: true,
+      isTemplate: faker.datatype.boolean({ probability: 0.05 }),
+      webCommitSignoffRequired: false,
+      subscribersCount: faker.number.int({ min: 0, max: 30 }),
+      networkCount: faker.number.int({ min: 0, max: 25 }),
+      license: faker.helpers.arrayElement([
+        { key: 'mit', name: 'MIT License', spdxId: 'MIT' },
+        { key: 'apache-2.0', name: 'Apache License 2.0', spdxId: 'Apache-2.0' },
+        { key: 'gpl-3.0', name: 'GNU General Public License v3.0', spdxId: 'GPL-3.0' },
+        null,
+      ]),
+      owner: {
+        login: 'aplusandminus',
+        id: 123,
+        avatarUrl: 'https://avatars.githubusercontent.com/u/123?v=4',
+        type: 'User' as const,
+      },
+    });
+  }
+  
+  return repositories;
+};
 export const convertBlogPostToContentItem = (
   post: BlogPostDTO | BlogPostWithMediaDTO
 ): ContentItem => {
@@ -598,6 +719,21 @@ export const useContentData = (contentType: string) => {
               .map(convertPortfolioToContentItem);
 
           case 'github':
+            const githubParams = {
+              page: 1,
+              pageSize: 12,
+              type: 'public' as const,
+              sort: 'updated' as const,
+              direction: 'desc' as const,
+              includeArchived: false,
+              includeForks: true,
+              ...params,
+            };
+            // console.log('🔄 Fetching GitHub repositories with params:', githubParams);
+            await githubStore.fetchRepositories(githubParams);
+            const repositories = githubStore.getPublicRepositories();
+            // console.log('✅ GitHub repositories fetched:', repositories.length, 'repos');
+            return repositories.map(convertGitHubRepoToContentItem);
             // console.log('🔄 Fetching GitHub repositories');
             await githubStore.fetchRepositories({
               type: 'public',
@@ -674,6 +810,22 @@ export const useContentData = (contentType: string) => {
               : null;
 
           case 'github':
+            // For GitHub, we fetch all repositories and find the one with matching ID
+            // This is because GitHub API typically doesn't have single repo endpoint
+            const repoId = parseInt(id, 10);
+            if (isNaN(repoId)) {
+              return null;
+            }
+            
+            const repository = githubStore.getRepository(repoId);
+            if (repository) {
+              return convertGitHubRepoToContentItem(repository);
+            }
+            
+            // If not in cache, fetch all repositories first
+            await githubStore.fetchRepositories();
+            const foundRepository = githubStore.getRepository(repoId);
+            return foundRepository ? convertGitHubRepoToContentItem(foundRepository) : null;
             // For GitHub, we need to fetch from the list since there's no single repo endpoint
             await githubStore.fetchRepositories();
             const repo = githubStore.getRepository(parseInt(id));
@@ -771,6 +923,70 @@ export const useContentData = (contentType: string) => {
   };
 };
 
+// GitHub-specific data hooks for easy access to mock/real data
+export const useGitHubData = () => {
+  const githubStore = useGitHubStore();
+  const shouldUseApi = CONTENT_API_FLAGS.github && isApiAvailable();
+
+  const getRepositories = React.useCallback(async (count: number = 12): Promise<GitHubRepository[]> => {
+    if (!shouldUseApi) {
+      return generateMockGitHubRepositories(count);
+    }
+
+    try {
+      await githubStore.fetchRepositories({
+        page: 1,
+        pageSize: count,
+        type: 'public',
+        sort: 'updated',
+        direction: 'desc',
+        includeArchived: false,
+        includeForks: true,
+      });
+      return githubStore.getPublicRepositories();
+    } catch (error) {
+      console.warn('Failed to load GitHub repositories from API, falling back to mock data:', error);
+      return generateMockGitHubRepositories(count);
+    }
+  }, [shouldUseApi, githubStore]);
+
+  const getActivity = React.useCallback(async (): Promise<GitHubActivityGrid> => {
+    if (!shouldUseApi) {
+      return generateMockGitHubActivity();
+    }
+
+    try {
+      await githubStore.fetchActivityGrid();
+      return githubStore.activityGrid || generateMockGitHubActivity();
+    } catch (error) {
+      console.warn('Failed to load GitHub activity from API, falling back to mock data:', error);
+      return generateMockGitHubActivity();
+    }
+  }, [shouldUseApi, githubStore]);
+
+  return {
+    getRepositories,
+    getActivity,
+    isUsingApi: shouldUseApi,
+    isLoading: githubStore.isLoadingList || githubStore.isLoadingActivity,
+    error: githubStore.error || githubStore.activityError,
+  };
+};
+
+// Placeholder converters for when we enable other APIs
+const convertPortfolioToContentItem = (portfolio: any): ContentItem => {
+  return {
+    id: portfolio.id?.toString() || 'unknown',
+    title: portfolio.title || 'Untitled',
+    description: portfolio.description || '',
+    imageUrl: portfolio.imageUrl || '',
+    imageAlt: portfolio.imageAlt || portfolio.title || 'Portfolio item',
+    date: portfolio.date ? new Date(portfolio.date) : new Date(),
+    author: portfolio.author || '',
+    category: portfolio.category || 'Portfolio',
+    content: portfolio.content || '',
+  };
+};
 // Additional helper function to get single author (specialized for authors)
 export const useAuthorData = () => {
   const authorsStore = useAuthorsStore();
@@ -801,5 +1017,41 @@ export const useAuthorData = () => {
     isLoading: authorsStore.isLoading, // Use the existing loading property
     error: authorsStore.error,
     isUsingApi: isApiAvailable() && CONTENT_API_FLAGS.authors,
+  };
+};
+
+// Convert GitHub Repository to ContentItem format
+const convertGitHubRepoToContentItem = (repo: GitHubRepository): ContentItem => {
+  return {
+    id: repo.id.toString(),
+    title: repo.name,
+    description: repo.description || 'No description provided',
+    imageUrl: repo.owner.avatarUrl,
+    imageAlt: `${repo.owner.login} avatar`,
+    date: new Date(repo.updatedAt),
+    author: repo.owner.login,
+    category: repo.language || 'Unknown',
+    content: `
+      <h3>${repo.name}</h3>
+      <p>${repo.description || 'No description provided'}</p>
+      <ul>
+        <li><strong>Language:</strong> ${repo.language || 'Not specified'}</li>
+        <li><strong>Stars:</strong> ${repo.stargazersCount}</li>
+        <li><strong>Forks:</strong> ${repo.forksCount}</li>
+        <li><strong>Last Updated:</strong> ${new Date(repo.updatedAt).toLocaleDateString()}</li>
+        <li><strong>Created:</strong> ${new Date(repo.createdAt).toLocaleDateString()}</li>
+      </ul>
+      <p><a href="${repo.htmlUrl || repo.url}" target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
+    `,
+    slug: repo.slug || repo.name,
+    url: repo.htmlUrl || repo.url,
+    cloneUrl: repo.cloneUrl,
+    stargazersCount: repo.stargazersCount,
+    forksCount: repo.forksCount,
+    language: repo.language,
+    topics: repo.topics,
+    isPrivate: repo.isPrivate,
+    isFork: repo.isFork,
+    isArchived: repo.isArchived,
   };
 };
