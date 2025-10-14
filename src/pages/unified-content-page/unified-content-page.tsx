@@ -546,11 +546,7 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
     } else if (viewType === 'grid') {
       return isMobile ? 1 : isTablet ? 2 : !isLargeScreen ? 3 : 4;
     } else {
-      return isMobile || isTabletPortrait
-        ? 1
-        : isTablet || isSquare || isMobileLandscape
-          ? 2
-          : 3;
+      return 1;
     }
   };
 
@@ -691,7 +687,17 @@ const ContentManager: React.FC<{ contentType: string }> = ({ contentType }) => {
       <FilterToolbar />
       {/* <ApiStatusIndicator /> */}
       <FadeUp key={viewType}>
-        <LayoutGrid columns={columns} gap='1rem' margin='0 0 1.25rem 0'>
+        <LayoutGrid
+          columns={columns}
+          gap='1rem'
+          margin='0 0 1.25rem 0'
+          maxWidth={viewType === 'small-tile' ? '700px' : undefined}
+          style={
+            viewType === 'small-tile'
+              ? { margin: '0 auto 1.25rem auto' }
+              : undefined
+          }
+        >
           {displayPosts.map(renderCard)}
         </LayoutGrid>
       </FadeUp>
