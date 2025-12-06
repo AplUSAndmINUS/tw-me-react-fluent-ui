@@ -56,7 +56,7 @@ const useIsTextColorLight = (image: string) => {
     };
 
     img.onerror = (error) => {
-      console.error('Image failed to load', error);
+      // console.error('Image failed to load', error);
       setIsLoading(false);
     };
   }, [image]);

@@ -29,7 +29,7 @@ if (process.env.NODE_ENV === 'development') {
     .then((debug) => {
       debug.debugApiConfiguration();
     })
-    .catch(console.error);
+    // .catch(console.error);
 }
 
 // Feature flags for API integration

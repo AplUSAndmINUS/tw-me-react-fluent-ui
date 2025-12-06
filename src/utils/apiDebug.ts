@@ -7,13 +7,13 @@ export const debugApiConfiguration = () => {
   console.group('🔍 API Configuration Debug');
   
   // Environment variables
-  console.log('Environment Variables:');
-  console.log('- NODE_ENV:', process.env.NODE_ENV);
-  console.log('- REACT_APP_ENVIRONMENT:', process.env.REACT_APP_ENVIRONMENT);
-  console.log('- REACT_APP_API_BASE_URL:', process.env.REACT_APP_API_BASE_URL || 'NOT SET');
-  console.log('- REACT_APP_CDN_BASE_URL:', process.env.REACT_APP_CDN_BASE_URL || 'NOT SET');
-  console.log('- REACT_APP_API_KEY:', process.env.REACT_APP_API_KEY ? `SET (${process.env.REACT_APP_API_KEY.substring(0, 10)}...)` : 'NOT SET');
-  console.log('- REACT_APP_BRANCH:', process.env.REACT_APP_BRANCH || 'NOT SET');
+  // console.log('Environment Variables:');
+  // console.log('- NODE_ENV:', process.env.NODE_ENV);
+  // console.log('- REACT_APP_ENVIRONMENT:', process.env.REACT_APP_ENVIRONMENT);
+  // console.log('- REACT_APP_API_BASE_URL:', process.env.REACT_APP_API_BASE_URL || 'NOT SET');
+  // console.log('- REACT_APP_CDN_BASE_URL:', process.env.REACT_APP_CDN_BASE_URL || 'NOT SET');
+  // console.log('- REACT_APP_API_KEY:', process.env.REACT_APP_API_KEY ? `SET (${process.env.REACT_APP_API_KEY.substring(0, 10)}...)` : 'NOT SET');
+  // console.log('- REACT_APP_BRANCH:', process.env.REACT_APP_BRANCH || 'NOT SET');
   
   console.groupEnd();
 };
@@ -24,10 +24,10 @@ export const debugContentDataManager = async () => {
   console.group('🔍 Content Data Manager Debug');
   
   // API availability
-  console.log('API Available:', isApiAvailable());
+  // console.log('API Available:', isApiAvailable());
   
   // Content API flags
-  console.log('Content API Flags:', CONTENT_API_FLAGS);
+  // console.log('Content API Flags:', CONTENT_API_FLAGS);
   
   console.groupEnd();
 };
@@ -38,22 +38,22 @@ export const debugGitHubStore = async () => {
     const githubStore = useGitHubStore.getState();
     
     console.group('🔍 GitHub Store Debug');
-    console.log('Loading states:', {
+    // console.log('Loading states:', {
       isLoading: githubStore.isLoading,
       isLoadingList: githubStore.isLoadingList,
       error: githubStore.error,
     });
-    console.log('Data counts:', {
+    // console.log('Data counts:', {
       repositories: Object.keys(githubStore.repositories).length,
       repositoriesList: githubStore.repositoriesList.length,
     });
-    console.log('Cache info:', {
+    // console.log('Cache info:', {
       lastFetched: githubStore.lastFetched ? new Date(githubStore.lastFetched).toISOString() : 'Never',
       isCacheValid: githubStore.isCacheValid(),
     });
     console.groupEnd();
   } catch (error) {
-    console.error('Failed to debug GitHub store:', error);
+    // console.error('Failed to debug GitHub store:', error);
   }
 };
 
@@ -63,7 +63,7 @@ export const testGitHubApiCall = async () => {
     const apiClient = getApiClient();
     
     console.group('🔍 Testing GitHub API Call');
-    console.log('Attempting to fetch GitHub repositories...');
+    // console.log('Attempting to fetch GitHub repositories...');
     
     const response = await apiClient.github.getGitHubRepos({
       page: 1,
@@ -71,7 +71,7 @@ export const testGitHubApiCall = async () => {
       type: 'public',
     });
     
-    console.log('API Response:', {
+    // console.log('API Response:', {
       success: response.success,
       dataCount: response.data?.length || 0,
       pagination: response.pagination,
@@ -79,13 +79,13 @@ export const testGitHubApiCall = async () => {
     });
     
     if (response.data && response.data.length > 0) {
-      console.log('Sample repository:', response.data[0]);
+      // console.log('Sample repository:', response.data[0]);
     }
     
     console.groupEnd();
     return response;
   } catch (error) {
-    console.error('GitHub API test failed:', error);
+    // console.error('GitHub API test failed:', error);
     console.groupEnd();
     return null;
   }
@@ -101,5 +101,5 @@ if (process.env.NODE_ENV === 'development') {
     testGitHubApiCall,
   };
   
-  console.log('🛠️ Debug utilities available: window.debugApi');
+  // console.log('🛠️ Debug utilities available: window.debugApi');
 }

@@ -72,7 +72,7 @@ export function createApiConfig(): ApiClientConfig {
 
   // If environment variables are missing, use defaults based on environment
   if (!config.apiBaseUrl || !config.apiKey || !config.cdnBaseUrl) {
-    console.warn(
+    // console.warn(
       'Some API environment variables are missing, using defaults for',
       environment
     );
@@ -85,10 +85,10 @@ export function createApiConfig(): ApiClientConfig {
   try {
     validateEnvironmentConfig(config);
   } catch (error) {
-    console.warn('API configuration validation failed:', error);
+    // console.warn('API configuration validation failed:', error);
     // In development, continue with mock data
     if (environment === 'development') {
-      console.warn('Continuing with mock data for development');
+      // console.warn('Continuing with mock data for development');
     }
   }
 

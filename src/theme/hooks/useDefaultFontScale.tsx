@@ -40,7 +40,7 @@ export const useDefaultFontScale = () => {
             // Keep fontScaleManuallySet as false since this is an auto-adjustment
           },
         }));
-        console.log(
+        // console.log(
           `Default font scale set to ${newDefaultScale} based on device type: ${isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'}`
         );
       }

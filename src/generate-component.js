@@ -5,7 +5,7 @@ const path = require('path');
 
 const componentName = process.argv[2];
 if (!componentName) {
-  console.error('Please provide a component name.');
+  // console.error('Please provide a component name.');
   process.exit(1);
 }
 
@@ -37,8 +37,8 @@ files.forEach((file) => {
   const filePath = path.join(componentDir, file.name);
   if (!fs.existsSync(filePath)) {
     fs.writeFileSync(filePath, file.content);
-    console.log(`Created ${filePath}`);
+    // console.log(`Created ${filePath}`);
   } else {
-    console.log(`Skipped ${filePath} (already exists)`);
+    // console.log(`Skipped ${filePath} (already exists)`);
   }
 });

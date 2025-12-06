@@ -10,8 +10,10 @@ const OnboardingAccessibility: React.FC = () => {
   const HAPPY_EMOJI = '🙂';
 
   React.useEffect(() => {
-    console.log('OnboardingAccessibility MOUNT');
-    return () => console.log('OnboardingAccessibility UNMOUNT');
+    // console.log('OnboardingAccessibility MOUNT');
+    return () => {
+      // console.log('OnboardingAccessibility UNMOUNT');
+    };
   }, []);
 
   return (

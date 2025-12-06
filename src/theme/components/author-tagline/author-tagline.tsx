@@ -23,7 +23,7 @@ export const AuthorTagline: React.FC<AuthorTaglineProps> = ({
   // Debug logging for author information
   React.useEffect(() => {
     /* DEBUG LOG - Commented out to reduce console noise
-    console.log('[AuthorTagline] Received author:', author);
+    // console.log('[AuthorTagline] Received author:', author);
     */
   }, [author]);
 

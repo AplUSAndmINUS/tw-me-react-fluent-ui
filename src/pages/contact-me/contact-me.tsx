@@ -118,7 +118,7 @@ const ContactForm: React.FC = () => {
         resetForm();
       }
     } catch (err) {
-      console.error('Form submission error:', err);
+      // console.error('Form submission error:', err);
     }
   };
 
