@@ -58,7 +58,7 @@ const defaultPreferences: UserPreferences = {
   isOnboarded: false,
   layoutPreference: 'right-handed',
   readingDirection: 'ltr',
-  onboardingDoneOrSkipped: false,
+  onboardingDoneOrSkipped: true, // disables onboarding by default
   userFirstName: '',
   isAuthenticated: false,
 };
