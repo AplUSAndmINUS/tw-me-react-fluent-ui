@@ -7,7 +7,6 @@ import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import { ContactMeDTO } from '../../api/types';
 import { getApiClient } from '../../api';
-import { formatApiError } from '../../api/utils';
 
 interface ContactState {
   // Form state
@@ -96,7 +95,7 @@ export const useContactStore = create<ContactState>()(
           } else {
             set({
               isSubmitting: false,
-              error: 'Submission failed',
+              error: response.message || 'Submission failed',
               submitSuccess: false,
               lastSubmission: {
                 data: { ...formData },
@@ -107,9 +106,10 @@ export const useContactStore = create<ContactState>()(
             return false;
           }
         } catch (error) {
+          const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred';
           set({
             isSubmitting: false,
-            error: formatApiError(error),
+            error: errorMessage,
             submitSuccess: false,
             lastSubmission: {
               data: { ...formData },
