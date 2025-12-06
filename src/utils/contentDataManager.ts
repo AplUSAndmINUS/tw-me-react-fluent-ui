@@ -23,10 +23,10 @@ import { usePortfolioPiecesStore } from '../store/store-specs/portfolioPiecesSto
 import { useGitHubStore } from '../store/store-specs/githubStore';
 import { useAuthorsStore } from '../store/store-specs/authorsStore';
 import { faker } from '@faker-js/faker';
-import { 
-  loadAllPortfolioPieces, 
+import {
+  loadAllPortfolioPieces,
   loadPortfolioPiece,
-  filterPortfolioPiecesByStatus 
+  filterPortfolioPiecesByStatus,
 } from './portfolioContentLoader';
 
 // Import debug utilities in development
@@ -557,10 +557,23 @@ export const useContentData = (contentType: string) => {
 
   const loadContent = React.useCallback(
     async (params?: any) => {
+      // Special case for portfolio - always use local files regardless of API configuration
+      if (contentType === 'portfolio') {
+        const allPortfolioPieces = await loadAllPortfolioPieces();
+        const publishedPortfolio = filterPortfolioPiecesByStatus(
+          allPortfolioPieces,
+          'Published'
+        );
+        const contentItems = publishedPortfolio.map(
+          convertPortfolioToContentItem
+        );
+        return contentItems;
+      }
+
       if (!config.shouldUseApi) {
-        // console.log(
-        //   `📋 Using mock data for ${contentType} (API not available or not enabled)`
-        // );
+        console.log(
+          `📋 Using mock data for ${contentType} (API not available or not enabled)`
+        );
         return generateMockContent(contentType);
       }
 
@@ -590,17 +603,6 @@ export const useContentData = (contentType: string) => {
               ...params,
             });
             return booksStore.getPublishedBooks().map(convertBookToContentItem);
-
-          case 'portfolio':
-            // Load portfolio from local MDX files instead of Azure Functions
-            // console.log('🌐 Loading portfolio from local MDX files');
-            const allPortfolioPieces = await loadAllPortfolioPieces();
-            const publishedPortfolio = filterPortfolioPiecesByStatus(allPortfolioPieces, 'Published');
-            // console.log('✅ Portfolio pieces loaded from local files:', publishedPortfolio.length, 'pieces');
-            
-            // Return portfolio data directly - store population happens via normal flow
-            // The data will be cached in the component's state
-            return publishedPortfolio.map(convertPortfolioToContentItem);
 
           case 'github':
             // console.log('🔄 Fetching GitHub repositories');
@@ -650,12 +652,19 @@ export const useContentData = (contentType: string) => {
     async (id: string) => {
       // Special handling for portfolio - always use local loader
       if (contentType === 'portfolio') {
-        // console.log(`🔄 Loading single portfolio piece from local files: ${id}`);
+        console.log(
+          `🔄 Loading single portfolio piece from local files: ${id}`
+        );
         const portfolioPiece = await loadPortfolioPiece(id);
-        // console.log('✅ Portfolio piece loaded:', portfolioPiece ? 'found' : 'not found');
-        return portfolioPiece ? convertPortfolioToContentItem(portfolioPiece) : null;
+        console.log(
+          '✅ Portfolio piece loaded:',
+          portfolioPiece ? 'found' : 'not found'
+        );
+        return portfolioPiece
+          ? convertPortfolioToContentItem(portfolioPiece)
+          : null;
       }
-      
+
       if (!config.shouldUseApi) {
         const mockData = generateMockContent(contentType);
         return mockData.find((item) => item.id === id) || null;
