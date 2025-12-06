@@ -4,7 +4,7 @@
  * This bypasses the Azure Functions API for portfolio content only
  */
 
-import { PortfolioPieceDTO, PortfolioPieceWithMediaDTO } from '../api/types';
+import { PortfolioPieceDTO } from '../api/types';
 
 /**
  * Interface for portfolio frontmatter metadata

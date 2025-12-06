@@ -641,7 +641,6 @@ export const useContentData = (contentType: string) => {
       config.shouldUseApi,
       blogPostsStore,
       booksStore,
-      portfolioStore,
       githubStore,
       authorsStore,
     ]
@@ -708,7 +707,6 @@ export const useContentData = (contentType: string) => {
       config.shouldUseApi,
       blogPostsStore,
       booksStore,
-      portfolioStore,
       githubStore,
       authorsStore,
     ]
