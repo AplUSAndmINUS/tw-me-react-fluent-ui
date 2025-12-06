@@ -28,7 +28,11 @@ function escapeHtml(text) {
 }
 
 module.exports = async function (context, req) {
-  context.log('SMTP Email Function triggered');
+  context.log('SMTP Email Function triggered', {
+    method: req.method,
+    headers: req.headers,
+    hasBody: !!req.body,
+  });
 
   // Set CORS headers
   const origin = req.headers.origin;
@@ -38,7 +42,9 @@ module.exports = async function (context, req) {
       origin.endsWith('.terencewaters.com'));
   const allowOrigin = isAllowed ? origin : 'https://terencewaters.com';
 
+  // Initialize response with proper defaults
   context.res = {
+    status: 200,
     headers: {
       'Content-Type': 'application/json',
       'Access-Control-Allow-Origin': allowOrigin,
@@ -48,12 +54,14 @@ module.exports = async function (context, req) {
       'X-RateLimit-Window': '15min',
       'Access-Control-Allow-Headers': 'Content-Type, x-api-key',
     },
+    body: '{}',
   };
 
   // Handle OPTIONS preflight request
   if (req.method === 'OPTIONS') {
     context.res.status = 200;
-    context.res.body = '';
+    context.res.body = JSON.stringify({ success: true });
+    context.log('OPTIONS request handled');
     return;
   }
 
@@ -68,8 +76,22 @@ module.exports = async function (context, req) {
   }
 
   try {
+    // Log request details for debugging
+    context.log('Request body:', req.body);
+
+    // Validate request body exists
+    if (!req.body) {
+      context.log.error('No request body provided');
+      context.res.status = 400;
+      context.res.body = JSON.stringify({
+        success: false,
+        message: 'Request body is required',
+      });
+      return;
+    }
+
     // Extract and validate request body
-    const { name, email, message } = req.body || {};
+    const { name, email, message } = req.body;
 
     // Validation
     const errors = [];
@@ -267,7 +289,11 @@ This email was sent from the contact form on terencewaters.com
         'Contact form submitted successfully. We will get back to you soon!',
     });
   } catch (error) {
-    context.log.error('Error sending email:', error);
+    context.log.error('Error in SMTP function:', {
+      error: error.message,
+      stack: error.stack,
+      code: error.code,
+    });
 
     // Handle specific error types
     let errorMessage = 'Failed to send email. Please try again later.';
@@ -278,12 +304,21 @@ This email was sent from the contact form on terencewaters.com
     } else if (error.code === 'ECONNECTION' || error.code === 'ETIMEDOUT') {
       errorMessage =
         'Unable to connect to email service. Please try again later.';
+    } else if (error.name === 'SyntaxError') {
+      errorMessage = 'Invalid request format.';
     }
 
-    context.res.status = 500;
-    context.res.body = JSON.stringify({
-      success: false,
-      message: errorMessage,
-    });
+    // Ensure we always return valid JSON
+    try {
+      context.res.status = 500;
+      context.res.body = JSON.stringify({
+        success: false,
+        message: errorMessage,
+      });
+    } catch (jsonError) {
+      context.log.error('Error creating JSON response:', jsonError);
+      context.res.status = 500;
+      context.res.body = '{"success":false,"message":"Internal server error"}';
+    }
   }
 };
