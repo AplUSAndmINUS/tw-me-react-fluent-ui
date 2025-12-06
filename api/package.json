@@ -1,0 +1,16 @@
+{
+  "name": "tw-me-api-functions",
+  "version": "1.0.0",
+  "description": "Azure Functions for Terence Waters website",
+  "scripts": {
+    "start": "func start",
+    "test": "echo \"No tests specified\""
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.7"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
