@@ -28,6 +28,18 @@ interface PortfolioFrontmatter {
 /**
  * Parse frontmatter from markdown content
  * Frontmatter is YAML between --- markers at the start of the file
+ * 
+ * NOTE: This is a simple custom YAML parser that supports:
+ * - Key-value pairs (strings)
+ * - Arrays (using dash notation)
+ * 
+ * Limitations:
+ * - Does not support nested objects
+ * - Does not support multi-line strings
+ * - Does not support advanced YAML features
+ * 
+ * For more complex YAML needs, consider using a library like 'js-yaml'.
+ * This simple parser is sufficient for our portfolio frontmatter format.
  */
 const parseFrontmatter = (content: string): {
   frontmatter: PortfolioFrontmatter;
@@ -114,8 +126,21 @@ const convertToPortfolioDTO = (
 
 /**
  * List of portfolio files to load
- * In a real implementation, this could be generated at build time
- * or loaded from an index file
+ * 
+ * IMPORTANT: This array must be manually updated when adding new portfolio files.
+ * 
+ * Future Enhancement Options:
+ * 1. Build-time generation: Use a build script to scan /public/portfolio/ and
+ *    generate this list automatically during the build process.
+ * 2. Runtime discovery: Implement an index.json file in the portfolio directory
+ *    that lists all available files.
+ * 3. Module bundler: Use webpack's require.context() or similar to auto-discover
+ *    files at compile time.
+ * 
+ * For now, when adding a new portfolio item:
+ * 1. Create your .md or .mdx file in /public/portfolio/
+ * 2. Add the filename to this array
+ * 3. Commit both the file and this change
  */
 const PORTFOLIO_FILES = [
   'sample-project-1.md',

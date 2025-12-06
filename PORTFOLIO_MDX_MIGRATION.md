@@ -121,7 +121,7 @@ To add a new portfolio piece:
 1. Create a new `.md` or `.mdx` file in `/public/portfolio/`
 2. Add proper frontmatter with all required fields
 3. Write your content in Markdown/MDX format
-4. Add the filename to `PORTFOLIO_FILES` array in `portfolioContentLoader.ts`
+4. **IMPORTANT:** Add the filename to `PORTFOLIO_FILES` array in `portfolioContentLoader.ts`
 
 Example:
 ```typescript
@@ -131,6 +131,27 @@ const PORTFOLIO_FILES = [
   'mobile-app-project.md',
   'your-new-project.md', // Add your file here
 ];
+```
+
+**Why is this manual step needed?**
+
+The current implementation uses a hardcoded array for simplicity and reliability. This ensures:
+- Predictable behavior across environments
+- No runtime directory scanning overhead
+- Explicit control over which files are loaded
+- Works reliably in production builds
+
+**Future Enhancement:**
+
+The PORTFOLIO_FILES array could be auto-generated at build time using a script that scans the `/public/portfolio/` directory. This would eliminate the manual step while maintaining production reliability.
+
+Example build script approach:
+```javascript
+// scripts/generate-portfolio-index.js
+const fs = require('fs');
+const files = fs.readdirSync('./public/portfolio')
+  .filter(f => f.endsWith('.md') || f.endsWith('.mdx'));
+// Write files array to a generated module
 ```
 
 ## Content Format Support
