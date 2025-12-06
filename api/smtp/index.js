@@ -1,6 +1,6 @@
 /**
  * Azure Function: Send Email via SMTP2Go
- * 
+ *
  * This function handles contact form submissions and sends emails using SMTP2Go service.
  * Environment variables required:
  * - SMTP_USER: SMTP2Go username
@@ -13,15 +13,39 @@
 
 const nodemailer = require('nodemailer');
 
+// Helper function to escape HTML
+function escapeHtml(text) {
+  const map = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;',
+  };
+  return text.replace(/[&<>"']/g, function (m) {
+    return map[m];
+  });
+}
+
 module.exports = async function (context, req) {
   context.log('SMTP Email Function triggered');
 
   // Set CORS headers
+  const origin = req.headers.origin;
+  const isAllowed =
+    origin &&
+    (origin === 'https://terencewaters.com' ||
+      origin.endsWith('.terencewaters.com'));
+  const allowOrigin = isAllowed ? origin : 'https://terencewaters.com';
+
   context.res = {
     headers: {
       'Content-Type': 'application/json',
-      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Origin': allowOrigin,
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Credentials': 'false',
+      'X-RateLimit-Limit': '10',
+      'X-RateLimit-Window': '15min',
       'Access-Control-Allow-Headers': 'Content-Type, x-api-key',
     },
   };
@@ -60,7 +84,7 @@ module.exports = async function (context, req) {
       // Basic email validation
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(email.trim())) {
-        errors.push('Please provide a valid email address');
+        errors.push('Email format is invalid');
       }
     }
 
@@ -86,8 +110,16 @@ module.exports = async function (context, req) {
         user: process.env.SMTP_USER,
         pass: process.env.SMTP_PASS,
       },
-      // TLS configuration - use default secure settings
-      // rejectUnauthorized defaults to true for secure connections
+      // Enhanced TLS configuration for SMTP2Go
+      tls: {
+        ciphers: 'SSLv3',
+        rejectUnauthorized: true,
+        minVersion: 'TLSv1.2',
+      },
+      // Connection timeout settings
+      connectionTimeout: 60000, // 60 seconds
+      greetingTimeout: 30000, // 30 seconds
+      socketTimeout: 60000, // 60 seconds
     };
 
     // Verify SMTP credentials are configured
@@ -96,7 +128,8 @@ module.exports = async function (context, req) {
       context.res.status = 500;
       context.res.body = JSON.stringify({
         success: false,
-        message: 'Email service is not properly configured. Please contact the administrator.',
+        message:
+          'Email service is not properly configured. Please contact the administrator.',
       });
       return;
     }
@@ -104,36 +137,40 @@ module.exports = async function (context, req) {
     const emailFrom = process.env.EMAIL_FROM || 'noreply@terencewaters.com';
     const emailTo = process.env.EMAIL_TO || 'contact@terencewaters.com';
 
-    // Sanitize name to prevent email header injection
+    // Sanitize and prepare data for email
     const sanitizedName = name.replace(/[\r\n]/g, '').substring(0, 100);
+    const trimmedEmail = email.trim();
+    const escapedName = escapeHtml(sanitizedName);
+    const escapedEmail = escapeHtml(trimmedEmail);
+    const escapedMessage = escapeHtml(message);
 
     // Create transporter
     const transporter = nodemailer.createTransport(smtpConfig);
 
-    // Helper function to escape HTML
-    const escapeHtml = (unsafe) => {
-      return unsafe
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    };
-
-    // Escape user inputs for HTML
-    const escapedName = escapeHtml(sanitizedName);
-    const escapedEmail = escapeHtml(email);
-    const escapedMessage = escapeHtml(message);
+    // Verify SMTP connection
+    try {
+      await transporter.verify();
+      context.log('SMTP connection verified successfully');
+    } catch (verifyError) {
+      context.log.error('SMTP connection verification failed:', verifyError);
+      context.res.status = 500;
+      context.res.body = JSON.stringify({
+        success: false,
+        message:
+          'Email service is temporarily unavailable. Please try again later.',
+      });
+      return;
+    }
 
     // Email content
     const mailOptions = {
       from: `"${sanitizedName}" <${emailFrom}>`,
+      replyTo: trimmedEmail,
       to: emailTo,
-      replyTo: email,
       subject: `Contact Form Submission from ${sanitizedName}`,
       text: `
 Name: ${sanitizedName}
-Email: ${email}
+Email: ${trimmedEmail}
 
 Message:
 ${message}
@@ -226,7 +263,8 @@ This email was sent from the contact form on terencewaters.com
     context.res.status = 200;
     context.res.body = JSON.stringify({
       success: true,
-      message: 'Contact form submitted successfully. We will get back to you soon!',
+      message:
+        'Contact form submitted successfully. We will get back to you soon!',
     });
   } catch (error) {
     context.log.error('Error sending email:', error);
@@ -235,9 +273,11 @@ This email was sent from the contact form on terencewaters.com
     let errorMessage = 'Failed to send email. Please try again later.';
 
     if (error.code === 'EAUTH') {
-      errorMessage = 'Email service authentication failed. Please contact the administrator.';
+      errorMessage =
+        'Email service authentication failed. Please contact the administrator.';
     } else if (error.code === 'ECONNECTION' || error.code === 'ETIMEDOUT') {
-      errorMessage = 'Unable to connect to email service. Please try again later.';
+      errorMessage =
+        'Unable to connect to email service. Please try again later.';
     }
 
     context.res.status = 500;
