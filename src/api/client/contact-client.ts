@@ -14,16 +14,55 @@ import {
 export class ContactApiClient extends BaseApiClient {
   /**
    * Submit contact form
-   * Endpoint: POST /contact
+   * Uses internal Azure Function endpoint for SMTP email sending
+   * Endpoint: POST /api/smtp
    */
   async submitContactForm(
     contactData: ContactMeDTO,
     options?: RequestOptions
-  ): Promise<ApiResponse<ContactResponse>> {
+  ): Promise<ApiResponse<ContactResponse | null>> {
     this.validateContactRequest(contactData);
 
-    const endpoint = '/contact';
-    return this.post<ContactResponse>(endpoint, contactData, options);
+    // Use internal Azure Function endpoint for contact form submission
+    // This bypasses the external API and uses the Static Web App's built-in function
+    const endpoint = '/api/smtp';
+    
+    // Create a direct fetch request to the Azure Function
+    // This allows us to use the internal function without going through the base API client
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(contactData),
+      });
+
+      const responseData = await response.json();
+
+      if (!response.ok) {
+        return {
+          success: false,
+          data: null,
+          message: responseData.message || 'Failed to submit contact form',
+          timestamp: new Date().toISOString(),
+        };
+      }
+
+      return {
+        success: true,
+        data: responseData as ContactResponse,
+        message: responseData.message,
+        timestamp: new Date().toISOString(),
+      };
+    } catch (error) {
+      return {
+        success: false,
+        data: null,
+        message: error instanceof Error ? error.message : 'Network error occurred',
+        timestamp: new Date().toISOString(),
+      };
+    }
   }
 
   /**
