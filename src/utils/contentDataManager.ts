@@ -1,6 +1,7 @@
 /**
  * Content Data Manager
  * Handles switching between real API data and mock data based on feature flags
+ * Portfolio content is loaded from local MDX files instead of Azure Functions
  */
 
 import React from 'react';
@@ -22,6 +23,11 @@ import { usePortfolioPiecesStore } from '../store/store-specs/portfolioPiecesSto
 import { useGitHubStore } from '../store/store-specs/githubStore';
 import { useAuthorsStore } from '../store/store-specs/authorsStore';
 import { faker } from '@faker-js/faker';
+import { 
+  loadAllPortfolioPieces, 
+  loadPortfolioPiece,
+  filterPortfolioPiecesByStatus 
+} from './portfolioContentLoader';
 
 // Import debug utilities in development
 if (process.env.NODE_ENV === 'development') {
@@ -36,7 +42,7 @@ if (process.env.NODE_ENV === 'development') {
 export const CONTENT_API_FLAGS = {
   blog: true, // Enable real blog API - we have credentials now!
   books: true, // Enable real books API
-  portfolio: true, // Enable real portfolio API
+  portfolio: false, // Disabled - Portfolio now uses local MDX files instead of Azure Functions
   github: false, // Disabled - GitHub API still returning mock data, will enable when AplUSAndmINUS data is available
   authors: true, // Enable real authors API
   contact: true, // Enable real contact API
@@ -586,16 +592,15 @@ export const useContentData = (contentType: string) => {
             return booksStore.getPublishedBooks().map(convertBookToContentItem);
 
           case 'portfolio':
-            await portfolioStore.fetchPortfolioPieces({
-              status: 'Published',
-              page: 1,
-              pageSize: 12,
-              includeMedia: true,
-              ...params,
-            });
-            return portfolioStore
-              .getPublishedPortfolioPieces()
-              .map(convertPortfolioToContentItem);
+            // Load portfolio from local MDX files instead of Azure Functions
+            // console.log('🌐 Loading portfolio from local MDX files');
+            const allPortfolioPieces = await loadAllPortfolioPieces();
+            const publishedPortfolio = filterPortfolioPiecesByStatus(allPortfolioPieces, 'Published');
+            // console.log('✅ Portfolio pieces loaded from local files:', publishedPortfolio.length, 'pieces');
+            
+            // Return portfolio data directly - store population happens via normal flow
+            // The data will be cached in the component's state
+            return publishedPortfolio.map(convertPortfolioToContentItem);
 
           case 'github':
             // console.log('🔄 Fetching GitHub repositories');
@@ -644,6 +649,14 @@ export const useContentData = (contentType: string) => {
 
   const loadSingleContent = React.useCallback(
     async (id: string) => {
+      // Special handling for portfolio - always use local loader
+      if (contentType === 'portfolio') {
+        // console.log(`🔄 Loading single portfolio piece from local files: ${id}`);
+        const portfolioPiece = await loadPortfolioPiece(id);
+        // console.log('✅ Portfolio piece loaded:', portfolioPiece ? 'found' : 'not found');
+        return portfolioPiece ? convertPortfolioToContentItem(portfolioPiece) : null;
+      }
+      
       if (!config.shouldUseApi) {
         const mockData = generateMockContent(contentType);
         return mockData.find((item) => item.id === id) || null;
@@ -665,13 +678,6 @@ export const useContentData = (contentType: string) => {
             await booksStore.fetchBook(id, true);
             const book = booksStore.getBook(id);
             return book ? convertBookToContentItem(book) : null;
-
-          case 'portfolio':
-            await portfolioStore.fetchPortfolioPiece(id, true);
-            const portfolioPiece = portfolioStore.getPortfolioPiece(id);
-            return portfolioPiece
-              ? convertPortfolioToContentItem(portfolioPiece)
-              : null;
 
           case 'github':
             // For GitHub, we need to fetch from the list since there's no single repo endpoint
