@@ -86,10 +86,8 @@ module.exports = async function (context, req) {
         user: process.env.SMTP_USER,
         pass: process.env.SMTP_PASS,
       },
-      tls: {
-        // Do not fail on invalid certs
-        rejectUnauthorized: false,
-      },
+      // TLS configuration - use default secure settings
+      // rejectUnauthorized defaults to true for secure connections
     };
 
     // Verify SMTP credentials are configured
@@ -106,17 +104,35 @@ module.exports = async function (context, req) {
     const emailFrom = process.env.EMAIL_FROM || 'noreply@terencewaters.com';
     const emailTo = process.env.EMAIL_TO || 'contact@terencewaters.com';
 
+    // Sanitize name to prevent email header injection
+    const sanitizedName = name.replace(/[\r\n]/g, '').substring(0, 100);
+
     // Create transporter
     const transporter = nodemailer.createTransport(smtpConfig);
 
+    // Helper function to escape HTML
+    const escapeHtml = (unsafe) => {
+      return unsafe
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    };
+
+    // Escape user inputs for HTML
+    const escapedName = escapeHtml(sanitizedName);
+    const escapedEmail = escapeHtml(email);
+    const escapedMessage = escapeHtml(message);
+
     // Email content
     const mailOptions = {
-      from: `"${name}" <${emailFrom}>`,
+      from: `"${sanitizedName}" <${emailFrom}>`,
       to: emailTo,
       replyTo: email,
-      subject: `Contact Form Submission from ${name}`,
+      subject: `Contact Form Submission from ${sanitizedName}`,
       text: `
-Name: ${name}
+Name: ${sanitizedName}
 Email: ${email}
 
 Message:
@@ -181,15 +197,15 @@ This email was sent from the contact form on terencewaters.com
     <div class="content">
       <div class="field">
         <div class="field-label">Name:</div>
-        <div>${name}</div>
+        <div>${escapedName}</div>
       </div>
       <div class="field">
         <div class="field-label">Email:</div>
-        <div><a href="mailto:${email}">${email}</a></div>
+        <div><a href="mailto:${escapedEmail}">${escapedEmail}</a></div>
       </div>
       <div class="field">
         <div class="field-label">Message:</div>
-        <div class="message-box">${message.replace(/\n/g, '<br>')}</div>
+        <div class="message-box">${escapedMessage.replace(/\n/g, '<br>')}</div>
       </div>
       <div class="footer">
         This email was sent from the contact form on terencewaters.com
