@@ -186,7 +186,7 @@ export const useLayoutConfig = (
         ? isOnboardingPage
           ? 'center'
           : 'start'
-        : 'center',
+        : 'start',
     backgroundColor: theme.semanticColors.bodyBackground,
     backdropFilter: 'blur(8px)',
     zIndex: 1,
