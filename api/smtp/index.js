@@ -39,7 +39,9 @@ module.exports = async function (context, req) {
   const isAllowed =
     origin &&
     (origin === 'https://terencewaters.com' ||
-      origin.endsWith('.terencewaters.com'));
+      origin.endsWith('.terencewaters.com') ||
+      origin.startsWith('http://localhost:') ||
+      origin.startsWith('https://localhost:'));
   const allowOrigin = isAllowed ? origin : 'https://terencewaters.com';
 
   // Initialize response with proper defaults
@@ -54,8 +56,18 @@ module.exports = async function (context, req) {
       'X-RateLimit-Window': '15min',
       'Access-Control-Allow-Headers': 'Content-Type, x-api-key',
     },
-    body: '{}',
+    body: JSON.stringify({ initialized: true }),
   };
+
+  // Add debug logging for environment variables
+  context.log('🔧 Environment check:', {
+    hasSmtpUser: !!process.env.SMTP_USER,
+    hasSmtpPass: !!process.env.SMTP_PASS,
+    hasEmailFrom: !!process.env.EMAIL_FROM,
+    hasEmailTo: !!process.env.EMAIL_TO,
+    smtpHost: process.env.SMTP_HOST || 'mail.smtp2go.com',
+    smtpPort: process.env.SMTP_PORT || '2525',
+  });
 
   // Handle OPTIONS preflight request
   if (req.method === 'OPTIONS') {
@@ -81,8 +93,9 @@ module.exports = async function (context, req) {
 
     // Validate request body exists
     if (!req.body) {
-      context.log.error('No request body provided');
+      context.log.error('❌ No request body provided');
       context.res.status = 400;
+      context.res.headers['Content-Type'] = 'application/json';
       context.res.body = JSON.stringify({
         success: false,
         message: 'Request body is required',
@@ -115,9 +128,11 @@ module.exports = async function (context, req) {
     }
 
     if (errors.length > 0) {
+      context.log('❌ Validation errors:', errors);
       context.res.status = 400;
       context.res.body = JSON.stringify({
         success: false,
+        message: errors.join(', '),
         errors,
       });
       return;
@@ -146,8 +161,9 @@ module.exports = async function (context, req) {
 
     // Verify SMTP credentials are configured
     if (!smtpConfig.auth.user || !smtpConfig.auth.pass) {
-      context.log.error('SMTP credentials not configured');
+      context.log.error('❌ SMTP credentials not configured');
       context.res.status = 500;
+      context.res.headers['Content-Type'] = 'application/json';
       context.res.body = JSON.stringify({
         success: false,
         message:
@@ -172,10 +188,11 @@ module.exports = async function (context, req) {
     // Verify SMTP connection
     try {
       await transporter.verify();
-      context.log('SMTP connection verified successfully');
+      context.log('✅ SMTP connection verified successfully');
     } catch (verifyError) {
-      context.log.error('SMTP connection verification failed:', verifyError);
+      context.log.error('❌ SMTP connection verification failed:', verifyError);
       context.res.status = 500;
+      context.res.headers['Content-Type'] = 'application/json';
       context.res.body = JSON.stringify({
         success: false,
         message:
@@ -282,7 +299,9 @@ This email was sent from the contact form on terencewaters.com
     context.log('Email sent successfully:', info.messageId);
 
     // Send success response
+    context.log('✅ Email sent successfully, returning success response');
     context.res.status = 200;
+    context.res.headers['Content-Type'] = 'application/json';
     context.res.body = JSON.stringify({
       success: true,
       message:
@@ -311,13 +330,15 @@ This email was sent from the contact form on terencewaters.com
     // Ensure we always return valid JSON
     try {
       context.res.status = 500;
+      context.res.headers['Content-Type'] = 'application/json';
       context.res.body = JSON.stringify({
         success: false,
         message: errorMessage,
       });
     } catch (jsonError) {
-      context.log.error('Error creating JSON response:', jsonError);
+      context.log.error('❌ Error creating JSON response:', jsonError);
       context.res.status = 500;
+      context.res.headers['Content-Type'] = 'application/json';
       context.res.body = '{"success":false,"message":"Internal server error"}';
     }
   }

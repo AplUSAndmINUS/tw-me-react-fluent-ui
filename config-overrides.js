@@ -21,6 +21,8 @@ module.exports = {
       // Get the config from react-scripts
       const config = configFunction(proxy, allowedHost);
 
+      // No proxy configuration needed - using environment-based endpoints
+
       // Ensure setupMiddlewares exists and handles the middleware properly
       if (!config.setupMiddlewares) {
         const beforeMiddleware = config.onBeforeSetupMiddleware;

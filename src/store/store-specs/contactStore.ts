@@ -6,7 +6,6 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import { ContactMeDTO } from '../../api/types';
-import { getApiClient } from '../../api';
 
 interface ContactState {
   // Form state
@@ -60,7 +59,7 @@ export const useContactStore = create<ContactState>()(
         set({
           formData: { ...defaultFormState },
           error: null,
-          submitSuccess: false,
+          // Don't reset submitSuccess here - let it stay true to show the message
         });
       },
 
@@ -78,11 +77,14 @@ export const useContactStore = create<ContactState>()(
         set({ isSubmitting: true, error: null });
 
         try {
-          const apiClient = getApiClient();
-          const response = await apiClient.contact.submitContactForm(formData);
+          // Direct API call to Azure Function without using the full API client
+          const response = await submitToAzureFunction(formData);
 
-          if (response.success && response.data) {
-            set({
+          console.log('🏪 Store received response:', response);
+
+          if (response.success) {
+            console.log('✅ Setting success state in store');
+            const newState = {
               isSubmitting: false,
               submitSuccess: true,
               lastSubmission: {
@@ -90,9 +92,12 @@ export const useContactStore = create<ContactState>()(
                 timestamp: new Date().toISOString(),
                 success: true,
               },
-            });
+            };
+            console.log('🔄 New store state will be:', newState);
+            set(newState);
             return true;
           } else {
+            console.log('❌ Setting error state in store');
             set({
               isSubmitting: false,
               error: response.message || 'Submission failed',
@@ -106,7 +111,10 @@ export const useContactStore = create<ContactState>()(
             return false;
           }
         } catch (error) {
-          const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred';
+          const errorMessage =
+            error instanceof Error
+              ? error.message
+              : 'An unexpected error occurred';
           set({
             isSubmitting: false,
             error: errorMessage,
@@ -158,4 +166,106 @@ function validateContactForm(data: ContactMeDTO): string | null {
 function isValidEmail(email: string): boolean {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
+}
+
+/**
+ * Direct submission to Azure Function without API client dependency
+ */
+async function submitToAzureFunction(contactData: ContactMeDTO): Promise<{
+  success: boolean;
+  message: string;
+}> {
+  // Determine endpoint based on environment
+  const isLocalhost =
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1';
+  const endpoint = isLocalhost ? 'http://localhost:7071/api/smtp' : '/api/smtp';
+
+  console.log('🌐 Environment check:', {
+    hostname: window.location.hostname,
+    isLocalhost,
+    endpoint,
+  });
+  console.log('🚀 Submitting contact form to:', endpoint);
+  console.log('📤 Contact data:', contactData);
+
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(contactData),
+    });
+
+    console.log('📥 Response status:', response.status);
+    console.log(
+      '📥 Response headers:',
+      Object.fromEntries(response.headers.entries())
+    );
+
+    // Check if response has content before trying to parse JSON
+    const contentType = response.headers.get('content-type');
+    const hasContent = response.headers.get('content-length') !== '0';
+
+    console.log('📄 Content-Type:', contentType);
+    console.log('📏 Has content:', hasContent);
+
+    let responseData: any = {};
+
+    // Only try to parse JSON if we have content and it's JSON
+    if (hasContent && contentType?.includes('application/json')) {
+      try {
+        const responseText = await response.text();
+        console.log('📝 Raw response text:', responseText);
+
+        if (responseText.trim()) {
+          responseData = JSON.parse(responseText);
+        } else {
+          console.warn('⚠️ Empty response body');
+          responseData = {
+            success: false,
+            message: 'Empty response from server',
+          };
+        }
+      } catch (parseError) {
+        console.error('❌ JSON parse error:', parseError);
+        throw new Error('Invalid JSON response from server');
+      }
+    } else {
+      // Handle non-JSON or empty responses
+      const responseText = await response.text();
+      console.log('📝 Non-JSON response:', responseText);
+
+      if (!response.ok) {
+        throw new Error(
+          responseText || `HTTP ${response.status}: ${response.statusText}`
+        );
+      }
+
+      // For successful non-JSON responses
+      responseData = {
+        success: true,
+        message: 'Request completed successfully',
+      };
+    }
+
+    console.log('🎯 Parsed response data:', responseData);
+
+    if (!response.ok) {
+      throw new Error(
+        responseData.message ||
+          `HTTP ${response.status}: Failed to submit contact form`
+      );
+    }
+
+    // Return the actual response data from Azure Function
+    return {
+      success: responseData.success || true,
+      message: responseData.message || 'Contact form submitted successfully',
+    };
+  } catch (error) {
+    console.error('❌ Contact form submission error:', error);
+    throw error;
+  }
 }

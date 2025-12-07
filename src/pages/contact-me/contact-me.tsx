@@ -18,8 +18,9 @@ interface FormValidation {
 const ContactForm: React.FC = () => {
   const { theme } = useAppTheme();
   const isMobile = useIsMobile();
-  
+
   // Use Zustand contact store
+  const store = useContactStore();
   const {
     formData,
     isSubmitting,
@@ -30,43 +31,63 @@ const ContactForm: React.FC = () => {
     resetForm,
     clearErrors,
     clearSubmissionStatus,
-  } = useContactStore();
+  } = store;
+
+  // Log the entire store state for debugging
+  React.useEffect(() => {
+    console.log('🔍 Full store state:', store);
+  }, [store]);
+
+  // Debug logging for important state changes only
+  React.useEffect(() => {
+    if (isSubmitting || submitSuccess || error) {
+      console.log('📊 Contact form state change:', {
+        isSubmitting,
+        submitSuccess,
+        error,
+      });
+    }
+  }, [isSubmitting, submitSuccess, error]);
 
   // Local validation state for real-time feedback
-  const [validationErrors, setValidationErrors] = React.useState<FormValidation>({
-    name: null,
-    email: null,
-    message: null,
-  });
+  const [validationErrors, setValidationErrors] =
+    React.useState<FormValidation>({
+      name: null,
+      email: null,
+      message: null,
+    });
 
   const [hasBeenSubmitted, setHasBeenSubmitted] = React.useState(false);
 
   // Validate individual fields
-  const validateField = React.useCallback((fieldName: string, value: string): string | null => {
-    switch (fieldName) {
-      case 'name':
-        if (!value || value.trim().length < 2) {
-          return 'Name is required and must be at least 2 characters';
-        }
-        return null;
-      case 'email':
-        if (!value || value.trim().length === 0) {
-          return 'Email is required';
-        }
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(value.trim())) {
-          return 'Please enter a valid email address';
-        }
-        return null;
-      case 'message':
-        if (!value || value.trim().length < 10) {
-          return 'Message is required and must be at least 10 characters';
-        }
-        return null;
-      default:
-        return null;
-    }
-  }, []);
+  const validateField = React.useCallback(
+    (fieldName: string, value: string): string | null => {
+      switch (fieldName) {
+        case 'name':
+          if (!value || value.trim().length < 2) {
+            return 'Name is required and must be at least 2 characters';
+          }
+          return null;
+        case 'email':
+          if (!value || value.trim().length === 0) {
+            return 'Email is required';
+          }
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(value.trim())) {
+            return 'Please enter a valid email address';
+          }
+          return null;
+        case 'message':
+          if (!value || value.trim().length < 10) {
+            return 'Message is required and must be at least 10 characters';
+          }
+          return null;
+        default:
+          return null;
+      }
+    },
+    []
+  );
 
   // Validate all fields
   const validateAllFields = React.useCallback(() => {
@@ -83,14 +104,14 @@ const ContactForm: React.FC = () => {
   const handleChange = (fieldName: string) => (value: string) => {
     // Update the store
     setFormData({ [fieldName]: value });
-    
+
     // Clear previous errors when user starts typing
     clearErrors();
-    
+
     // Real-time validation if form has been submitted
     if (hasBeenSubmitted) {
       const error = validateField(fieldName, value);
-      setValidationErrors(prev => ({
+      setValidationErrors((prev) => ({
         ...prev,
         [fieldName]: error,
       }));
@@ -112,10 +133,11 @@ const ContactForm: React.FC = () => {
     try {
       const success = await submitContactForm();
       if (success) {
-        // Reset form and validation on successful submission
+        // Reset validation state on successful submission
         setValidationErrors({ name: null, email: null, message: null });
         setHasBeenSubmitted(false);
-        resetForm();
+        // Note: Don't call resetForm() here as it clears the success state
+        // The form will be reset when the user starts typing again or manually
       }
     } catch (err) {
       console.error('Form submission error:', err);
@@ -167,21 +189,48 @@ const ContactForm: React.FC = () => {
         Contact Me Form
       </Typography>
 
+      {/* Debug all values */}
+      <div
+        style={{
+          backgroundColor: '#f0f0f0',
+          padding: '10px',
+          margin: '10px 0',
+          fontFamily: 'monospace',
+          fontSize: '12px',
+        }}
+      >
+        <div>submitSuccess: {String(submitSuccess)}</div>
+        <div>typeof submitSuccess: {typeof submitSuccess}</div>
+        <div>isSubmitting: {String(isSubmitting)}</div>
+        <div>error: {String(error)}</div>
+        <button
+          onClick={() => {
+            console.log('Manual test: setting submitSuccess to true');
+            const state = useContactStore.getState();
+            console.log('Current state before manual set:', state);
+            useContactStore.setState({ submitSuccess: true });
+            console.log('State after manual set:', useContactStore.getState());
+          }}
+          style={{ marginTop: '5px', padding: '5px' }}
+        >
+          Test Success State
+        </button>
+      </div>
+
       {/* Show success message */}
-      {submitSuccess && (
-        <Typography
-          variant='p'
-          color={theme.semanticColors.successText}
-          marginBottom={theme.spacing.m}
-          padding={theme.spacing.m}
+      {submitSuccess === true && (
+        <div
           style={{
-            backgroundColor: theme.semanticColors.successBackground,
-            borderRadius: theme.borderRadius.container.button,
-            border: `1px solid ${theme.semanticColors.successText}`,
+            backgroundColor: '#d4edda',
+            color: '#155724',
+            padding: '12px',
+            marginBottom: '16px',
+            borderRadius: '4px',
+            border: '1px solid #c3e6cb',
           }}
         >
           ✅ Message sent successfully! Thank you for contacting me.
-        </Typography>
+        </div>
       )}
 
       {/* Show error message */}
@@ -227,7 +276,7 @@ const ContactForm: React.FC = () => {
           error={!!validationErrors.email}
           errorMessage={validationErrors.email || undefined}
         />
-        
+
         <FluentInput
           type='textarea'
           label='message'
@@ -241,10 +290,7 @@ const ContactForm: React.FC = () => {
           errorMessage={validationErrors.message || undefined}
         />
 
-        <FluentButton
-          type='submit'
-          disabled={isSubmitting}
-        >
+        <FluentButton type='submit' disabled={isSubmitting}>
           {isSubmitting ? 'Sending...' : 'Send'}
         </FluentButton>
       </form>
