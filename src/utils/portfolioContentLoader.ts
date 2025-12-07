@@ -5,6 +5,7 @@
  */
 
 import { PortfolioPieceDTO } from '../api/types';
+import * as yaml from 'js-yaml';
 
 /**
  * Interface for portfolio frontmatter metadata
@@ -29,17 +30,13 @@ interface PortfolioFrontmatter {
  * Parse frontmatter from markdown content
  * Frontmatter is YAML between --- markers at the start of the file
  *
- * NOTE: This is a simple custom YAML parser that supports:
- * - Key-value pairs (strings)
+ * Uses js-yaml library for robust YAML parsing that handles:
+ * - Key-value pairs (strings, numbers, booleans)
  * - Arrays (using dash notation)
- *
- * Limitations:
- * - Does not support nested objects
- * - Does not support multi-line strings
- * - Does not support advanced YAML features
- *
- * For more complex YAML needs, consider using a library like 'js-yaml'.
- * This simple parser is sufficient for our portfolio frontmatter format.
+ * - Nested objects
+ * - Multi-line strings
+ * - Quoted strings with special characters
+ * - All standard YAML features
  */
 const parseFrontmatter = (
   content: string
@@ -98,7 +95,7 @@ const parseFrontmatter = (
 };
 
 /**
- * Parse frontmatter content into structured data
+ * Parse frontmatter content into structured data using js-yaml
  */
 const parseFrontmatterContent = (
   frontmatterStr: string,
@@ -107,51 +104,35 @@ const parseFrontmatterContent = (
   frontmatter: PortfolioFrontmatter;
   content: string;
 } => {
-  console.log('🔄 Parsing YAML frontmatter:', {
+  console.log('🔄 Parsing YAML frontmatter with js-yaml:', {
     length: frontmatterStr.length,
     preview: frontmatterStr.substring(0, 200),
   });
 
-  // Parse YAML frontmatter manually (simple parser for our needs)
-  const frontmatter: any = {};
-  const lines = frontmatterStr.split(/\r?\n/);
-  let currentKey = '';
-  let isArray = false;
+  try {
+    // Parse YAML frontmatter using js-yaml library
+    const frontmatter = yaml.load(frontmatterStr) as PortfolioFrontmatter;
 
-  for (const line of lines) {
-    const trimmedLine = line.trim();
+    console.log('✅ Successfully parsed YAML frontmatter:', frontmatter);
 
-    if (!trimmedLine) continue;
-
-    // Check if this is a key-value pair
-    if (trimmedLine.includes(':') && !trimmedLine.startsWith('-')) {
-      const colonIndex = trimmedLine.indexOf(':');
-      currentKey = trimmedLine.substring(0, colonIndex).trim();
-      const value = trimmedLine.substring(colonIndex + 1).trim();
-
-      if (value) {
-        // Remove quotes if present
-        frontmatter[currentKey] = value.replace(/^["']|["']$/g, '');
-        isArray = false;
-      } else {
-        // This might be the start of an array
-        frontmatter[currentKey] = [];
-        isArray = true;
-      }
-    } else if (trimmedLine.startsWith('-') && isArray && currentKey) {
-      // This is an array item
-      const value = trimmedLine
-        .substring(1)
-        .trim()
-        .replace(/^["']|["']$/g, '');
-      frontmatter[currentKey].push(value);
+    // Validate required fields
+    if (!frontmatter.title || !frontmatter.slug || !frontmatter.description) {
+      throw new Error(
+        'Missing required frontmatter fields: title, slug, or description'
+      );
     }
-  }
 
-  return {
-    frontmatter,
-    content: markdownContent.trim(),
-  };
+    return {
+      frontmatter,
+      content: markdownContent.trim(),
+    };
+  } catch (error) {
+    console.error('❌ Error parsing YAML frontmatter:', error);
+    console.error('YAML content that failed to parse:', frontmatterStr);
+    throw new Error(
+      `Invalid YAML frontmatter: ${error instanceof Error ? error.message : 'Unknown error'}`
+    );
+  }
 };
 
 /**
