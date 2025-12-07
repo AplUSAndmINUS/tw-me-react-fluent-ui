@@ -103,8 +103,8 @@ try {
   // Write the custom configuration
   fs.writeFileSync(webpackDevServerConfigPath, content, 'utf8');
   // console.log(
-    `Custom webpack-dev-server configuration has been applied to ${webpackDevServerConfigPath}`
-  );
+  //   `Custom webpack-dev-server configuration has been applied to ${webpackDevServerConfigPath}`
+  // );
 } catch (error) {
   // console.error('Failed to apply webpack-dev-server configuration:', error);
   process.exit(1);

@@ -19,7 +19,7 @@ export const debugApiConfiguration = () => {
 };
 
 export const debugContentDataManager = async () => {
-  const { isApiAvailable, CONTENT_API_FLAGS } = await import('./contentDataManager');
+  // const { isApiAvailable, CONTENT_API_FLAGS } = await import('./contentDataManager');
   
   // console.group('🔍 Content Data Manager Debug');
   
@@ -34,8 +34,8 @@ export const debugContentDataManager = async () => {
 
 export const debugGitHubStore = async () => {
   try {
-    const { useGitHubStore } = await import('../store/store-specs/githubStore');
-    const githubStore = useGitHubStore.getState();
+    // const { useGitHubStore } = await import('../store/store-specs/githubStore');
+    // const githubStore = useGitHubStore.getState();
     
     // console.group('🔍 GitHub Store Debug');
     // console.log('Loading states:', {

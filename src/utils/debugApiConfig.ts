@@ -3,7 +3,7 @@
  * Use this to debug API configuration issues
  */
 
-import { createApiConfig } from '../api/config';
+// import { createApiConfig } from '../api/config';
 import { isApiAvailable } from '../utils/contentDataManager';
 
 export const debugApiConfig = () => {
@@ -38,7 +38,7 @@ export const debugApiConfig = () => {
   if (apiAvailable) {
     // console.log('\n✅ Real API Configuration:');
     try {
-      const config = createApiConfig();
+      // const config = createApiConfig();
       // console.log('  baseUrl:', config.baseUrl);
       // console.log('  cdnBaseUrl:', config.cdnBaseUrl);
       // console.log('  apiKey:', config.apiKey ? 'SET (hidden)' : 'NOT SET');
