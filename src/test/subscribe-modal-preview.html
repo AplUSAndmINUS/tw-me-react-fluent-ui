@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribe Modal Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .page-content {
+            padding: 2rem;
+            color: white;
+            opacity: 0.6;
+        }
+        
+        .page-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-content p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .subscribe-modal {
+            background: white;
+            border-radius: 12px 12px 0 0;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
+            max-width: 500px;
+            width: 90%;
+            margin-bottom: 20px;
+            animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 12px;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #e1e5e9;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #323130;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .close-button {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #605e5c;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .close-button:hover {
+            background-color: #f3f2f1;
+        }
+        
+        .modal-content {
+            padding: 1.5rem;
+        }
+        
+        .privacy-notice {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e1e5e9;
+        }
+        
+        .privacy-text {
+            font-size: 0.9rem;
+            color: #605e5c;
+            line-height: 1.4;
+            margin: 0;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #323130;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #c8c6c4;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #0078d4;
+            box-shadow: 0 0 0 1px #0078d4;
+        }
+        
+        .checkbox-group {
+            margin-top: 1rem;
+        }
+        
+        .checkbox-group p {
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: #323130;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .checkbox-item input {
+            margin-right: 0.75rem;
+            transform: scale(1.2);
+        }
+        
+        .checkbox-item label {
+            color: #323130;
+            cursor: pointer;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            text-transform: lowercase;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid #0078d4;
+            color: #0078d4;
+        }
+        
+        .btn-secondary:hover {
+            background: #0078d4;
+            color: white;
+        }
+        
+        .btn-primary {
+            background: #0078d4;
+            border: 1px solid #0078d4;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #106ebe;
+            border-color: #106ebe;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(100px) scale(0.95);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .demo-note {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            z-index: 1001;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-note">
+        📧 Subscribe Modal Demo - UI Preview
+    </div>
+    
+    <!-- Background page content (dimmed) -->
+    <div class="page-content">
+        <h1>Welcome to My Site</h1>
+        <p>This is sample page content that would be dimmed when the subscribe modal appears. The modal slides up from the bottom with a smooth animation and includes a semi-transparent backdrop.</p>
+    </div>
+    
+    <!-- Subscribe Modal -->
+    <div class="modal-backdrop">
+        <div class="subscribe-modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Stay Updated</h2>
+                <button class="close-button">&times;</button>
+            </div>
+            
+            <div class="modal-content">
+                <div class="privacy-notice">
+                    <p class="privacy-text">
+                        <strong>Privacy Notice:</strong> We respect your privacy and will never sell your email address to anyone. 
+                        You'll only receive updates about new content on this site, and you can unsubscribe at any time.
+                    </p>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address *</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        class="form-input" 
+                        placeholder="Enter your email address"
+                        value="user@example.com"
+                    />
+                </div>
+                
+                <div class="checkbox-group">
+                    <p>What would you like to receive updates about?</p>
+                    
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="blog" checked />
+                        <label for="blog">New blog posts and articles</label>
+                    </div>
+                    
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="content" checked />
+                        <label for="content">New content and portfolio updates</label>
+                    </div>
+                    
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="general" />
+                        <label for="general">General announcements</label>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn btn-secondary">No Thanks</button>
+                    <button class="btn btn-primary">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Simple interactivity for demo
+        document.querySelector('.close-button').addEventListener('click', () => {
+            document.querySelector('.modal-backdrop').style.display = 'none';
+        });
+        
+        document.querySelector('.btn-secondary').addEventListener('click', () => {
+            document.querySelector('.modal-backdrop').style.display = 'none';
+        });
+        
+        document.querySelector('.btn-primary').addEventListener('click', () => {
+            alert('✅ Successfully subscribed! (Demo only)');
+            document.querySelector('.modal-backdrop').style.display = 'none';
+        });
+        
+        // Close on backdrop click
+        document.querySelector('.modal-backdrop').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                document.querySelector('.modal-backdrop').style.display = 'none';
+            }
+        });
+        
+        console.log('🎉 Subscribe Modal Demo Loaded');
+        console.log('• Modal slides up from bottom with spring animation');
+        console.log('• Semi-transparent backdrop dims page content');
+        console.log('• Includes privacy notice and subscription preferences');
+        console.log('• Uses Fluent UI inspired design system');
+        console.log('• Responsive design works on all screen sizes');
+    </script>
+</body>
+</html>

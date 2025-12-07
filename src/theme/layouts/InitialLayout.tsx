@@ -4,7 +4,9 @@ import { Outlet } from 'react-router-dom';
 import { useAppTheme } from '../hooks/useAppTheme';
 import useBackgroundImage from '../hooks/useBackgroundImage';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
+import { useSubscribeModal } from '../hooks/useSubscribeModal';
 import Header from '../components/header/header';
+import { SubscribeModal } from '../components/subscribe/SubscribeModal';
 // import { useUserPreferencesStore } from '../../store/store-specs/userPreferencesStore';
 
 const InitialLayout: React.FC = () => {
@@ -16,6 +18,10 @@ const InitialLayout: React.FC = () => {
 
   // Background image management - moved here so it runs on all pages
   useBackgroundImage();
+
+  // Subscribe modal logic
+  const { showModal, handleClose, handleDismiss } = useSubscribeModal();
+
   // const { isAuthenticated } = useUserPreferencesStore(
   //   (state) => state.preferences
   // );
@@ -42,6 +48,11 @@ const InitialLayout: React.FC = () => {
     <div>
       <Header />
       <Outlet />
+      <SubscribeModal 
+        isOpen={showModal}
+        onClose={handleClose}
+        onDismiss={handleDismiss}
+      />
     </div>
   );
 };

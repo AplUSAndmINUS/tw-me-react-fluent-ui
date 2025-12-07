@@ -18,6 +18,10 @@ interface UserPreferences {
   onboardingDoneOrSkipped: boolean;
   userFirstName: string;
   isAuthenticated: boolean;
+  // Subscribe modal preferences
+  subscribeModalShown: boolean;
+  subscribeModalDismissed: boolean;
+  isSubscribedToUpdates: boolean;
 }
 
 export interface UserPreferencesState {
@@ -28,6 +32,10 @@ export interface UserPreferencesState {
   toggleTheme: () => void;
   setOnboardingDoneOrSkipped: (doneOrSkipped: boolean) => void;
   setUserFirstName: (firstName: string) => void;
+  // Subscribe modal actions
+  setSubscribeModalShown: (shown: boolean) => void;
+  setSubscribeModalDismissed: (dismissed: boolean) => void;
+  setSubscribedToUpdates: (subscribed: boolean) => void;
 }
 
 // Convert old fontSize string to scale number
@@ -61,6 +69,10 @@ const defaultPreferences: UserPreferences = {
   onboardingDoneOrSkipped: true, // disables onboarding by default
   userFirstName: '',
   isAuthenticated: false,
+  // Subscribe modal defaults
+  subscribeModalShown: false,
+  subscribeModalDismissed: false,
+  isSubscribedToUpdates: false,
 };
 
 export const unacceptableWords = [
@@ -167,6 +179,34 @@ export const useUserPreferencesStore = create<UserPreferencesState>()(
           preferences: {
             ...state.preferences,
             userFirstName: firstName,
+          },
+        }));
+      },
+      // Subscribe modal actions
+      setSubscribeModalShown: (shown: boolean) => {
+        console.log('Setting subscribe modal shown:', shown);
+        set((state) => ({
+          preferences: {
+            ...state.preferences,
+            subscribeModalShown: shown,
+          },
+        }));
+      },
+      setSubscribeModalDismissed: (dismissed: boolean) => {
+        console.log('Setting subscribe modal dismissed:', dismissed);
+        set((state) => ({
+          preferences: {
+            ...state.preferences,
+            subscribeModalDismissed: dismissed,
+          },
+        }));
+      },
+      setSubscribedToUpdates: (subscribed: boolean) => {
+        console.log('Setting subscribed to updates:', subscribed);
+        set((state) => ({
+          preferences: {
+            ...state.preferences,
+            isSubscribedToUpdates: subscribed,
           },
         }));
       },
