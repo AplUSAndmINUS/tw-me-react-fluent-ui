@@ -70,15 +70,14 @@ This is draft content.`;
       const result = await loadPortfolioPiece('sample-project-1');
 
       expect(result).toBeTruthy();
-      if (result) {
-        expect(result.slug).toBe('test-project');
-        expect(result.title).toBe('Test Project');
-        expect(result.description).toBe('A test project description');
-        expect(result.category).toBe('Web Development');
-        expect(result.status).toBe('Published');
-        expect(result.tagsList).toEqual(['React', 'TypeScript']);
-        expect(result.content).toContain('This is test content');
-      }
+      expect(result).not.toBeNull();
+      expect(result!.slug).toBe('test-project');
+      expect(result!.title).toBe('Test Project');
+      expect(result!.description).toBe('A test project description');
+      expect(result!.category).toBe('Web Development');
+      expect(result!.status).toBe('Published');
+      expect(result!.tagsList).toEqual(['React', 'TypeScript']);
+      expect(result!.content).toContain('This is test content');
     });
 
     it('should return null for non-existent portfolio piece', async () => {

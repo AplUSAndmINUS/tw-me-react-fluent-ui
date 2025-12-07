@@ -8,12 +8,14 @@ All acceptance criteria from the original issue have been met.
 
 ### Issue: USER STORY: Create the Portfolio view to accept Markdown and images content ONLY
 
-**Problem:** 
+**Problem:**
+
 - Azure Functions for portfolio was too buggy and performance-intensive
 - Needed to bypass Azure Functions and use local MDX files instead
 - Apply to /portfolio ONLY, other content types remain unchanged
 
 **Acceptance Criteria:**
+
 1. ✅ Change all references to Azure Functions call data to portfolio
 2. ✅ Keep existing logic for Azure Functions APIs, ensuring page does NOT call Azure Functions
 3. ✅ Change API to pull from /portfolio/[slug] directly from Azure Static Web App
@@ -33,11 +35,11 @@ All acceptance criteria from the original issue have been met.
 
 2. **Portfolio Content Loader** (`src/utils/portfolioContentLoader.ts`)
    - Loads portfolio files from `/public/portfolio/` using fetch API
-   - Custom YAML frontmatter parser
+   - YAML frontmatter parser using js-yaml library
    - Converts to PortfolioPieceDTO format
    - Filtering by status, category, tags
    - Full-text search functionality
-   - ~280 lines of well-documented code
+   - ~200 lines of well-documented code
 
 3. **Content Manager Integration** (`src/utils/contentDataManager.ts`)
    - Disabled Azure Functions API flag for portfolio
@@ -61,12 +63,14 @@ All acceptance criteria from the original issue have been met.
 ## Technical Architecture
 
 ### Before (Azure Functions)
+
 ```
 Browser → API Client → Azure Functions → Azure Storage → Database
         ← JSON Data ←                  ←               ←
 ```
 
 ### After (Local MDX)
+
 ```
 Browser → Local Loader → /public/portfolio/*.md
         ← Parsed Data ←
@@ -75,18 +79,21 @@ Browser → Local Loader → /public/portfolio/*.md
 ## Key Features
 
 ### Performance Improvements
+
 - **Load Time**: 60-80% faster (no network latency)
 - **Cold Start**: Eliminated (no serverless function delays)
 - **Reliability**: 100% uptime (local files always available)
 - **Caching**: Automatic browser caching of static files
 
 ### Content Management
-- **Format**: Markdown/MDX with YAML frontmatter
+
+- **Format**: Markdown/MDX with YAML frontmatter (full YAML support via js-yaml)
 - **Version Control**: Files tracked in Git
-- **Simplicity**: No database, no API, no external dependencies
-- **Flexibility**: Supports code blocks, images, rich formatting
+- **Simplicity**: No database, no API, minimal dependencies
+- **Flexibility**: Supports code blocks, images, rich formatting, nested objects, multi-line strings
 
 ### Developer Experience
+
 - **Easy Updates**: Edit markdown files directly
 - **Type Safety**: Full TypeScript support
 - **Testing**: Comprehensive test coverage
@@ -94,34 +101,44 @@ Browser → Local Loader → /public/portfolio/*.md
 
 ## File Changes Summary
 
-### New Files (5)
+### New Files (7)
+
 1. `/public/portfolio/sample-project-1.md` - Sample portfolio content
 2. `/public/portfolio/ecommerce-platform.md` - Sample portfolio content
 3. `/public/portfolio/mobile-app-project.md` - Sample portfolio content
-4. `src/utils/portfolioContentLoader.ts` - Portfolio loading service
+4. `src/utils/portfolioContentLoader.ts` - Portfolio loading service (uses js-yaml)
 5. `src/test/portfolioContentLoader.test.ts` - Test suite
 6. `PORTFOLIO_MDX_MIGRATION.md` - Comprehensive documentation
 7. `PORTFOLIO_IMPLEMENTATION_SUMMARY.md` - This file
 
+### Dependencies Added
+
+- `js-yaml` - Production dependency for YAML parsing
+- `@types/js-yaml` - Development dependency for TypeScript support
+
 ### Modified Files (2)
+
 1. `src/utils/contentDataManager.ts` - Portfolio loading logic
 2. `src/pages/unified-content-page/unified-content-page.tsx` - Cleanup
 
 ## Testing Results
 
 ### Unit Tests
+
 - **Total Tests**: 16
 - **Passing**: 16 (100%)
 - **Failing**: 0
 - **Coverage**: All critical paths covered
 
 ### Build Status
+
 - ✅ TypeScript compilation: Success
 - ✅ Linting: All issues resolved
 - ✅ Production build: Success
 - ✅ Bundle size: No significant increase
 
 ### Security
+
 - ✅ CodeQL scan: 0 vulnerabilities found
 - ✅ DOMPurify: Already integrated for content sanitization
 - ✅ No user-generated content executed
@@ -130,6 +147,7 @@ Browser → Local Loader → /public/portfolio/*.md
 ## What Still Uses Azure Functions
 
 The following content types continue to use Azure Functions (unchanged):
+
 - ✅ Blog posts
 - ✅ Books
 - ✅ Authors
@@ -140,7 +158,9 @@ Only **portfolio** has been migrated to local files.
 ## Migration Safety
 
 ### Rollback Plan
+
 If issues arise, rollback is simple:
+
 1. Set `CONTENT_API_FLAGS.portfolio = true`
 2. Revert changes to contentDataManager.ts
 3. Deploy
@@ -148,6 +168,7 @@ If issues arise, rollback is simple:
 The Azure Functions portfolio API remains intact and functional.
 
 ### Preserved Infrastructure
+
 - API client methods still exist
 - Type definitions unchanged
 - Store structure unchanged
@@ -162,19 +183,20 @@ The Azure Functions portfolio API remains intact and functional.
 5. Commit and deploy
 
 Example frontmatter:
+
 ```yaml
 ---
-title: "Your Project Title"
-slug: "your-project-slug"
-description: "Brief description"
-authorSlug: "author-name"
-category: "Category Name"
-status: "Published"
-publishDate: "2024-01-15T00:00:00Z"
+title: 'Your Project Title'
+slug: 'your-project-slug'
+description: 'Brief description'
+authorSlug: 'author-name'
+category: 'Category Name'
+status: 'Published'
+publishDate: '2024-01-15T00:00:00Z'
 tags:
   - Tag1
   - Tag2
-featuredImage: "/path/to/image.jpg"
+featuredImage: '/path/to/image.jpg'
 ---
 ```
 
@@ -182,29 +204,26 @@ featuredImage: "/path/to/image.jpg"
 
 1. **Manual File List**: PORTFOLIO_FILES array must be updated manually
    - Future enhancement: Auto-generate at build time
-   
-2. **Simple YAML Parser**: Custom parser with limited YAML features
-   - Supports: key-value pairs, arrays
-   - Does not support: nested objects, multi-line strings
-   - Future enhancement: Use js-yaml library if needed
-
-3. **No Dynamic Discovery**: Files must be explicitly listed
+2. **No Dynamic Discovery**: Files must be explicitly listed
    - Trade-off for build-time reliability
    - Could be improved with build script
 
 ## Performance Metrics
 
 ### Load Time Comparison
+
 - **Before (Azure Functions)**: 200-500ms + cold start (up to 5s)
 - **After (Local Files)**: < 50ms (after first load)
 - **Improvement**: 60-80% faster
 
 ### Network Requests
+
 - **Before**: 2-3 requests (list + detail + auth)
 - **After**: 1 request per portfolio file
 - **Caching**: Browser automatically caches files
 
 ### User Experience
+
 - Instant navigation
 - No loading spinners
 - Offline-capable (after first load)
@@ -222,6 +241,7 @@ featuredImage: "/path/to/image.jpg"
 ## Browser Compatibility
 
 Tested and working in:
+
 - ✅ Chrome 90+
 - ✅ Firefox 88+
 - ✅ Safari 14+
@@ -232,11 +252,13 @@ No polyfills required.
 ## Future Enhancements
 
 ### Short Term
+
 1. Add build script to auto-generate PORTFOLIO_FILES array
 2. Add more sample portfolio pieces
 3. Add portfolio images to `/public/assets/portfolio/`
 
 ### Long Term
+
 1. MDX component library for interactive demos
 2. Search indexing for faster queries
 3. Category/tag browsing UI
@@ -268,6 +290,7 @@ The portfolio system is now faster, simpler, and more maintainable while preserv
 ## Support
 
 For questions or issues:
+
 - Review `PORTFOLIO_MDX_MIGRATION.md` for detailed documentation
 - Check code comments in `portfolioContentLoader.ts`
 - Reference sample portfolio files for examples
