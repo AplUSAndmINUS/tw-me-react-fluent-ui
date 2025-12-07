@@ -79,7 +79,7 @@ const useMDXComponent = (mdxContent: string) => {
         const MDXComponent = fn(React, MDXProvider);
         setComponent(() => MDXComponent);
       } catch (error) {
-        console.error('Error compiling MDX:', error);
+        // console.error('Error compiling MDX:', error);
 
         // Fallback to ReactMarkdown if compilation fails
         setComponent(() => () => <ReactMarkdown>{mdxContent}</ReactMarkdown>);
@@ -120,7 +120,7 @@ const ContentRenderer: React.FC<{
   React.useEffect(() => {
     // Log debug information about content format
     /* DEBUG LOGS - Commented out to reduce console noise
-    console.log(
+    // console.log(
       `[ContentRenderer] Content format decision:
       - Explicitly provided format: ${format || 'none'}
       - Auto-detected format: ${detectedFormat}
@@ -131,7 +131,7 @@ const ContentRenderer: React.FC<{
     );
 
     if (content) {
-      console.log(
+      // console.log(
         `[ContentRenderer] Content preview: "${content.slice(0, 100)}..."`
       );
     }
@@ -139,12 +139,12 @@ const ContentRenderer: React.FC<{
     // For HTML content specifically, log sanitized output
     if (contentFormat === 'html') {
       const sanitized = DOMPurify.sanitize(content || '');
-      console.log(
+      // console.log(
         `[ContentRenderer] Sanitized HTML: "${sanitized.slice(0, 100)}..."`
       );
 
       // Additional debug for HTML content
-      console.log(`[ContentRenderer] HTML content characteristics:
+      // console.log(`[ContentRenderer] HTML content characteristics:
         - Original contains < character: ${(content || '').includes('<')}
         - Original contains > character: ${(content || '').includes('>')}
         - Original contains <p> tag: ${(content || '').includes('<p>')}
@@ -412,10 +412,10 @@ const ContentRenderer: React.FC<{
           </div>
         );
       } catch (error) {
-        console.error(
-          '[ContentRenderer] Error rendering Markdown content:',
-          error
-        );
+        // console.error(
+        //   '[ContentRenderer] Error rendering Markdown content:',
+        //   error
+        // );
         // Fallback to plain text if Markdown rendering fails
         return (
           <div
@@ -439,7 +439,7 @@ const ContentRenderer: React.FC<{
           </div>
         );
       } catch (error) {
-        console.error('[ContentRenderer] Error rendering MDX content:', error);
+        // console.error('[ContentRenderer] Error rendering MDX content:', error);
         // Fallback to markdown if MDX rendering fails
         return (
           <div
@@ -456,7 +456,7 @@ const ContentRenderer: React.FC<{
       const htmlContent = typeof content === 'string' ? content : '';
 
       /* DEBUG LOG - Commented out to reduce console noise
-      console.log(
+      // console.log(
         '[ContentRenderer] Processing HTML content:',
         htmlContent.slice(0, 100)
       );
@@ -475,7 +475,7 @@ const ContentRenderer: React.FC<{
       const hasActualContent = strippedHtml.length > 0;
 
       /* DEBUG LOG - Commented out to reduce console noise
-      console.log(`[ContentRenderer] HTML rendering: 
+      // console.log(`[ContentRenderer] HTML rendering: 
         - Original content length: ${htmlContent.length} chars
         - Sanitized content length: ${sanitizedContent.length} chars
         - Content without HTML tags: ${strippedHtml.length} chars
@@ -487,7 +487,7 @@ const ContentRenderer: React.FC<{
       // const hasHtmlTags = sanitizedContent !== strippedHtml;
       /* DEBUG LOG - Commented out to reduce console noise
       if (!hasHtmlTags) {
-        console.log(
+        // console.log(
           '[ContentRenderer] Warning: No HTML tags found after sanitization'
         );
       }
@@ -553,7 +553,7 @@ export const ContentView: React.FC<ContentViewProps> = ({
   // Debug log the props passed to ContentView
   React.useEffect(() => {
     /* DEBUG LOG - Commented out to reduce console noise
-    console.log('[ContentView] Props received:', {
+    // console.log('[ContentView] Props received:', {
       postId: post?.id,
       contentType,
       format,
@@ -610,10 +610,10 @@ export const ContentView: React.FC<ContentViewProps> = ({
   const blogStyles = createBlogTypographyStyles(theme);
 
   /* DEBUG LOGS - Commented out to reduce console noise
-  console.log('[ContentView] Rendering post:', post);
+  // console.log('[ContentView] Rendering post:', post);
 
   // Add debugging for author resolution
-  console.log(
+  // console.log(
     '[ContentView] Author resolution debug:',
     debugAuthorResolution(post)
   );

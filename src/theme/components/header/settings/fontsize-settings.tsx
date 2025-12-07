@@ -89,7 +89,7 @@ export const FontSizeSettings: React.FC<{ isOnboarding?: boolean }> = ({
     }
     const newScale = newPercentage / 100;
     if (newScale < 0.1 || newScale > 10) {
-      console.warn('Font scale is outside reasonable bounds:', newScale);
+      // console.warn('Font scale is outside reasonable bounds:', newScale);
       return;
     }
     const clampedScale = Math.min(

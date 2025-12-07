@@ -23,8 +23,8 @@ interface ButtonArrayProps {
   style?: React.CSSProperties;
 }
 
-const onboardingRoutes = ROUTES.filter((route) => route.name === 'onboarding');
-console.log('onboarding', onboardingRoutes);
+// const onboardingRoutes = ROUTES.filter((route) => route.name === 'onboarding');
+// console.log('onboarding', onboardingRoutes);
 
 const stepOrder = [
   'name',

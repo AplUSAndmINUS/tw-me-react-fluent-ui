@@ -30,8 +30,8 @@ export class ContactApiClient extends BaseApiClient {
     // Create a direct fetch request to the Azure Function
     // This allows us to use the internal function without going through the base API client
     try {
-      console.log('🚀 Submitting contact form to:', endpoint);
-      console.log('📤 Contact data:', contactData);
+      // console.log('🚀 Submitting contact form to:', endpoint);
+      // console.log('📤 Contact data:', contactData);
 
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -41,18 +41,18 @@ export class ContactApiClient extends BaseApiClient {
         body: JSON.stringify(contactData),
       });
 
-      console.log('📥 Response status:', response.status);
-      console.log(
-        '📥 Response headers:',
-        Object.fromEntries(response.headers.entries())
-      );
+      // console.log('📥 Response status:', response.status);
+      // console.log(
+      //   '📥 Response headers:',
+      //   Object.fromEntries(response.headers.entries())
+      // );
 
       // Check if response has content before trying to parse JSON
       const contentType = response.headers.get('content-type');
       const hasContent = response.headers.get('content-length') !== '0';
 
-      console.log('📄 Content-Type:', contentType);
-      console.log('📏 Has content:', hasContent);
+      // console.log('📄 Content-Type:', contentType);
+      // console.log('📏 Has content:', hasContent);
 
       let responseData: any = {};
 
@@ -60,19 +60,19 @@ export class ContactApiClient extends BaseApiClient {
       if (hasContent && contentType?.includes('application/json')) {
         try {
           const responseText = await response.text();
-          console.log('📝 Raw response text:', responseText);
+          // console.log('📝 Raw response text:', responseText);
 
           if (responseText.trim()) {
             responseData = JSON.parse(responseText);
           } else {
-            console.warn('⚠️ Empty response body');
+            // console.warn('⚠️ Empty response body');
             responseData = {
               success: false,
               message: 'Empty response from server',
             };
           }
         } catch (parseError) {
-          console.error('❌ JSON parse error:', parseError);
+          // console.error('❌ JSON parse error:', parseError);
           return {
             success: false,
             data: null,
@@ -83,7 +83,7 @@ export class ContactApiClient extends BaseApiClient {
       } else {
         // Handle non-JSON or empty responses
         const responseText = await response.text();
-        console.log('📝 Non-JSON response:', responseText);
+        // console.log('📝 Non-JSON response:', responseText);
 
         if (!response.ok) {
           return {
@@ -102,7 +102,7 @@ export class ContactApiClient extends BaseApiClient {
         };
       }
 
-      console.log('🎯 Parsed response data:', responseData);
+      // console.log('🎯 Parsed response data:', responseData);
 
       if (!response.ok) {
         return {

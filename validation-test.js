@@ -108,11 +108,11 @@ const testCases = [
 ];
 
 // Run tests
-console.log('🧪 Contact Form Validation Tests\n');
+// console.log('🧪 Contact Form Validation Tests\n');
 
 testCases.forEach((testCase, index) => {
-  console.log(`Test ${index + 1}:`);
-  console.log(`Input: name="${testCase.name}", email="${testCase.email}", message="${testCase.message}"`);
+  // console.log(`Test ${index + 1}:`);
+  // console.log(`Input: name="${testCase.name}", email="${testCase.email}", message="${testCase.message}"`);
   
   const result = {
     name: validateField('name', testCase.name),
@@ -125,16 +125,16 @@ testCases.forEach((testCase, index) => {
     result.email === testCase.expected.email &&
     result.message === testCase.expected.message;
   
-  console.log(`Expected: ${JSON.stringify(testCase.expected)}`);
-  console.log(`Result:   ${JSON.stringify(result)}`);
-  console.log(`Status:   ${passed ? '✅ PASS' : '❌ FAIL'}\n`);
+  // console.log(`Expected: ${JSON.stringify(testCase.expected)}`);
+  // console.log(`Result:   ${JSON.stringify(result)}`);
+  // console.log(`Status:   ${passed ? '✅ PASS' : '❌ FAIL'}\n`);
 });
 
-console.log('📊 Test Summary:');
-console.log(`Total tests: ${testCases.length}`);
+// console.log('📊 Test Summary:');
+// console.log(`Total tests: ${testCases.length}`);
 
 // Additional email validation tests
-console.log('\n📧 Email Validation Edge Cases:');
+// console.log('\n📧 Email Validation Edge Cases:');
 
 const emailTests = [
   { email: 'test@example.com', valid: true },
@@ -155,7 +155,7 @@ emailTests.forEach((test, index) => {
   const isValid = result === null;
   const passed = isValid === test.valid;
   
-  console.log(`Email Test ${index + 1}: "${test.email}" -> ${isValid ? 'Valid' : 'Invalid'} ${passed ? '✅' : '❌'}`);
+  // console.log(`Email Test ${index + 1}: "${test.email}" -> ${isValid ? 'Valid' : 'Invalid'} ${passed ? '✅' : '❌'}`);
 });
 
-console.log('\n✨ Validation testing complete!');
+// console.log('\n✨ Validation testing complete!');

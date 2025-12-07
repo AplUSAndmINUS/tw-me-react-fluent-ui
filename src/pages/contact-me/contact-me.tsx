@@ -20,7 +20,6 @@ const ContactForm: React.FC = () => {
   const isMobile = useIsMobile();
 
   // Use Zustand contact store
-  const store = useContactStore();
   const {
     formData,
     isSubmitting,
@@ -28,26 +27,9 @@ const ContactForm: React.FC = () => {
     error,
     setFormData,
     submitContactForm,
-    resetForm,
     clearErrors,
     clearSubmissionStatus,
-  } = store;
-
-  // Log the entire store state for debugging
-  React.useEffect(() => {
-    console.log('🔍 Full store state:', store);
-  }, [store]);
-
-  // Debug logging for important state changes only
-  React.useEffect(() => {
-    if (isSubmitting || submitSuccess || error) {
-      console.log('📊 Contact form state change:', {
-        isSubmitting,
-        submitSuccess,
-        error,
-      });
-    }
-  }, [isSubmitting, submitSuccess, error]);
+  } = useContactStore();
 
   // Local validation state for real-time feedback
   const [validationErrors, setValidationErrors] =
@@ -140,7 +122,7 @@ const ContactForm: React.FC = () => {
         // The form will be reset when the user starts typing again or manually
       }
     } catch (err) {
-      console.error('Form submission error:', err);
+      // console.error('Form submission error:', err);
     }
   };
 
@@ -189,48 +171,21 @@ const ContactForm: React.FC = () => {
         Contact Me Form
       </Typography>
 
-      {/* Debug all values */}
-      <div
-        style={{
-          backgroundColor: '#f0f0f0',
-          padding: '10px',
-          margin: '10px 0',
-          fontFamily: 'monospace',
-          fontSize: '12px',
-        }}
-      >
-        <div>submitSuccess: {String(submitSuccess)}</div>
-        <div>typeof submitSuccess: {typeof submitSuccess}</div>
-        <div>isSubmitting: {String(isSubmitting)}</div>
-        <div>error: {String(error)}</div>
-        <button
-          onClick={() => {
-            console.log('Manual test: setting submitSuccess to true');
-            const state = useContactStore.getState();
-            console.log('Current state before manual set:', state);
-            useContactStore.setState({ submitSuccess: true });
-            console.log('State after manual set:', useContactStore.getState());
-          }}
-          style={{ marginTop: '5px', padding: '5px' }}
-        >
-          Test Success State
-        </button>
-      </div>
-
       {/* Show success message */}
-      {submitSuccess === true && (
-        <div
+      {submitSuccess && (
+        <Typography
+          variant='p'
+          color={theme.semanticColors.successText}
+          marginBottom={theme.spacing.m}
+          padding={theme.spacing.m}
           style={{
-            backgroundColor: '#d4edda',
-            color: '#155724',
-            padding: '12px',
-            marginBottom: '16px',
-            borderRadius: '4px',
-            border: '1px solid #c3e6cb',
+            backgroundColor: theme.semanticColors.successBackground,
+            borderRadius: theme.borderRadius.container.button,
+            border: `1px solid ${theme.semanticColors.successText}`,
           }}
         >
           ✅ Message sent successfully! Thank you for contacting me.
-        </div>
+        </Typography>
       )}
 
       {/* Show error message */}
