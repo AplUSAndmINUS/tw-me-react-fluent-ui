@@ -413,9 +413,9 @@ const ContentRenderer: React.FC<{
         );
       } catch (error) {
         // console.error(
-          '[ContentRenderer] Error rendering Markdown content:',
-          error
-        );
+        //   '[ContentRenderer] Error rendering Markdown content:',
+        //   error
+        // );
         // Fallback to plain text if Markdown rendering fails
         return (
           <div
@@ -497,8 +497,8 @@ const ContentRenderer: React.FC<{
       // In this case, we'll force a warning but still try to render the sanitized content
       if (sanitizedContent.indexOf('<') === -1) {
         // console.warn(
-          '[ContentRenderer] Critical warning: All HTML tags were removed during sanitization!'
-        );
+        //   '[ContentRenderer] Critical warning: All HTML tags were removed during sanitization!'
+        // );
       }
 
       // We need to decide whether to use dangerouslySetInnerHTML or render fallback content

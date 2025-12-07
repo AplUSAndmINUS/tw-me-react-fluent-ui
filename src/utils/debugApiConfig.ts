@@ -7,26 +7,26 @@ import { createApiConfig } from '../api/config';
 import { isApiAvailable } from '../utils/contentDataManager';
 
 export const debugApiConfig = () => {
-  console.group('🔍 API Configuration Debug');
+  // console.group('🔍 API Configuration Debug');
 
   // Check environment variables
   // console.log('Environment Variables:');
   // console.log(
-    '  REACT_APP_API_BASE_URL:',
-    process.env.REACT_APP_API_BASE_URL || 'NOT SET'
-  );
+  //   '  REACT_APP_API_BASE_URL:',
+  //   process.env.REACT_APP_API_BASE_URL || 'NOT SET'
+  // );
   // console.log(
-    '  REACT_APP_CDN_BASE_URL:',
-    process.env.REACT_APP_CDN_BASE_URL || 'NOT SET'
-  );
+  //   '  REACT_APP_CDN_BASE_URL:',
+  //   process.env.REACT_APP_CDN_BASE_URL || 'NOT SET'
+  // );
   // console.log(
-    '  REACT_APP_API_KEY:',
-    process.env.REACT_APP_API_KEY ? 'SET (hidden)' : 'NOT SET'
-  );
+  //   '  REACT_APP_API_KEY:',
+  //   process.env.REACT_APP_API_KEY ? 'SET (hidden)' : 'NOT SET'
+  // );
   // console.log(
-    '  REACT_APP_ENVIRONMENT:',
-    process.env.REACT_APP_ENVIRONMENT || 'NOT SET'
-  );
+  //   '  REACT_APP_ENVIRONMENT:',
+  //   process.env.REACT_APP_ENVIRONMENT || 'NOT SET'
+  // );
   // console.log('  REACT_APP_BRANCH:', process.env.REACT_APP_BRANCH || 'NOT SET');
 
   // Check API availability
@@ -52,14 +52,14 @@ export const debugApiConfig = () => {
     // console.log('\n📋 Mock Data Mode Detected');
     // console.log('  Real API not configured or credentials invalid');
     // console.log(
-      '  Note: mock-dev-api.terencewaters.com and mock-tst-api.terencewaters.com are REAL endpoints'
-    );
+    //   '  Note: mock-dev-api.terencewaters.com and mock-tst-api.terencewaters.com are REAL endpoints'
+    // );
     // console.log(
-      '  Check environment variables: REACT_APP_API_BASE_URL, REACT_APP_API_KEY, REACT_APP_CDN_BASE_URL'
-    );
+    //   '  Check environment variables: REACT_APP_API_BASE_URL, REACT_APP_API_KEY, REACT_APP_CDN_BASE_URL'
+    // );
   }
 
-  console.groupEnd();
+  // console.groupEnd();
 };
 
 // Auto-run debug in development

@@ -73,9 +73,9 @@ export function createApiConfig(): ApiClientConfig {
   // If environment variables are missing, use defaults based on environment
   if (!config.apiBaseUrl || !config.apiKey || !config.cdnBaseUrl) {
     // console.warn(
-      'Some API environment variables are missing, using defaults for',
-      environment
-    );
+    //   'Some API environment variables are missing, using defaults for',
+    //   environment
+    // );
     const envDefaults = getEnvironmentConfig(environment);
     config.apiBaseUrl = config.apiBaseUrl || envDefaults.baseUrl || '';
     config.cdnBaseUrl = config.cdnBaseUrl || envDefaults.cdnBaseUrl || '';

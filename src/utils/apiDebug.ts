@@ -4,7 +4,7 @@
  */
 
 export const debugApiConfiguration = () => {
-  console.group('🔍 API Configuration Debug');
+  // console.group('🔍 API Configuration Debug');
   
   // Environment variables
   // console.log('Environment Variables:');
@@ -15,13 +15,13 @@ export const debugApiConfiguration = () => {
   // console.log('- REACT_APP_API_KEY:', process.env.REACT_APP_API_KEY ? `SET (${process.env.REACT_APP_API_KEY.substring(0, 10)}...)` : 'NOT SET');
   // console.log('- REACT_APP_BRANCH:', process.env.REACT_APP_BRANCH || 'NOT SET');
   
-  console.groupEnd();
+  // console.groupEnd();
 };
 
 export const debugContentDataManager = async () => {
   const { isApiAvailable, CONTENT_API_FLAGS } = await import('./contentDataManager');
   
-  console.group('🔍 Content Data Manager Debug');
+  // console.group('🔍 Content Data Manager Debug');
   
   // API availability
   // console.log('API Available:', isApiAvailable());
@@ -29,7 +29,7 @@ export const debugContentDataManager = async () => {
   // Content API flags
   // console.log('Content API Flags:', CONTENT_API_FLAGS);
   
-  console.groupEnd();
+  // console.groupEnd();
 };
 
 export const debugGitHubStore = async () => {
@@ -37,21 +37,21 @@ export const debugGitHubStore = async () => {
     const { useGitHubStore } = await import('../store/store-specs/githubStore');
     const githubStore = useGitHubStore.getState();
     
-    console.group('🔍 GitHub Store Debug');
+    // console.group('🔍 GitHub Store Debug');
     // console.log('Loading states:', {
-      isLoading: githubStore.isLoading,
-      isLoadingList: githubStore.isLoadingList,
-      error: githubStore.error,
-    });
+    //   isLoading: githubStore.isLoading,
+    //   isLoadingList: githubStore.isLoadingList,
+    //   error: githubStore.error,
+    // });
     // console.log('Data counts:', {
-      repositories: Object.keys(githubStore.repositories).length,
-      repositoriesList: githubStore.repositoriesList.length,
-    });
+    //   repositories: Object.keys(githubStore.repositories).length,
+    //   repositoriesList: githubStore.repositoriesList.length,
+    // });
     // console.log('Cache info:', {
-      lastFetched: githubStore.lastFetched ? new Date(githubStore.lastFetched).toISOString() : 'Never',
-      isCacheValid: githubStore.isCacheValid(),
-    });
-    console.groupEnd();
+    //   lastFetched: githubStore.lastFetched ? new Date(githubStore.lastFetched).toISOString() : 'Never',
+    //   isCacheValid: githubStore.isCacheValid(),
+    // });
+    // console.groupEnd();
   } catch (error) {
     // console.error('Failed to debug GitHub store:', error);
   }
@@ -62,7 +62,7 @@ export const testGitHubApiCall = async () => {
     const { getApiClient } = await import('../api');
     const apiClient = getApiClient();
     
-    console.group('🔍 Testing GitHub API Call');
+    // console.group('🔍 Testing GitHub API Call');
     // console.log('Attempting to fetch GitHub repositories...');
     
     const response = await apiClient.github.getGitHubRepos({
@@ -72,21 +72,21 @@ export const testGitHubApiCall = async () => {
     });
     
     // console.log('API Response:', {
-      success: response.success,
-      dataCount: response.data?.length || 0,
-      pagination: response.pagination,
-      // error: response.error, // Removed because 'error' does not exist on PaginatedApiResponse
-    });
+    //   success: response.success,
+    //   dataCount: response.data?.length || 0,
+    //   pagination: response.pagination,
+    //   // error: response.error, // Removed because 'error' does not exist on PaginatedApiResponse
+    // });
     
     if (response.data && response.data.length > 0) {
       // console.log('Sample repository:', response.data[0]);
     }
     
-    console.groupEnd();
+    // console.groupEnd();
     return response;
   } catch (error) {
     // console.error('GitHub API test failed:', error);
-    console.groupEnd();
+    // console.groupEnd();
     return null;
   }
 };

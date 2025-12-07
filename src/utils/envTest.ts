@@ -4,7 +4,7 @@
  */
 
 export const testEnvironmentVariables = () => {
-  console.group('🧪 Environment Variables Test');
+  // console.group('🧪 Environment Variables Test');
 
   const envVars = {
     REACT_APP_API_BASE_URL: process.env.REACT_APP_API_BASE_URL,
@@ -38,7 +38,7 @@ export const testEnvironmentVariables = () => {
     // console.log('   3. Variables start with REACT_APP_');
   }
 
-  console.groupEnd();
+  // console.groupEnd();
   return allSet;
 };
 
