@@ -25,6 +25,11 @@ export const ROUTES: Routes[] = [
     path: 'portfolio',
     isMenuItem: false,
     isContentScreen: true,
+
+    // Marked as coming soon and external while Fluxline.pro 2.0 is launched for next week 12/06 -TW
+    isComingSoon: true,
+    isExternal: true,
+    externalUrl: 'https://fluxline.pro/portfolio',
   },
   {
     name: 'services',
