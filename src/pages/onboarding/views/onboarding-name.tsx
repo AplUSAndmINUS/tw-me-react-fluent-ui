@@ -64,9 +64,6 @@ const OnboardingName: React.FC = () => {
 
   React.useEffect(() => {
     // console.log('OnboardingName MOUNT');
-    return () => {
-      // console.log('OnboardingName UNMOUNT');
-    };
   }, []);
 
   return (

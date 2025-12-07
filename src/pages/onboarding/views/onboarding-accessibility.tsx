@@ -11,9 +11,6 @@ const OnboardingAccessibility: React.FC = () => {
 
   React.useEffect(() => {
     // console.log('OnboardingAccessibility MOUNT');
-    return () => {
-      // console.log('OnboardingAccessibility UNMOUNT');
-    };
   }, []);
 
   return (

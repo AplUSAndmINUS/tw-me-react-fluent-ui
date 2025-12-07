@@ -102,9 +102,6 @@ export default function Onboarding() {
     if (onboardingPath === '/onboarding') {
       navigate('/onboarding/welcome');
     }
-    return () => {
-      // console.log('[Onboarding] UNMOUNT');
-    };
   }, [navigate]);
 
   const normalize = (path: string) => path.replace(/\/+$/, '').split('?')[0];
