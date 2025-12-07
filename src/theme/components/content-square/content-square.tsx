@@ -67,7 +67,7 @@ export const ContentSquare: React.FC<ContentSquareProps> = ({
               <br />
               click here to access
               <br />
-              my github
+              this content externally
             </>
           ) : (
             <>{date}</>
