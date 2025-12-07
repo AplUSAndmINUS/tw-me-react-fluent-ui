@@ -23,6 +23,7 @@
     "dompurify": "^3.2.6",
     "dotenv": "^16.5.0",
     "framer-motion": "^12.23.0",
+    "js-yaml": "^4.1.1",
     "mongoose": "^8.15.0",
     "prettier": "^3.5.3",
     "react": "^19.1.0",
@@ -78,6 +79,7 @@
   },
   "devDependencies": {
     "@faker-js/faker": "^9.9.0",
+    "@types/js-yaml": "^4.0.9",
     "@types/react-transition-group": "^4.4.12",
     "concurrently": "^9.1.2",
     "react-app-rewired": "^2.2.1",
