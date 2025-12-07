@@ -1139,7 +1139,7 @@ export const switchTheme = (
 ): IExtendedTheme => {
   const validation = validateTheme(newTheme);
   if (!validation.isValid) {
-    // console.warn('Invalid theme:', validation);
+    console.warn('Invalid theme:', validation);
     return currentTheme;
   }
   return newTheme;

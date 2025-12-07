@@ -496,9 +496,9 @@ const ContentRenderer: React.FC<{
       // If after sanitization we've lost all HTML tags, something might be wrong
       // In this case, we'll force a warning but still try to render the sanitized content
       if (sanitizedContent.indexOf('<') === -1) {
-        // console.warn(
-        //   '[ContentRenderer] Critical warning: All HTML tags were removed during sanitization!'
-        // );
+        console.warn(
+          '[ContentRenderer] Critical warning: All HTML tags were removed during sanitization!'
+        );
       }
 
       // We need to decide whether to use dangerouslySetInnerHTML or render fallback content

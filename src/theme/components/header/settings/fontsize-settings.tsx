@@ -84,7 +84,7 @@ export const FontSizeSettings: React.FC<{ isOnboarding?: boolean }> = ({
 
   const handleFontSizeChange = (newPercentage: number) => {
     if (typeof newPercentage !== 'number' || isNaN(newPercentage)) {
-      // console.error('Invalid font size percentage:', newPercentage);
+      console.error('Invalid font size percentage:', newPercentage);
       return;
     }
     const newScale = newPercentage / 100;

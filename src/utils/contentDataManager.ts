@@ -34,7 +34,6 @@ if (process.env.NODE_ENV === 'development') {
   import('./apiDebug').then((debug) => {
     debug.debugApiConfiguration();
   });
-  // .catch(console.error);
 }
 
 // Feature flags for API integration

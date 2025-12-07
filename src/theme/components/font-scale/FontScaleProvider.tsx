@@ -36,11 +36,11 @@ export const FontScaleProvider: React.FC<FontScaleProviderProps> = ({
 
     // Validate the result
     if (isNaN(newFontSize)) {
-      // console.error('Font size calculation resulted in NaN:', {
-      //   baseFontSize,
-      //   fontScale,
-      //   preferences,
-      // });
+      console.error('Font size calculation resulted in NaN:', {
+        baseFontSize,
+        fontScale,
+        preferences,
+      });
       return;
     }
 

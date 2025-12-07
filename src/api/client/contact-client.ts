@@ -122,7 +122,7 @@ export class ContactApiClient extends BaseApiClient {
         timestamp: new Date().toISOString(),
       };
     } catch (error) {
-      // console.error('❌ Contact form submission error:', error);
+      console.error('❌ Contact form submission error:', error);
       return {
         success: false,
         data: null,
