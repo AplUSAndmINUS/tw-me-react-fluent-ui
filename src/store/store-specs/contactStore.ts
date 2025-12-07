@@ -80,10 +80,10 @@ export const useContactStore = create<ContactState>()(
           // Direct API call to Azure Function without using the full API client
           const response = await submitToAzureFunction(formData);
 
-          console.log('🏪 Store received response:', response);
+          // console.log('🏦 Store received response:', response);
 
           if (response.success) {
-            console.log('✅ Setting success state in store');
+            // console.log('✅ Setting success state in store');
             const newState = {
               isSubmitting: false,
               submitSuccess: true,
@@ -93,11 +93,11 @@ export const useContactStore = create<ContactState>()(
                 success: true,
               },
             };
-            console.log('🔄 New store state will be:', newState);
+            // console.log('🔄 New store state will be:', newState);
             set(newState);
             return true;
           } else {
-            console.log('❌ Setting error state in store');
+            // console.log('❌ Setting error state in store');
             set({
               isSubmitting: false,
               error: response.message || 'Submission failed',
@@ -181,13 +181,13 @@ async function submitToAzureFunction(contactData: ContactMeDTO): Promise<{
     window.location.hostname === '127.0.0.1';
   const endpoint = isLocalhost ? 'http://localhost:7071/api/smtp' : '/api/smtp';
 
-  console.log('🌐 Environment check:', {
-    hostname: window.location.hostname,
-    isLocalhost,
-    endpoint,
-  });
-  console.log('🚀 Submitting contact form to:', endpoint);
-  console.log('📤 Contact data:', contactData);
+  // console.log('🌐 Environment check:', {
+  //   hostname: window.location.hostname,
+  //   isLocalhost,
+  //   endpoint,
+  // });
+  // console.log('🚀 Submitting contact form to:', endpoint);
+  // console.log('📤 Contact data:', contactData);
 
   try {
     const response = await fetch(endpoint, {
@@ -198,18 +198,18 @@ async function submitToAzureFunction(contactData: ContactMeDTO): Promise<{
       body: JSON.stringify(contactData),
     });
 
-    console.log('📥 Response status:', response.status);
-    console.log(
-      '📥 Response headers:',
-      Object.fromEntries(response.headers.entries())
-    );
+    // console.log('📥 Response status:', response.status);
+    // console.log(
+    //   '📥 Response headers:',
+    //   Object.fromEntries(response.headers.entries())
+    // );
 
     // Check if response has content before trying to parse JSON
     const contentType = response.headers.get('content-type');
     const hasContent = response.headers.get('content-length') !== '0';
 
-    console.log('📄 Content-Type:', contentType);
-    console.log('📏 Has content:', hasContent);
+    // console.log('📄 Content-Type:', contentType);
+    // console.log('📏 Has content:', hasContent);
 
     let responseData: any = {};
 
@@ -217,25 +217,25 @@ async function submitToAzureFunction(contactData: ContactMeDTO): Promise<{
     if (hasContent && contentType?.includes('application/json')) {
       try {
         const responseText = await response.text();
-        console.log('📝 Raw response text:', responseText);
+        // console.log('📝 Raw response text:', responseText);
 
         if (responseText.trim()) {
           responseData = JSON.parse(responseText);
         } else {
-          console.warn('⚠️ Empty response body');
+          // console.warn('⚠️ Empty response body');
           responseData = {
             success: false,
             message: 'Empty response from server',
           };
         }
       } catch (parseError) {
-        console.error('❌ JSON parse error:', parseError);
+        // console.error('❌ JSON parse error:', parseError);
         throw new Error('Invalid JSON response from server');
       }
     } else {
       // Handle non-JSON or empty responses
       const responseText = await response.text();
-      console.log('📝 Non-JSON response:', responseText);
+      // console.log('📝 Non-JSON response:', responseText);
 
       if (!response.ok) {
         throw new Error(
@@ -250,7 +250,7 @@ async function submitToAzureFunction(contactData: ContactMeDTO): Promise<{
       };
     }
 
-    console.log('🎯 Parsed response data:', responseData);
+    // console.log('🎯 Parsed response data:', responseData);
 
     if (!response.ok) {
       throw new Error(
@@ -265,7 +265,7 @@ async function submitToAzureFunction(contactData: ContactMeDTO): Promise<{
       message: responseData.message || 'Contact form submitted successfully',
     };
   } catch (error) {
-    console.error('❌ Contact form submission error:', error);
+    // console.error('❌ Contact form submission error:', error);
     throw error;
   }
 }

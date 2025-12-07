@@ -31,11 +31,10 @@ import {
 
 // Import debug utilities in development
 if (process.env.NODE_ENV === 'development') {
-  import('./apiDebug')
-    .then((debug) => {
-      debug.debugApiConfiguration();
-    })
-    // .catch(console.error);
+  import('./apiDebug').then((debug) => {
+    debug.debugApiConfiguration();
+  });
+  // .catch(console.error);
 }
 
 // Feature flags for API integration
@@ -571,9 +570,9 @@ export const useContentData = (contentType: string) => {
       }
 
       if (!config.shouldUseApi) {
-        console.log(
-          `📋 Using mock data for ${contentType} (API not available or not enabled)`
-        );
+        // console.log(
+        //   `📋 Using mock data for ${contentType} (API not available or not enabled)`
+        // );
         return generateMockContent(contentType);
       }
 
@@ -652,14 +651,14 @@ export const useContentData = (contentType: string) => {
     async (id: string) => {
       // Special handling for portfolio - always use local loader
       if (contentType === 'portfolio') {
-        console.log(
-          `🔄 Loading single portfolio piece from local files: ${id}`
-        );
+        // console.log(
+        //   `🔄 Loading single portfolio piece from local files: ${id}`
+        // );
         const portfolioPiece = await loadPortfolioPiece(id);
-        console.log(
-          '✅ Portfolio piece loaded:',
-          portfolioPiece ? 'found' : 'not found'
-        );
+        // console.log(
+        //   '✅ Portfolio piece loaded:',
+        //   portfolioPiece ? 'found' : 'not found'
+        // );
         return portfolioPiece
           ? convertPortfolioToContentItem(portfolioPiece)
           : null;

@@ -44,21 +44,21 @@ const parseFrontmatter = (
   frontmatter: PortfolioFrontmatter;
   content: string;
 } => {
-  console.log('🔍 Parsing frontmatter from content:', {
-    length: content.length,
-    firstChars: content.substring(0, 50),
-    hasFrontmatterStart: content.startsWith('---'),
-    preview: content.substring(0, 200),
-  });
+  // console.log('🔍 Parsing frontmatter from content:', {
+  //   length: content.length,
+  //   firstChars: content.substring(0, 50),
+  //   hasFrontmatterStart: content.startsWith('---'),
+  //   preview: content.substring(0, 200),
+  // });
 
   // More flexible regex that handles different line endings and spacing
   const frontmatterRegex = /^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n([\s\S]*)$/;
   const match = content.match(frontmatterRegex);
 
-  console.log('🔍 Frontmatter regex match:', {
-    matched: !!match,
-    matchGroups: match ? match.length : 0,
-  });
+  // console.log('🔍 Frontmatter regex match:', {
+  //   matched: !!match,
+  //   matchGroups: match ? match.length : 0,
+  // });
 
   if (!match) {
     // Try alternative patterns
@@ -68,24 +68,24 @@ const parseFrontmatter = (
     const altMatch1 = content.match(altRegex1);
     const altMatch2 = content.match(altRegex2);
 
-    console.log('🔍 Alternative regex attempts:', {
-      altMatch1: !!altMatch1,
-      altMatch2: !!altMatch2,
-    });
+    // console.log('🔍 Alternative regex attempts:', {
+    //   altMatch1: !!altMatch1,
+    //   altMatch2: !!altMatch2,
+    // });
 
     if (altMatch1) {
-      console.log('✅ Using alternative regex 1');
+      // console.log('✅ Using alternative regex 1');
       const [, frontmatterStr, markdownContent] = altMatch1;
       return parseFrontmatterContent(frontmatterStr, markdownContent);
     } else if (altMatch2) {
-      console.log('✅ Using alternative regex 2');
+      // console.log('✅ Using alternative regex 2');
       const [, frontmatterStr, markdownContent] = altMatch2;
       return parseFrontmatterContent(frontmatterStr, markdownContent);
     } else {
-      console.error(
-        '❌ No frontmatter pattern matched. Content preview:',
-        content.substring(0, 500)
-      );
+      // console.error(
+      //   '❌ No frontmatter pattern matched. Content preview:',
+      //   content.substring(0, 500)
+      // );
       throw new Error('Invalid markdown format: frontmatter not found');
     }
   }
@@ -104,16 +104,16 @@ const parseFrontmatterContent = (
   frontmatter: PortfolioFrontmatter;
   content: string;
 } => {
-  console.log('🔄 Parsing YAML frontmatter with js-yaml:', {
-    length: frontmatterStr.length,
-    preview: frontmatterStr.substring(0, 200),
-  });
+  // console.log('🔄 Parsing YAML frontmatter with js-yaml:', {
+  //   length: frontmatterStr.length,
+  //   preview: frontmatterStr.substring(0, 200),
+  // });
 
   try {
     // Parse YAML frontmatter using js-yaml library
     const frontmatter = yaml.load(frontmatterStr) as PortfolioFrontmatter;
 
-    console.log('✅ Successfully parsed YAML frontmatter:', frontmatter);
+    // console.log('✅ Successfully parsed YAML frontmatter:', frontmatter);
 
     // Validate required fields
     if (!frontmatter.title || !frontmatter.slug || !frontmatter.description) {
@@ -127,8 +127,8 @@ const parseFrontmatterContent = (
       content: markdownContent.trim(),
     };
   } catch (error) {
-    console.error('❌ Error parsing YAML frontmatter:', error);
-    console.error('YAML content that failed to parse:', frontmatterStr);
+    // console.error('❌ Error parsing YAML frontmatter:', error);
+    // console.error('YAML content that failed to parse:', frontmatterStr);
     throw new Error(
       `Invalid YAML frontmatter: ${error instanceof Error ? error.message : 'Unknown error'}`
     );
@@ -207,12 +207,12 @@ export const loadPortfolioPiece = async (
     });
 
     if (!fileName) {
-      console.warn(`Portfolio file not found for slug: ${slug}`);
-      console.warn('Available files:', PORTFOLIO_FILES);
+      // console.warn(`Portfolio file not found for slug: ${slug}`);
+      // console.warn('Available files:', PORTFOLIO_FILES);
       return null;
     }
 
-    console.log(`🔄 Attempting to load portfolio file: ${fileName}`);
+    // console.log(`🔄 Attempting to load portfolio file: ${fileName}`);
 
     // Try multiple possible paths (development vs production)
     const possiblePaths = [
@@ -226,24 +226,24 @@ export const loadPortfolioPiece = async (
 
     for (const path of possiblePaths) {
       try {
-        console.log(`📁 Trying path: ${path}`);
+        // console.log(`📁 Trying path: ${path}`);
         const response = await fetch(path);
 
-        console.log(`📄 Response for ${path}:`, {
-          status: response.status,
-          statusText: response.statusText,
-          ok: response.ok,
-          url: response.url,
-        });
+        // console.log(`📄 Response for ${path}:`, {
+        //   status: response.status,
+        //   statusText: response.statusText,
+        //   ok: response.ok,
+        //   url: response.url,
+        // });
 
         if (response.ok) {
           fileContent = await response.text();
-          console.log(`✅ Successfully loaded from ${path}`);
+          // console.log(`✅ Successfully loaded from ${path}`);
           success = true;
           break;
         }
       } catch (pathError) {
-        console.log(`❌ Failed to load from ${path}:`, pathError);
+        // console.log(`❌ Failed to load from ${path}:`, pathError);
         continue;
       }
     }
@@ -254,17 +254,17 @@ export const loadPortfolioPiece = async (
       );
     }
 
-    console.log(`📄 File content loaded:`, {
-      length: fileContent.length,
-      preview: fileContent.substring(0, 100) + '...',
-    });
+    // console.log(`📄 File content loaded:`, {
+    //   length: fileContent.length,
+    //   preview: fileContent.substring(0, 100) + '...',
+    // });
 
     const { frontmatter, content } = parseFrontmatter(fileContent);
-    console.log(`📋 Parsed frontmatter:`, frontmatter);
+    // console.log(`📋 Parsed frontmatter:`, frontmatter);
 
     return convertToPortfolioDTO(frontmatter, content);
   } catch (error) {
-    console.error(`❌ Error loading portfolio piece ${slug}:`, error);
+    // console.error(`❌ Error loading portfolio piece ${slug}:`, error);
     return null;
   }
 };
@@ -275,8 +275,8 @@ export const loadPortfolioPiece = async (
 export const loadAllPortfolioPieces = async (): Promise<
   PortfolioPieceDTO[]
 > => {
-  console.log('🔄 Loading portfolio pieces from local files...');
-  console.log('📁 Available portfolio files:', PORTFOLIO_FILES);
+  // console.log('🔄 Loading portfolio pieces from local files...');
+  // console.log('📁 Available portfolio files:', PORTFOLIO_FILES);
 
   try {
     const pieces: PortfolioPieceDTO[] = [];
@@ -284,7 +284,7 @@ export const loadAllPortfolioPieces = async (): Promise<
     // Load all portfolio files
     for (const fileName of PORTFOLIO_FILES) {
       try {
-        console.log(`📄 Fetching portfolio file: ${fileName}`);
+        // console.log(`📄 Fetching portfolio file: ${fileName}`);
 
         // Try multiple possible paths (development vs production)
         const possiblePaths = [
@@ -298,62 +298,62 @@ export const loadAllPortfolioPieces = async (): Promise<
 
         for (const path of possiblePaths) {
           try {
-            console.log(`📁 Trying path: ${path}`);
+            // console.log(`📁 Trying path: ${path}`);
             const response = await fetch(path);
 
-            console.log(`📄 Response for ${path}:`, {
-              status: response.status,
-              statusText: response.statusText,
-              ok: response.ok,
-              url: response.url,
-            });
+            // console.log(`📄 Response for ${path}:`, {
+            //   status: response.status,
+            //   statusText: response.statusText,
+            //   ok: response.ok,
+            //   url: response.url,
+            // });
 
             if (response.ok) {
               fileContent = await response.text();
-              console.log(`✅ Successfully loaded ${fileName} from ${path}`);
+              // console.log(`✅ Successfully loaded ${fileName} from ${path}`);
               success = true;
               break;
             }
           } catch (pathError) {
-            console.log(
-              `❌ Failed to load ${fileName} from ${path}:`,
-              pathError
-            );
+            // console.log(
+            //   `❌ Failed to load ${fileName} from ${path}:`,
+            //   pathError
+            // );
             continue;
           }
         }
 
         if (!success) {
-          console.warn(
-            `❌ Failed to load portfolio file: ${fileName} from any path`
-          );
+          // console.warn(
+          //   `❌ Failed to load portfolio file: ${fileName} from any path`
+          // );
           continue;
         }
 
-        console.log(`✅ Loaded content for ${fileName}:`, {
-          length: fileContent.length,
-          preview: fileContent.substring(0, 200) + '...',
-        });
+        // console.log(`✅ Loaded content for ${fileName}:`, {
+        //   length: fileContent.length,
+        //   preview: fileContent.substring(0, 200) + '...',
+        // });
 
         const { frontmatter, content } = parseFrontmatter(fileContent);
-        console.log(`📋 Parsed frontmatter for ${fileName}:`, frontmatter);
+        // console.log(`📋 Parsed frontmatter for ${fileName}:`, frontmatter);
 
         const dto = convertToPortfolioDTO(frontmatter, content);
-        console.log(`🔄 Converted to DTO for ${fileName}:`, {
-          id: dto.id,
-          title: dto.title,
-          status: dto.status,
-          publishDate: dto.publishDate,
-        });
+        // console.log(`🔄 Converted to DTO for ${fileName}:`, {
+        //   id: dto.id,
+        //   title: dto.title,
+        //   status: dto.status,
+        //   publishDate: dto.publishDate,
+        // });
 
         pieces.push(dto);
       } catch (error) {
-        console.error(`❌ Error loading portfolio file ${fileName}:`, error);
+        // console.error(`❌ Error loading portfolio file ${fileName}:`, error);
         // Continue loading other files
       }
     }
 
-    console.log(`✅ Total portfolio pieces loaded: ${pieces.length}`);
+    // console.log(`✅ Total portfolio pieces loaded: ${pieces.length}`);
 
     // Sort by publish date (newest first)
     pieces.sort((a, b) => {
@@ -362,18 +362,18 @@ export const loadAllPortfolioPieces = async (): Promise<
       return dateB - dateA;
     });
 
-    console.log(
-      '📊 Sorted portfolio pieces:',
-      pieces.map((p) => ({
-        id: p.id,
-        title: p.title,
-        publishDate: p.publishDate,
-      }))
-    );
+    // console.log(
+    //   '📊 Sorted portfolio pieces:',
+    //   pieces.map((p) => ({
+    //     id: p.id,
+    //     title: p.title,
+    //     publishDate: p.publishDate,
+    //   }))
+    // );
 
     return pieces;
   } catch (error) {
-    console.error('❌ Error loading portfolio pieces:', error);
+    // console.error('❌ Error loading portfolio pieces:', error);
     return [];
   }
 };
