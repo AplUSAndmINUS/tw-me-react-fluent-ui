@@ -28,6 +28,11 @@ import {
   loadPortfolioPiece,
   filterPortfolioPiecesByStatus,
 } from './portfolioContentLoader';
+import {
+  loadAllBlogPosts,
+  loadBlogPost,
+  filterBlogPostsByStatus,
+} from './blogContentLoader';
 
 // Import debug utilities in development
 if (process.env.NODE_ENV === 'development') {
@@ -568,6 +573,60 @@ export const useContentData = (contentType: string) => {
         return contentItems;
       }
 
+      // Special case for blog - merge local Markdown with Azure Functions data
+      if (contentType === 'blog') {
+        let allBlogPosts: ContentItem[] = [];
+        
+        // Load local Markdown blog posts
+        const localBlogPosts = await loadAllBlogPosts();
+        const publishedLocalPosts = filterBlogPostsByStatus(
+          localBlogPosts,
+          'Published'
+        );
+        const localContentItems = publishedLocalPosts.map(
+          convertBlogPostToContentItem
+        );
+        allBlogPosts = [...localContentItems];
+
+        // Also load from Azure Functions API if enabled
+        if (config.shouldUseApi) {
+          try {
+            const blogParams = {
+              status: 'Published',
+              page: 1,
+              pageSize: 12,
+              includeMedia: true,
+              ...params,
+            };
+            await blogPostsStore.fetchBlogPosts(blogParams);
+            const apiBlogPosts = blogPostsStore.getPublishedBlogPosts();
+            const apiContentItems = apiBlogPosts.map(convertBlogPostToContentItem);
+            
+            // Merge API posts with local posts, removing duplicates by slug
+            const allSlugs = new Set(allBlogPosts.map(item => item.slug || item.id));
+            const uniqueApiPosts = apiContentItems.filter(
+              item => !allSlugs.has(item.slug || item.id)
+            );
+            allBlogPosts = [...allBlogPosts, ...uniqueApiPosts];
+          } catch (error) {
+            // If API fails, continue with local posts only
+            // Log error in development for debugging
+            if (process.env.NODE_ENV === 'development') {
+              console.warn('Failed to fetch blog posts from API:', error);
+            }
+          }
+        }
+
+        // Sort by date (newest first)
+        allBlogPosts.sort((a, b) => {
+          const dateA = a.date ? new Date(a.date).getTime() : 0;
+          const dateB = b.date ? new Date(b.date).getTime() : 0;
+          return dateB - dateA;
+        });
+
+        return allBlogPosts;
+      }
+
       if (!config.shouldUseApi) {
         // console.log(
         //   `📋 Using mock data for ${contentType} (API not available or not enabled)`
@@ -578,20 +637,6 @@ export const useContentData = (contentType: string) => {
       // console.log(`🌐 Loading real API data for ${contentType}`);
       try {
         switch (contentType) {
-          case 'blog':
-            const blogParams = {
-              status: 'Published',
-              page: 1,
-              pageSize: 12,
-              includeMedia: true,
-              ...params,
-            };
-            // console.log('🔄 Fetching blog posts with params:', blogParams);
-            await blogPostsStore.fetchBlogPosts(blogParams);
-            const blogPosts = blogPostsStore.getPublishedBlogPosts();
-            // console.log('✅ Blog posts fetched:', blogPosts.length, 'posts');
-            return blogPosts.map(convertBlogPostToContentItem);
-
           case 'books':
             await booksStore.fetchBooks({
               status: 'Published',
@@ -663,6 +708,32 @@ export const useContentData = (contentType: string) => {
           : null;
       }
 
+      // Special handling for blog - try local Markdown first, then API
+      if (contentType === 'blog') {
+        // Try loading from local Markdown first
+        const localBlogPost = await loadBlogPost(id);
+        if (localBlogPost) {
+          return convertBlogPostToContentItem(localBlogPost);
+        }
+
+        // If not found locally and API is enabled, try API
+        if (config.shouldUseApi) {
+          try {
+            await blogPostsStore.fetchBlogPost(id, true);
+            const blogPost = blogPostsStore.getBlogPost(id);
+            return blogPost ? convertBlogPostToContentItem(blogPost) : null;
+          } catch (error) {
+            // Log error in development for debugging
+            if (process.env.NODE_ENV === 'development') {
+              console.warn('Failed to fetch blog post from API:', error);
+            }
+            return null;
+          }
+        }
+
+        return null;
+      }
+
       if (!config.shouldUseApi) {
         const mockData = generateMockContent(contentType);
         return mockData.find((item) => item.id === id) || null;
@@ -670,16 +741,6 @@ export const useContentData = (contentType: string) => {
 
       try {
         switch (contentType) {
-          case 'blog':
-            // console.log(`🔄 Fetching single blog post: ${id}`);
-            await blogPostsStore.fetchBlogPost(id, true);
-            const blogPost = blogPostsStore.getBlogPost(id);
-            // console.log(
-            //   '✅ Blog post fetched:',
-            //   blogPost ? 'found' : 'not found'
-            // );
-            return blogPost ? convertBlogPostToContentItem(blogPost) : null;
-
           case 'books':
             await booksStore.fetchBook(id, true);
             const book = booksStore.getBook(id);
