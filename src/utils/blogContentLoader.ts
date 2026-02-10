@@ -126,8 +126,7 @@ const convertToBlogDTO = (
     publishDate: frontmatter.publishDate || now,
     lastModified: frontmatter.lastModified || now,
     tagsList: frontmatter.tags || [],
-    isPublished: (frontmatter.status || 'Published') === 'Published',
-    readTime: frontmatter.readTime,
+    isPublished: (frontmatter.status || 'Published') === 'Published' ? 'true' : 'false',
   };
 };
 
