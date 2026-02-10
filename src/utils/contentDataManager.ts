@@ -610,6 +610,10 @@ export const useContentData = (contentType: string) => {
             allBlogPosts = [...allBlogPosts, ...uniqueApiPosts];
           } catch (error) {
             // If API fails, continue with local posts only
+            // Log error in development for debugging
+            if (process.env.NODE_ENV === 'development') {
+              console.warn('Failed to fetch blog posts from API:', error);
+            }
           }
         }
 
@@ -719,6 +723,10 @@ export const useContentData = (contentType: string) => {
             const blogPost = blogPostsStore.getBlogPost(id);
             return blogPost ? convertBlogPostToContentItem(blogPost) : null;
           } catch (error) {
+            // Log error in development for debugging
+            if (process.env.NODE_ENV === 'development') {
+              console.warn('Failed to fetch blog post from API:', error);
+            }
             return null;
           }
         }
