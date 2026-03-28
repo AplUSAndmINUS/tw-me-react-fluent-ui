@@ -20,7 +20,7 @@
     "bootstrap": "^5.3.6",
     "date-fns": "^4.1.0",
     "dayjs": "^1.11.13",
-    "dompurify": "^3.2.6",
+    "dompurify": "^3.3.2",
     "dotenv": "^16.5.0",
     "framer-motion": "^12.23.0",
     "js-yaml": "^4.1.1",
